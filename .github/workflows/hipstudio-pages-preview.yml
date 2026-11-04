@@ -1,0 +1,52 @@
+name: HIPStudio GitHub Pages preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hipstudio-pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate review site
+        env:
+          BUILD_MODE: review
+          PLATFORM_URL: https://880rzz.github.io/HIPSTUDIO
+        run: npm run build:platform
+      - name: Prepare project-path URLs and protect preview indexing
+        run: python3 tools/prepare_github_pages_preview.py
+      - name: Validate generated preview
+        run: |
+          test -f dist-platform/index.html
+          test -f dist-platform/hu/index.html
+          test -f dist-platform/en/index.html
+          test -f dist-platform/de/index.html
+          test -f dist-platform/.nojekyll
+          grep -q 'noindex,nofollow' dist-platform/hu/index.html
+          grep -q '/HIPSTUDIO/assets/platform.css' dist-platform/hu/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-platform
+      - id: deployment
+        uses: actions/deploy-pages@v4
