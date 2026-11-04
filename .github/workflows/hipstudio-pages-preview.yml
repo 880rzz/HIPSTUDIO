@@ -1,6 +1,8 @@
 name: HIPStudio GitHub Pages preview
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -45,8 +47,11 @@ jobs:
           grep -q 'noindex,nofollow' dist-platform/hu/index.html
           grep -q '/HIPSTUDIO/assets/platform.css' dist-platform/hu/index.html
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: dist-platform
       - id: deployment
+        if: github.event_name != 'pull_request'
         uses: actions/deploy-pages@v4
