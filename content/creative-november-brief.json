@@ -1,0 +1,152 @@
+{
+  "version": "creative-brief-v1",
+  "source": "Németh Tímea, 2026-11-02, Hipstudió weboldalra",
+  "publicationStatus": "review_only",
+  "notes": [
+    "These are requested service-positioning updates, not individually approved public claims.",
+    "Do not publish equipment specifications, location, prices or rights without verification.",
+    "Existing inventory entries must be updated at their canonical source; no duplicate service pages."
+  ],
+  "offers": [
+    {
+      "key": "multi-camera-live-stream",
+      "inventoryKey": "conference-streaming",
+      "family": "video",
+      "status": "existing_service_refinement",
+      "title": {
+        "hu": "Többkamerás élő közvetítés",
+        "en": "Multi-camera live streaming",
+        "de": "Live-Streaming mit mehreren Kameras"
+      },
+      "summary": {
+        "hu": "Konferenciák, beszélgetések és rendezvények élő közvetítésének megtervezése és technikai lebonyolítása. A kamerák számát, a hangot és a közvetítési platformot az eseményhez igazítjuk.",
+        "en": "Planning and technical production of live broadcasts for conferences, discussions and events. Camera count, sound and delivery platform are agreed for each event.",
+        "de": "Planung und technische Umsetzung von Live-Übertragungen für Konferenzen, Gespräche und Veranstaltungen. Kameraanzahl, Ton und Plattform werden für jede Veranstaltung abgestimmt."
+      },
+      "briefFields": [
+        "event_date",
+        "location",
+        "duration",
+        "platform",
+        "camera_requirements",
+        "sound_source"
+      ]
+    },
+    {
+      "key": "podcast-recording",
+      "inventoryKey": "video-podcast",
+      "relatedInventoryKey": "audio-podcast",
+      "family": "podcast-content",
+      "status": "existing_service_refinement",
+      "title": {
+        "hu": "Podcastfelvétel",
+        "en": "Podcast recording",
+        "de": "Podcast-Aufnahme"
+      },
+      "summary": {
+        "hu": "Hang- vagy videópodcast felvétele, az adás formátumához igazított előkészítéssel. A helyszínt, a szereplők számát és az utómunkát előre egyeztetjük.",
+        "en": "Audio or video podcast recording with preparation tailored to the format. Location, guest count and post-production are agreed in advance.",
+        "de": "Aufnahme von Audio- oder Video-Podcasts mit formatgerechter Vorbereitung. Ort, Anzahl der Mitwirkenden und Nachbearbeitung werden vorab abgestimmt."
+      },
+      "briefFields": [
+        "format",
+        "number_of_speakers",
+        "location",
+        "episode_duration",
+        "editing_needs"
+      ]
+    },
+    {
+      "key": "product-video",
+      "family": "video",
+      "status": "new_service_candidate",
+      "title": {
+        "hu": "Termékvideózás",
+        "en": "Product video production",
+        "de": "Produktvideoproduktion"
+      },
+      "summary": {
+        "hu": "Termékbemutató és kampányvideó a termék használatának, részleteinek vagy előnyeinek megmutatására. A képi világot és a szükséges változatokat a felhasználási felületekhez tervezzük.",
+        "en": "Product demonstration and campaign videos that show how a product looks, works or is used. Visual approach and versions are planned for the intended channels.",
+        "de": "Produkt- und Kampagnenvideos, die Details, Anwendung und Nutzen eines Produkts zeigen. Bildsprache und Varianten werden für die vorgesehenen Kanäle geplant."
+      },
+      "briefFields": [
+        "product_count",
+        "distribution_channels",
+        "video_formats",
+        "location",
+        "usage_rights"
+      ]
+    },
+    {
+      "key": "concert-audio-recording",
+      "family": "video",
+      "status": "new_service_candidate",
+      "title": {
+        "hu": "Koncert-hangfelvétel",
+        "en": "Concert audio recording",
+        "de": "Konzert-Tonaufnahme"
+      },
+      "summary": {
+        "hu": "Koncertek hanganyagának rögzítése a produkció és a helyszín technikai feltételeihez igazítva. A sávszámot, a keverést és az átadási formátumot külön egyeztetjük.",
+        "en": "Recording concert audio to suit the production and venue. Track requirements, mixing and delivery formats are defined during planning.",
+        "de": "Tonaufnahmen von Konzerten entsprechend der Produktion und den technischen Bedingungen vor Ort. Spuren, Mischung und Lieferformate werden bei der Planung geklärt."
+      },
+      "briefFields": [
+        "venue",
+        "concert_date",
+        "sound_desk",
+        "multitrack_required",
+        "mixing_required",
+        "deliverables"
+      ]
+    },
+    {
+      "key": "concert-video",
+      "inventoryKey": "concert-stage-video",
+      "family": "video",
+      "status": "existing_service_refinement",
+      "title": {
+        "hu": "Koncertvideó-felvétel",
+        "en": "Concert video recording",
+        "de": "Konzert-Videoaufzeichnung"
+      },
+      "summary": {
+        "hu": "Koncertek és színpadi produkciók videós dokumentálása. A kameranézeteket, a hangrögzítést és a kész film célját a fellépés előtt egyeztetjük.",
+        "en": "Video coverage of concerts and stage performances. Camera views, audio capture and intended use are planned before the show.",
+        "de": "Videoaufzeichnung von Konzerten und Bühnenproduktionen. Kameraperspektiven, Tonaufnahme und Verwendungszweck werden vor der Veranstaltung abgestimmt."
+      },
+      "briefFields": [
+        "venue",
+        "concert_date",
+        "camera_requirements",
+        "audio_plan",
+        "deliverables"
+      ]
+    },
+    {
+      "key": "medium-format-product-photo",
+      "inventoryKey": "product-advertising-photography",
+      "family": "photo-corporate",
+      "status": "existing_service_refinement_equipment_claim_gated",
+      "title": {
+        "hu": "Prémium termékfotózás",
+        "en": "Premium product photography",
+        "de": "Premium-Produktfotografie"
+      },
+      "summary": {
+        "hu": "Gondosan megtervezett termékfotók kampányhoz, katalógushoz és digitális felületekre. A középformátumú Hasselblad technika rendelkezésre állását az ajánlatadáskor ellenőrizzük.",
+        "en": "Carefully planned product images for campaigns, catalogues and digital channels. Availability of Hasselblad medium-format equipment is confirmed during quoting.",
+        "de": "Sorgfältig geplante Produktbilder für Kampagnen, Kataloge und digitale Kanäle. Die Verfügbarkeit der Hasselblad-Mittelformattechnik wird bei der Angebotserstellung bestätigt."
+      },
+      "briefFields": [
+        "product_count",
+        "background",
+        "retouching",
+        "resolution",
+        "usage_rights",
+        "equipment_requirement"
+      ]
+    }
+  ]
+}
