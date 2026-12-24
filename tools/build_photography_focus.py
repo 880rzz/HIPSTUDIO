@@ -129,7 +129,7 @@ def contact(lang):
     select=''.join(f'<option value="{e(v)}">{e(n)}</option>' for v,n in options)
     L=lambda hu,en,de:t(lang,hu,en,de)
     form=f'''<form class="hs-form" data-hs-contact data-language="{lang}" data-mode="review" data-endpoint="" method="post" action="{h("contact",lang)}">
-<label>{L("Név *","Name *","Name *")}<input name="name" autocomplete="name" required maxlength="160"></label>
+<label>{L("Név *","Name *","Name *")}<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>{L("E-mail *","Email *","E-Mail *")}<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>{L("Cég (opcionális)","Company (optional)","Unternehmen (optional)")}<input name="company" autocomplete="organization" maxlength="160"></label>
 <label>{L("Telefon (opcionális)","Phone (optional)","Telefon (optional)")}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
