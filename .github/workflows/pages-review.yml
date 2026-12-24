@@ -2,9 +2,11 @@ name: Publish HIPStudio production to GitHub Pages
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
+    inputs:
+      confirmation:
+        description: Explicit approved production cutover (HIPSTUDIO-LIVE)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -12,11 +14,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: hipstudio-pages-production
+  group: hipstudio-pages-deploy
   cancel-in-progress: false
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'HIPSTUDIO-LIVE'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -79,6 +82,7 @@ jobs:
             https://script.google.com/macros/s/*/exec) ;;
             *) echo "Production deployment blocked: QUOTE_FORM_ENDPOINT is not a deployed Google Apps Script /exec URL." >&2; exit 1 ;;
           esac
+      # The photography focus generator currently refuses production. Do not deploy the obsolete legacy build.
       - name: Build production HIPStudio site
         env:
           BUILD_MODE: production
@@ -87,7 +91,7 @@ jobs:
           PLATFORM_PUBLICATION_APPROVED: '1'
           PRODUCTION_CUTOVER_APPROVED: '1'
           QUOTE_FORM_ENDPOINT: ${{ secrets.QUOTE_FORM_ENDPOINT }}
-        run: npm run build:platform
+        run: npm run build:focus
       - run: npm run test:html
       - name: Prepare www.hipstudio.hu production artifact
         run: python3 tools/prepare_pages_production.py

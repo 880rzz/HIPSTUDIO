@@ -101,3 +101,16 @@ for lang in ('hu','en','de'):
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
 print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within eight historical projects, separated legal entities, shared work location, no implied transferred commission.')
+
+# Prevent the noindex preview from ever overwriting an attached custom domain,
+# and ensure a past legacy production generator cannot accidentally publish.
+preview=(R/'.github/workflows/hipstudio-pages-preview.yml').read_text()
+production=(R/'.github/workflows/pages-review.yml').read_text()
+assert 'preview_allowed: ${{ steps.preview_domain.outputs.allowed }}' in preview
+assert "if: needs.build.outputs.preview_allowed == 'true'" in preview
+assert "cname=json.load(f).get('cname')" in preview
+assert 'group: hipstudio-pages-deploy' in preview and 'group: hipstudio-pages-deploy' in production
+assert 'inputs.confirmation' in production and 'HIPSTUDIO-LIVE' in production
+assert '\n  push:' not in production
+assert 'run: npm run build:focus' in production
+print('Production isolation PASS: manual exact confirmation, focus build, guarded preview custom-domain separation.')

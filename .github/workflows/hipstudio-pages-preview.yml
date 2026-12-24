@@ -8,10 +8,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hipstudio-pages-preview
+  group: hipstudio-pages-deploy
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      preview_allowed: ${{ steps.preview_domain.outputs.allowed }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -41,14 +43,31 @@ jobs:
           grep -q 'noindex,nofollow' dist-platform/hu/index.html
           grep -q '/HIPSTUDIO/assets/photography-focus.css' dist-platform/hu/index.html
           grep -Fx 'Disallow: /' dist-platform/robots.txt
+      - name: Verify that the preview has no custom domain attached
+        id: preview_domain
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" -o /tmp/hipstudio-pages.json
+          python3 - <<'PY2'
+          import os, json
+          with open('/tmp/hipstudio-pages.json') as f: cname=json.load(f).get('cname')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('allowed='+('true' if not cname else 'false')+'\n')
+          if cname: print('Preview deployment skipped: a custom domain is configured.')
+          PY2
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+        if: steps.preview_domain.outputs.allowed == 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+        if: steps.preview_domain.outputs.allowed == 'true'
         with:
           path: dist-platform
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+    if: needs.build.outputs.preview_allowed == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
