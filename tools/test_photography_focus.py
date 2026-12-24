@@ -56,6 +56,14 @@ for route in F['primaryRoutes']:
     graph=json.loads(graphs[0])['@graph'];org=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#organization')
     assert org['legalName']=='Hipstudió Kft.' and org['email']=='info@hipstudio.hu'
     assert 'taxID' not in org and 'vatID' not in org
+    lang=route.strip('/').split('/')[0]
+    studio=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#budapest-studio')
+    assert studio['description']==C['studioRelationship']['description'][lang]
+    assert org['description']==C['studioRelationship']['tenantDescription'][lang]
+    viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')
+    assert viko['jobTitle']==C['studioRelationship']['role'][lang]
+    if route in C['routes']['about'].values():
+        assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['contact'].values():
@@ -97,7 +105,7 @@ for lang in ('hu','en','de'):
     assert itemlist['numberOfItems']==280
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
-    assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.',None}
+    assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
 print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within eight historical projects, separated legal entities, shared work location, no implied transferred commission.')
