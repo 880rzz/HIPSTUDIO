@@ -8,8 +8,10 @@ M=json.loads((D/'platform-build.json').read_text());F=M['photographyFocus'];C=js
 assert M['mode']==F['mode']=='review';assert F['publicationApproved'] is False
 assert F['contactEndpointConfigured'] is False and F['analyticsConfigured'] is False
 assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
-assert F['services']==['portrait','brand','event','stream','production']
-assert len(F['primaryRoutes'])==36
+assert F['services']==[s['key'] for s in C['services']]
+assert F['serviceGroups']==C['serviceGroups']==['photography','film','podcast','stream','production']
+assert {'portrait','brand','event','property','broadcast','film','podcast'}.issubset(F['services'])
+assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==8
@@ -74,6 +76,10 @@ for route in F['primaryRoutes']:
         assert 'type="submit" disabled' in html and 'name="privacy_acknowledged" required' in html
         for field in ('name','email','company','phone','service','message','website'):
             assert 'name="'+field+'"' in html
+    for service in C['services']:
+        if route in C['routes'][service['key']].values():
+            node=next(x for x in graph if x.get('@type')=='FAQPage')
+            assert len(node['mainEntity'])==5,(route,len(node['mainEntity']))
     if route in C['routes']['production'].values():
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
@@ -85,12 +91,14 @@ for route in F['primaryRoutes']:
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
-    assert home.count('class="hs-service-card"')==5
-    for key in F['services']:assert C['routes'][key][lang] in home
+    assert home.count('class="hs-service-card hs-editorial-card"')==5
+    assert home.count('class="hs-situation"')==3
+    for key in F['serviceGroups']:assert C['routes'][key][lang] in home
+    for key in ('film','podcast','broadcast','stream'):assert C['routes'][key][lang] in home
     assert '1111 Budapest' in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==5
-print('HIPStudio focus static PASS: 36 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
+print('HIPStudio focus static PASS: 51 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip

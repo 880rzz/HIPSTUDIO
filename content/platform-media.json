@@ -2,7 +2,9 @@
   "status": "review",
   "policy": {
     "runtimeSources": "LOCAL_ONLY",
-    "allowedPublicationRights": ["user_confirmed_2026-09-07"],
+    "allowedPublicationRights": [
+      "user_confirmed_2026-09-07"
+    ],
     "clientClaimFromImage": false,
     "visibleCreditRequiredWhenKnown": true
   },
@@ -12,7 +14,10 @@
       "role": "event-production",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["home", "creative"],
+      "usage": [
+        "home",
+        "creative"
+      ],
       "claimBoundary": "Published HIPStudio work sample only; does not by itself establish the depicted subject or organisation as a client.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. This records the observed source-publication state only; it does not waive any third-party attribution right. If an author/credit obligation becomes known, visible credit is required before continued use."
@@ -22,7 +27,10 @@
       "role": "film-production",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["home", "creative"],
+      "usage": [
+        "home",
+        "creative"
+      ],
       "claimBoundary": "Published HIPStudio work sample only; do not infer a client, commission or endorsement from the image.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. This records the observed source-publication state only; it does not waive any third-party attribution right. If an author/credit obligation becomes known, visible credit is required before continued use."
@@ -32,7 +40,9 @@
       "role": "specialist-portrait",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["creative"],
+      "usage": [
+        "creative"
+      ],
       "claimBoundary": "Portfolio evidence for portrait capability only; provider routing and contracting-party boundaries remain separate.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. This records the observed source-publication state only; it does not waive any third-party attribution right. If an author/credit obligation becomes known, visible credit is required before continued use."
@@ -42,7 +52,9 @@
       "role": "portrait-production",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["creative"],
+      "usage": [
+        "creative"
+      ],
       "claimBoundary": "Published HIPStudio portfolio sample for portrait capability only; no client or endorsement is inferred from the image.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. Visible credit is required if a credit obligation becomes known."
@@ -52,7 +64,9 @@
       "role": "commercial-production",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["creative"],
+      "usage": [
+        "creative"
+      ],
       "claimBoundary": "Published HIPStudio portfolio sample for commercial photography capability only; no client or endorsement is inferred from the image.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. Visible credit is required if a credit obligation becomes known."
@@ -62,7 +76,9 @@
       "role": "property-production",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["creative"],
+      "usage": [
+        "creative"
+      ],
       "claimBoundary": "Published HIPStudio portfolio sample for property photography capability only; no client or endorsement is inferred from the image.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. Visible credit is required if a credit obligation becomes known."
@@ -72,10 +88,84 @@
       "role": "hero-fallback",
       "sourceRegistry": "content/images.json",
       "publicationRights": "user_confirmed_2026-09-07",
-      "usage": ["home"],
+      "usage": [
+        "home"
+      ],
       "claimBoundary": "Published HIPStudio portfolio sample used as the local hero fallback; no client or endorsement is inferred from the image.",
       "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
       "creditDecisionBasis": "The governed source record points to the current HIPStudio gallery publication and no per-image author credit is recorded in content/images.json. Visible credit is required if a credit obligation becomes known."
+    },
+    {
+      "id": "commercial-21",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still, named commission, live production claim or endorsement.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded. Source link provided; any later credit obligation must be honored."
+    },
+    {
+      "id": "commercial-41",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still, named commission, live production claim or endorsement.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded. Source link provided; any later credit obligation must be honored."
+    },
+    {
+      "id": "commercial-17",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still, named commission, live production claim or endorsement.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded. Source link provided; any later credit obligation must be honored."
+    },
+    {
+      "id": "commercial-45",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still, named commission, live production claim or endorsement.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded. Source link provided; any later credit obligation must be honored."
+    },
+    {
+      "id": "commercial-02",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still, named commission, live production claim or endorsement.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded. Source link provided; any later credit obligation must be honored."
+    },
+    {
+      "id": "commercial-14",
+      "sourceRegistry": "content/images.json",
+      "role": "HIPStudio portfolio photography",
+      "usage": [
+        "agency-review"
+      ],
+      "publicationRights": "user_confirmed_2026-09-07",
+      "claimBoundary": "Existing published HIPStudio portfolio photograph used for the same brand; not a film still or named commission.",
+      "creditDecision": "SOURCE_PUBLISHED_WITHOUT_VISIBLE_ASSET_CREDIT",
+      "creditDecisionBasis": "Existing same-brand gallery and user-confirmed publication rights; no individual author recorded."
     }
   ],
   "heroVideo": {
