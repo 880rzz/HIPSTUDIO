@@ -1,34 +1,181 @@
 {
   "status": "REVIEW_NOT_ACTIVE",
   "policy": "Keep Wix live, indexed and unchanged until explicit migration approval, independently verified target routes and actual server-side redirect mechanism. No blanket homepage redirect. No intimate media, names, private data, or model identities in destination or artifacts. Preserve existing source paths in GSC monitoring.",
-  "source": "Current public URL inventory and owner-approved locale-specific search intent mapping; no private analytics data.",
+  "source": "Existing verified 29-path September Wix inventory and December focused review routes; refresh current sitemap and search landing inventory before activation.",
   "routes": [
+    {
+      "from": "/",
+      "to": "/hu/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Hungarian root moves to the localized Hungarian home."
+    },
+    {
+      "from": "/kapcsolat",
+      "to": "/hu/kapcsolat/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Direct contact intent is preserved."
+    },
+    {
+      "from": "/impresszum",
+      "to": "/hu/impresszum/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The replacement legal/privacy route carries the governed controller information."
+    },
+    {
+      "from": "/partnereink",
+      "to": "/hu/rolunk/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The governed About route preserves partner/collaboration context."
+    },
+    {
+      "from": "/fotostudio-budapest",
+      "to": "/hu/fotografia/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The old studio hub spans multiple photography families and maps to the governed HIPStudio service hub."
+    },
+    {
+      "from": "/fotozas-arak-idopontfoglalas",
+      "to": "/hu/kapcsolat/",
+      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
+      "intent": "quote and booking; do not activate or replace existing live booking before approval"
+    },
+    {
+      "from": "/oneletrajz-cv-fotozas-budapest",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "CV/headshot portrait"
+    },
+    {
+      "from": "/portrefotozas-galeria",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The broad portrait gallery consolidates to the portrait family without over-narrowing intent."
+    },
+    {
+      "from": "/portfolio-fotozas-budapest",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Exact portfolio-photography replacement."
+    },
+    {
+      "from": "/portfolio-fotozas-galeria",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The portfolio gallery and service share the same governed intent."
+    },
     {
       "from": "/muveszi-aktfotozas-budapest",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
       "intent": "artistic adult photography, text-only and private consultation; no gallery republish"
     },
     {
       "from": "/muveszi-aktfotozas-galeria",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
       "intent": "artistic photography gallery search; target explains privacy boundary, no intimate assets"
     },
     {
-      "from": "/oneletrajz-cv-fotozas-budapest",
-      "to": "/hu/portrefotozas/",
-      "intent": "CV/headshot portrait"
+      "from": "/reklam-fotozas-budapest",
+      "to": "/hu/brandfotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Exact product/advertising-photography replacement."
     },
     {
-      "from": "/fotozas-arak-idopontfoglalas",
-      "to": "/hu/kapcsolat/",
-      "intent": "quote and booking; do not activate or replace existing live booking before approval",
-      "status": "HOLD_BOOKING_FLOW_VERIFICATION"
+      "from": "/reklamfoto-galeria",
+      "to": "/hu/brandfotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The advertising gallery consolidates to the governed advertising service."
+    },
+    {
+      "from": "/ingatlanfotozas",
+      "to": "/hu/ingatlan-enterior-fotozas/",
+      "status": "HOLD_PROPERTY_3D_CAPABILITY_AND_GALLERY_VERIFICATION",
+      "intent": "Exact property/interior/architecture replacement."
+    },
+    {
+      "from": "/epulet-fotozas-galeria",
+      "to": "/hu/ingatlan-enterior-fotozas/",
+      "status": "HOLD_PROPERTY_3D_CAPABILITY_AND_GALLERY_VERIFICATION",
+      "intent": "The architecture gallery maps to the same governed service intent."
+    },
+    {
+      "from": "/rendezvenyfotozas-budapest",
+      "to": "/hu/rendezvenyfotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Exact event/conference-photography replacement."
+    },
+    {
+      "from": "/rendezvenyfotozas",
+      "to": "/hu/rendezvenyfotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Collapse the existing Wix redirect chain directly to the final governed target."
     },
     {
       "from": "/rovidfilm-keszites",
-      "to": null,
-      "intent": "video production; retain legacy or develop exact dedicated target if verified before cutover, not automatic streaming equivalence",
-      "status": "HOLD_NEEDS_EXACT_VIDEO_TARGET"
+      "to": "/hu/film-video/",
+      "status": "HOLD_NEEDS_EXACT_VIDEO_TARGET_VERIFICATION",
+      "intent": "video production; retain legacy or develop exact dedicated target if verified before cutover, not automatic streaming equivalence"
+    },
+    {
+      "from": "/referencia-videók",
+      "to": "/hu/film-video/#film-archive",
+      "status": "HOLD_FILM_ARCHIVE_PARITY_VERIFICATION",
+      "intent": "Broad video-reference intent consolidates to the governed video family."
+    },
+    {
+      "from": "/podcast-keszites",
+      "to": "/hu/podcast-keszites/",
+      "status": "HOLD_PODCAST_CURRENT_SCOPE_VERIFICATION",
+      "intent": "Exact governed video-podcast replacement."
+    },
+    {
+      "from": "/service-page/portfólió-és-divatfotózás",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "The Wix page combines portfolio and fashion photography, so the shared portrait family preserves both intents without discarding the fashion half."
+    },
+    {
+      "from": "/service-page/cv-önéletrajz-fotózás",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Exact governed CV service."
+    },
+    {
+      "from": "/service-page/mini-portfólió-társkereső-fotózás-1",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Closest governed personal-portrait/dating replacement."
+    },
+    {
+      "from": "/service-page/személyes-egyeztetés-a-stúdióban",
+      "to": "/hu/kapcsolat/",
+      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
+      "intent": "Consultation/booking intent maps safely to governed contact while submission remains gated."
+    },
+    {
+      "from": "/service-page/művészi-aktfotózás",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Governed specialist fine-art route."
+    },
+    {
+      "from": "/service-page/glamour-boudoir-fotózás",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Governed specialist glamour/boudoir route."
+    },
+    {
+      "from": "/service-page/személyes-egyeztetés-online",
+      "to": "/hu/kapcsolat/",
+      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
+      "intent": "Online consultation maps to governed contact while submission remains gated."
+    },
+    {
+      "from": "/service-page/üzleti-kreatív-portréfotózás",
+      "to": "/hu/portrefotozas/",
+      "status": "CANDIDATE_NOT_ACTIVE",
+      "intent": "Exact governed business-portrait replacement."
     }
   ]
 }

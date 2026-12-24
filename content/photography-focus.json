@@ -1,5 +1,5 @@
 {
-  "version": "hipstudio-photography-focus-20261224",
+  "version": "hipstudio-audiovisual-agency-20261224-v2",
   "status": "review",
   "brand": "HIPStudio",
   "domain": "https://www.hipstudio.hu",
@@ -88,6 +88,31 @@
       "hu": "/hu/fotoprodukcio/",
       "en": "/en/photo-production/",
       "de": "/de/fotoproduktion/"
+    },
+    "photography": {
+      "hu": "/hu/fotografia/",
+      "en": "/en/photography/",
+      "de": "/de/fotografie/"
+    },
+    "film": {
+      "hu": "/hu/film-video/",
+      "en": "/en/film-video/",
+      "de": "/de/film-video/"
+    },
+    "podcast": {
+      "hu": "/hu/podcast-keszites/",
+      "en": "/en/podcast-production/",
+      "de": "/de/podcast-produktion/"
+    },
+    "broadcast": {
+      "hu": "/hu/broadcast-live-commerce/",
+      "en": "/en/broadcast-live-commerce/",
+      "de": "/de/broadcast-live-commerce/"
+    },
+    "property": {
+      "hu": "/hu/ingatlan-enterior-fotozas/",
+      "en": "/en/property-interior-photography/",
+      "de": "/de/immobilien-interieurfotografie/"
     }
   },
   "services": [
@@ -114,19 +139,19 @@
         "hu": [
           "Önéletrajz- és LinkedIn-portré",
           "Vezetői és üzleti portré",
-          "Magánportré és portfólió",
+          "Magánportré, társkereső, divat és portfólió",
           "Budapesti stúdió vagy egyeztetett helyszín"
         ],
         "en": [
           "CV and LinkedIn portraits",
           "Executive and business portraits",
-          "Personal portraits and portfolios",
+          "Personal portraits, dating, fashion and portfolios",
           "Budapest studio or agreed location"
         ],
         "de": [
           "Lebenslauf- und LinkedIn-Porträts",
           "Executive- und Businessporträts",
-          "Persönliche Porträts und Portfolios",
+          "Persönliche Porträts, Dating, Mode und Portfolios",
           "Budapester Studio oder vereinbarter Ort"
         ]
       },
@@ -139,6 +164,18 @@
           [
             "Lehet céges csapatot is fotózni?",
             "Igen, stúdióban vagy előre egyeztetett céges helyszínen, a létszám és időkeret alapján."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ],
+          [
+            "Mikor tudunk együtt dolgozni?",
+            "A feladathoz szükséges kapacitást és helyszínt előzetesen egyeztetjük."
           ]
         ],
         "en": [
@@ -149,6 +186,18 @@
           [
             "Can a company team be photographed?",
             "Yes, in the studio or at an agreed company location, depending on team size and schedule."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ],
+          [
+            "When can we work together?",
+            "The location and capacity required for the assignment are agreed in advance."
           ]
         ],
         "de": [
@@ -159,6 +208,18 @@
           [
             "Kann auch ein Firmenteam fotografiert werden?",
             "Ja, im Studio oder an einem vereinbarten Firmenstandort, abhängig von Teamgröße und Zeitrahmen."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ],
+          [
+            "Wann können wir zusammenarbeiten?",
+            "Ort und benötigte Kapazitäten stimmen wir vorab ab."
           ]
         ]
       }
@@ -187,19 +248,22 @@
           "Vállalati és személyes márkaképek",
           "Termék- és reklámfotózás",
           "Weboldal, sajtó és kampány képi anyaga",
-          "Képi irány, helyszín és formátum egyeztetése"
+          "Képi irány, helyszín és formátum egyeztetése",
+          "Prémium középformátumú termékfotózás a technikai kapacitás egyeztetésével"
         ],
         "en": [
           "Corporate and personal brand images",
           "Product and advertising photography",
           "Website, press and campaign imagery",
-          "Agreement on visual direction, location and formats"
+          "Agreement on visual direction, location and formats",
+          "Premium medium-format product photography subject to technical availability"
         ],
         "de": [
           "Unternehmens- und Personal-Brand-Bilder",
           "Produkt- und Werbefotografie",
           "Bildmaterial für Website, Presse und Kampagne",
-          "Abstimmung von Bildsprache, Ort und Formaten"
+          "Abstimmung von Bildsprache, Ort und Formaten",
+          "Hochwertige Mittelformat-Produktfotografie nach technischer Abstimmung"
         ]
       },
       "faq": {
@@ -211,6 +275,18 @@
           [
             "Milyen jogok járnak a képekhez?",
             "A pontos felhasználási jogok az adott munka írásbeli megállapodásában szerepelnek."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ],
+          [
+            "Mikor tudunk együtt dolgozni?",
+            "A feladathoz szükséges kapacitást és helyszínt előzetesen egyeztetjük."
           ]
         ],
         "en": [
@@ -221,6 +297,18 @@
           [
             "What usage rights are included?",
             "The exact usage rights are specified in the written agreement for each assignment."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ],
+          [
+            "When can we work together?",
+            "The location and capacity required for the assignment are agreed in advance."
           ]
         ],
         "de": [
@@ -231,6 +319,18 @@
           [
             "Welche Nutzungsrechte sind enthalten?",
             "Die genauen Nutzungsrechte werden im schriftlichen Auftrag vereinbart."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ],
+          [
+            "Wann können wir zusammenarbeiten?",
+            "Ort und benötigte Kapazitäten stimmen wir vorab ab."
           ]
         ]
       }
@@ -283,6 +383,18 @@
           [
             "Lehet élő közvetítést is kérni?",
             "Igen, külön streaming brief alapján egyeztetjük a technikai és szerkesztési feladatokat."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ],
+          [
+            "Mikor tudunk együtt dolgozni?",
+            "A feladathoz szükséges kapacitást és helyszínt előzetesen egyeztetjük."
           ]
         ],
         "en": [
@@ -293,6 +405,18 @@
           [
             "Can live streaming be requested too?",
             "Yes, we agree the technical and editorial scope in a separate streaming brief."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ],
+          [
+            "When can we work together?",
+            "The location and capacity required for the assignment are agreed in advance."
           ]
         ],
         "de": [
@@ -303,6 +427,18 @@
           [
             "Kann auch ein Livestream angefragt werden?",
             "Ja, die technischen und redaktionellen Aufgaben werden in einem gesonderten Streaming-Briefing geklärt."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ],
+          [
+            "Wann können wir zusammenarbeiten?",
+            "Ort und benötigte Kapazitäten stimmen wir vorab ab."
           ]
         ]
       }
@@ -312,14 +448,14 @@
       "image": null,
       "source": null,
       "name": {
-        "hu": "Streaming és broadcast",
-        "en": "Live streaming and broadcast",
-        "de": "Livestreaming und Broadcast"
+        "hu": "Streaming és élő közvetítés",
+        "en": "Event streaming & live broadcast",
+        "de": "Event-Streaming und Liveübertragung"
       },
       "tag": {
-        "hu": "Többkamerás élő közvetítés · live commerce",
-        "en": "Multi-camera live production · live commerce",
-        "de": "Mehrkamera-Liveproduktion · Live-Commerce"
+        "hu": "Konferencia · többkamera · prezentáció · online közönség",
+        "en": "Conference · multi-camera · slides · remote audience",
+        "de": "Konferenz · Mehrkamera · Präsentation · Online-Publikum"
       },
       "intro": {
         "hu": "Ha a közönség egy része nem lehet a helyszínen, a kép, hang és prezentáció nem veszítheti el az esemény értékét. Az élő adás célját, platformját, hozzáférését és a közreműködőket közösen tervezzük meg.",
@@ -329,60 +465,99 @@
       "scope": {
         "hu": [
           "Helyszíni vagy stúdióból történő többkamerás közvetítés",
-          "Kép, hang, prezentáció és élő váltás egyeztetett technikai keretben",
-          "Élő termékbemutató, bevezetés, moderált kérdések és válaszok",
-          "Igény esetén felvétel, utómunka és kampánymérés külön megállapodással"
+          "Kép, hang, prezentáció és élő váltás",
+          "Nyilvános vagy korlátozott adás kompatibilis felületekre",
+          "Online kérdések és moderálás igény szerint",
+          "Rögzítés, utómunka és mérés külön megállapodással"
         ],
         "en": [
           "Multi-camera streaming on location or from a studio",
-          "Agreed video, audio, presentation and live switching scope",
-          "Live product demonstrations, launches and moderated Q&A",
-          "Optional recording, post-production and campaign measurement by agreement"
+          "Video, audio, presentation and live switching",
+          "Public or restricted access on compatible platforms",
+          "Online questions and moderation by agreement",
+          "Recording, post-production and measurement by separate agreement"
         ],
         "de": [
           "Mehrkamera-Streaming vor Ort oder aus einem Studio",
-          "Vereinbarter Umfang von Bild, Ton, Präsentation und Live-Regie",
-          "Live-Produktdemos, Präsentationen und moderierte Fragen",
-          "Optionale Aufzeichnung, Nachbearbeitung und Kampagnenmessung nach Vereinbarung"
+          "Bild, Ton, Präsentation und Live-Regie",
+          "Öffentlicher oder eingeschränkter Zugang auf kompatiblen Plattformen",
+          "Online-Fragen und Moderation nach Vereinbarung",
+          "Aufzeichnung, Nachbearbeitung und Messung nach gesonderter Vereinbarung"
         ]
       },
       "faq": {
         "hu": [
           [
-            "Mely platformokra kerülhet az adás?",
-            "Saját weboldal és kompatibilis közösségi/videóplatformok a cél, jogosultság és technikai lehetőség alapján; ezt előre ellenőrizzük."
+            "Milyen eseményeket közvetíthetünk?",
+            "Konferenciát, vezetői tájékoztatót, webináriumot, képzést vagy nyilvános eseményt."
           ],
           [
-            "Lehet vásárlási link a közvetítésben?",
-            "A platform által támogatott felületen a lejátszóban, más esetben mellette helyezhető el. A mérés és az adatkezelés konfigurációját külön egyeztetjük."
+            "Több csatornára is kerülhet?",
+            "Kompatibilis felületek és ellenőrzött hozzáférés esetén igen."
+          ],
+          [
+            "Visszanézhető az adás?",
+            "Külön megállapodással rögzítjük és egyeztetjük az átadást."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
           ]
         ],
         "en": [
           [
-            "Where can the broadcast appear?",
-            "On your own site and compatible social or video platforms, depending on access, purpose and technical capability; we verify this in advance."
+            "Which events can be streamed?",
+            "Conferences, leadership briefings, webinars, training or public events."
           ],
           [
-            "Can the broadcast include shopping links?",
-            "Inside the player where the platform supports it, otherwise alongside it. Measurement and data-processing configuration are agreed separately."
+            "Can it be streamed to several channels?",
+            "Yes, where platforms are compatible and access is verified."
+          ],
+          [
+            "Can viewers watch the recording later?",
+            "Recording and delivery are agreed separately."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
           ]
         ],
         "de": [
           [
-            "Auf welchen Plattformen kann gesendet werden?",
-            "Auf Ihrer Website und kompatiblen Social- oder Videoplattformen, abhängig von Berechtigung, Ziel und Technik; dies wird vorher geprüft."
+            "Welche Veranstaltungen können gestreamt werden?",
+            "Konferenzen, Führungskräftebriefings, Webinare, Schulungen oder öffentliche Events."
           ],
           [
-            "Sind Einkaufslinks im Stream möglich?",
-            "Im Player, soweit die Plattform dies ermöglicht, andernfalls daneben. Messung und Datenverarbeitung werden separat abgestimmt."
+            "Ist eine Übertragung auf mehreren Kanälen möglich?",
+            "Ja, bei kompatiblen Plattformen und geprüftem Zugang."
+          ],
+          [
+            "Kann die Sendung später angesehen werden?",
+            "Aufzeichnung und Übergabe werden gesondert vereinbart."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
           ]
         ]
       }
     },
     {
       "key": "production",
-      "image": null,
-      "source": null,
+      "image": "commercial-41",
+      "source": "https://www.hipstudio.hu/reklamfoto-galeria",
       "name": {
         "hu": "Fotóprodukció és szervezés",
         "en": "Photo production & coordination",
@@ -489,6 +664,558 @@
           [
             "Reichen zunächst mein Produkt und mein Ziel?",
             "Ja. Produkt, Verwendungszweck und Budget sind ein guter Ausgangspunkt; die weiteren kreativen und praktischen Fragen klären wir gemeinsam."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "photography",
+      "image": "commercial-45",
+      "source": "https://www.hipstudio.hu/fotostudio-budapest",
+      "name": {
+        "hu": "Fotográfia",
+        "en": "Photography",
+        "de": "Fotografie"
+      },
+      "tag": {
+        "hu": "Portré · márka · esemény · termék · terek",
+        "en": "Portraits · brands · events · products · spaces",
+        "de": "Porträt · Marke · Event · Produkt · Räume"
+      },
+      "intro": {
+        "hu": "Egy képnek mindig feladata van. Megtervezzük, hogy kit vagy mit, milyen környezetben és milyen felületre érdemes fényképezni.",
+        "en": "Every photograph has a job. We plan what to photograph, in which setting and for which audience and channel.",
+        "de": "Jedes Bild hat eine Aufgabe. Wir planen, was, in welcher Umgebung und für welche Zielgruppe und Anwendung fotografiert wird."
+      },
+      "scope": {
+        "hu": [
+          "Üzleti, vezetői és CV-portrék",
+          "Személyes portré, divat és portfólió",
+          "Márka-, reklám- és termékfotózás",
+          "Rendezvények dokumentációja",
+          "Ingatlan és enteriőr egyeztetett keretben"
+        ],
+        "en": [
+          "Business, executive and CV portraits",
+          "Personal portraits, fashion and portfolios",
+          "Brand, advertising and product photography",
+          "Event documentation",
+          "Property and interior photography by agreement"
+        ],
+        "de": [
+          "Business-, Executive- und Bewerbungsbilder",
+          "Persönliche Porträts, Mode und Portfolios",
+          "Marken-, Werbe- und Produktfotografie",
+          "Eventdokumentation",
+          "Immobilien- und Interieurfotografie nach Vereinbarung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Nem tudom, melyik fotózásra van szükségem.",
+            "A felhasználási célból indulunk; segítünk kiválasztani a megfelelő típust."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ],
+          [
+            "Mikor tudunk együtt dolgozni?",
+            "A feladathoz szükséges kapacitást és helyszínt előzetesen egyeztetjük."
+          ],
+          [
+            "Mi történik bizalmas projekt esetén?",
+            "A hozzáférést, az anyagok kezelését és a nyilvánosságra hozatal feltételeit a projekthez igazítva külön rögzítjük."
+          ]
+        ],
+        "en": [
+          [
+            "Not sure which photography service you need?",
+            "We start with the intended use and help choose a suitable approach."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ],
+          [
+            "When can we work together?",
+            "The location and capacity required for the assignment are agreed in advance."
+          ],
+          [
+            "How is a confidential project handled?",
+            "Access, material handling and any publication conditions are agreed separately for the project."
+          ]
+        ],
+        "de": [
+          [
+            "Sie sind nicht sicher, welche Fotografie Sie brauchen?",
+            "Wir beginnen mit dem Verwendungszweck und helfen bei der Wahl."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ],
+          [
+            "Wann können wir zusammenarbeiten?",
+            "Ort und benötigte Kapazitäten stimmen wir vorab ab."
+          ],
+          [
+            "Wie werden vertrauliche Projekte behandelt?",
+            "Zugriff, Umgang mit dem Material und etwaige Veröffentlichungsbedingungen werden projektspezifisch vereinbart."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "film",
+      "image": "commercial-21",
+      "source": "https://www.hipstudio.hu/rovidfilm-keszites",
+      "name": {
+        "hu": "Film és videó",
+        "en": "Film & video",
+        "de": "Film und Video"
+      },
+      "tag": {
+        "hu": "Reklámfilm · termékvideó · vállalati film",
+        "en": "Commercials · product videos · corporate film",
+        "de": "Werbefilm · Produktvideo · Unternehmensfilm"
+      },
+      "intro": {
+        "hu": "Egy film attól működik, hogy érthetővé teszi az üzenetet. Először a közönséget és a célt tisztázzuk; csak ezután választunk formátumot, hosszúságot és forgatási megoldást.",
+        "en": "A film works when it makes the message clear. We begin with the audience and the objective, then choose the format, running time and production approach.",
+        "de": "Ein Film funktioniert, wenn die Botschaft verständlich wird. Zuerst klären wir Zielgruppe und Ziel, dann Format, Länge und Umsetzung."
+      },
+      "scope": {
+        "hu": [
+          "Reklámfilm, image film, vállalati bemutatkozás",
+          "Termékvideó: működés, részletek, használat",
+          "Eseményfilm, interjú, beszámoló és rövid formátum",
+          "Koncert videó- és hangfelvétel, előzetes technikai egyeztetéssel",
+          "Forgatókönyv, helyszín, stáb, forgatás, vágás, átadási formátumok"
+        ],
+        "en": [
+          "Commercials, image films and corporate introductions",
+          "Product video: function, detail and use",
+          "Event films, interviews, recaps and short formats",
+          "Concert video and audio recording subject to technical agreement",
+          "Script, locations, crew, filming, editing and delivery formats"
+        ],
+        "de": [
+          "Werbe-, Image- und Unternehmensfilme",
+          "Produktvideo: Funktion, Details und Anwendung",
+          "Eventfilme, Interviews, Rückblicke und Kurzformate",
+          "Konzertbild- und Tonaufnahmen nach technischer Abstimmung",
+          "Drehbuch, Locations, Team, Dreh, Schnitt und Ausgabeformate"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Mekkora legyen a film?",
+            "A célt és a tervezett felületet nézzük; a hossz önmagában nem minőségi vagy árazási mérce."
+          ],
+          [
+            "Kész forgatókönyv nélkül is kérhetek ajánlatot?",
+            "Igen. A briefből közösen alakítjuk ki az egyeztetett koncepciót."
+          ],
+          [
+            "Milyen felhasználásra készülhet?",
+            "Weboldal, sajtó, belső kommunikáció, organikus vagy fizetett kampány; a jogokat külön rögzítjük."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ]
+        ],
+        "en": [
+          [
+            "How long should the film be?",
+            "Length follows purpose and channel; it alone does not determine quality or price."
+          ],
+          [
+            "Can I enquire without a script?",
+            "Yes. We develop an agreed concept from your brief."
+          ],
+          [
+            "Where can the film be used?",
+            "Website, press, internal communications, organic or paid campaigns; rights are agreed separately."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ]
+        ],
+        "de": [
+          [
+            "Wie lang soll der Film sein?",
+            "Länge richtet sich nach Ziel und Kanal; sie allein bestimmt weder Qualität noch Preis."
+          ],
+          [
+            "Kann ich ohne Drehbuch anfragen?",
+            "Ja. Aus Ihrem Briefing entwickeln wir gemeinsam ein abgestimmtes Konzept."
+          ],
+          [
+            "Wo kann der Film eingesetzt werden?",
+            "Website, Presse, interne Kommunikation, organische oder bezahlte Kampagnen; Nutzungsrechte werden gesondert vereinbart."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "podcast",
+      "image": null,
+      "source": "https://www.hipstudio.hu/podcast-keszites",
+      "name": {
+        "hu": "Podcastprodukció",
+        "en": "Podcast production",
+        "de": "Podcastproduktion"
+      },
+      "tag": {
+        "hu": "Videós podcast · hang · szerkesztés",
+        "en": "Video podcast · audio · editing",
+        "de": "Video-Podcast · Ton · Redaktion"
+      },
+      "intro": {
+        "hu": "A szakértelem akkor érthető, ha természetesen tud megszólalni. A témától a felvételen át a szerkesztett epizódig úgy tervezzük meg a podcastot, hogy az Ön közönségéhez szóljon.",
+        "en": "Expertise becomes accessible when you can speak naturally. From topic planning through recording to an edited episode, we shape the podcast around your audience.",
+        "de": "Fachwissen wird verständlich, wenn Sie natürlich sprechen können. Von der Themenplanung bis zur redigierten Folge richten wir den Podcast auf Ihre Zielgruppe aus."
+      },
+      "scope": {
+        "hu": [
+          "Vállalati, szakértői és belső kommunikációs podcast",
+          "Téma, műsorstruktúra és beszélgetési formátum",
+          "Budapesti vagy egyeztetett mobil stúdió, kép és hang",
+          "Vágás, epizód- és rövid kivágatok egyeztetett formátumban",
+          "Publikációs és terjesztési feladatok külön megállapodás szerint"
+        ],
+        "en": [
+          "Corporate, expert and internal communication podcasts",
+          "Topics, show structure and interview format",
+          "Budapest or agreed mobile studio, video and audio",
+          "Editing, episodes and short clips in agreed formats",
+          "Publishing and distribution scope by separate agreement"
+        ],
+        "de": [
+          "Unternehmens-, Experten- und interne Kommunikationspodcasts",
+          "Themen, Sendungsstruktur und Gesprächsformat",
+          "Budapester oder vereinbartes mobiles Studio, Bild und Ton",
+          "Schnitt, Folgen und Kurzclips in vereinbarten Formaten",
+          "Veröffentlichung und Verbreitung nach gesonderter Vereinbarung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Lehet csak hangfelvételt kérni?",
+            "A kép- és hangigényt a tervezésnél egyeztetjük."
+          ],
+          [
+            "Kell kész műsorformátummal érkezni?",
+            "Nem. Témákból és célközönségből is kiindulhatunk."
+          ],
+          [
+            "Rendszeres epizódokat is tervezhetünk?",
+            "A gyakoriságot, kapacitást és átadási ütemet egyedi ajánlatban rögzítjük."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ]
+        ],
+        "en": [
+          [
+            "Can I request audio only?",
+            "We agree video and audio requirements during planning."
+          ],
+          [
+            "Do I need an established show format?",
+            "No. We can start with topics and the intended audience."
+          ],
+          [
+            "Can we plan regular episodes?",
+            "Frequency, capacity and delivery schedule are agreed in a tailored quote."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ]
+        ],
+        "de": [
+          [
+            "Ist eine reine Tonaufnahme möglich?",
+            "Bild- und Tonbedarf stimmen wir bei der Planung ab."
+          ],
+          [
+            "Brauche ich bereits ein Sendungsformat?",
+            "Nein. Wir können von Themen und Zielgruppe ausgehen."
+          ],
+          [
+            "Können wir regelmäßige Folgen planen?",
+            "Häufigkeit, Kapazität und Liefertermine werden individuell vereinbart."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "broadcast",
+      "image": "commercial-17",
+      "source": null,
+      "name": {
+        "hu": "Broadcast és live commerce",
+        "en": "Broadcast & live commerce",
+        "de": "Broadcast und Live-Commerce"
+      },
+      "tag": {
+        "hu": "Élő termékbemutató · kampány · interakció",
+        "en": "Live product demos · campaigns · interaction",
+        "de": "Live-Produktdemos · Kampagne · Interaktion"
+      },
+      "intro": {
+        "hu": "Ha a vásárló még nem érti, hogyan működik a terméke, mutassa meg élőben. A műsort a konkrét cél köré tervezzük: termékbevezetés, érdeklődők kérdései, ajánlatkérés vagy feliratkozás.",
+        "en": "When a customer still needs to see how your product works, show it live. We design the show around an objective: a launch, questions, enquiries or sign-ups.",
+        "de": "Wenn Kunden noch nicht verstehen, wie Ihr Produkt funktioniert, zeigen Sie es live. Wir planen die Sendung für Ihr Ziel: Einführung, Fragen, Anfragen oder Anmeldungen."
+      },
+      "scope": {
+        "hu": [
+          "Stúdióműsor, valós termékhasználat és bemutató",
+          "Műsorvezető, szakértő vagy vendég igény szerint",
+          "Többkamerás élő közvetítés kompatibilis felületekre",
+          "Termékoldalra vagy feliratkozásra mutató link a platform lehetőségei szerint",
+          "Opcionális kampánytervezés és hozzájárulás szerinti mérés"
+        ],
+        "en": [
+          "Studio show, practical product use and demonstrations",
+          "Host, expert or guest by arrangement",
+          "Multi-camera live streaming to compatible platforms",
+          "Product or sign-up links according to platform capabilities",
+          "Optional campaign planning and consent-based measurement"
+        ],
+        "de": [
+          "Studiosendung, reale Produktanwendung und Demonstration",
+          "Moderation, Experten oder Gäste nach Vereinbarung",
+          "Mehrkamera-Liveübertragung auf kompatiblen Plattformen",
+          "Produkt- oder Anmeldelinks nach Plattformmöglichkeiten",
+          "Optionale Kampagnenplanung und einwilligungsbasierte Messung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Lehet az adásból közvetlenül vásárolni?",
+            "A támogatott platformokon kattintható elem, másutt az adás melletti link vezethet a termékoldalra."
+          ],
+          [
+            "Garantált az értékesítési eredmény?",
+            "Nem. A cél, ajánlat, elérés és mérés előzetes egyeztetés tárgya."
+          ],
+          [
+            "Milyen felületekre közvetítünk?",
+            "A hozzáférést, platformszabályokat és technikai feltételeket a brief alapján ellenőrizzük."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ]
+        ],
+        "en": [
+          [
+            "Can viewers buy directly from the show?",
+            "On supported platforms, a clickable element; otherwise an accompanying link can lead to the product page."
+          ],
+          [
+            "Are sales results guaranteed?",
+            "No. Objectives, offer, reach and measurement are agreed in advance."
+          ],
+          [
+            "Which platforms can we use?",
+            "Access, platform policies and technical requirements are checked against the brief."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ]
+        ],
+        "de": [
+          [
+            "Können Zuschauer direkt aus der Sendung kaufen?",
+            "Auf unterstützten Plattformen per klickbarem Element, sonst über einen Link neben der Sendung."
+          ],
+          [
+            "Sind Verkaufsergebnisse garantiert?",
+            "Nein. Ziel, Angebot, Reichweite und Messung werden vorher abgestimmt."
+          ],
+          [
+            "Welche Plattformen sind möglich?",
+            "Zugang, Plattformregeln und Technik werden anhand des Briefings geprüft."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "property",
+      "image": "commercial-02",
+      "source": "https://www.hipstudio.hu/ingatlanfotozas",
+      "name": {
+        "hu": "Ingatlan- és enteriőrfotózás",
+        "en": "Property & interior photography",
+        "de": "Immobilien- und Interieurfotografie"
+      },
+      "tag": {
+        "hu": "Épületek · terek · részletek",
+        "en": "Buildings · spaces · details",
+        "de": "Gebäude · Räume · Details"
+      },
+      "intro": {
+        "hu": "Egy tér értékét nem feltétlenül egy alaprajz adja át. Az ingatlan, iroda vagy üzlethelyiség fényképezését a bemutatás céljához, a fényviszonyokhoz és az egyeztetett felülethez igazítjuk.",
+        "en": "A floor plan does not always convey the value of a space. We adapt photography of properties, offices and commercial interiors to the purpose, light and intended application.",
+        "de": "Ein Grundriss vermittelt nicht immer den Wert eines Raumes. Immobilien, Büros und Geschäftsräume fotografieren wir entsprechend Ziel, Licht und Verwendung."
+      },
+      "scope": {
+        "hu": [
+          "Épület külső és belső fotók",
+          "Ingatlanhirdetés, vállalati bemutatkozás vagy portfólió",
+          "Terek és részletek, egyeztetett képlista",
+          "3D virtuális séta és légifelvétel kizárólag igazolt aktuális technika és engedélyek alapján, külön egyeztetéssel"
+        ],
+        "en": [
+          "Exterior and interior photography",
+          "Property listings, company presentation or portfolio",
+          "Spaces and details, agreed shot list",
+          "3D tours and aerial imagery only by separate agreement and after confirming current capability and permissions"
+        ],
+        "de": [
+          "Außen- und Innenaufnahmen",
+          "Immobilienanzeigen, Unternehmenspräsentation oder Portfolio",
+          "Räume und Details nach vereinbarter Motivliste",
+          "3D-Rundgänge und Luftaufnahmen ausschließlich nach gesonderter Abstimmung und Prüfung von Technik und Genehmigungen"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Mi szükséges az ajánlathoz?",
+            "A helyszín, méret, helyiségek, felhasználás és átadási határidő."
+          ],
+          [
+            "Kérhető 3D bejárás?",
+            "A korábbi kínálatban szerepel; az aktuális elérhetőséget a konkrét igény alapján ellenőrizzük."
+          ],
+          [
+            "Hogyan készül az ajánlat?",
+            "A cél, helyszín, időkeret, stáb, technika, átadandó anyagok és felhasználási jogok alapján egyedi ajánlatot egyeztetünk."
+          ],
+          [
+            "Mit kapok az átadáskor?",
+            "A megállapodásban rögzítjük a kiválasztott formátumokat, változatokat, átadási ütemet és a felhasználási jogokat."
+          ],
+          [
+            "Mikor tudunk együtt dolgozni?",
+            "A feladathoz szükséges kapacitást és helyszínt előzetesen egyeztetjük."
+          ]
+        ],
+        "en": [
+          [
+            "What is needed for a quote?",
+            "Location, size, spaces, intended use and delivery deadline."
+          ],
+          [
+            "Can I request a 3D tour?",
+            "This appeared in the previous catalogue; current availability is verified for each enquiry."
+          ],
+          [
+            "How is the quote prepared?",
+            "We agree a tailored quote based on objectives, location, timing, crew, technical scope, deliverables and usage rights."
+          ],
+          [
+            "What do I receive at delivery?",
+            "The agreement specifies the selected formats, versions, delivery schedule and usage rights."
+          ],
+          [
+            "When can we work together?",
+            "The location and capacity required for the assignment are agreed in advance."
+          ]
+        ],
+        "de": [
+          [
+            "Was brauchen Sie für ein Angebot?",
+            "Ort, Größe, Räume, Verwendung und Liefertermin."
+          ],
+          [
+            "Ist ein 3D-Rundgang möglich?",
+            "Er gehörte zum früheren Angebot; die aktuelle Verfügbarkeit wird je Anfrage geprüft."
+          ],
+          [
+            "Wie entsteht das Angebot?",
+            "Das individuelle Angebot richtet sich nach Ziel, Ort, Zeitrahmen, Team, Technik, Lieferumfang und Nutzungsrechten."
+          ],
+          [
+            "Was erhalte ich bei der Übergabe?",
+            "Wir vereinbaren Formate, Versionen, Liefertermine und Nutzungsrechte im Auftrag."
+          ],
+          [
+            "Wann können wir zusammenarbeiten?",
+            "Ort und benötigte Kapazitäten stimmen wir vorab ab."
           ]
         ]
       }
@@ -685,5 +1412,24 @@
       "en": "Independent business using the shared Budapest studio as a tenant.",
       "de": "Eigenständiges Unternehmen, das das gemeinsame Budapester Studio als Mieter nutzt."
     }
+  },
+  "serviceGroups": [
+    "photography",
+    "film",
+    "podcast",
+    "stream",
+    "production"
+  ],
+  "serviceChildren": {
+    "photography": [
+      "portrait",
+      "brand",
+      "event",
+      "property",
+      "private"
+    ],
+    "stream": [
+      "broadcast"
+    ]
   }
 }
