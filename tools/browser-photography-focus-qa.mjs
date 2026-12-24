@@ -30,9 +30,18 @@ try{
  }
  for(const lang of ['hu','en','de']){
    await page.setViewportSize({width:390,height:844});await page.goto(origin+prefix+c.routes.home[lang],{waitUntil:'load'});
+   const palette=await page.evaluate(()=>({header:getComputedStyle(document.querySelector('.hs-header')).backgroundColor,hero:getComputedStyle(document.querySelector('.hs-cinema')).backgroundImage,ink:getComputedStyle(document.querySelector('.hs-cinema')).color,footer:getComputedStyle(document.querySelector('.hs-footer')).backgroundColor}));
+   assert.equal(palette.header,'rgb(255, 255, 255)');
+   assert.match(palette.hero,/rgb\(255, 255, 255\)/);
+   assert.equal(palette.ink,'rgb(22, 23, 24)');
+   assert.equal(palette.footer,'rgb(23, 24, 25)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
+   const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+   assert.deepEqual(menuAxe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
+
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),false);
    assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
