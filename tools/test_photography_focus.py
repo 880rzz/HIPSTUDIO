@@ -9,7 +9,7 @@ assert M['mode']==F['mode']=='review';assert F['publicationApproved'] is False
 assert F['contactEndpointConfigured'] is False and F['analyticsConfigured'] is False
 assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
 assert F['services']==[s['key'] for s in C['services']]
-assert F['serviceGroups']==C['serviceGroups']==['photography','film','podcast','stream','production']
+assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','production','podcast','stream']
 assert {'portrait','brand','event','property','broadcast','film','podcast'}.issubset(F['services'])
 assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
@@ -80,6 +80,7 @@ for route in F['primaryRoutes']:
         if route in C['routes'][service['key']].values():
             node=next(x for x in graph if x.get('@type')=='FAQPage')
             assert len(node['mainEntity'])==5,(route,len(node['mainEntity']))
+            assert all(q['name'] in html or __import__('html').escape(q['name'],quote=True) in html for q in node['mainEntity'])
     if route in C['routes']['production'].values():
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
@@ -87,17 +88,38 @@ for route in F['primaryRoutes']:
         assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and '?service=production' in html
     if route in C['routes']['contact'].values(): assert 'value="production"' in html
     if route in C['routes']['private'].values():assert '<img' not in html
+    for key, decision in C['buyerDecisions'].items():
+        if route in C['routes'][key].values():
+            from html import escape
+            assert 'data-buyer-decision="'+key+'"' in html
+            if key in C['serviceGroups']:
+                assert html.count('<details>')==5,(route,key)
+            if key in C['serviceGalleries']:
+                assert 'class="hs-gallery"' in html
+            for field in ('problem','approach','audience','outcome','next'):
+                assert escape(decision[field][lang],quote=True) in html,(route,field)
+            assert 'mailto:info@hipstudio.hu' in html
+            assert '<iframe' not in html
+            # Core media and navigation must not rely on the legacy Wix service gallery.
+            assert not any(a.get('href')==next((q['source'] for q in C['services'] if q['key']==key),None) for tag,a in p.tags if tag=='a')
+
     assert 'commercial-30-' not in html
+assert (D/'assets/fonts/hipstudio-anton.woff').is_file() and (D/'assets/fonts/Anton-OFL.txt').is_file()
+assert 'font-family:Impact,"HIPStudio Anton"' in (D/'assets/photography-focus.css').read_text()
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
-    assert home.count('class="hs-service-card hs-editorial-card"')==5
-    assert home.count('class="hs-situation"')==3
+    assert home.count('class="hs-service-card hs-editorial-card"')==6
+    assert home.count('class="hs-situation"')==6
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
-    for key in ('film','podcast','broadcast','stream'):assert C['routes'][key][lang] in home
+    for key in ('film','podcast','broadcast','stream','portrait','brand','event','production'):assert C['routes'][key][lang] in home
     assert '1111 Budapest' in home
+    for value in C['homeDecision'].values():
+        from html import escape
+        assert escape(value[lang],quote=True) in home
+    assert escape(C['positioning'][lang],quote=True) in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
-    assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==5
+    assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
 print('HIPStudio focus static PASS: 51 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.

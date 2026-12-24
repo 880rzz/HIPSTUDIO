@@ -1,3 +1,5 @@
+/* Impact when locally installed; self-hosted SIL OFL Anton wordmark fallback. */
+@font-face{font-family:"HIPStudio Anton";src:url("./fonts/hipstudio-anton.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 /* HIPStudio photography focus: graphite, black, white and restrained champagne gold. */
 :root{--hs-ink:#191a1b;--hs-black:#111213;--hs-graphite:#252628;--hs-paper:#fff;--hs-soft:#f4f2ee;--hs-muted:#535353;--hs-gold:#816226;--hs-gold-light:#e4c78c;--hs-line:#d8d3c8;--hs-width:1200px;--hs-gutter:clamp(20px,5vw,72px);--hs-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
@@ -27,7 +29,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-button:disabled{opacity:.68;cursor:not-allowed}
 .hs-header{background:#fff;color:var(--hs-ink);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--hs-line)}
 .hs-header .hs-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
-.hs-brand{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.48rem,3vw,2rem);font-weight:600;letter-spacing:-.055em;color:inherit;text-decoration:none}
+.hs-brand{font-family:Impact,"HIPStudio Anton",Haettenschweiler,"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:clamp(1.7rem,3vw,2.25rem);font-weight:400;letter-spacing:.015em;color:inherit;text-decoration:none}
 .hs-brand span{color:var(--hs-gold)}
 .hs-header .hs-head-actions{display:flex;gap:8px;align-items:center}
 .hs-langs{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
@@ -122,7 +124,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 :root{--hs-ink:#161718;--hs-black:#0d0e0f;--hs-graphite:#252628;--hs-paper:#fff;--hs-soft:#f0ede7;--hs-gold:#77571c;--hs-gold-light:#e9cf99;--hs-width:1240px;--hs-gutter:clamp(20px,5vw,68px)}
 .hs-focus h1,.hs-focus h2,.hs-focus h3{font-weight:500;letter-spacing:-.035em;word-break:normal;overflow-wrap:normal;hyphens:none}
 .hs-focus h1{font-size:clamp(2rem,4.7vw,4.75rem);text-wrap:balance}.hs-focus h2{font-size:clamp(1.7rem,3.3vw,3rem);text-wrap:balance}.hs-focus h3{font-size:clamp(1.15rem,1.9vw,1.65rem)}
-.hs-brand{font-family:var(--hs-font);letter-spacing:-.075em;font-weight:800;text-transform:none;font-size:clamp(1.5rem,3vw,2.1rem)}.hs-brand span{font-weight:350;letter-spacing:-.065em}
+.hs-brand{font-family:Impact,"HIPStudio Anton",Haettenschweiler,"Arial Narrow","Liberation Sans Narrow",sans-serif;letter-spacing:.015em;font-weight:400;text-transform:none;font-size:clamp(1.7rem,3vw,2.25rem)}.hs-brand span{font:inherit}
 .hs-header{background:#121314;color:#fff;border-bottom:1px solid #554b37}.hs-header .hs-brand span,.hs-header .hs-langs a[aria-current=page]{color:var(--hs-gold-light)}
 .hs-focus .hs-section{position:relative;isolation:isolate;padding-block:clamp(52px,8vw,112px)}.hs-focus .hs-section--dark{background:linear-gradient(140deg,#2c2d2e,#101112);color:#fff}.hs-focus .hs-section--soft{background:linear-gradient(150deg,#eeeae3,#f9f8f6)}
 .hs-focus .hs-section--dark::before,.hs-focus .hs-section--soft::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 115% 15%,transparent 0 90px,#cda66e12 91px 92px,transparent 93px 160px);mask-image:linear-gradient(#000 0%,transparent 92%)}
@@ -150,3 +152,46 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 /* One content edge throughout, including service heroes and accordion sections. */
 .hs-focus .hs-hero-layout{width:min(100%,calc(var(--hs-width) + 2*var(--hs-gutter)));margin-inline:auto;padding-inline:var(--hs-gutter);padding-block:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,68px);align-items:center}.hs-focus .hs-hero-layout .hs-hero-copy,.hs-focus .hs-hero>.hs-wrap .hs-hero-copy{padding-inline:0}.hs-focus .hs-hero-layout .hs-hero-visual{margin:0;border:1px solid #aa905b;padding:5px;height:auto;min-height:0;aspect-ratio:4/3;max-height:none}.hs-focus .hs-hero-layout .hs-hero-visual img{object-fit:contain;background:#151617}.hs-focus .hs-hero-layout .hs-hero-visual figcaption{bottom:5px;left:5px;right:5px}.hs-focus .hs-hero-layout .hs-abstract-frame{margin:0;aspect-ratio:16/10}.hs-focus .hs-related-group{margin-top:20px}
 @media(max-width:850px){.hs-focus .hs-hero-layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:22px 30px}.hs-focus .hs-hero-layout .hs-hero-copy{padding-block:0}.hs-focus .hs-hero-layout .hs-hero-visual{aspect-ratio:16/10;max-height:420px;min-height:0}.hs-focus .hs-hero-layout .hs-abstract-frame{aspect-ratio:16/8}}
+
+/* Customer decision hierarchy: problem, approach, audience and outcome. */
+.hs-focus .hs-hero-copy p.hs-hero-problem{margin-block:0 .7rem;font-size:clamp(1.12rem,2vw,1.42rem);line-height:1.35;color:#f0dfb8}
+.hs-focus .hs-buyer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px);align-items:start}
+.hs-focus .hs-buyer-grid h2,.hs-focus .hs-outcome{font-size:clamp(1.13rem,2vw,1.45rem);line-height:1.5;font-weight:450;margin:0;color:var(--hs-ink)}
+.hs-focus .hs-outcome{font-weight:500}.hs-focus .hs-buyer-grid .hs-eyebrow{margin-bottom:12px}
+.hs-focus .hs-cinema-copy h1{font-size:clamp(2.4rem,4.2vw,4.4rem);max-width:19ch;line-height:1.08}
+.hs-focus .hs-situations{row-gap:24px}.hs-focus .hs-situation:nth-child(3n+1){border-left:0;padding-left:0}
+@media(max-width:850px){.hs-focus .hs-buyer-grid{grid-template-columns:1fr;gap:24px}.hs-focus .hs-cinema-copy h1{font-size:clamp(2.1rem,6.6vw,3.8rem)}}
+@media(max-width:520px){.hs-focus .hs-situation:nth-child(3n+1):not(:first-child){border-top:1px solid #d5c9b3}.hs-focus .hs-cinema-copy h1{font-size:clamp(2rem,7.8vw,3rem)}}
+/* Six-service editorial family: BANHALMI geometry, HIPStudio's graphite-gold identity. */
+.hs-focus .hs-home-wordmark{display:block;color:#fff;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;margin-bottom:12px}
+.hs-focus .hs-home-wordmark span{color:var(--hs-gold-light)}
+.hs-focus .hs-cinema{border-bottom:3px solid #aa905b}
+.hs-focus .hs-hero--compact{background:linear-gradient(150deg,#fff,#f0ede7);color:var(--hs-ink);position:relative;isolation:isolate}
+.hs-focus .hs-hero--compact::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse at 115% 10%,transparent 0 120px,#8c704517 121px 122px,transparent 123px 220px);mask-image:linear-gradient(#000,transparent 95%)}
+.hs-focus .hs-hero--compact .hs-eyebrow{color:var(--hs-gold)}
+.hs-focus .hs-hero--compact .hs-hero-copy p:not(.hs-eyebrow){color:var(--hs-ink)}
+.hs-focus .hs-hero--compact .hs-hero-copy p.hs-hero-problem{color:#634a19}
+.hs-focus .hs-hero--compact .hs-button{border-color:var(--hs-ink);color:var(--hs-ink)}
+.hs-focus .hs-hero--compact .hs-button--solid{background:var(--hs-ink);color:#fff}
+.hs-focus .hs-section h2,.hs-focus .hs-hero--compact h1{color:var(--hs-ink);background:linear-gradient(110deg,#161718 38%,#77571c 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hs-focus .hs-section--dark h2{color:#fff;background:linear-gradient(110deg,#fff 35%,#e9cf99 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hs-focus .hs-editorial-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);align-items:stretch}
+.hs-focus .hs-editorial-card,.hs-focus .hs-editorial-card:first-child{grid-column:auto;display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:14px;padding-top:0;border-top:0}
+.hs-focus .hs-editorial-card figure,.hs-focus .hs-editorial-card:first-child figure,.hs-focus .hs-editorial-card .hs-abstract-frame{width:100%;aspect-ratio:1;min-height:0;margin:0}
+.hs-focus .hs-editorial-card figure img,.hs-focus .hs-editorial-card:first-child figure img{height:100%;object-fit:cover;object-position:center}
+.hs-focus .hs-editorial-card h3 a{color:var(--hs-ink);font-size:clamp(1.25rem,2vw,1.8rem)}
+.hs-focus .hs-editorial-card p{color:var(--hs-muted)}.hs-focus .hs-editorial-card .hs-index{color:var(--hs-gold)}
+.hs-focus .hs-editorial-card .hs-sub-link{color:var(--hs-gold)}
+.hs-focus .hs-editorial-card .hs-text-link{color:var(--hs-gold);margin-top:.25rem}
+.hs-focus .hs-editorial-card .hs-sub-links:empty{display:none}
+.hs-focus .hs-faq{max-width:none}.hs-focus .hs-faq details{border-bottom:1px solid #bcae97}
+.hs-focus .hs-faq summary{font-size:clamp(1.08rem,1.6vw,1.28rem);font-weight:550;padding:18px 0}
+.hs-focus .hs-disclosure{padding:0 12px 20px 0;max-width:76ch}.hs-focus .hs-disclosure p{padding:0}
+.hs-focus .hs-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.hs-focus .hs-gallery figure{margin:0;border:1px solid #bcae97;padding:5px;background:#faf9f7}
+.hs-focus .hs-gallery img{object-fit:contain;aspect-ratio:auto}
+.hs-focus .hs-next-links{display:flex;flex-wrap:wrap;gap:12px 30px}
+.hs-focus .hs-buyer-grid h2{background:none;color:var(--hs-ink)}
+@media(max-width:850px){.hs-focus .hs-editorial-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hs-focus .hs-editorial-list,.hs-focus .hs-gallery{grid-template-columns:1fr}.hs-focus .hs-editorial-card figure,.hs-focus .hs-editorial-card:first-child figure,.hs-focus .hs-editorial-card .hs-abstract-frame{aspect-ratio:1.25}}
+@media(forced-colors:active){.hs-focus .hs-section h2,.hs-focus .hs-hero--compact h1{background:none;color:CanvasText}}
