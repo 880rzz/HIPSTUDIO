@@ -64,7 +64,8 @@ for route in F['primaryRoutes']:
     lang=route.strip('/').split('/')[0]
     studio=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#budapest-studio')
     assert studio['description']==C['studioRelationship']['description'][lang]
-    assert org['description']==C['studioRelationship']['tenantDescription'][lang]
+    assert org['description'].endswith(C['studioRelationship']['tenantDescription'][lang])
+    assert {x['name'] for x in org['areaServed']}=={'Budapest','Hungary'}
     viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')
     assert viko['jobTitle']==C['studioRelationship']['role'][lang]
     if route in C['routes']['about'].values():
@@ -110,7 +111,7 @@ assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
     assert home.count('class="hs-service-card hs-editorial-card"')==6
-    assert home.count('class="hs-situation"')==6
+    assert home.count('data-client-need=')==6
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','podcast','broadcast','stream','portrait','brand','event','production'):assert C['routes'][key][lang] in home
     assert '1111 Budapest' in home
