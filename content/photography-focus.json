@@ -18,7 +18,15 @@
     "phone": "+36 30 221 5506",
     "tel": "+36302215506",
     "source": "https://www.hipstudio.hu/impresszum",
-    "taxVerification": "Conflicting public tax-number variants; do not state until official registry verification."
+    "taxVerification": {
+      "source": "https://nav.gov.hu/adatbazisok/multilekerdezo",
+      "checked": "2026-12-24",
+      "query": "14513938",
+      "resultName": "Hipstudió Korlátolt Felelősségű Társaság",
+      "currentNoticeMismatch": "Current Wix notice lists older 14513938-2-42; official NAV lookup supersedes it."
+    },
+    "taxNumber": "14513938-1-42",
+    "registryCourt": "Fővárosi Törvényszék Cégbírósága"
   },
   "routes": {
     "home": {

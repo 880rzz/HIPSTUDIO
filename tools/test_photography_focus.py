@@ -55,7 +55,10 @@ for route in F['primaryRoutes']:
     assert len(graphs)==1,route
     graph=json.loads(graphs[0])['@graph'];org=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#organization')
     assert org['legalName']=='Hipstudió Kft.' and org['email']=='info@hipstudio.hu'
-    assert 'taxID' not in org and 'vatID' not in org
+    assert 'vatID' not in org
+    if route in {'/hu/impresszum/','/en/legal-notice/','/de/impressum/'}:
+        assert org['taxID']==C['operator']['taxNumber']=='14513938-1-42' and '14513938-1-42' in html and C['operator']['taxVerification']['source'] in html
+    else:assert 'taxID' not in org
     lang=route.strip('/').split('/')[0]
     studio=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#budapest-studio')
     assert studio['description']==C['studioRelationship']['description'][lang]
