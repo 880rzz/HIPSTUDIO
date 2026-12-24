@@ -101,3 +101,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 
 .hs-consent{position:fixed;z-index:50;bottom:16px;inset-inline:16px;max-width:460px;margin-left:auto;background:#fff;color:#191a1b;border:1px solid #816226;padding:16px;font:400 .95rem/1.5 var(--hs-font);box-shadow:0 6px 26px #0002}.hs-consent[hidden],.hs-analytics-open[hidden]{display:none!important}.hs-consent p{margin:0 0 .6rem}.hs-consent .hs-actions{margin:0;gap:8px}.hs-consent .hs-button{width:auto}.hs-analytics-open{min-height:44px;background:transparent;border:0;text-align:left;color:#f0e2c5;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 
+/* Prevent intrinsic grid widths from widening narrow language-specific headings. */
+.hs-focus .hs-hero-layout>*{min-width:0}
+@media(max-width:850px){.hs-focus .hs-hero-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.hs-focus h1{font-size:clamp(1.55rem,7.5vw,1.8rem);hyphens:auto}}
