@@ -643,5 +643,39 @@
         ]
       ]
     }
-  ]
+  ],
+  "studioRelationship": {
+    "confirmedBy": "Owner, 2026-12-24",
+    "operator": "Speier Vikó",
+    "operatorBusiness": "Speier Viktória Rebeka",
+    "tenants": [
+      "Hipstudió Kft.",
+      "Banhalmi Norbert e.U."
+    ],
+    "history": [
+      "HIPStudio",
+      "BANHALMI",
+      "Speier Vikó"
+    ],
+    "description": {
+      "hu": "A közös budapesti stúdiót Speier Vikó önálló vállalkozása üzemelteti. A HIPStudio és a BANHALMI Photography bérlőként használja. A három vállalkozás önálló és közös megbízásokat is vállal; a szerződő fél és az adatkezelő az adott megbízás szerint külön kerül megnevezésre.",
+      "en": "Vikó Speier operates the shared Budapest studio through her independent business. HIPStudio and BANHALMI Photography use it as tenants. The three businesses work independently and together; the contracting party and data controller are identified for each assignment.",
+      "de": "Vikó Speier betreibt das gemeinsame Budapester Studio mit ihrem eigenen Unternehmen. HIPStudio und BANHALMI Photography nutzen es als Mieter. Die drei Unternehmen arbeiten eigenständig und gemeinsam; Vertragspartner und Verantwortlicher werden für jeden Auftrag separat benannt."
+    },
+    "historyText": {
+      "hu": "A stúdiót korábban a HIPStudio, majd Bánhalmi Norbert üzemeltette. Az üzemeltetést később Speier Vikó vette át.",
+      "en": "The studio was previously operated by HIPStudio and then by Norbert Bánhalmi, before Vikó Speier took over its operation.",
+      "de": "Das Studio wurde zunächst von HIPStudio, anschließend von Norbert Bánhalmi betrieben. Später übernahm Vikó Speier den Betrieb."
+    },
+    "role": {
+      "hu": "Fotográfus, kreatív produkciós partner és a budapesti stúdió üzemeltetője",
+      "en": "Photographer, creative production partner and operator of the Budapest studio",
+      "de": "Fotografin, kreative Produktionspartnerin und Betreiberin des Budapester Studios"
+    },
+    "tenantDescription": {
+      "hu": "Önálló vállalkozás, amely bérlőként használja a közös budapesti stúdiót.",
+      "en": "Independent business using the shared Budapest studio as a tenant.",
+      "de": "Eigenständiges Unternehmen, das das gemeinsame Budapester Studio als Mieter nutzt."
+    }
+  }
 }
