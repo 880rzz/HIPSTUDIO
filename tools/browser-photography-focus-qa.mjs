@@ -43,6 +43,9 @@ try{
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=streaming');
    const form=page.locator('[data-hs-contact]');
    assert.equal(await form.locator('[name=service]').inputValue(),'streaming');
+   await page.goto(origin+prefix+c.routes.production[lang]);
+   await page.locator('main a[href*="service=production"]').first().click();
+   assert.equal(await form.locator('[name=service]').inputValue(),'production');
    assert.equal(await form.locator('[type=submit]').isDisabled(),true);
    await form.locator('[name=name]').fill('QA only');
    await form.locator('[name=email]').fill('qa@example.com');

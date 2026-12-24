@@ -8,8 +8,8 @@ M=json.loads((D/'platform-build.json').read_text());F=M['photographyFocus'];C=js
 assert M['mode']==F['mode']=='review';assert F['publicationApproved'] is False
 assert F['contactEndpointConfigured'] is False and F['analyticsConfigured'] is False
 assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
-assert F['services']==['portrait','brand','event','stream']
-assert len(F['primaryRoutes'])==33
+assert F['services']==['portrait','brand','event','stream','production']
+assert len(F['primaryRoutes'])==36
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==8
@@ -61,13 +61,21 @@ for route in F['primaryRoutes']:
         assert 'type="submit" disabled' in html and 'name="privacy_acknowledged" required' in html
         for field in ('name','email','company','phone','service','message','website'):
             assert 'name="'+field+'"' in html
+    if route in C['routes']['production'].values():
+        svc=next(x for x in graph if x.get('@type')=='Service')
+        assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
+        faq=next(x for x in graph if x.get('@type')=='FAQPage')
+        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and '?service=production' in html
+    if route in C['routes']['contact'].values(): assert 'value="production"' in html
     if route in C['routes']['private'].values():assert '<img' not in html
     assert 'commercial-30-' not in html
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
-    assert home.count('class="hs-service-card"')==4
+    assert home.count('class="hs-service-card"')==5
     for key in F['services']:assert C['routes'][key][lang] in home
     assert '1111 Budapest' in home
-print('HIPStudio focus static PASS: 33 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
+    home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
+    assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==5
+print('HIPStudio focus static PASS: 36 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
 

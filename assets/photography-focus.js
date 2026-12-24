@@ -18,7 +18,7 @@
   const submit=form.querySelector('[type=submit]');
   const endpoint=form.dataset.endpoint || '';
   const locale=form.dataset.language;
-  const allowed=new Set(['streaming','broadcast','photo','video','podcast','event','business','other']);
+  const allowed=new Set(['streaming','broadcast','photo','video','podcast','event','production','business','other']);
   const copy={
     hu:{review:'Az űrlap az előnézetben nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.',sending:'Küldés…',sent:'Köszönjük. A megkeresést rögzítettük és a visszaigazolást továbbítottuk.',pending:'A megkeresést rögzítettük, de az e-mailes visszaigazolás még függőben van. Ne küldje el újra.',error:'A küldést nem sikerült igazolni. Az adatai megmaradtak. Próbálkozzon újra, vagy írjon közvetlenül e-mailt.'},
     en:{review:'This preview does not send the form. Please email or call us directly.',sending:'Sending…',sent:'Thank you. Your enquiry has been recorded and the confirmation sent.',pending:'Your enquiry is recorded, but email confirmation is still pending. Please do not resend it.',error:'Delivery could not be verified. Your entries are retained. Try again or email us directly.'},

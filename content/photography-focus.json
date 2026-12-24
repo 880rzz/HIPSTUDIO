@@ -75,6 +75,11 @@
       "hu": "/hu/ai-trust/",
       "en": "/en/ai-trust/",
       "de": "/de/ai-trust/"
+    },
+    "production": {
+      "hu": "/hu/fotoprodukcio/",
+      "en": "/en/photo-production/",
+      "de": "/de/fotoproduktion/"
     }
   },
   "services": [
@@ -362,6 +367,120 @@
           [
             "Sind Einkaufslinks im Stream möglich?",
             "Im Player, soweit die Plattform dies ermöglicht, andernfalls daneben. Messung und Datenverarbeitung werden separat abgestimmt."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "production",
+      "image": null,
+      "source": null,
+      "name": {
+        "hu": "Fotóprodukció és szervezés",
+        "en": "Photo production & coordination",
+        "de": "Fotoproduktion & Organisation"
+      },
+      "tag": {
+        "hu": "Koncepció · helyszín · casting · teljes produkció",
+        "en": "Concept · location · casting · full production",
+        "de": "Konzept · Location · Casting · gesamte Produktion"
+      },
+      "intro": {
+        "hu": "Van egy terméke vagy egy elképzelése, de nincs ideje megszervezni a fotózás minden részletét? Önnel közösen meghatározzuk a képi célt, majd a helyszín felkutatásától a modellek és színészek kiválasztásán, a szerződések egyeztetésén és a stáb összeállításán át a teljes produkciót megszervezzük Budapesten és Magyarországon.",
+        "en": "Have a product or a visual idea without the time to organise every detail of the shoot? We agree the visual objective with you, then coordinate the entire production across Budapest and Hungary, from location scouting and casting models or actors to contract arrangements and assembling the crew.",
+        "de": "Sie haben ein Produkt oder eine Bildidee, aber keine Zeit, alle Details eines Shootings zu organisieren? Gemeinsam mit Ihnen definieren wir das Bildziel und koordinieren in Budapest und ganz Ungarn die gesamte Produktion – von der Locationsuche und dem Casting von Models oder Schauspielerinnen und Schauspielern bis zur Vertragsabstimmung und Zusammenstellung des Teams."
+      },
+      "scope": {
+        "hu": [
+          "Brief és vizuális koncepció: felhasználási cél, célcsoport, hangulat, képlista és időkeret",
+          "Helyszínkeresés, ajánlatok egyeztetése, foglalás, engedélyek és helyszínhasználati feltételek",
+          "Modellek, színészek, casting, szükség szerint stylist, smink, kellékek és díszlet partnerei",
+          "Stáb, technika, logisztika, ütemezés és költségterv; jóváhagyott költségkeret",
+          "Szerződések, képfelhasználási jogok, szereplői hozzájárulások és bizalmas anyagok kezelése",
+          "Helyszíni produkciós koordináció, átadás és egyeztetett utómunka"
+        ],
+        "en": [
+          "Brief and visual concept: intended use, audience, mood, shot list and timing",
+          "Location scouting, quotation negotiations, bookings, permits and location-use terms",
+          "Models, actors, casting and, as needed, styling, makeup, props and set partners",
+          "Crew, equipment, logistics, schedule and cost plan within the approved budget",
+          "Contracts, image usage rights, talent releases and confidential material handling",
+          "On-set production coordination, delivery and agreed post-production"
+        ],
+        "de": [
+          "Briefing und Bildkonzept: Verwendung, Zielgruppe, Stimmung, Motivliste und Zeitrahmen",
+          "Locationsuche, Angebotsabstimmung, Buchung, Genehmigungen und Standortnutzungsbedingungen",
+          "Models, Schauspielerinnen und Schauspieler, Casting sowie bei Bedarf Styling, Make-up, Requisiten und Setbaupartner",
+          "Team, Technik, Logistik, Ablauf und Kostenplan im genehmigten Budget",
+          "Verträge, Bildnutzungsrechte, Einwilligungen der Mitwirkenden und Umgang mit vertraulichem Material",
+          "Produktionskoordination am Set, Übergabe und vereinbarte Nachbearbeitung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Milyen megbízásokhoz jó a teljes fotóprodukció?",
+            "Termékfotózáshoz valós környezetben, kampányokhoz, reklámhoz, katalógushoz, márkabevezetéshez és olyan kreatív projektekhez, amelyekhez helyszín, szereplő és több szakember együttműködése szükséges."
+          ],
+          [
+            "Mi történik, ha még nincs helyszínünk vagy modellünk?",
+            "A brief alapján felkutatjuk és egyeztetjük a lehetőségeket, majd bemutatjuk a megfelelő helyszíneket és szereplőket jóváhagyásra. A foglalásokat és megállapodásokat az egyeztetett feltételek szerint szervezzük."
+          ],
+          [
+            "Ki intézi a szerződéseket és felhasználási jogokat?",
+            "A produkció részeként koordináljuk a szerződések és hozzájárulások egyeztetését, beleértve a képek felhasználási területét, időtartamát és célját. A szerződő feleket és felelősségeket előre rögzítjük."
+          ],
+          [
+            "Hogyan alakul a költség és az ütemezés?",
+            "A brief után tételes ajánlatot egyeztetünk a szervezési és fotózási feladatokra, illetve a külső partnerek költségeire. Csak az Ön jóváhagyásával vállalunk költségeket és foglalásokat."
+          ],
+          [
+            "Elég, ha csak a terméket és a célt adom meg?",
+            "Igen, indulhatunk a termékből, a képek céljából és a rendelkezésre álló keretből. A további kreatív és gyakorlati kérdéseket közösen tisztázzuk."
+          ]
+        ],
+        "en": [
+          [
+            "What projects benefit from full photo production?",
+            "Product photography in real environments, advertising, campaigns, catalogues, launches and creative assignments that require locations, talent and several specialists."
+          ],
+          [
+            "What if we have no location or models yet?",
+            "We scout and negotiate options from your brief, present suitable locations and talent for approval, and arrange bookings and agreements within the agreed terms."
+          ],
+          [
+            "Who handles contracts and usage rights?",
+            "Production includes coordinating contracts and releases, including usage scope, duration and purpose. Contracting parties and responsibilities are agreed in advance."
+          ],
+          [
+            "How are costs and timing arranged?",
+            "After the brief, we discuss an itemised quotation for coordination, photography and external suppliers. We only commit to costs and bookings with your approval."
+          ],
+          [
+            "Can I start with just the product and objective?",
+            "Yes. The product, intended use and budget are enough to begin; we clarify the remaining creative and practical questions together."
+          ]
+        ],
+        "de": [
+          [
+            "Für welche Projekte eignet sich eine vollständige Fotoproduktion?",
+            "Für Produktaufnahmen in realer Umgebung, Werbung, Kampagnen, Kataloge, Markteinführungen und kreative Aufträge, bei denen Locations, Darsteller und mehrere Fachkräfte zusammenarbeiten."
+          ],
+          [
+            "Was, wenn wir noch keine Location oder Models haben?",
+            "Wir recherchieren und verhandeln auf Basis Ihres Briefings, präsentieren geeignete Locations und Darsteller zur Freigabe und koordinieren Buchungen und Vereinbarungen nach den abgestimmten Konditionen."
+          ],
+          [
+            "Wer kümmert sich um Verträge und Nutzungsrechte?",
+            "Wir koordinieren die Vertragsabstimmung und Einwilligungen, einschließlich Nutzungsumfang, Dauer und Zweck. Vertragspartner und Verantwortlichkeiten werden vorab festgehalten."
+          ],
+          [
+            "Wie werden Kosten und Zeitplan vereinbart?",
+            "Nach dem Briefing stimmen wir ein aufgeschlüsseltes Angebot für Organisation, Fotografie und externe Partner ab. Kosten und Buchungen werden nur nach Ihrer Freigabe verbindlich."
+          ],
+          [
+            "Reichen zunächst mein Produkt und mein Ziel?",
+            "Ja. Produkt, Verwendungszweck und Budget sind ein guter Ausgangspunkt; die weiteren kreativen und praktischen Fragen klären wir gemeinsam."
           ]
         ]
       }

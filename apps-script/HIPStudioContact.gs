@@ -2,7 +2,7 @@
  * Strict verified Gmail alias; separate from existing quote project. No external sends during setup().
  */
 const HS_CONTACT_VERSION = 'hipstudio-contact-v1';
-const HS_CONTACT_TYPES = ['streaming','broadcast','photo','video','podcast','event','business','other'];
+const HS_CONTACT_TYPES = ['streaming','broadcast','photo','video','podcast','event','production','business','other'];
 const HS_CONTACT_KEYS = ['payload_version','request_id','language','name','email','company','phone','service','message','privacy_acknowledged','website','turnstile_token'];
 const HS_COPY = {
  hu:{customerSubject:'HIPStudio – megérkezett a megkeresése',customerBody:'Köszönjük, megkeresését rögzítettük. Munkatársunk felveszi Önnel a kapcsolatot. Ez a visszaigazolás nem ajánlat vagy megrendelés elfogadása.',id:'Azonosító',ownerTitle:'Új HIPStudio megkeresés',labels:['Név','E-mail','Cég','Telefon','Szolgáltatás','Üzenet']},
