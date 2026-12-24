@@ -97,7 +97,7 @@ def media(id,key,lang,hero=False):
     alt=e(item['alt'][lang])
     sizes='(max-width:850px) 100vw, 45vw' if hero else '(max-width:850px) 35vw, 24vw'
     img=f'<img src="{src}" srcset="{e(srcset)}" sizes="{sizes}" alt="{alt}" width="{variant["width"]}" height="{variant["height"]}" '+('fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"')+'>'
-    if hero:return f'<figure class="hs-hero-visual">{img}<figcaption>{e(t(lang,"HIPStudio portfólió · képminta","HIPStudio portfolio · image example","HIPStudio-Portfolio · Bildbeispiel"))}</figcaption></figure>'
+    if hero:return f'<figure class="hs-hero-visual" data-orientation="{"portrait" if variant["height"]>variant["width"] else "landscape"}">{img}<figcaption>{e(t(lang,"HIPStudio portfólió · képminta","HIPStudio portfolio · image example","HIPStudio-Portfolio · Bildbeispiel"))}</figcaption></figure>'
     return '<figure>'+img+'</figure>'
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
     visual=media(image,key,lang,True) if image else ('<div class="hs-hero-visual hs-abstract-frame hs-abstract-'+key+'" aria-hidden="true"><span>'+('AUDIO / VOICE' if key=='podcast' else 'LIVE / MULTICAM')+'</span><i></i><b>'+('∿' if key=='podcast' else 'LIVE')+'</b></div>' if key in ('podcast','stream') else '')
