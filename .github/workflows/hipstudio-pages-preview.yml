@@ -34,7 +34,7 @@ jobs:
         env:
           BUILD_MODE: review
           PLATFORM_URL: https://880rzz.github.io/HIPSTUDIO
-        run: npm run build:platform
+        run: npm run build:focus && npm run test:focus
       - name: Prepare project-path URLs and protect preview indexing
         run: python3 tools/prepare_github_pages_preview.py
       - name: Validate generated preview
@@ -45,13 +45,13 @@ jobs:
           test -f dist-platform/de/index.html
           test -f dist-platform/.nojekyll
           grep -q 'noindex,nofollow' dist-platform/hu/index.html
-          grep -q '/HIPSTUDIO/assets/platform.css' dist-platform/hu/index.html
+          grep -q '/HIPSTUDIO/assets/photography-focus.css' dist-platform/hu/index.html
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
         with:
           path: dist-platform
       - id: deployment
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
         uses: actions/deploy-pages@v4

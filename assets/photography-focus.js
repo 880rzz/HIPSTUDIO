@@ -1,0 +1,56 @@
+/* HIPStudio photography review shell. No external runtime requests in review. */
+(() => {
+  const menu = document.querySelector('#hs-menu');
+  const toggle = document.querySelector('[data-hs-menu-open]');
+  if (menu && toggle) {
+    toggle.addEventListener('click', () => {
+      if (typeof menu.showModal !== 'function') { const home = toggle.closest('header')?.querySelector('.hs-brand'); if (home) location.href = home.href + '#services'; return; }
+      menu.showModal(); toggle.setAttribute('aria-expanded','true');
+      menu.querySelector('[data-hs-menu-close]')?.focus();
+    });
+    menu.querySelector('[data-hs-menu-close]')?.addEventListener('click', () => menu.close());
+    menu.addEventListener('click', event => { if (event.target === menu) menu.close(); });
+    menu.addEventListener('close', () => { toggle.setAttribute('aria-expanded','false'); toggle.focus(); });
+  }
+  const form=document.querySelector('[data-hs-contact]');
+  if (!form) return;
+  const status=form.querySelector('[data-status]');
+  const submit=form.querySelector('[type=submit]');
+  const endpoint=form.dataset.endpoint || '';
+  const locale=form.dataset.language;
+  const allowed=new Set(['streaming','broadcast','photo','video','podcast','event','business','other']);
+  const copy={
+    hu:{review:'Az űrlap az előnézetben nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.',sending:'Küldés…',sent:'Köszönjük. A megkeresést rögzítettük és a visszaigazolást továbbítottuk.',pending:'A megkeresést rögzítettük, de az e-mailes visszaigazolás még függőben van. Ne küldje el újra.',error:'A küldést nem sikerült igazolni. Az adatai megmaradtak. Próbálkozzon újra, vagy írjon közvetlenül e-mailt.'},
+    en:{review:'This preview does not send the form. Please email or call us directly.',sending:'Sending…',sent:'Thank you. Your enquiry has been recorded and the confirmation sent.',pending:'Your enquiry is recorded, but email confirmation is still pending. Please do not resend it.',error:'Delivery could not be verified. Your entries are retained. Try again or email us directly.'},
+    de:{review:'In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.',sending:'Wird gesendet…',sent:'Vielen Dank. Ihre Anfrage wurde erfasst und die Bestätigung versendet.',pending:'Ihre Anfrage wurde erfasst, die E-Mail-Bestätigung steht noch aus. Bitte senden Sie sie nicht erneut.',error:'Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Versuchen Sie es erneut oder schreiben Sie uns direkt.'}
+  }[locale];
+  const qs=new URLSearchParams(location.search);
+  const preset=qs.get('service');
+  if(allowed.has(preset))form.elements.service.value=preset;
+  let requestId='',pending=false,accepted=false;
+  const enabled=endpoint.startsWith('https://') && form.dataset.mode==='production';
+  submit.disabled=!enabled;
+  if(!enabled)status.textContent=copy.review;
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!enabled){status.textContent=copy.review;return;}
+    if(pending||accepted||!form.reportValidity())return;
+    const fd=new FormData(form);
+    const service=String(fd.get('service')||'');
+    if(service&&!allowed.has(service))return;
+    if(fd.get('website'))return;
+    if(!requestId){if(!globalThis.crypto?.randomUUID){status.textContent=copy.error;return;}requestId=crypto.randomUUID();}
+    const payload={payload_version:'hipstudio-contact-v1',request_id:requestId,language:locale,name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),company:String(fd.get('company')||'').trim(),phone:String(fd.get('phone')||'').trim(),service,message:String(fd.get('message')||'').trim(),privacy_acknowledged:fd.get('privacy_acknowledged')==='on',website:''};
+    const token=fd.get('turnstile_token');if(token)payload.turnstile_token=String(token);
+    pending=true;submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent=copy.sending;
+    try{
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),credentials:'omit'});
+      if(!response.ok||response.type==='opaque')throw Error('delivery');
+      const result=await response.json();
+      if(result.ok!==true||result.requestId!==requestId||!['sent','pending'].includes(result.notification))throw Error('unverified');
+      accepted=true;status.textContent=result.notification==='sent'?copy.sent:copy.pending;
+      form.reset();
+    }catch{status.textContent=copy.error;}
+    finally{pending=false;form.removeAttribute('aria-busy');submit.disabled=accepted;}
+  });
+})();

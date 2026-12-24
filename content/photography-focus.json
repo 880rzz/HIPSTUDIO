@@ -1,0 +1,528 @@
+{
+  "version": "hipstudio-photography-focus-20261224",
+  "status": "review",
+  "brand": "HIPStudio",
+  "domain": "https://www.hipstudio.hu",
+  "heritage": {
+    "date": "2006-02-27",
+    "founder": "Bánhalmi Norbert",
+    "boundary": "Historical brand foundation, not current legal ownership."
+  },
+  "operator": {
+    "name": "Hipstudió Kft.",
+    "manager": "Németh Tímea",
+    "studio": "1111 Budapest, Lágymányosi utca 15.",
+    "registered": "1081 Budapest, Népszínház utca 25. Fe. 2.",
+    "companyRegistration": "01-09-907275",
+    "email": "info@hipstudio.hu",
+    "phone": "+36 30 221 5506",
+    "tel": "+36302215506",
+    "source": "https://www.hipstudio.hu/impresszum",
+    "taxVerification": "Conflicting public tax-number variants; do not state until official registry verification."
+  },
+  "routes": {
+    "home": {
+      "hu": "/hu/",
+      "en": "/en/",
+      "de": "/de/"
+    },
+    "portrait": {
+      "hu": "/hu/portrefotozas/",
+      "en": "/en/portrait-photography/",
+      "de": "/de/portraetfotografie/"
+    },
+    "brand": {
+      "hu": "/hu/brandfotozas/",
+      "en": "/en/brand-photography/",
+      "de": "/de/brandfotografie/"
+    },
+    "event": {
+      "hu": "/hu/rendezvenyfotozas/",
+      "en": "/en/event-photography/",
+      "de": "/de/eventfotografie/"
+    },
+    "stream": {
+      "hu": "/hu/streaming/",
+      "en": "/en/live-streaming/",
+      "de": "/de/livestreaming/"
+    },
+    "private": {
+      "hu": "/hu/privat-portre-es-muveszi-fotozas/",
+      "en": "/en/private-artistic-portrait/",
+      "de": "/de/private-kuenstlerische-portraets/"
+    },
+    "references": {
+      "hu": "/hu/referenciak/",
+      "en": "/en/references/",
+      "de": "/de/referenzen/"
+    },
+    "about": {
+      "hu": "/hu/rolunk/",
+      "en": "/en/about/",
+      "de": "/de/ueber-uns/"
+    },
+    "contact": {
+      "hu": "/hu/kapcsolat/",
+      "en": "/en/contact/",
+      "de": "/de/kontakt/"
+    },
+    "quote": {
+      "hu": "/hu/ajanlatkeres/",
+      "en": "/en/request-a-quote/",
+      "de": "/de/angebot-anfragen/"
+    },
+    "trust": {
+      "hu": "/hu/ai-trust/",
+      "en": "/en/ai-trust/",
+      "de": "/de/ai-trust/"
+    }
+  },
+  "services": [
+    {
+      "key": "portrait",
+      "image": "portrait-12",
+      "source": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "name": {
+        "hu": "Portréfotózás",
+        "en": "Portrait photography",
+        "de": "Porträtfotografie"
+      },
+      "tag": {
+        "hu": "CV · headshot · executive · privát portré",
+        "en": "CV · headshot · executive · private portrait",
+        "de": "Lebenslauf · Headshot · Executive · privates Porträt"
+      },
+      "intro": {
+        "hu": "Az első benyomás sokszor a fényképen múlik. Segítünk olyan képet készíteni, amely természetesen és hitelesen mutatja be Önt, akár álláskeresésről, vezetői pozícióról vagy személyes megjelenésről van szó.",
+        "en": "A photograph often creates the first impression. We help you look credible and recognisable, whether you need a CV headshot, an executive portrait or a personal portrait.",
+        "de": "Ein Foto prägt oft den ersten Eindruck. Wir helfen Ihnen, sich glaubwürdig und authentisch zu zeigen – für den Lebenslauf, als Führungskraft oder für ein persönliches Porträt."
+      },
+      "scope": {
+        "hu": [
+          "Önéletrajz- és LinkedIn-portré",
+          "Vezetői és üzleti portré",
+          "Magánportré és portfólió",
+          "Budapesti stúdió vagy egyeztetett helyszín"
+        ],
+        "en": [
+          "CV and LinkedIn portraits",
+          "Executive and business portraits",
+          "Personal portraits and portfolios",
+          "Budapest studio or agreed location"
+        ],
+        "de": [
+          "Lebenslauf- und LinkedIn-Porträts",
+          "Executive- und Businessporträts",
+          "Persönliche Porträts und Portfolios",
+          "Budapester Studio oder vereinbarter Ort"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Milyen ruhában érkezzek?",
+            "A felhasználási cél és a kívánt képi hang alapján egyeztetjük a ruházatot és a hátteret."
+          ],
+          [
+            "Lehet céges csapatot is fotózni?",
+            "Igen, stúdióban vagy előre egyeztetett céges helyszínen, a létszám és időkeret alapján."
+          ]
+        ],
+        "en": [
+          [
+            "What should I wear?",
+            "We agree on clothing and background according to the intended use and visual tone."
+          ],
+          [
+            "Can a company team be photographed?",
+            "Yes, in the studio or at an agreed company location, depending on team size and schedule."
+          ]
+        ],
+        "de": [
+          [
+            "Welche Kleidung soll ich mitbringen?",
+            "Kleidung und Hintergrund stimmen wir auf die Verwendung und Bildsprache ab."
+          ],
+          [
+            "Kann auch ein Firmenteam fotografiert werden?",
+            "Ja, im Studio oder an einem vereinbarten Firmenstandort, abhängig von Teamgröße und Zeitrahmen."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "brand",
+      "image": "commercial-05",
+      "source": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "name": {
+        "hu": "Brandfotózás",
+        "en": "Brand photography",
+        "de": "Brandfotografie"
+      },
+      "tag": {
+        "hu": "Személyes márka · vállalati vizuális kommunikáció · termék",
+        "en": "Personal brand · corporate visual communication · products",
+        "de": "Personal Brand · visuelle Unternehmenskommunikation · Produkte"
+      },
+      "intro": {
+        "hu": "Ha a weboldal, ajánlat, sajtóanyag és közösségi megjelenés nem mutat egységes képet a vállalkozásról, a bizalom felépítése nehezebb. A fotózást a konkrét kommunikációs feladatból indítjuk.",
+        "en": "When your website, proposals, press material and social presence do not look coherent, building trust becomes harder. We begin with the communication task, not a generic shot list.",
+        "de": "Wenn Website, Angebote, Presseunterlagen und Social Media kein einheitliches Bild zeigen, wird Vertrauen schwerer aufzubauen. Ausgangspunkt ist die konkrete Kommunikationsaufgabe."
+      },
+      "scope": {
+        "hu": [
+          "Vállalati és személyes márkaképek",
+          "Termék- és reklámfotózás",
+          "Weboldal, sajtó és kampány képi anyaga",
+          "Képi irány, helyszín és formátum egyeztetése"
+        ],
+        "en": [
+          "Corporate and personal brand images",
+          "Product and advertising photography",
+          "Website, press and campaign imagery",
+          "Agreement on visual direction, location and formats"
+        ],
+        "de": [
+          "Unternehmens- und Personal-Brand-Bilder",
+          "Produkt- und Werbefotografie",
+          "Bildmaterial für Website, Presse und Kampagne",
+          "Abstimmung von Bildsprache, Ort und Formaten"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Kaphatok több különböző felületre képeket?",
+            "A felhasználási helyeket előre egyeztetjük, hogy a képarány és a képsorozat ehhez igazodjon."
+          ],
+          [
+            "Milyen jogok járnak a képekhez?",
+            "A pontos felhasználási jogok az adott munka írásbeli megállapodásában szerepelnek."
+          ]
+        ],
+        "en": [
+          [
+            "Can I request images for different channels?",
+            "We agree where the images will be used so the formats and series suit those channels."
+          ],
+          [
+            "What usage rights are included?",
+            "The exact usage rights are specified in the written agreement for each assignment."
+          ]
+        ],
+        "de": [
+          [
+            "Sind Bilder für unterschiedliche Kanäle möglich?",
+            "Die Einsatzorte stimmen wir vorher ab, damit Formate und Bildserie dazu passen."
+          ],
+          [
+            "Welche Nutzungsrechte sind enthalten?",
+            "Die genauen Nutzungsrechte werden im schriftlichen Auftrag vereinbart."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "event",
+      "image": "commercial-11",
+      "source": "https://www.hipstudio.hu/rendezvenyfotozas-budapest",
+      "name": {
+        "hu": "Rendezvényfotózás",
+        "en": "Event photography",
+        "de": "Eventfotografie"
+      },
+      "tag": {
+        "hu": "Konferencia · vállalati esemény · kulturális és privát alkalom",
+        "en": "Conference · corporate event · cultural and private occasions",
+        "de": "Konferenz · Firmenevent · kulturelle und private Anlässe"
+      },
+      "intro": {
+        "hu": "Egy fontos esemény nem ismételhető meg. Az egyeztetett program, a résztvevők és a kommunikációs cél alapján olyan képi dokumentáció készülhet, amely megőrzi a lényeges pillanatokat.",
+        "en": "An important event cannot be repeated. We plan coverage around the programme, the people and your communication needs so the important moments can be documented.",
+        "de": "Ein wichtiges Ereignis lässt sich nicht wiederholen. Wir planen die fotografische Begleitung anhand des Programms, der Beteiligten und Ihrer Kommunikationsziele."
+      },
+      "scope": {
+        "hu": [
+          "Konferenciák és szakmai események",
+          "Vállalati, kulturális és privát rendezvények",
+          "Diszkrét dokumentáció és csoportképek",
+          "Egyeztetett képkiválasztás, átadás és felhasználás"
+        ],
+        "en": [
+          "Conferences and professional events",
+          "Corporate, cultural and private events",
+          "Discreet documentation and group portraits",
+          "Agreed selection, delivery and usage"
+        ],
+        "de": [
+          "Konferenzen und Fachveranstaltungen",
+          "Firmen-, Kultur- und Privatveranstaltungen",
+          "Diskrete Dokumentation und Gruppenbilder",
+          "Vereinbarte Auswahl, Übergabe und Nutzung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Budapesten kívül is vállalnak fotózást?",
+            "Magyarország egész területén egyeztethető helyszíni fotózás; az utazást és a kapacitást a konkrét ajánlatban tisztázzuk."
+          ],
+          [
+            "Lehet élő közvetítést is kérni?",
+            "Igen, külön streaming brief alapján egyeztetjük a technikai és szerkesztési feladatokat."
+          ]
+        ],
+        "en": [
+          [
+            "Do you cover events outside Budapest?",
+            "On-location coverage throughout Hungary can be discussed; travel and capacity are agreed in the individual quote."
+          ],
+          [
+            "Can live streaming be requested too?",
+            "Yes, we agree the technical and editorial scope in a separate streaming brief."
+          ]
+        ],
+        "de": [
+          [
+            "Fotografieren Sie auch außerhalb Budapests?",
+            "Vor-Ort-Fotografie in ganz Ungarn kann vereinbart werden; Reise und Kapazität stehen im individuellen Angebot."
+          ],
+          [
+            "Kann auch ein Livestream angefragt werden?",
+            "Ja, die technischen und redaktionellen Aufgaben werden in einem gesonderten Streaming-Briefing geklärt."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "stream",
+      "image": null,
+      "source": null,
+      "name": {
+        "hu": "Streaming és broadcast",
+        "en": "Live streaming and broadcast",
+        "de": "Livestreaming und Broadcast"
+      },
+      "tag": {
+        "hu": "Többkamerás élő közvetítés · live commerce",
+        "en": "Multi-camera live production · live commerce",
+        "de": "Mehrkamera-Liveproduktion · Live-Commerce"
+      },
+      "intro": {
+        "hu": "Ha a közönség egy része nem lehet a helyszínen, a kép, hang és prezentáció nem veszítheti el az esemény értékét. Az élő adás célját, platformját, hozzáférését és a közreműködőket közösen tervezzük meg.",
+        "en": "When part of the audience cannot attend in person, the picture, sound and presentation still need to communicate the event clearly. We plan the broadcast objective, platform, access and contributors together.",
+        "de": "Wenn ein Teil des Publikums nicht vor Ort sein kann, müssen Bild, Ton und Präsentation die Veranstaltung dennoch verständlich vermitteln. Ziel, Plattform, Zugang und Mitwirkende planen wir gemeinsam."
+      },
+      "scope": {
+        "hu": [
+          "Helyszíni vagy stúdióból történő többkamerás közvetítés",
+          "Kép, hang, prezentáció és élő váltás egyeztetett technikai keretben",
+          "Élő termékbemutató, bevezetés, moderált kérdések és válaszok",
+          "Igény esetén felvétel, utómunka és kampánymérés külön megállapodással"
+        ],
+        "en": [
+          "Multi-camera streaming on location or from a studio",
+          "Agreed video, audio, presentation and live switching scope",
+          "Live product demonstrations, launches and moderated Q&A",
+          "Optional recording, post-production and campaign measurement by agreement"
+        ],
+        "de": [
+          "Mehrkamera-Streaming vor Ort oder aus einem Studio",
+          "Vereinbarter Umfang von Bild, Ton, Präsentation und Live-Regie",
+          "Live-Produktdemos, Präsentationen und moderierte Fragen",
+          "Optionale Aufzeichnung, Nachbearbeitung und Kampagnenmessung nach Vereinbarung"
+        ]
+      },
+      "faq": {
+        "hu": [
+          [
+            "Mely platformokra kerülhet az adás?",
+            "Saját weboldal és kompatibilis közösségi/videóplatformok a cél, jogosultság és technikai lehetőség alapján; ezt előre ellenőrizzük."
+          ],
+          [
+            "Lehet vásárlási link a közvetítésben?",
+            "A platform által támogatott felületen a lejátszóban, más esetben mellette helyezhető el. A mérés és az adatkezelés konfigurációját külön egyeztetjük."
+          ]
+        ],
+        "en": [
+          [
+            "Where can the broadcast appear?",
+            "On your own site and compatible social or video platforms, depending on access, purpose and technical capability; we verify this in advance."
+          ],
+          [
+            "Can the broadcast include shopping links?",
+            "Inside the player where the platform supports it, otherwise alongside it. Measurement and data-processing configuration are agreed separately."
+          ]
+        ],
+        "de": [
+          [
+            "Auf welchen Plattformen kann gesendet werden?",
+            "Auf Ihrer Website und kompatiblen Social- oder Videoplattformen, abhängig von Berechtigung, Ziel und Technik; dies wird vorher geprüft."
+          ],
+          [
+            "Sind Einkaufslinks im Stream möglich?",
+            "Im Player, soweit die Plattform dies ermöglicht, andernfalls daneben. Messung und Datenverarbeitung werden separat abgestimmt."
+          ]
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "year": 2019,
+      "title": "WorldSkills Kazan 2019",
+      "role": {
+        "hu": "Történeti, közös fotócredit: HIPStudio Kft. / WorldSkills International",
+        "en": "Historical joint photography credit: HIPStudio Kft. / WorldSkills International",
+        "de": "Historischer gemeinsamer Fotocredit: HIPStudio Kft. / WorldSkills International"
+      },
+      "links": [
+        [
+          "MKIK",
+          "https://mkik.hu/download/160/ue7-ws-2019-szeptember#page=2"
+        ],
+        [
+          "HIPStudio archive",
+          "https://www.youtube.com/watch?v=KeLVKz1jmgg"
+        ]
+      ]
+    },
+    {
+      "year": 2017,
+      "title": "European Rhythmic Gymnastics Championships, Budapest",
+      "role": {
+        "hu": "Történeti referenciafilm; a verseny hivatalos eseményforrása külön szerepel.",
+        "en": "Historical archive film; the official event record is linked separately.",
+        "de": "Historischer Archivfilm; der offizielle Veranstaltungsnachweis ist separat verlinkt."
+      },
+      "links": [
+        [
+          "Archive",
+          "https://www.youtube.com/watch?v=KsIfME9_Euw"
+        ],
+        [
+          "European Gymnastics",
+          "https://www.europeangymnastics.com/event/2017-european-championships-rhythmic-gymnastics/results"
+        ]
+      ]
+    },
+    {
+      "year": 2013,
+      "title": "Burn Yard Budapest",
+      "role": {
+        "hu": "Az alapító által megerősített hivatalos rendezvényfotózás; eseményarchívum.",
+        "en": "Founder-confirmed official event photography; event archive.",
+        "de": "Vom Gründer bestätigte offizielle Eventfotografie; Veranstaltungsarchiv."
+      },
+      "links": [
+        [
+          "Archive",
+          "https://www.youtube.com/watch?v=nuH93Lys9vo"
+        ],
+        [
+          "Event context",
+          "https://www.webwire.com/ViewPressRel.asp?aId=175826"
+        ]
+      ]
+    },
+    {
+      "year": 2011,
+      "title": "Monster Fridge Festival",
+      "role": {
+        "hu": "Az alapító által megerősített hivatalos rendezvényfotózás, korabeli film.",
+        "en": "Founder-confirmed official event photography, contemporaneous film.",
+        "de": "Vom Gründer bestätigte offizielle Eventfotografie, zeitgenössischer Film."
+      },
+      "links": [
+        [
+          "Archive",
+          "https://www.youtube.com/watch?v=NYlOTbqBZbI"
+        ],
+        [
+          "Event context",
+          "https://www.onemusic.hu/articles/ujra-hegy-epul-budapest-szivebe-fridge-festival-2011"
+        ]
+      ]
+    },
+    {
+      "year": 2011,
+      "title": "Coke Club Siófok / Paul van Dyk",
+      "role": {
+        "hu": "2008–2011 történeti rendezvényfotó és filmarchívum; a 2011-es film művészi újraközlése stúdiólogóval.",
+        "en": "2008–2011 event photo and film archive; artist republication of the 2011 film with studio logo.",
+        "de": "Foto- und Filmarchiv 2008–2011; erneute Veröffentlichung des Films von 2011 durch den Künstler mit Studiologo."
+      },
+      "links": [
+        [
+          "Studio archive",
+          "https://www.youtube.com/playlist?list=PLwsdxt-KFeDiXfxb2_mKQLcaNhQAvxUQW"
+        ],
+        [
+          "Original film",
+          "https://www.youtube.com/watch?v=GMDKsYn_sPM"
+        ],
+        [
+          "Artist republication",
+          "https://www.youtube.com/watch?v=wkg598KAGw8"
+        ]
+      ]
+    },
+    {
+      "year": 2011,
+      "title": "Snowattack",
+      "role": {
+        "hu": "Történeti stúdióarchívum; hivatalos fotós szerep alapítói megerősítéssel, nem állítjuk a 2019-es film hivatalos státuszát.",
+        "en": "Historical studio archive; founder-confirmed official photography role, no claim of official status for the 2019 film.",
+        "de": "Historisches Studioarchiv; vom Gründer bestätigte offizielle Fotografie, keine Behauptung eines offiziellen Status des Films von 2019."
+      },
+      "links": [
+        [
+          "Studio archive",
+          "https://www.youtube.com/playlist?list=PLwsdxt-KFeDj84yRBGMBcbhQSsIjk6kdt"
+        ],
+        [
+          "2019 archive",
+          "https://www.youtube.com/watch?v=tcbCjjPgV2E"
+        ]
+      ]
+    },
+    {
+      "year": 2011,
+      "title": "96.4 Roxy",
+      "role": {
+        "hu": "2010–2011 történeti rádiós stábfotók és rendezvényarchívum.",
+        "en": "2010–2011 historical radio team photographs and event archive.",
+        "de": "Historische Radio-Teamfotos und Veranstaltungsarchiv 2010–2011."
+      },
+      "links": [
+        [
+          "Archive",
+          "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjKpk_5xMYnog6VOfgXojJY"
+        ],
+        [
+          "Film",
+          "https://www.youtube.com/watch?v=XbYEqSck8cY"
+        ]
+      ]
+    },
+    {
+      "year": 2011,
+      "title": "RiseFM",
+      "role": {
+        "hu": "2009–2011 történeti műsorvezetői fotózás és rendezvényarchívum.",
+        "en": "2009–2011 historical presenter photography and event archive.",
+        "de": "Historische Moderatorenfotografie und Veranstaltungsarchiv 2009–2011."
+      },
+      "links": [
+        [
+          "Cover shoot archive",
+          "https://www.youtube.com/watch?v=kL5Wjj1lCa8"
+        ],
+        [
+          "Event archive",
+          "https://www.youtube.com/playlist?list=PLwsdxt-KFeDi4sDzgr8vLToa-vmGBcQlp"
+        ]
+      ]
+    }
+  ]
+}

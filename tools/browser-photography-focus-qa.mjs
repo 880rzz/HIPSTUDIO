@@ -1,0 +1,59 @@
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve('dist-platform');
+const m=JSON.parse(await fs.readFile(path.join(root,'platform-build.json'),'utf8'));
+const c=JSON.parse(await fs.readFile('content/photography-focus.json','utf8'));
+const origin=process.env.HIPSTUDIO_FOCUS_ORIGIN||'http://127.0.0.1:4176';
+const prefix=process.env.HIPSTUDIO_FOCUS_PREFIX||'';
+const browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),headless:true});
+const context=await browser.newContext();
+const page=await context.newPage();
+const external=[],errors=[],posts=[],failures=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());if(!r.url().startsWith(origin)&&!r.url().startsWith('data:'))external.push(r.url());});
+await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+let rendered=0;
+try{
+ for(const width of [320,390,768,1024,1440,1920]){
+  await page.setViewportSize({width,height:900});
+  for(const route of m.photographyFocus.primaryRoutes){
+   const response=await page.goto(origin+prefix+route,{waitUntil:'load'});
+   await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+   const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content}));
+   if(response?.status()!==200||geometry.overflow||geometry.h1!==1||geometry.broken.length||geometry.robots!=='noindex,nofollow')failures.push({route,width,...geometry,status:response?.status()});
+   if(width===390||width===1440){const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();if(axe.violations.length)failures.push({route,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});}
+   rendered++;
+  }
+ }
+ for(const lang of ['hu','en','de']){
+   await page.setViewportSize({width:390,height:844});await page.goto(origin+prefix+c.routes.home[lang],{waitUntil:'load'});
+   const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
+   assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),false);
+   assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
+   await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
+   const alternate=lang==='hu'?'en':'hu';
+   await page.locator('.hs-header .hs-langs a[hreflang="'+alternate+'"]').click();
+   assert.equal(new URL(page.url()).pathname,prefix+c.routes.portrait[alternate]);
+   await page.goto(origin+prefix+c.routes.contact[lang]+'?service=streaming');
+   const form=page.locator('[data-hs-contact]');
+   assert.equal(await form.locator('[name=service]').inputValue(),'streaming');
+   assert.equal(await form.locator('[type=submit]').isDisabled(),true);
+   await form.locator('[name=name]').fill('QA only');
+   await form.locator('[name=email]').fill('qa@example.com');
+   await form.locator('[name=message]').fill('Review only, no sending.');
+   await form.evaluate(f=>f.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true})));
+   assert.equal(await form.locator('[name=name]').inputValue(),'QA only');
+ }
+ assert.deepEqual(posts,[]);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+ assert.equal((await context.cookies()).length,0);
+ assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
+ assert.deepEqual(failures,[]);
+ console.log('HIPStudio focus browser PASS',rendered,'renders; six widths; menu, route-equivalent languages, no sends/storage/third-party before activation, axe AA mobile+desktop.');
+}finally{await context.close();await browser.close();}
+

@@ -1,0 +1,73 @@
+# coding: utf-8
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin,urlsplit
+import json,re
+R=Path(__file__).resolve().parents[1];D=R/'dist-platform'
+M=json.loads((D/'platform-build.json').read_text());F=M['photographyFocus'];C=json.loads((R/'content/photography-focus.json').read_text())
+assert M['mode']==F['mode']=='review';assert F['publicationApproved'] is False
+assert F['contactEndpointConfigured'] is False and F['analyticsConfigured'] is False
+assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
+assert F['services']==['portrait','brand','event','stream']
+assert len(F['primaryRoutes'])==33
+assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
+assert '<loc>' not in (D/'sitemap.xml').read_text()
+assert len(C['references'])==8
+assert not list((D/'assets/photos').glob('commercial-30-*')), 'Child asset must be absent in focus artifact'
+for file in D.rglob('*'):
+    if file.is_file() and file.suffix in ('.html','.css','.js','.json','.xml','.txt'):
+        assert 'commercial-30-1440.webp' not in file.read_text(encoding='utf-8'),file
+class P(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.tags=[];self.h1=0
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);self.tags.append((tag,a))
+        if tag=='h1':self.h1+=1
+def target(route,value):
+    u=urlsplit(urljoin('https://review.test'+route,value))
+    if u.netloc!='review.test' or u.scheme not in ('http','https'):return
+    p=D/u.path.lstrip('/')
+    if p.is_dir():p=p/'index.html'
+    assert p.exists(),(route,value)
+for route in F['primaryRoutes']:
+    file=D/route.strip('/')/'index.html';html=file.read_text();p=P();p.feed(html)
+    assert p.h1==1,route
+    assert 'noindex,nofollow' in html and 'data-hs-mode="review"' in html
+    assert '<iframe' not in html and 'wixstatic.com/media' not in html
+    assert set(re.findall(r'[A-Za-z0-9._%+-]+@hipstudio\.hu',html)) <= {'info@hipstudio.hu'}
+    head=p.tags
+    canonical=[a['href'] for tag,a in head if tag=='link' and a.get('rel')=='canonical']
+    assert canonical==[M['base']+route],route
+    alts=[a for tag,a in head if tag=='link' and a.get('rel')=='alternate']
+    assert {a['hreflang'] for a in alts}=={'hu','en','de','x-default'},route
+    for tag,a in p.tags:
+        if tag in ('img','script','link') and ('src' in a or tag=='link' and a.get('rel')=='stylesheet'):
+            value=a.get('src') or a.get('href')
+            assert value and not urlsplit(value).netloc,(route,tag,value)
+            target(route,value)
+        if tag=='a' and 'href' in a:target(route,a['href'])
+        if tag=='img':
+            assert a.get('alt') and a.get('width') and a.get('height'),route
+            for src in a.get('srcset','').split(','):
+                if src.strip():target(route,src.strip().split()[0])
+    graphs=re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+    assert len(graphs)==1,route
+    graph=json.loads(graphs[0])['@graph'];org=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#organization')
+    assert org['legalName']=='Hipstudió Kft.' and org['email']=='info@hipstudio.hu'
+    assert 'taxID' not in org and 'vatID' not in org
+    assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
+    assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
+    if route in C['routes']['contact'].values():
+        assert 'data-mode="review" data-endpoint=""' in html
+        assert 'type="submit" disabled' in html and 'name="privacy_acknowledged" required' in html
+        for field in ('name','email','company','phone','service','message','website'):
+            assert 'name="'+field+'"' in html
+    if route in C['routes']['private'].values():assert '<img' not in html
+    assert 'commercial-30-' not in html
+assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
+for lang in ('hu','en','de'):
+    home=(D/lang/'index.html').read_text()
+    assert home.count('class="hs-service-card"')==4
+    for key in F['services']:assert C['routes'][key][lang] in home
+    assert '1111 Budapest' in home
+print('HIPStudio focus static PASS: 33 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
+

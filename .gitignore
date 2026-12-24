@@ -11,3 +11,6 @@ audit/lighthouse-*.json
 !audit/lighthouse-summary.json
 
 node_modules
+
+dist-platform/
+dist-pages-production/
