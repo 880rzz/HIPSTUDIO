@@ -29,6 +29,6 @@ for path in html_files:
     '<a href="/HIPSTUDIO/hu/">HIPStudio előnézet</a></body></html>',
     encoding="utf-8"
 )
-(root / "robots.txt").write_text("User-agent: *\\nDisallow: /\\n", encoding="utf-8")
+(root / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 (root / ".nojekyll").write_text("", encoding="utf-8")
 print(f"GitHub Pages preview prepared: {len(html_files)} localized HTML pages, noindex retained")

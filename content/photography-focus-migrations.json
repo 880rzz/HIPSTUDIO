@@ -1,0 +1,34 @@
+{
+  "status": "REVIEW_NOT_ACTIVE",
+  "policy": "Keep Wix live, indexed and unchanged until explicit migration approval, independently verified target routes and actual server-side redirect mechanism. No blanket homepage redirect. No intimate media, names, private data, or model identities in destination or artifacts. Preserve existing source paths in GSC monitoring.",
+  "source": "Current public URL inventory and owner-approved locale-specific search intent mapping; no private analytics data.",
+  "routes": [
+    {
+      "from": "/muveszi-aktfotozas-budapest",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "intent": "artistic adult photography, text-only and private consultation; no gallery republish"
+    },
+    {
+      "from": "/muveszi-aktfotozas-galeria",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "intent": "artistic photography gallery search; target explains privacy boundary, no intimate assets"
+    },
+    {
+      "from": "/oneletrajz-cv-fotozas-budapest",
+      "to": "/hu/portrefotozas/",
+      "intent": "CV/headshot portrait"
+    },
+    {
+      "from": "/fotozas-arak-idopontfoglalas",
+      "to": "/hu/kapcsolat/",
+      "intent": "quote and booking; do not activate or replace existing live booking before approval",
+      "status": "HOLD_BOOKING_FLOW_VERIFICATION"
+    },
+    {
+      "from": "/rovidfilm-keszites",
+      "to": null,
+      "intent": "video production; retain legacy or develop exact dedicated target if verified before cutover, not automatic streaming equivalence",
+      "status": "HOLD_NEEDS_EXACT_VIDEO_TARGET"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: HIPStudio photography and streaming QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build review and test content and safe form backend
+        env:
+          BUILD_MODE: review
+          PLATFORM_URL: https://880rzz.github.io/HIPSTUDIO
+        run: npm run build:focus && npm run test:focus
+      - name: Verify consent without contacting Google
+        run: npm run test:focus:analytics
+      - name: Verify prefixed GitHub Pages layout, navigation and accessibility
+        run: |
+          python3 tools/prepare_github_pages_preview.py
+          grep -Fx 'Disallow: /' dist-platform/robots.txt
+          mkdir -p /tmp/hipstudio-focus-qa
+          ln -s "$PWD/dist-platform" /tmp/hipstudio-focus-qa/HIPSTUDIO
+          python3 -m http.server 4176 --bind 127.0.0.1 --directory /tmp/hipstudio-focus-qa > /tmp/hipstudio-focus-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          HIPSTUDIO_FOCUS_PREFIX=/HIPSTUDIO npm run test:focus:browser
