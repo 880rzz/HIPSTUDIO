@@ -40,6 +40,18 @@ try{
    const alternate=lang==='hu'?'en':'hu';
    await page.locator('.hs-header .hs-langs a[hreflang="'+alternate+'"]').click();
    assert.equal(new URL(page.url()).pathname,prefix+c.routes.portrait[alternate]);
+   for(const width of [320,1440]){
+     await page.setViewportSize({width,height:900});
+     await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
+     const year=page.locator('.hs-reference-year').first();
+     await year.locator(':scope > summary').click();
+     const card=year.locator('.hs-partner-card').first();
+     assert.equal(await card.isVisible(),true);
+     await card.locator('.hs-evidence-links > summary').click();
+     assert.equal(await card.locator('.hs-source-links a').first().isVisible(),true);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   }
+   await page.setViewportSize({width:390,height:844});
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=streaming');
    const form=page.locator('[data-hs-contact]');
    assert.equal(await form.locator('[name=service]').inputValue(),'streaming');

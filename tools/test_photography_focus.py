@@ -32,7 +32,9 @@ for route in F['primaryRoutes']:
     file=D/route.strip('/')/'index.html';html=file.read_text();p=P();p.feed(html)
     assert p.h1==1,route
     assert 'noindex,nofollow' in html and 'data-hs-mode="review"' in html
-    assert '<iframe' not in html and 'wixstatic.com/media' not in html
+    assert '<iframe' not in html
+    # Bibliographic Wix links are permitted; hotlinked assets must never be embedded.
+    assert all('wixstatic.com/media' not in a.get('src','') and 'wixstatic.com/media' not in a.get('poster','') for _,a in p.tags)
     assert set(re.findall(r'[A-Za-z0-9._%+-]+@hipstudio\.hu',html)) <= {'info@hipstudio.hu'}
     head=p.tags
     canonical=[a['href'] for tag,a in head if tag=='link' and a.get('rel')=='canonical']
@@ -79,3 +81,23 @@ for lang in ('hu','en','de'):
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==5
 print('HIPStudio focus static PASS: 36 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
+# All archived source cards retained; overlap records are nested under the original HIPStudio history.
+import gzip
+P=json.loads(gzip.decompress((R/'content/partner-reference-index.json.gz').read_bytes()))
+assert len(P['items'])==len({x['id'] for x in P['items']})==290
+assert sum('existingHipIndex' in x for x in P['items'])==10
+for lang in ('hu','en','de'):
+    path=D/C['routes']['references'][lang].strip('/')/'index.html'; text=path.read_text()
+    assert len(re.findall(r'<article class="hs-partner-card" id="partner-[^"]+"',text))==290
+    for x in P['items']:
+        assert 'id="partner-'+x['id']+'"' in text
+        assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
+    g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
+    itemlist=next(x for x in g if x.get('@type')=='ItemList')
+    assert itemlist['numberOfItems']==280
+    orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
+    assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
+    assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.',None}
+    assert not any('employee' in x for x in orgs)
+    assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
+print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within eight historical projects, separated legal entities, shared work location, no implied transferred commission.')

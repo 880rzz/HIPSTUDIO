@@ -105,3 +105,15 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-hero-layout>*{min-width:0}
 @media(max-width:850px){.hs-focus .hs-hero-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.hs-focus h1{font-size:clamp(1.55rem,7.5vw,1.8rem);hyphens:auto}}
+/* Reference archive: independent evidence grouped by date; no automatic third-party media. */
+.hs-focus .hs-reference-year{border-top:1px solid var(--hs-line);padding:0}
+.hs-focus .hs-reference-year>summary{cursor:pointer;min-height:54px;padding:14px 0;font-weight:650;font-size:1.15rem;display:list-item}
+.hs-focus .hs-reference-year>summary span{color:var(--hs-muted);font-size:.9rem;font-weight:400}
+.hs-focus .hs-partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px;padding:0 0 32px}
+.hs-focus .hs-partner-card{border-top:1px solid var(--hs-line);padding:16px 0;min-width:0}
+.hs-focus .hs-partner-card h3{font-size:1.12rem;line-height:1.25;margin:.4rem 0 .65rem}
+.hs-focus .hs-partner-card p{font-size:.91rem;margin:0 0 .5rem}
+.hs-focus .hs-partner-role{color:#6b501e;font-weight:650}
+.hs-focus .hs-evidence-links summary{font-weight:600;cursor:pointer;min-height:44px;padding:10px 0}
+.hs-focus .hs-source-links a{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:850px){.hs-focus .hs-partner-grid{grid-template-columns:minmax(0,1fr)}}

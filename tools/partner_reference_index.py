@@ -1,0 +1,58 @@
+# coding: utf-8
+"""Render independently attributed partner evidence without transferring client relationships."""
+from collections import defaultdict
+import gzip,json
+from pathlib import Path
+from html import escape
+R=Path(__file__).resolve().parents[1]
+P=json.loads(gzip.decompress((R/'content/partner-reference-index.json.gz').read_bytes()))
+ITEMS=P['items']; URLS=P['urls']; BY_HIP=defaultdict(list)
+for item in ITEMS:
+    if 'existingHipIndex' in item: BY_HIP[item['existingHipIndex']].append(item)
+KINDS={
+'hip_archive':('HIPStudio történeti archívumában szerepel','Historical HIPStudio archive credit','Historischer HIPStudio-Archivnachweis'),
+'norbert':('Bánhalmi Norbert · eredeti szakmai kredit','Norbert Bánhalmi · original professional credit','Norbert Bánhalmi · ursprünglicher Fachcredit'),
+'viko':('Speier Vikó · eredeti szakmai kredit','Vikó Speier · original professional credit','Vikó Speier · ursprünglicher Fachcredit'),
+'joint':('Bánhalmi Norbert és Speier Vikó · eredeti kreditek','Norbert Bánhalmi and Vikó Speier · original credits','Norbert Bánhalmi und Vikó Speier · ursprüngliche Credits'),
+'norbert_appearance':('Bánhalmi Norbert · személyes megjelenés','Norbert Bánhalmi · personal appearance','Norbert Bánhalmi · persönliche Veröffentlichung'),
+'viko_appearance':('Speier Vikó · személyes megjelenés','Vikó Speier · personal appearance','Vikó Speier · persönliche Veröffentlichung'),
+'network':('BANHALMI Photography · partneri archívum','BANHALMI Photography · partner archive','BANHALMI Photography · Partnerarchiv')}
+L={'hu':0,'en':1,'de':2}
+def t(lang,a,b,c):return (a,b,c)[L[lang]]
+def e(x):return escape(str(x),quote=True)
+def source(item,lang):return P['source']+P['sourceRoutes'][lang]+'#'+item['id']
+def label(item,lang):return KINDS[item['kind']][L[lang]]
+def link(url,title):return f'<a href="{e(url)}" rel="noopener noreferrer">{e(title)} <span aria-hidden="true">↗</span></a>'
+def row(item,lang):
+    name,meta,pub=item['fields'][lang]
+    links=''.join(link(URLS[i],text) for i,text in item['sources'][lang])
+    origin=link(source(item,lang),t(lang,'Eredeti referencia, képek és részletes leírás','Original reference, images and full details','Originalreferenz, Bilder und ausführliche Beschreibung'))
+    return f'<article class="hs-partner-card" id="partner-{e(item["id"])}"><p class="hs-partner-role">{e(label(item,lang))}</p><h3>{e(name)}</h3><p>{e(meta)}</p><p>{e(pub)}</p><p>{origin}</p><details class="hs-evidence-links"><summary>{t(lang,"További eredeti források","Additional original sources","Weitere Originalquellen")}</summary><div class="hs-source-links">{links}</div></details></article>'
+def extra_sources(i,lang):
+    records=BY_HIP.get(i,[])
+    if not records:return ''
+    return f'<details class="hs-evidence-links"><summary>{t(lang,"Kapcsolódó archív bejegyzések","Related archive entries","Verwandte Archiveinträge")} ({len(records)})</summary>'+''.join(row(x,lang) for x in records)+'</details>'
+def render_partner(lang):
+    groups=defaultdict(list)
+    for x in ITEMS:
+        if 'existingHipIndex' not in x:groups[x['year']].append(x)
+    years=sorted(groups,key=lambda y:int(y) if y.isdigit() else -1,reverse=True)
+    sections=[]
+    for y in years:
+        name=y if y.isdigit() else t(lang,'Pontos dátum nélkül','Date not verified','Datum nicht bestätigt')
+        sections.append(f'<details class="hs-reference-year"><summary>{e(name)} <span>({len(groups[y])})</span></summary><div class="hs-partner-grid">'+''.join(row(x,lang) for x in groups[y])+'</div></details>')
+    return f'<p>{t(lang,"Az alábbi szakmai archívum a három önálló vállalkozás együttműködéséhez kapcsolódik. Az eredeti krediteket, megjelenéseket és forrásokat változatlan szerepkörrel közöljük. Az alapító vagy a partner saját munkája nem válik ettől HIPStudio-megbízássá; egy másik fotós kreditjét sem tulajdonítjuk át.","This professional archive reflects cooperation between three independent businesses. Original credits, publications and sources retain their original roles. A founder’s or partner’s own work is not thereby a HIPStudio commission; other photographers retain their credits.","Dieses Facharchiv spiegelt die Zusammenarbeit dreier selbstständiger Unternehmen. Originalcredits, Veröffentlichungen und Quellen behalten ihre ursprüngliche Rolle. Eigene Arbeiten des Gründers oder von Partnern werden dadurch nicht zu HIPStudio-Aufträgen; Credits anderer Fotografen bleiben erhalten.")}</p>'+''.join(sections)
+def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id):
+    values=[]
+    for x in ITEMS:
+        if 'existingHipIndex' in x:continue
+        name,meta,pub=x['fields'][lang]
+        item={'@type':'CreativeWork','@id':source(x,lang),'name':name,'url':source(x,lang),'isBasedOn':source(x,lang),'creditText':meta,'citation':[URLS[i] for i,_ in x['sources'][lang]],'description':label(x,lang)}
+        if x['kind'] in ('norbert','norbert_appearance'):item['about']={'@id':norbert_id}
+        elif x['kind'] in ('viko','viko_appearance'):item['about']={'@id':viko_id}
+        elif x['kind']=='joint':item['about']=[{'@id':norbert_id},{'@id':viko_id}]
+        elif x['kind']=='hip_archive':item['about']={'@id':org_id}
+        else:item['about']={'@id':partner_org_id}
+        if x['year'].isdigit():item['temporalCoverage']=x['year']
+        values.append({'@type':'ListItem','position':len(values)+1,'item':item})
+    return {'@type':'ItemList','@id':page_url+'#partner-evidence','name':t(lang,'Alapítói és partneri referenciák','Founder and partner references','Gründer- und Partnerreferenzen'),'numberOfItems':len(values),'itemListElement':values}
