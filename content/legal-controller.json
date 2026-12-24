@@ -13,7 +13,7 @@
       "addressCountry": "HU"
     },
     "companyRegistrationNumber": "01-09-907275",
-    "taxNumber": "14513938-2-42",
+    "taxNumber": "14513938-1-42",
     "registryCourt": "Fővárosi Törvényszék Cégbírósága",
     "publicContact": {
       "email": "info@hipstudio.hu",
@@ -30,6 +30,11 @@
     "contactPerson": {
       "name": "Németh Tímea",
       "role": "tulajdonos / ügyvezető / adatvédelmi kapcsolattartó"
+    },
+    "taxNumberSource": {
+      "url": "https://nav.gov.hu/adatbazisok/multilekerdezo",
+      "checked": "2026-12-24",
+      "query": "14513938"
     }
   },
   "currentPublicNotice": {
@@ -44,11 +49,12 @@
   },
   "publicationState": "controller_and_quote_privacy_aligned",
   "privacyGovernance": "content/privacy-governance.json",
-  "publicationRequirement": "Controller identity matches the current public HIPStudio notice. Quote-form lawful basis, retention, processors and localized privacy disclosures are governed separately in content/privacy-governance.json and are implemented in the generated platform.",
+  "publicationRequirement": "Controller identity matches the current public HIPStudio notice; use the current tax number verified in NAV public lookup on 2026-12-24. The historical notice has an outdated tax number. Quote-form lawful basis, retention, processors and localized privacy disclosures are governed separately in content/privacy-governance.json.",
   "notes": [
     "Németh Tímea is represented as owner/managing director/privacy contact person, not as the data controller in her individual capacity.",
     "Company registration and tax identifiers remain attached to Hipstudió Kft.",
     "Registered office and public studio address are separate structured locations and must not be collapsed in Organization schema.",
-    "No individual home address or other personal identifier is invented or inferred."
+    "No individual home address or other personal identifier is invented or inferred.",
+    "2026-12-24: NAV public lookup for 14513938 returned exactly one VAT taxpayer Hipstudió Korlátolt Felelősségű Társaság, 14513938-1-42 and matching registered address. Historical September Wix notice still shows 14513938-2-42; the historical notice record is intentionally retained. Correct the current website at approved migration. No VAT-rate assumption is made."
   ]
 }

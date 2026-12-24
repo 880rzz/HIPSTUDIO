@@ -8,7 +8,9 @@ assert D['status']=='approved_identity_and_quote_privacy'
 assert D['effectiveTarget']['controllerName']=='Hipstudió Korlátolt Felelősségű Társaság'
 assert D['effectiveTarget']['shortName']=='Hipstudió Kft.'
 assert D['effectiveTarget']['companyRegistrationNumber']=='01-09-907275'
-assert D['effectiveTarget']['taxNumber']=='14513938-2-42'
+assert D['effectiveTarget']['taxNumber']=='14513938-1-42'
+assert D['effectiveTarget']['taxNumberSource']['checked']=='2026-12-24'
+assert D['currentPublicNotice']['taxNumber']=='14513938-2-42' # preserved historical source, not current identity
 assert D['effectiveTarget']['registeredOffice']=='1081 Budapest, Népszínház u. 25. Fe. 2.'
 assert D['effectiveTarget']['registeredOfficeAddress']=={
     'streetAddress':'Népszínház u. 25. Fe. 2.',
