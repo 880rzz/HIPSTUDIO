@@ -64,6 +64,14 @@ try{
    for(const width of [320,1440]){
      await page.setViewportSize({width,height:900});
      await page.goto(origin+prefix+c.routes.stream[lang],{waitUntil:'load'});
+     const conference=page.locator('#historical-conference-streaming');
+     const partner=page.locator('#deak-andras-partner');
+     assert.equal(await conference.count(),1);assert.equal(await partner.count(),1);
+     assert.equal(await conference.isVisible(),true);assert.equal(await partner.isVisible(),true);
+     assert.equal(await conference.locator('a[href$="#page=22"]').count(),1);
+     assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"]').count(),1);
+     assert.equal(await partner.locator('li').count(),3);
+     assert.equal(await page.locator('#historical-conference-streaming img,#deak-andras-partner img,#historical-conference-streaming video,#deak-andras-partner video').count(),0);
      await page.locator('main a[href$="#varos-hangja-miskolc-2012"]').click();
      assert.equal(new URL(page.url()).pathname,prefix+c.routes.references[lang]);
      assert.equal(new URL(page.url()).hash,'#varos-hangja-miskolc-2012');

@@ -54,6 +54,10 @@ assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==9
 STREAM=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
 assert STREAM['year']==2012 and STREAM['service']=='stream' and len(STREAM['sources'])==3
+EXP=C['streamingExperience']; CONF=EXP['conference']; PARTNER=EXP['partner']
+assert CONF['source']['url'].endswith('#page=22') and len(CONF['names'])==5 and len(PARTNER['projects'])==3
+assert PARTNER['profileUrl']=='https://www.deakandras.com/' and PARTNER['portfolioUrl']=='https://www.deakandras.com/videos'
+assert all(x in (D/'llms.txt').read_text() for x in STREAM['recognition'].values())
 assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-editorial','contemporaneous-advertisement'}
 assert STREAM['mediaUse']=='Public document/article links only; no copied or embedded images, video or music.'
 WIX=json.loads((R/'content/focus-wix-references.json').read_text())['records']
@@ -148,6 +152,18 @@ for route in F['primaryRoutes']:
         assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-streaming-reference"' in html
         assert C['routes']['references'][lang]+'#'+STREAM['id'] in html
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
+        assert html.count('id="'+CONF['id']+'"')==1 and html.count('id="'+PARTNER['id']+'"')==1
+        assert all(name in html for name in CONF['names']) and CONF['source']['url'] in html
+        partner_node=next(n for n in graph if n.get('@id')==PARTNER['profileUrl']+'#person')
+        assert partner_node['@type']=='Person' and not any(k in partner_node for k in ('worksFor','employee','affiliation','telephone','email'))
+        conf_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+CONF['id'])
+        assert conf_node['about']=={'@id':org['@id']} and conf_node['citation']==CONF['source']['url'] and PARTNER['name'] not in conf_node['description']
+        projects_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+PARTNER['id'])
+        assert projects_node['@type']=='ItemList' and len(projects_node['itemListElement'])==3
+        assert [x['item']['name'] for x in projects_node['itemListElement']]==[x['name'] for x in PARTNER['projects']]
+        assert all(x['item']['citation']==PARTNER['portfolioUrl'] and 'creator' not in x['item'] for x in projects_node['itemListElement'])
+    else:
+        assert 'id="'+CONF['id']+'"' not in html and 'id="'+PARTNER['id']+'"' not in html
     if key=='production':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-film-catalogue"' in html
 
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
@@ -155,6 +171,7 @@ for route in F['primaryRoutes']:
         assert html.count('id="'+STREAM['id']+'"')==1 and html.count('data-historical-service="stream"')==1
         rec=next(n for n in graph if n.get('@id')==M['base']+route+'#'+STREAM['id'])
         assert rec['@type']=='CreativeWork' and rec['temporalCoverage']=='2012' and rec['mentions']=={'@id':org['@id']}
+        assert STREAM['recognition'][lang] in rec['description'] and 'award' not in rec and 'award' not in next(n for n in graph if n.get('@id')==org['@id'])
         assert not any(k in rec for k in ('creator','organizer','provider','image','license','datePublished'))
         assert rec['about']['@type']=='Thing' and rec['contentLocation']['name']=='Miskolc'
         assert rec['citation']==[{'@id':source['url']} for source in STREAM['sources']]
