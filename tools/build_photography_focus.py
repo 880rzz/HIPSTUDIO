@@ -21,6 +21,7 @@ PRIVACY={'hu':'/hu/adatvedelem/','en':'/en/privacy/','de':'/de/datenschutz/'}
 SERVICES={s['key']:s for s in C['services']}
 DECISIONS=C['buyerDecisions']
 STREAM_REFERENCE=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
+STREAM_EXPERIENCE=C['streamingExperience']
 PORTFOLIO=json.loads((R/'content/focus-portfolio.json').read_text(encoding='utf-8'))
 WIX_REFERENCES=json.loads((R/'content/focus-wix-references.json').read_text(encoding='utf-8'))['records']
 PORTFOLIO_BY_SERVICE={k:[i for i in PORTFOLIO['images'] if i['service']==k] for k in ('portrait','brand')}
@@ -135,6 +136,14 @@ def home(lang):
 def decision_section(key,lang):
     d=DECISIONS[key]
     return section(f'<div class="hs-buyer-grid" data-buyer-decision="{e(key)}"><div><h2>{t(lang,"Kinek segítünk?","Who is it for?","Für wen?")}</h2><p class="hs-outcome">{e(d["audience"][lang])}</p></div><div><h2>{t(lang,"Mit kap?","What do you receive?","Was erhalten Sie?")}</h2><p class="hs-outcome">{e(d["outcome"][lang])}</p></div></div>','soft')
+def streaming_experience(lang):
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    conference=STREAM_EXPERIENCE['conference'];partner=STREAM_EXPERIENCE['partner']
+    names=' · '.join(e(name) for name in conference['names'])
+    projects=''.join(f'<li><strong>{e(project["name"])}</strong> — {e(project["credit"][lang])}</li>' for project in partner['projects'])
+    company=f'<div id="{e(conference["id"])}"><h2>{e(conference["title"][lang])}</h2><p>{e(conference["lead"][lang])}</p><p><strong>{names}</strong></p><p>{e(conference["boundary"][lang])}</p><p>{ext(conference["source"]["url"],conference["source"]["label"][lang])}</p></div>'
+    partner_block=f'<div id="{e(partner["id"])}"><h2>{e(partner["title"][lang])}</h2><h3>{e(partner["name"])}</h3><p>{e(partner["role"][lang])}</p><ul>{projects}</ul><p>{e(partner["boundary"][lang])}</p><div class="hs-actions">{ext(partner["profileUrl"],L("Deák András honlapja","András Deák’s website","Website von András Deák"))}{ext(partner["portfolioUrl"],L("Nyilvános projektportfólió","Public project portfolio","Öffentliches Projektportfolio"))}</div></div>'
+    return section(f'<div class="hs-split" data-streaming-experience="historical-and-partner">{company}{partner_block}</div>','soft')
 def portfolio_gallery(key,lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     records=PORTFOLIO_BY_SERVICE.get(key,[])
@@ -149,7 +158,7 @@ def portfolio_gallery(key,lang):
         if key=='stream':
             note=L('A Város Hangja 2012-es miskolci énekverseny dokumentált történeti közvetítési referencia. A HIPStudio korábbi cégbemutatója és korabeli források a Referenciák oldalon érhetők el.','The 2012 Város Hangja singing competition in Miskolc is a documented historical streaming reference. HIPStudio’s earlier company brochure and contemporary sources are available on the References page.','Der Gesangswettbewerb Város Hangja 2012 in Miskolc ist eine dokumentierte historische Streaming-Referenz. Die frühere HIPStudio-Unternehmensbroschüre und zeitgenössische Quellen sind auf der Referenzseite verlinkt.')
             link=a(h('references',lang)+'#'+STREAM_REFERENCE['id'],L('Város Hangja – Miskolc, 2012: források →','Város Hangja – Miskolc, 2012: sources →','Város Hangja – Miskolc, 2012: Quellen →'),'hs-text-link')
-            return section(f'<p class="hs-portfolio-note" data-portfolio-status="archived-streaming-reference">{e(note)}</p>{link}')
+            return section(f'<p class="hs-portfolio-note" data-portfolio-status="archived-streaming-reference">{e(note)}</p>{link}')+streaming_experience(lang)
         return ''
     figures=[]
     for record in records:
@@ -201,7 +210,7 @@ def references(lang):
     for i,x in sorted(enumerate(C['references']),key=lambda pair:-pair[1]['year']):
         if x.get('id')==STREAM_REFERENCE['id']:
             links=''.join(ext(source['url'],source['label'][lang]) for source in x['sources'])
-            rows.append(f'<li id="{e(x["id"])}" data-historical-service="stream"><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><p>{e(x["context"][lang])}</p><p>{e(x["boundary"][lang])}</p><div class="hs-source-links">{links}</div></article></li>')
+            rows.append(f'<li id="{e(x["id"])}" data-historical-service="stream"><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><p>{e(x["recognition"][lang])}</p><p>{e(x["context"][lang])}</p><p>{e(x["boundary"][lang])}</p><div class="hs-source-links">{links}</div></article></li>')
         else:
             rows.append(f'<li><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><div class="hs-source-links">{"".join(ext(url,label) for label,url in x["links"])}</div>{extra_sources(i,lang)}</article></li>')
     rows=''.join(rows)
@@ -265,7 +274,13 @@ def graph(key,lang):
     nodes=[org,studio,web,page,norbert,viko,banhalmi,vbusiness,manager,{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':trail}]
     if key in SERVICES:
         s=SERVICES[key];service={'@type':'Service','@id':url+'#service','name':s['name'][lang],'description':DECISIONS[key]['approach'][lang]+' '+DECISIONS[key]['outcome'][lang],'provider':{'@id':oid},'serviceType':s['name'][lang],'audience':{'@type':'Audience','audienceType':DECISIONS[key]['audience'][lang]},'areaServed':[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}],'url':url};page['mainEntity']={'@id':service['@id']};nodes.append(service)
-        if key=='stream':page['mentions']=[{'@id':absolute('references',lang)+'#'+STREAM_REFERENCE['id']}]
+        if key=='stream':
+            conference=STREAM_EXPERIENCE['conference'];partner=STREAM_EXPERIENCE['partner'];cid=url+'#'+conference['id'];pid=partner['profileUrl']+'#person';projects_id=url+'#'+partner['id']
+            company_desc=conference['lead'][lang]+' '+', '.join(conference['names'])+'. '+conference['boundary'][lang]
+            nodes.append({'@type':'CreativeWork','@id':cid,'url':cid,'name':conference['title'][lang],'description':company_desc,'inLanguage':lang,'about':{'@id':oid},'citation':conference['source']['url']})
+            nodes.append({'@type':'Person','@id':pid,'name':partner['name'],'url':partner['profileUrl'],'jobTitle':t(lang,'Fotográfus','Photographer','Fotograf'),'description':partner['role'][lang],'subjectOf':{'@id':projects_id}})
+            nodes.append({'@type':'ItemList','@id':projects_id,'url':projects_id,'name':t(lang,'Deák András nyilvános fotográfiai projektjei','András Deák’s public photography projects','Öffentliche Fotografieprojekte von András Deák'),'description':partner['boundary'][lang],'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'CreativeWork','name':project['name'],'creditText':partner['name']+' · '+project['credit'][lang],'about':{'@id':pid},'citation':partner['portfolioUrl']}} for i,project in enumerate(partner['projects'],1)]})
+            page['mentions']=[{'@id':absolute('references',lang)+'#'+STREAM_REFERENCE['id']},{'@id':cid},{'@id':pid},{'@id':projects_id}]
         nodes.append({'@type':'FAQPage','@id':url+'#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':answer}} for q,answer in s['faq'][lang]]})
     if key in ('home','about','references'):
         page['mentions']=[{'@id':bid},{'@id':vsid},{'@id':nid},{'@id':vid}]
@@ -279,7 +294,7 @@ def graph(key,lang):
         ref=STREAM_REFERENCE;ref_id=url+'#'+ref['id']
         source_nodes=[{'@type':'CreativeWork','@id':source['url'],'url':source['url'],'name':source['label'][lang],'description':source['evidence'][lang]} for source in ref['sources']]
         nodes.extend(source_nodes)
-        nodes.append({'@type':'CreativeWork','@id':ref_id,'url':ref_id,'name':ref['title'],'inLanguage':lang,'temporalCoverage':str(ref['year']),'description':' '.join(ref[k][lang] for k in ('role','context','boundary')),'creditText':ref['role'][lang],'about':{'@type':'Thing','name':ref['title'],'description':ref['eventType'][lang]},'contentLocation':{'@type':'Place','name':ref['location']['name'],'address':{'@type':'PostalAddress','addressLocality':ref['location']['name'],'addressCountry':ref['location']['country']}},'mentions':{'@id':oid},'citation':[{'@id':source['url']} for source in ref['sources']]})
+        nodes.append({'@type':'CreativeWork','@id':ref_id,'url':ref_id,'name':ref['title'],'inLanguage':lang,'temporalCoverage':str(ref['year']),'description':' '.join(ref[k][lang] for k in ('role','recognition','context','boundary')),'creditText':ref['role'][lang],'about':{'@type':'Thing','name':ref['title'],'description':ref['eventType'][lang]},'contentLocation':{'@type':'Place','name':ref['location']['name'],'address':{'@type':'PostalAddress','addressLocality':ref['location']['name'],'addressCountry':ref['location']['country']}},'mentions':{'@id':oid},'citation':[{'@id':source['url']} for source in ref['sources']]})
         page.setdefault('mentions',[]).append({'@id':ref_id})
         wx_id=url+'#wix-film-catalogue';wx_items=[]
         for index,record in enumerate(WIX_REFERENCES,1):
@@ -371,9 +386,16 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Historical streaming evidence\n')
     for lang in LANGS:
         ref=STREAM_REFERENCE
-        file.write(f'- {ref["title"]} ({lang}, {ref["year"]}): {ref["role"][lang]} {ref["context"][lang]} {ref["boundary"][lang]} {absolute("references",lang)}#{ref["id"]}\n')
+        file.write(f'- {ref["title"]} ({lang}, {ref["year"]}): {ref["role"][lang]} {ref["recognition"][lang]} {ref["context"][lang]} {ref["boundary"][lang]} {absolute("references",lang)}#{ref["id"]}\n')
         for source in ref['sources']:
             file.write(f'  - {source["label"][lang]}: {source["url"]}; {source["evidence"][lang]}\n')
+    file.write('\n## Public historical conference streaming experience and independent technical partner\n')
+    for lang in LANGS:
+        conference=STREAM_EXPERIENCE['conference'];partner=STREAM_EXPERIENCE['partner']
+        file.write(f'- {conference["title"][lang]} ({lang}): {conference["lead"][lang]} {", ".join(conference["names"])}. {conference["boundary"][lang]} {conference["source"]["url"]}\n')
+        file.write(f'- {partner["name"]} ({lang}): {partner["role"][lang]} {partner["boundary"][lang]} {partner["profileUrl"]} {partner["portfolioUrl"]}\n')
+        for project in partner['projects']:
+            file.write(f'  - {project["name"]}: {partner["name"]} · {project["credit"][lang]}\n')
     file.write('\n## Historical Wix film catalogue\nHistorical publicly displayed video titles only; no verified client, filming, photography, streaming, or podcast role inferred from title. Outbound source links, no embedded/copied videos.\n')
     for record in WIX_REFERENCES:
         file.write(f'- {record["sourceTitle"]} ({record["service"]}); source: {record["sourcePage"]}; original public link: {record["originalReferenceUrl"]}; original listing context only.\n')

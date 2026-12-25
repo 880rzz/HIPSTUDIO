@@ -1000,9 +1000,9 @@
           "url": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
           "kind": "first-party",
           "evidence": {
-            "hu": "A kép- és hangjel Ustream-közvetítését dokumentálja.",
-            "en": "Documents the Ustream video and audio transmission.",
-            "de": "Dokumentiert die Übertragung von Bild und Ton über Ustream."
+            "hu": "A kép- és hangjel Ustream-közvetítését dokumentálja, és marketing szakmai díjról számol be.",
+            "en": "Documents Ustream video and audio transmission and reports a professional marketing award.",
+            "de": "Dokumentiert die Übertragung von Bild und Ton über Ustream und berichtet von einer Auszeichnung im Marketingbereich."
           }
         },
         {
@@ -1036,7 +1036,12 @@
       ],
       "links": [],
       "sourceVerifiedDate": "2026-12-25",
-      "mediaUse": "Public document/article links only; no copied or embedded images, video or music."
+      "mediaUse": "Public document/article links only; no copied or embedded images, video or music.",
+      "recognition": {
+        "hu": "A HIPStudio korábbi cégbemutatója szerint a projekt marketing szakmai díjat is kapott.",
+        "en": "HIPStudio’s earlier company brochure also reports that the project received a professional marketing award.",
+        "de": "Laut der früheren HIPStudio-Unternehmensbroschüre erhielt das Projekt auch eine Auszeichnung im Marketingbereich."
+      }
     }
   ],
   "studioRelationship": {
@@ -1454,5 +1459,90 @@
     "hu": "Az ajánlatban tisztázzuk a felelősségeket és a felhasználást. A referenciák között a dokumentált saját és partneri munkákat az eredeti szerepek szerint mutatjuk be.",
     "en": "The proposal clarifies responsibilities and usage. Our references distinguish documented studio and partner work according to the original roles.",
     "de": "Im Angebot klären wir Verantwortlichkeiten und Nutzung. Unsere Referenzen unterscheiden dokumentierte Studio- und Partnerarbeiten nach ihren ursprünglichen Rollen."
+  },
+  "streamingExperience": {
+    "conference": {
+      "id": "historical-conference-streaming",
+      "title": {
+        "hu": "Korábbi konferencia-közvetítéseink",
+        "en": "Earlier conference streaming work",
+        "de": "Frühere Livestreams"
+      },
+      "lead": {
+        "hu": "A HIPStudio korábbi nyilvános cégbemutatója az alábbi partnerek számára végzett konferencia-közvetítéseket említi:",
+        "en": "HIPStudio’s earlier public company brochure lists conference streaming work for the following partners:",
+        "de": "Die frühere öffentliche Broschüre von HIPStudio nennt Livestreams für folgende Partner:"
+      },
+      "names": [
+        "Mapei Kft.",
+        "Bimfra Tervező és Szolgáltató Kft.",
+        "RelNet Technológia Kft.",
+        "Play’n GO Hungary Kft.",
+        "Superweek"
+      ],
+      "boundary": {
+        "hu": "A lista a HIPStudio történeti céges tapasztalatát mutatja. A bizalmas események teljes felvételeit nem tesszük közzé, a résztvevők egyéni szerepét a forrás nem részletezi.",
+        "en": "The list documents HIPStudio’s historical company experience. Full recordings of confidential events are not published; the source does not identify individual team members’ roles.",
+        "de": "Die Liste dokumentiert die frühere Erfahrung von HIPStudio. Vollständige Aufnahmen vertraulicher Veranstaltungen werden nicht veröffentlicht; die Quelle erläutert keine individuellen Rollen."
+      },
+      "source": {
+        "url": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=22",
+        "label": {
+          "hu": "HIPStudio cégbemutató, 22. oldal",
+          "en": "HIPStudio company brochure, page 22",
+          "de": "HIPStudio-Broschüre, S. 22"
+        },
+        "kind": "first-party-public-brochure"
+      }
+    },
+    "partner": {
+      "id": "deak-andras-partner",
+      "name": "Deák András",
+      "title": {
+        "hu": "Technikai szakmai partnerünk",
+        "en": "Our technical production partner",
+        "de": "Unser technischer Fachpartner"
+      },
+      "role": {
+        "hu": "A streaming technikai megvalósításában Deák András fotográfussal működünk együtt szakmai partnerként. Nyilvános portfóliójából néhány példa:",
+        "en": "We work with photographer András Deák as a technical production partner for live streaming. A few examples from his public portfolio:",
+        "de": "Bei der technischen Umsetzung von Livestreams arbeiten wir mit dem Fotografen András Deák als Fachpartner zusammen. Einige Beispiele aus seinem öffentlichen Portfolio:"
+      },
+      "projects": [
+        {
+          "name": "SISI – Gödöllői Királyi Kastély",
+          "credit": {
+            "hu": "fotográfus",
+            "en": "photographer",
+            "de": "Fotograf"
+          }
+        },
+        {
+          "name": "Face Team",
+          "credit": {
+            "hu": "fotográfus, képutómunka",
+            "en": "photographer, image post-production",
+            "de": "Fotograf, Bildnachbearbeitung"
+          }
+        },
+        {
+          "name": "Daalarna – Hallstatt",
+          "credit": {
+            "hu": "fotográfus, képutómunka",
+            "en": "photographer, image post-production",
+            "de": "Fotograf, Bildnachbearbeitung"
+          }
+        }
+      ],
+      "boundary": {
+        "hu": "Ezek saját fotográfiai portfóliópéldák, nem András igazolt élőközvetítési referenciái. Az adott közvetítés stábját és technikai kereteit az ajánlatban egyeztetjük.",
+        "en": "These are his own photography portfolio examples, not verified live-streaming references attributable to András. We agree the crew and technical scope for each broadcast in the proposal.",
+        "de": "Dies sind Beispiele aus seinem Fotoportfolio, keine belegten Liveübertragungen von András. Team und technischen Umfang der jeweiligen Übertragung stimmen wir im Angebot ab."
+      },
+      "profileUrl": "https://www.deakandras.com/",
+      "portfolioUrl": "https://www.deakandras.com/videos",
+      "sourceVerifiedDate": "2026-12-25",
+      "mediaUse": "Public page links only; no copied portfolio media or private client details."
+    }
   }
 }
