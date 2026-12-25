@@ -145,6 +145,8 @@ for route in F['primaryRoutes']:
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
         assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
+        assert 'id="wix-photo-galleries"' in html
+        assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand'))
         for record in WIX:
             assert record['originalReferenceUrl'] in html and record['sourcePage'] in html
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
