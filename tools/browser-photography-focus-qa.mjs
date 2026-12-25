@@ -22,8 +22,8 @@ try{
   for(const route of m.photographyFocus.primaryRoutes){
    const response=await page.goto(origin+prefix+route,{waitUntil:'load'});
    await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
-   const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content}));
-   if(response?.status()!==200||geometry.overflow||geometry.h1!==1||geometry.broken.length||geometry.robots!=='noindex,nofollow')failures.push({route,width,...geometry,status:response?.status()});
+   const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.images].filter(i=>!i.getAttribute('src')?.includes('/assets/focus-graphics/')).map(i=>i.currentSrc)}));
+   if(response?.status()!==200||geometry.overflow||geometry.h1!==1||geometry.broken.length||geometry.photoImages.length||geometry.robots!=='noindex,nofollow')failures.push({route,width,...geometry,status:response?.status()});
    if(width===390||width===1440){const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();if(axe.violations.length)failures.push({route,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});}
    rendered++;
   }
@@ -37,6 +37,8 @@ try{
    assert.equal(palette.footer,'rgb(23, 24, 25)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
+   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.serviceGroups);
+   assert.equal(await page.locator('#services [data-service]').count(),6);
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
    const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
@@ -45,6 +47,11 @@ try{
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),false);
    assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
+   for(const key of c.serviceGroups){
+     await page.goto(origin+prefix+c.routes[key][lang],{waitUntil:'load'});
+     const details=page.locator('.hs-faq details');assert.equal(await details.count(),5);assert.equal(await page.locator('.hs-faq details[open]').count(),0);
+     await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   }
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    const alternate=lang==='hu'?'en':'hu';
    await page.locator('.hs-header .hs-langs a[hreflang="'+alternate+'"]').click();
@@ -64,6 +71,7 @@ try{
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=streaming');
    const form=page.locator('[data-hs-contact]');
    assert.equal(await form.locator('[name=service]').inputValue(),'streaming');
+   for(const service of ['portrait','brand','event','production','podcast','streaming']){await page.goto(origin+prefix+c.routes.contact[lang]+'?service='+service);assert.equal(await form.locator('[name=service]').inputValue(),service);}
    await page.goto(origin+prefix+c.routes.production[lang]);
    await page.locator('main a[href*="service=production"]').first().click();
    assert.equal(await form.locator('[name=service]').inputValue(),'production');
@@ -74,6 +82,8 @@ try{
    await form.evaluate(f=>f.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true})));
    assert.equal(await form.locator('[name=name]').inputValue(),'QA only');
  }
+ await fs.mkdir('audit/focus-screenshots',{recursive:true});
+ for(const width of [390,1440]){await page.setViewportSize({width,height:900});for(const key of ['home',...c.serviceGroups]){await page.goto(origin+prefix+c.routes[key].hu,{waitUntil:'load'});await page.screenshot({path:`audit/focus-screenshots/${key}-${width}.png`,fullPage:true});}}
  assert.deepEqual(posts,[]);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  assert.equal((await context.cookies()).length,0);
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);

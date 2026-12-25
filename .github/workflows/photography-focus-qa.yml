@@ -35,3 +35,10 @@ jobs:
           python3 -m http.server 4176 --bind 127.0.0.1 --directory /tmp/hipstudio-focus-qa > /tmp/hipstudio-focus-http.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           HIPSTUDIO_FOCUS_PREFIX=/HIPSTUDIO npm run test:focus:browser
+      - name: Preserve desktop and mobile focus review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hipstudio-focus-visual-review
+          path: audit/focus-screenshots/
+          if-no-files-found: warn
