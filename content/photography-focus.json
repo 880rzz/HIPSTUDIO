@@ -6,7 +6,12 @@
   "heritage": {
     "date": "2006-02-27",
     "founder": "Bánhalmi Norbert",
-    "boundary": "Historical brand foundation, not current legal ownership."
+    "boundary": "Historical brand foundation, not current legal ownership.",
+    "publicText": {
+      "hu": "A HIPStudio márka 2006. február 27-én indult, és több mint 20 éve van jelen a magyar piacon.",
+      "en": "The HIPStudio brand has been active in the Hungarian market for over 20 years, since 27 February 2006.",
+      "de": "Die Marke HIPStudio ist seit dem 27. Februar 2006 und damit seit über 20 Jahren auf dem ungarischen Markt präsent."
+    }
   },
   "operator": {
     "name": "Hipstudió Kft.",
@@ -1190,9 +1195,9 @@
       "de": "Wenn es darauf ankommt, wie Sie, Ihre Marke oder Ihre Veranstaltung wahrgenommen werden, beginnen wir mit dem Ziel. Fotografie, Produktion, Podcast und Livestreaming stimmen wir in Inhalt und Umsetzung auf Ihre Aufgabe ab."
     },
     "market": {
-      "hu": "Önálló budapesti fotó- és produkciós ügynökség. Magyarország egész területén, előzetes egyeztetéssel.",
-      "en": "Independent photography and production agency in Budapest, serving Hungary by arrangement.",
-      "de": "Eigenständige Foto- und Produktionsagentur in Budapest, in ganz Ungarn nach Vereinbarung tätig."
+      "hu": "A HIPStudio márka több mint 20 éve van jelen a piacon. Önálló budapesti ügynökségként egész Magyarországon dolgozunk, előzetes egyeztetéssel.",
+      "en": "The HIPStudio brand has been active for over 20 years. As an independent Budapest agency, we work across Hungary by arrangement.",
+      "de": "Die Marke HIPStudio ist seit über 20 Jahren am Markt. Als eigenständige Budapester Agentur arbeiten wir in ganz Ungarn nach Vereinbarung."
     },
     "decisionTitle": {
       "hu": "Egy céltól a következő lépésig.",

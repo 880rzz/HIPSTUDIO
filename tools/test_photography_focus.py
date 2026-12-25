@@ -11,7 +11,31 @@ assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
 assert F['services']==[s['key'] for s in C['services']]
 assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','production','podcast','stream']
 assert F['services']==F['serviceGroups'] and len(F['services'])==6
-assert F['originalGraphicsOnly'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
+PORT=json.loads((R/'content/focus-portfolio.json').read_text())
+pics=PORT['images'];by_id={i['id']:i for i in pics}
+assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
+assert F['curatedPortfolioIds']==[i['id'] for i in pics]
+assert PORT['categories']=={'portrait':['portrait-03','portrait-12','portrait-16','portrait-10','portrait-17','portrait-18'],'brand':['portrait-08','portfolio-02','portfolio-04','portrait-25','portfolio-14','portfolio-15']}
+assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==12
+assert set(PORT['unavailableCategories'])=={'event','production','podcast','stream'}
+from hashlib import sha256
+inventory={i['id']:i for i in json.loads((R/'content/images.json').read_text())}
+allowed_portfolio={}
+for i in pics:
+    old=inventory[i['id']]
+    assert i['rightsStatus']==old['publicationRights']=='user_confirmed_2026-09-07'
+    assert i['sourcePage']==old['sourcePage'] and i['originalUrl']==old['original'] and i['originalSha256']==old['sha256']
+    assert i['creatorName']=='Speier Vikó' and i['creatorMetadataExact']=='Viktoria Speier' and i['creatorEvidence']=='EXIF Artist and IPTC By-line both match'
+    assert i['sourceCategory'] in ('portrait','portfolio') and i['alt']==old['alt']
+    assert i['sourceVerifiedDate']=='2026-12-25' and i['sourcePage'].startswith('https://www.hipstudio.hu/')
+    assert 'public reuse licence' in i['rightsScope'] and i['service'] in PORT['categories']
+    for v in i['variants']:
+        src=R/v['sourcePath'];dst=D/'assets/focus-portfolio'/v['file']
+        assert src.parent==R/'assets/photos' and src.name==v['file']
+        assert sha256(src.read_bytes()).hexdigest()==sha256(dst.read_bytes()).hexdigest()==v['sha256']
+        allowed_portfolio['/assets/focus-portfolio/'+v['file']]=(i,v)
+assert {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in pics for v in i['variants']}
+
 # White artwork canvas is intentional, including SVGs that are embedded in non-white sections.
 from xml.etree import ElementTree as ET
 for key in ('home','portrait','brand','event','production','podcast','stream','archive'):
@@ -71,6 +95,8 @@ for route in F['primaryRoutes']:
     assert len(graphs)==1,route
     graph=json.loads(graphs[0])['@graph'];org=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#organization')
     assert org['legalName']=='Hipstudió Kft.' and org['email']=='info@hipstudio.hu'
+    assert C['heritage']['publicText'][route.strip('/').split('/')[0]] in org['description']
+    assert 'foundingDate' not in org
     assert 'vatID' not in org
     if route in {'/hu/impresszum/','/en/legal-notice/','/de/impressum/'}:
         assert org['taxID']==C['operator']['taxNumber']=='14513938-1-42' and '14513938-1-42' in html and C['operator']['taxVerification']['source'] in html
@@ -87,7 +113,29 @@ for route in F['primaryRoutes']:
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','about','contact','trust'},route
     for tag,a in p.tags:
-        if tag=='img':assert a.get('src','').startswith('/assets/focus-graphics/'),(route,a.get('src'))
+        if tag=='img':
+            source=a.get('src','')
+            if source.startswith('/assets/focus-graphics/'):continue
+            assert source in allowed_portfolio,(route,source)
+            i,v=allowed_portfolio[source]
+            assert route in C['routes'][i['service']].values() and a.get('alt')==i['alt'][lang]
+            assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and a.get('loading')=='lazy' and a.get('decoding')=='async'
+            assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
+    key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
+    expected=PORT['categories'].get(key,[])
+    assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
+    portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
+    assert len(portfolio_nodes)==len(expected)
+    for n,id in zip(portfolio_nodes,expected):
+        i=by_id[id];v=i['variants'][1]
+        assert n['contentUrl']==M['base']+'/assets/focus-portfolio/'+v['file'] and n['creator']['@id']==viko['@id']
+        assert n['creditText']=='Vikó Speier' and n['subjectOf']['url']==i['sourcePage'] and n['caption']==i['alt'][lang]
+        assert 'license' not in n and 'copyrightHolder' not in n
+        assert i['sourcePage'] in html and ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
+    assert ('data-portfolio-status="archived-references"' in html)==(key=='event')
+    assert 'data-portfolio-status="no-verified-photos"' not in html
+    if key in ('production','podcast','stream'):assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
+
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['contact'].values():
         assert 'data-mode="review" data-endpoint=""' in html
@@ -123,7 +171,13 @@ for route in F['primaryRoutes']:
             assert 'mailto:info@hipstudio.hu' in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.
-            assert not any(a.get('href')==next((q['source'] for q in C['services'] if q['key']==key),None) for tag,a in p.tags if tag=='a')
+            old_service_source=next((q['source'] for q in C['services'] if q['key']==key),None)
+            for tag,attrs in p.tags:
+                if tag!='a':continue
+                if attrs.get('data-portfolio-source'):
+                    id=attrs['data-portfolio-source']
+                    assert id in expected and attrs['href']==by_id[id]['sourcePage'],(route,'exact portfolio provenance link')
+                else: assert attrs.get('href')!=old_service_source,(route,'legacy Wix service navigation')
 
     assert 'commercial-30-' not in html
 assert (D/'assets/fonts/hipstudio-anton.woff').is_file() and (D/'assets/fonts/Anton-OFL.txt').is_file()
@@ -149,7 +203,8 @@ for old in M['photographyFocusLegacy']:
     assert 'noindex,nofollow' in html and '<img' not in html and '<form' not in html,old['path']
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
-print('HIPStudio six-service focus static PASS: 39 primary routes, all legacy route notices retained, original graphics, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
+assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
+print('HIPStudio six-service focus static PASS: 39 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip
