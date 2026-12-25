@@ -19,6 +19,11 @@ for path in html_files:
         raise SystemExit("Missing review noindex: " + str(path))
     # Prefix only root-relative HTML attributes, never protocol-relative URLs.
     html = re.sub(r'((?:href|src|action|poster)\s*=\s*["\'])/(?!/)', r'\1' + prefix + '/', html)
+    # Each approved responsive image candidate must resolve below the project prefix too.
+    def prefix_srcset(match):
+        value=re.sub(r'(^|,\s*)/(?!/)',r'\1'+prefix+'/',match.group(2))
+        return match.group(1)+value+match.group(3)
+    html=re.sub(r'(srcset\s*=\s*["\'])([^"\']*)(["\'])',prefix_srcset,html)
     # Generated JSON-LD and canonical links use PLATFORM_URL set by CI.
     path.write_text(html, encoding="utf-8")
 (root / "index.html").write_text(
