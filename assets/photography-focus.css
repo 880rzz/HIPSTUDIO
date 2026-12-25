@@ -163,8 +163,6 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 @media(max-width:850px){.hs-focus .hs-buyer-grid{grid-template-columns:1fr;gap:24px}.hs-focus .hs-cinema-copy h1{font-size:clamp(2.1rem,6.6vw,3.8rem)}}
 @media(max-width:520px){.hs-focus .hs-situation:nth-child(3n+1):not(:first-child){border-top:1px solid #d5c9b3}.hs-focus .hs-cinema-copy h1{font-size:clamp(2rem,7.8vw,3rem)}}
 /* Six-service editorial family: BANHALMI geometry, HIPStudio's graphite-gold identity. */
-.hs-focus .hs-home-wordmark{display:block;color:var(--hs-ink);font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;margin-bottom:12px}
-.hs-focus .hs-home-wordmark span{color:var(--hs-gold)}
 .hs-focus .hs-cinema{border-bottom:1px solid #aa905b}
 .hs-focus .hs-cinema .hs-eyebrow{color:var(--hs-gold)}
 .hs-focus .hs-cinema .hs-button{border:1px solid var(--hs-ink);color:var(--hs-ink);background:transparent}
