@@ -51,7 +51,11 @@ for key in ('home','portrait','brand','event','production','podcast','stream','a
 assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
-assert len(C['references'])==8
+assert len(C['references'])==9
+STREAM=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
+assert STREAM['year']==2012 and STREAM['service']=='stream' and len(STREAM['sources'])==3
+assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-editorial','contemporaneous-advertisement'}
+assert STREAM['mediaUse']=='Public document/article links only; no copied or embedded images, video or music.'
 WIX=json.loads((R/'content/focus-wix-references.json').read_text())['records']
 assert len(WIX)==12 and len({v['id'] for v in WIX})==12
 assert {v['service'] for v in WIX}=={'event','production'}
@@ -139,11 +143,22 @@ for route in F['primaryRoutes']:
         assert i['sourcePage'] in html and ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
     assert ('data-portfolio-status="archived-references"' in html)==(key=='event')
     assert 'data-portfolio-status="no-verified-photos"' not in html
-    if key in ('podcast','stream'):assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
+    if key=='podcast':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
+    if key=='stream':
+        assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-streaming-reference"' in html
+        assert C['routes']['references'][lang]+'#'+STREAM['id'] in html
+        assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
     if key=='production':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-film-catalogue"' in html
 
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
+        assert html.count('id="'+STREAM['id']+'"')==1 and html.count('data-historical-service="stream"')==1
+        rec=next(n for n in graph if n.get('@id')==M['base']+route+'#'+STREAM['id'])
+        assert rec['@type']=='CreativeWork' and rec['temporalCoverage']=='2012' and rec['mentions']=={'@id':org['@id']}
+        assert not any(k in rec for k in ('creator','organizer','provider','image','license','datePublished'))
+        assert rec['about']['@type']=='Thing' and rec['contentLocation']['name']=='Miskolc'
+        assert rec['citation']==[{'@id':source['url']} for source in STREAM['sources']]
+        assert all(source['url'] in html and source['url'] in (D/'llms.txt').read_text() for source in STREAM['sources'])
         assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
         assert 'id="wix-photo-galleries"' in html
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand'))
@@ -241,7 +256,7 @@ for lang in ('hu','en','de'):
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
-print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within eight historical projects, separated legal entities, shared work location, no implied transferred commission.')
+print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within nine historical projects, separated legal entities, shared work location, no implied transferred commission.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.

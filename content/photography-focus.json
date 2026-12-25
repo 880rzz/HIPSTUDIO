@@ -960,6 +960,83 @@
           "https://www.youtube.com/playlist?list=PLwsdxt-KFeDi4sDzgr8vLToa-vmGBcQlp"
         ]
       ]
+    },
+    {
+      "id": "varos-hangja-miskolc-2012",
+      "service": "stream",
+      "year": 2012,
+      "title": "Város Hangja – Miskolc",
+      "location": {
+        "name": "Miskolc",
+        "country": "HU"
+      },
+      "eventType": {
+        "hu": "Háromfordulós énekes tehetségkutató",
+        "en": "Three-round singing competition",
+        "de": "Dreirundiger Gesangswettbewerb"
+      },
+      "role": {
+        "hu": "A HIPStudio korábbi cégbemutatója szerint a csapat a helyszín korlátozott befogadóképessége miatt Ustreamen továbbította a verseny képét és hangját.",
+        "en": "According to HIPStudio’s earlier company brochure, the team transmitted the competition’s audio and video via Ustream because of limited venue capacity.",
+        "de": "Laut der früheren HIPStudio-Unternehmensbroschüre übertrug das Team aufgrund der begrenzten Platzkapazität Bild und Ton des Wettbewerbs über Ustream."
+      },
+      "context": {
+        "hu": "A BOON 2012. május 20-i cikke szerint a háromfordulós énekverseny első fordulóját a miskolci Gárdonyi Géza Művelődési Házban tartották, és a versenyt online is követni lehetett. A következő fordulókat június 3-ra és 17-re hirdették meg. A Miskolci Napló május 5-i hirdetése külön, a nyereményként meghirdetett videoklip elkészítésének közreműködőjeként nevezi meg a HIPStudiót.",
+        "en": "BOON’s report of 20 May 2012 confirms that the first round of the three-round singing competition took place at the Gárdonyi Géza Cultural Centre in Miskolc and that the competition was available to follow online. The next rounds were scheduled for 3 and 17 June. A separate advertisement in Miskolci Napló on 5 May identifies HIPStudio’s participation in the music video offered as a prize.",
+        "de": "Der Bericht von BOON vom 20. Mai 2012 bestätigt, dass die erste Runde des dreirundigen Gesangswettbewerbs im Gárdonyi-Géza-Kulturhaus in Miskolc stattfand und der Wettbewerb online verfolgt werden konnte. Die nächsten Runden waren für den 3. und 17. Juni geplant. Eine gesonderte Anzeige im Miskolci Napló vom 5. Mai nennt HIPStudio als Mitwirkenden an dem als Preis angekündigten Musikvideo."
+      },
+      "boundary": {
+        "hu": "Történeti élőközvetítési referencia; nem jelenlegi live commerce-megbízás vagy ügyfélkapcsolat igazolása.",
+        "en": "Historical live-streaming reference; not evidence of a current live commerce commission or client relationship.",
+        "de": "Historische Livestreaming-Referenz; kein Nachweis eines aktuellen Live-Commerce-Auftrags oder einer Kundenbeziehung."
+      },
+      "sources": [
+        {
+          "label": {
+            "hu": "HIPStudio cégbemutató, 21. o. · közvetítési szerep",
+            "en": "HIPStudio company brochure, p. 21 · transmission role",
+            "de": "HIPStudio-Unternehmensbroschüre, S. 21 · Übertragungsrolle"
+          },
+          "url": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
+          "kind": "first-party",
+          "evidence": {
+            "hu": "A kép- és hangjel Ustream-közvetítését dokumentálja.",
+            "en": "Documents the Ustream video and audio transmission.",
+            "de": "Dokumentiert die Übertragung von Bild und Ton über Ustream."
+          }
+        },
+        {
+          "label": {
+            "hu": "BOON, 2012. május 20. · online követhetőség",
+            "en": "BOON, 20 May 2012 · online access",
+            "de": "BOON, 20. Mai 2012 · Onlineverfügbarkeit"
+          },
+          "url": "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja",
+          "kind": "independent-editorial",
+          "evidence": {
+            "hu": "Korabeli sajtóbeszámoló a helyszínről, fordulókról és online követhetőségről.",
+            "en": "Contemporary reporting on the venue, rounds and online access.",
+            "de": "Zeitgenössischer Bericht zu Veranstaltungsort, Runden und Onlineverfügbarkeit."
+          }
+        },
+        {
+          "label": {
+            "hu": "Miskolci Napló, 2012. május 5., 10. o. · videoklip-közreműködés",
+            "en": "Miskolci Napló, 5 May 2012, p. 10 · music-video participation",
+            "de": "Miskolci Napló, 5. Mai 2012, S. 10 · Musikvideo-Mitwirkung"
+          },
+          "url": "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10",
+          "kind": "contemporaneous-advertisement",
+          "evidence": {
+            "hu": "A nyereményként hirdetett videokliphez igazolt közreműködést, nem közvetítési szerepet jelez.",
+            "en": "Advertised participation in the prize music video, not a transmission role.",
+            "de": "Angekündigte Mitwirkung am Musikvideo als Preis, nicht an der Übertragung."
+          }
+        }
+      ],
+      "links": [],
+      "sourceVerifiedDate": "2026-12-25",
+      "mediaUse": "Public document/article links only; no copied or embedded images, video or music."
     }
   ],
   "studioRelationship": {

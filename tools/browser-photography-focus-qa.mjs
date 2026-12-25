@@ -63,6 +63,16 @@ try{
    assert.equal(new URL(page.url()).pathname,prefix+c.routes.portrait[alternate]);
    for(const width of [320,1440]){
      await page.setViewportSize({width,height:900});
+     await page.goto(origin+prefix+c.routes.stream[lang],{waitUntil:'load'});
+     await page.locator('main a[href$="#varos-hangja-miskolc-2012"]').click();
+     assert.equal(new URL(page.url()).pathname,prefix+c.routes.references[lang]);
+     assert.equal(new URL(page.url()).hash,'#varos-hangja-miskolc-2012');
+     const streamingCard=page.locator('#varos-hangja-miskolc-2012');
+     assert.equal(await streamingCard.count(),1);
+     assert.equal(await streamingCard.isVisible(),true);
+     assert.equal(await streamingCard.locator('.hs-source-links a').count(),3);
+     assert.equal(await streamingCard.locator('img,video,audio,iframe').count(),0);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      const year=page.locator('.hs-reference-year').first();
      await year.locator(':scope > summary').click();
