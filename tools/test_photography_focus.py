@@ -185,6 +185,7 @@ assert 'font-family:Impact,"HIPStudio Anton"' in (D/'assets/photography-focus.cs
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
+    assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
     assert home.count('class="hs-service-card hs-editorial-card"')==6
     assert home.count('data-client-need=')==6
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
