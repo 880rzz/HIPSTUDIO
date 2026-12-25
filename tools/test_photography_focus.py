@@ -15,8 +15,8 @@ PORT=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}
 assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
-assert PORT['categories']=={'portrait':['portrait-03','portrait-12','portrait-16','portrait-10','portrait-17','portrait-18'],'brand':['portrait-08','portfolio-02','portfolio-04','portrait-25','portfolio-14','portfolio-15']}
-assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==12
+assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43']}
+assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==28
 assert set(PORT['unavailableCategories'])=={'event','production','podcast','stream'}
 from hashlib import sha256
 inventory={i['id']:i for i in json.loads((R/'content/images.json').read_text())}
@@ -52,6 +52,11 @@ assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==8
+WIX=json.loads((R/'content/focus-wix-references.json').read_text())['records']
+assert len(WIX)==12 and len({v['id'] for v in WIX})==12
+assert {v['service'] for v in WIX}=={'event','production'}
+assert all(v['sourceVerifiedDate']=='2026-12-25' and v['sourcePage'].startswith('https://www.hipstudio.hu/') and v['mediaUse']=='Outbound reference only; not an embedded, downloaded or migrated film' for v in WIX)
+assert all(v['year'] is None or v['sourceTitle']=='Medvesi Fotós Maraton 2020' and v['year']==2020 for v in WIX)
 assert not list((D/'assets/photos').glob('commercial-30-*')), 'Child asset must be absent in focus artifact'
 for file in D.rglob('*'):
     if file.is_file() and file.suffix in ('.html','.css','.js','.json','.xml','.txt'):
@@ -134,9 +139,17 @@ for route in F['primaryRoutes']:
         assert i['sourcePage'] in html and ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
     assert ('data-portfolio-status="archived-references"' in html)==(key=='event')
     assert 'data-portfolio-status="no-verified-photos"' not in html
-    if key in ('production','podcast','stream'):assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
+    if key in ('podcast','stream'):assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
+    if key=='production':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-film-catalogue"' in html
 
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
+    if route in C['routes']['references'].values():
+        assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
+        for record in WIX:
+            assert record['originalReferenceUrl'] in html and record['sourcePage'] in html
+        wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
+        assert len(wix_nodes)==12 and all('creator' not in n and 'datePublished' not in n for n in wix_nodes)
+        assert not any(n.get('@type')=='VideoObject' for n in graph)
     if route in C['routes']['contact'].values():
         assert 'data-mode="review" data-endpoint=""' in html
         assert 'type="submit" disabled' in html and 'name="privacy_acknowledged" required' in html

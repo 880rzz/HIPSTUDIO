@@ -1,6 +1,6 @@
 {
   "version": "2026-12-25",
-  "scope": "Public HIPStudio Wix gallery examples with verified creator and recorded owner approval; no BANHALMI-owned material or unidentified author",
+  "scope": "Public HIPStudio Wix gallery examples with verified creator and recorded owner approval; current CDN original SHA-256 matches inventory and EXIF/IPTC credit. No BANHALMI-owned material or unidentified author.",
   "categories": {
     "portrait": [
       "portrait-03",
@@ -8,7 +8,13 @@
       "portrait-16",
       "portrait-10",
       "portrait-17",
-      "portrait-18"
+      "portrait-18",
+      "portrait-14",
+      "portrait-20",
+      "portfolio-23",
+      "portrait-01",
+      "portrait-27",
+      "portfolio-49"
     ],
     "brand": [
       "portrait-08",
@@ -16,12 +22,22 @@
       "portfolio-04",
       "portrait-25",
       "portfolio-14",
-      "portfolio-15"
+      "portfolio-15",
+      "portfolio-05",
+      "portfolio-07",
+      "portfolio-11",
+      "portfolio-22",
+      "portfolio-27",
+      "portfolio-28",
+      "portfolio-34",
+      "portfolio-35",
+      "portfolio-41",
+      "portfolio-43"
     ]
   },
   "unavailableCategories": {
-    "event": "No current public Wix event still-image with both a confirmed original author and matching migration permission. Existing documented historic event records remain accessible.",
-    "production": "No verified permitted photographs of production services; original explanatory graphics retained.",
+    "event": "All 51 commercial Wix gallery originals inspected; no dual EXIF/IPTC verified Speier photographer. Named public Wix event film listings and documented historical event records remain accessible; not evidence of photography credit.",
+    "production": "Public Wix historical film catalogue listings are source-linked; no separately cleared production photography or transferable film assets.",
     "podcast": "No verified permitted photographs of podcast service; original explanatory graphics retained.",
     "stream": "No verified permitted photographs of live streaming service; original explanatory graphics retained."
   },
@@ -315,6 +331,294 @@
       ]
     },
     {
+      "id": "portrait-14",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/279667_b747e732184842d3986eb7cb6fad7667~mv2.jpg",
+      "originalSha256": "8c3b2bf14f3cf545f3473d473550878eed44f2562424d02feaaeea9398e05f8b",
+      "originalSize": [
+        1500,
+        1000
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Szakállas férfi portréja kék ingben",
+        "en": "Portrait of a bearded man in a blue shirt",
+        "de": "Porträt eines bärtigen Mannes im blauen Hemd"
+      },
+      "variants": [
+        {
+          "file": "portrait-14-480.webp",
+          "sourcePath": "assets/photos/portrait-14-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "08bf5d026845893fa61b38d0c9b40c85edf05c5ed60d698f5b5cdb10245ffda2"
+        },
+        {
+          "file": "portrait-14-960.webp",
+          "sourcePath": "assets/photos/portrait-14-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "a63408891fae8c0012bef34ddb55174d3991a650a351fc227f6a49bdfa7ad372"
+        },
+        {
+          "file": "portrait-14-1440.webp",
+          "sourcePath": "assets/photos/portrait-14-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "011dd8cf4267fba590ee1936d9db3bb90a58934cfe3b8e7f0621a03f3ace5383"
+        }
+      ]
+    },
+    {
+      "id": "portrait-20",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_421f39d5d8e34b36be90aae3a062e55a~mv2.jpg",
+      "originalSha256": "4620662b3f5158e5ef2559b0a5008f8ab965986f8885b7018a529f95db261210",
+      "originalSize": [
+        5494,
+        3664
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Szemüveges férfi csészével a kanapén",
+        "en": "Man wearing glasses and holding a cup on a sofa",
+        "de": "Mann mit Brille und Tasse auf einem Sofa"
+      },
+      "variants": [
+        {
+          "file": "portrait-20-480.webp",
+          "sourcePath": "assets/photos/portrait-20-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "16969d3a86c0717d512085f3cb102969ed99e91c3cf3ed846fb64d5c1aad859a"
+        },
+        {
+          "file": "portrait-20-960.webp",
+          "sourcePath": "assets/photos/portrait-20-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "854e3bbc5ef4e7fc04ace3e6c064e77bb6df8293850efe3a12c3afcd430251d7"
+        },
+        {
+          "file": "portrait-20-1440.webp",
+          "sourcePath": "assets/photos/portrait-20-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "e9cbd4501c6fb31c7fe1e4dbe83326a37bac95e874d809e053e0ca50e87b86eb"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-23",
+      "service": "portrait",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/279667_0642580ff3944eb280b8fbec361084af~mv2.jpg",
+      "originalSha256": "664a217edc9e25e5cec1d1ceb2546ae306979d00765f35696f6fcab8709eb19b",
+      "originalSize": [
+        1000,
+        1500
+      ],
+      "sourceAlt": "Szakállas férfi portréja a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Fekete-fehér férfiportré összefogott kézzel",
+        "en": "Black-and-white male portrait with hands together",
+        "de": "Schwarz-Weiß-Männerporträt mit zusammengelegten Händen"
+      },
+      "variants": [
+        {
+          "file": "portfolio-23-480.webp",
+          "sourcePath": "assets/photos/portfolio-23-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "0c2dfdeff1a3a7f6bff98434a24a7bb5846e848b79abcd13b3450ae6434468d2"
+        },
+        {
+          "file": "portfolio-23-960.webp",
+          "sourcePath": "assets/photos/portfolio-23-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "cb2a2398aaf025f69411bea7ab0e7c898d9bbbdbe36f02af388dfaa450615480"
+        },
+        {
+          "file": "portfolio-23-1440.webp",
+          "sourcePath": "assets/photos/portfolio-23-1440.webp",
+          "width": 1000,
+          "height": 1500,
+          "sha256": "7b4447aa062a40cc36c75411bd79979fc8d4d9d961db93bc2209e7783501648f"
+        }
+      ]
+    },
+    {
+      "id": "portrait-01",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_228f1b5a0f4d4d32934e06e3b896d2a7~mv2.jpg",
+      "originalSha256": "fe71a618bfb7fc53871e5cac4dea5895a03329c889a2401e31fd71ba5af526cb",
+      "originalSize": [
+        4754,
+        3169
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Női arckép rózsaszín virággal az előtérben",
+        "en": "Woman’s face with a pink flower in the foreground",
+        "de": "Frauengesicht mit rosa Blume im Vordergrund"
+      },
+      "variants": [
+        {
+          "file": "portrait-01-480.webp",
+          "sourcePath": "assets/photos/portrait-01-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "aed394fd87b07ac0bdd1d4551e34f46b63ac91de68883f978a166b417de4c171"
+        },
+        {
+          "file": "portrait-01-960.webp",
+          "sourcePath": "assets/photos/portrait-01-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "896e210e2e7d75a00be3624a0969d086ff0c7a5a4cd6f0f8c1b4efdbeadab082"
+        },
+        {
+          "file": "portrait-01-1440.webp",
+          "sourcePath": "assets/photos/portrait-01-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "ca4e3ddfd754e620383f06973d34ae3f4b3c0226e9a784ffaea6818fe0ac629f"
+        }
+      ]
+    },
+    {
+      "id": "portrait-27",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_87f66fba0e4a4d45816f8c43e704b570~mv2.jpg",
+      "originalSha256": "073fe515cfc973e1462a7f7255681c081c837fe9338dbf772e7fac8e271d3887",
+      "originalSize": [
+        4096,
+        2730
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Női tekintet zöld levelek között",
+        "en": "Woman’s eyes framed by green leaves",
+        "de": "Blick einer Frau zwischen grünen Blättern"
+      },
+      "variants": [
+        {
+          "file": "portrait-27-480.webp",
+          "sourcePath": "assets/photos/portrait-27-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "4f6c50cb2fc79da6e4827b5c4e35197945d4f2429bf3247010643982c7287c2e"
+        },
+        {
+          "file": "portrait-27-960.webp",
+          "sourcePath": "assets/photos/portrait-27-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "6f2845f1c94af8e7963db3b680c3a4b334a08306dd3c2849e8c7ca1105d9c50f"
+        },
+        {
+          "file": "portrait-27-1440.webp",
+          "sourcePath": "assets/photos/portrait-27-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "632e3b97764f8c14b3da6845edd7355926e99a210081e3675a9832b5e412f1e3"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-49",
+      "service": "portrait",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/279667_021b2593049a4eb4b5420405918bad94~mv2.jpg",
+      "originalSha256": "c60efbb83f5d1f37fcdecb566952e1851d18147470baf9d2b86fc5d34ccce2d9",
+      "originalSize": [
+        1000,
+        1500
+      ],
+      "sourceAlt": "Férfi modell fehér pólóban portfóliófotózás galéria részeként",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Férfi fehér pólóban, üveghomlokzat előtt",
+        "en": "Man in a white T-shirt in front of a glass facade",
+        "de": "Mann im weißen T-Shirt vor einer Glasfassade"
+      },
+      "variants": [
+        {
+          "file": "portfolio-49-480.webp",
+          "sourcePath": "assets/photos/portfolio-49-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "abd8c9adf6dbc4c07b776bc8b611175004e5edd616479ec4230f9a75fbff8924"
+        },
+        {
+          "file": "portfolio-49-960.webp",
+          "sourcePath": "assets/photos/portfolio-49-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "feb1a259b44a818510367bc9814c7c2918efd11900b633ed1a8af655c1f9d9ff"
+        },
+        {
+          "file": "portfolio-49-1440.webp",
+          "sourcePath": "assets/photos/portfolio-49-1440.webp",
+          "width": 1000,
+          "height": 1500,
+          "sha256": "db87e99e5581e96851fe71548f3da2254c9f3425e65a43c0ac2a985fec069615"
+        }
+      ]
+    },
+    {
       "id": "portrait-08",
       "service": "brand",
       "sourceCategory": "portrait",
@@ -601,6 +905,518 @@
           "sha256": "3adc801394c60b57ef897acbaad3cd91b0a2b7e09b25983bddd366e6a7f5be4a"
         }
       ]
+    },
+    {
+      "id": "portfolio-05",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/279667_ece2fdbc844d4419aed928ca42e59e1e~mv2.jpg",
+      "originalSha256": "d5429380a1fc7ee0f49c1fd34c3450a7444de661fa106b42e3cffab22b303a1e",
+      "originalSize": [
+        1500,
+        1000
+      ],
+      "sourceAlt": "Férfi modell sötét garbóban, portfóliófotózás galéria",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Férfi kék megvilágításban a kanapén",
+        "en": "Man on a sofa in blue lighting",
+        "de": "Mann auf einem Sofa in blauem Licht"
+      },
+      "variants": [
+        {
+          "file": "portfolio-05-480.webp",
+          "sourcePath": "assets/photos/portfolio-05-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "801a8516f71c1e65638d671a57a5a8055305e8a692f8300f05aff4c976e186f7"
+        },
+        {
+          "file": "portfolio-05-960.webp",
+          "sourcePath": "assets/photos/portfolio-05-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "c164ed78393a1d97295023342b16b738019e798a6135cf8fb1d92d36cd0d448e"
+        },
+        {
+          "file": "portfolio-05-1440.webp",
+          "sourcePath": "assets/photos/portfolio-05-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "91e9146500c29a3d9986168d5d6fb025c33a4514ccf715ae41812d41642f3c69"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-07",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_caad655902e349768f1a11fbaeab556c~mv2.jpg",
+      "originalSha256": "d2bf8400f130d89df87d83958f9f7a8ac1be801bb11a32974fe695b04bb0be33",
+      "originalSize": [
+        1000,
+        1500
+      ],
+      "sourceAlt": "Mosolygó nő portréja a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Mosolygó nő portréja vörös háttér előtt",
+        "en": "Portrait of a smiling woman against a red background",
+        "de": "Porträt einer lächelnden Frau vor rotem Hintergrund"
+      },
+      "variants": [
+        {
+          "file": "portfolio-07-480.webp",
+          "sourcePath": "assets/photos/portfolio-07-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "ae9b744e2d930a65c56bd6d0b5023a721981e3d31639d28abe4d7e51c2888a1a"
+        },
+        {
+          "file": "portfolio-07-960.webp",
+          "sourcePath": "assets/photos/portfolio-07-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "4d5902b20844170723d8408ba19560d9d8adbf8547f0f363d8388d45c3150422"
+        },
+        {
+          "file": "portfolio-07-1440.webp",
+          "sourcePath": "assets/photos/portfolio-07-1440.webp",
+          "width": 1000,
+          "height": 1500,
+          "sha256": "3a9c6c3bddd9d12750aebc49f3aac8eae14e87f974d969dc42109e2856c9dfbc"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-11",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_9c7d85eb119947809318966d90bd4d63~mv2.jpg",
+      "originalSha256": "b54427725c1459e60c6a11ea27cb17f1868a19b68abd792a769ca6eafb7c6ea2",
+      "originalSize": [
+        6000,
+        4000
+      ],
+      "sourceAlt": "Gitáros férfi a portfóliófotózás galéria gyűjteményből.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Gitáros sötét színpadon kék fénnyel",
+        "en": "Guitarist on a dark stage with blue light",
+        "de": "Gitarrist auf dunkler Bühne mit blauem Licht"
+      },
+      "variants": [
+        {
+          "file": "portfolio-11-480.webp",
+          "sourcePath": "assets/photos/portfolio-11-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "9f6b3fd90556eb8fa45ef47793c8d99643a1d67f6833b4d12654e7fc316340ab"
+        },
+        {
+          "file": "portfolio-11-960.webp",
+          "sourcePath": "assets/photos/portfolio-11-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "cbb14eadfa82394a90ed4ed68abe51b7ce01585e5497e881b2c60968f6b3e91e"
+        },
+        {
+          "file": "portfolio-11-1440.webp",
+          "sourcePath": "assets/photos/portfolio-11-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "a41d3335aec4650924ccd5de9cf6bb23420649f4a623a19ca64a89cfe9814163"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-22",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_ea8d90795dde490689999a9080c74cfd~mv2.jpg",
+      "originalSha256": "57496009be7883775bc1231e1a51650b92766f6f97f5474a9d422577c1c932e1",
+      "originalSize": [
+        1000,
+        1500
+      ],
+      "sourceAlt": "Napszemüveges lány egy vidám portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő napszemüvegben, fehér mintás felsőben",
+        "en": "Woman in sunglasses and a patterned white top",
+        "de": "Frau mit Sonnenbrille und weißem gemustertem Oberteil"
+      },
+      "variants": [
+        {
+          "file": "portfolio-22-480.webp",
+          "sourcePath": "assets/photos/portfolio-22-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "a100e273424a4260a8f59692519e63c98c5f0790ddf92e0519945da1d4f8d427"
+        },
+        {
+          "file": "portfolio-22-960.webp",
+          "sourcePath": "assets/photos/portfolio-22-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "f5ac751fdda74929109a4a9a43a74c53c30ae1955ccb8599cd3bbf9a903e9fea"
+        },
+        {
+          "file": "portfolio-22-1440.webp",
+          "sourcePath": "assets/photos/portfolio-22-1440.webp",
+          "width": 1000,
+          "height": 1500,
+          "sha256": "e0c3ff8247e36aebfeb21fc0934abdff1318d6b5333958dbe87dd29cee6e22bb"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-27",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_38cade19838c48fd8f92053ab862e18e~mv2.jpg",
+      "originalSha256": "a285451c423d0aa4ae871a65bdba6e8ec4230aebe812aa45e6448e8bcfba6ea7",
+      "originalSize": [
+        6000,
+        4000
+      ],
+      "sourceAlt": "Női modell elegáns kabátban a portfóliófotózás galériában.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő öltönyben és meglazított nyakkendővel a stúdió padlóján",
+        "en": "Woman in a suit and loose tie seated on a studio floor",
+        "de": "Frau im Anzug mit lockerer Krawatte auf dem Studioboden"
+      },
+      "variants": [
+        {
+          "file": "portfolio-27-480.webp",
+          "sourcePath": "assets/photos/portfolio-27-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "7e25a7454c276de00718a0a0db40016dda34c199e9d634adfb770709f959b5af"
+        },
+        {
+          "file": "portfolio-27-960.webp",
+          "sourcePath": "assets/photos/portfolio-27-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "7c30cbd38e1d5f3da58ae5e920b5da04e895e75fe7472514a324c3e3e2cd34d4"
+        },
+        {
+          "file": "portfolio-27-1440.webp",
+          "sourcePath": "assets/photos/portfolio-27-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "a2a4534802ed60ba5c9dbd47f161e4f8e6c1221fb7ef9758cc53a230ad0de9db"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-28",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_35c311ac6f5e4ee69bd2cdb82e428909~mv2.jpg",
+      "originalSha256": "5efc7c42c6585bb2354f64ac3a284798a40215982c05b56684ee2931e8fff4ec",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Férfi gitározik a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Mellényes férfi elektromos gitárral",
+        "en": "Man in a waistcoat playing an electric guitar",
+        "de": "Mann mit Weste an einer E-Gitarre"
+      },
+      "variants": [
+        {
+          "file": "portfolio-28-480.webp",
+          "sourcePath": "assets/photos/portfolio-28-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "c0456674c4c18f241de66bcf2a8502667ac96f7431353b7ab86cee6fe5ab627f"
+        },
+        {
+          "file": "portfolio-28-960.webp",
+          "sourcePath": "assets/photos/portfolio-28-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "b238743b93a42af54e7236befae0a9fb8eef5701aef0713b8287c39367a41f67"
+        },
+        {
+          "file": "portfolio-28-1440.webp",
+          "sourcePath": "assets/photos/portfolio-28-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "d163490ea6d737e2b3a888fec7a50ddb4690b163e91e8a8854e27cff4307f5c5"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-34",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_24e174ce6ece427dbfd8f669febf4164~mv2.jpg",
+      "originalSha256": "d74dc06bcf7801625d5d5d9665765fb31edd7ab058ff5a3c6d882fd49d9d629c",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Elegáns női portré kalapban a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő fekete kalapban és szürke zakóban",
+        "en": "Woman in a black hat and grey blazer",
+        "de": "Frau mit schwarzem Hut und grauem Sakko"
+      },
+      "variants": [
+        {
+          "file": "portfolio-34-480.webp",
+          "sourcePath": "assets/photos/portfolio-34-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "6628e84342ce525c6e06f0df26a6bcef178821d963734fddc770653d0fdd3cbf"
+        },
+        {
+          "file": "portfolio-34-960.webp",
+          "sourcePath": "assets/photos/portfolio-34-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "9e679656b08386ed941419dc58d2f32eaa1b9f7bf1e6bb9d64a31dc9f432bad7"
+        },
+        {
+          "file": "portfolio-34-1440.webp",
+          "sourcePath": "assets/photos/portfolio-34-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "960a74940ef21bcb65faa97215ed5018053093e28e814313327c71b951dfe893"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-35",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_19deb7f36ce54c72a1dd4d47cfffe788~mv2.jpg",
+      "originalSha256": "155ad9239c3b89108a3fb1df762c4334cec0d7393bd5be9cdd16eeae5251fe2e",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Sportoló portfóliófotózás galéria futócipővel a szabadban.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Férfi futócipőkkel a kezében egy kőpárkányon",
+        "en": "Man holding running shoes on a stone ledge",
+        "de": "Mann mit Laufschuhen in den Händen auf einem Steinvorsprung"
+      },
+      "variants": [
+        {
+          "file": "portfolio-35-480.webp",
+          "sourcePath": "assets/photos/portfolio-35-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "d0adcc4833e9595394fe0b4a4608025681d7bb9e2e6b60264c3aff88c0a44d80"
+        },
+        {
+          "file": "portfolio-35-960.webp",
+          "sourcePath": "assets/photos/portfolio-35-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "f8a4e8cb187860de8750c43de191f0d9eeccc25645654f55f70339c07d30c5cf"
+        },
+        {
+          "file": "portfolio-35-1440.webp",
+          "sourcePath": "assets/photos/portfolio-35-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "2fe396c01f83053d43ec2721dd0d7aa6011411c6d91a13b9754389331b7f5b90"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-41",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_85d726f91ae34240b3cf51cd32481873~mv2.jpg",
+      "originalSha256": "b37dfda088da82c06ad349ece01d688ad9c977f4a9f839ff1a13048ed4311dd2",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Fekete-fehér portré divatos nőről a portfóliófotózás galériában.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő zakóban, fekete-fehér stúdióportrén",
+        "en": "Woman in a blazer in a monochrome studio portrait",
+        "de": "Frau im Sakko auf einem Schwarzweiß-Studioporträt"
+      },
+      "variants": [
+        {
+          "file": "portfolio-41-480.webp",
+          "sourcePath": "assets/photos/portfolio-41-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "58df6ef1bffd1f86350945260a7eddff334e79b65650303543279c3c6be2aa9a"
+        },
+        {
+          "file": "portfolio-41-960.webp",
+          "sourcePath": "assets/photos/portfolio-41-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "3d241e70587144166a8834d982d45386631fdf1cb4aa38a8a08e629d4bafc095"
+        },
+        {
+          "file": "portfolio-41-1440.webp",
+          "sourcePath": "assets/photos/portfolio-41-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "8aa447b03e539d4bb786f27d2bd656c915894f070b2aed7e9beab095ec1cb91f"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-43",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_38d231ff89d246b59a244584498f7e80~mv2.jpg",
+      "originalSha256": "b543d3de4dd06efda91fb017c3478c9a982214cc75f2ac63e3b4c2b9cb31f057",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Nő mintás hosszú ruhában a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő hosszú, fekete csíkos ruhában, világos stúdióban",
+        "en": "Woman in a long black striped dress in a light studio",
+        "de": "Frau im langen schwarzen gestreiften Kleid im hellen Studio"
+      },
+      "variants": [
+        {
+          "file": "portfolio-43-480.webp",
+          "sourcePath": "assets/photos/portfolio-43-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "6f2395c7f0cb0dcd9afc1bbc1a9a66aebf0a709e19810a1d188834b680a9a426"
+        },
+        {
+          "file": "portfolio-43-960.webp",
+          "sourcePath": "assets/photos/portfolio-43-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "e3a66424501d912a7fdd143d8bb85748e42b273c3e68a58bded94e5c7c86e96c"
+        },
+        {
+          "file": "portfolio-43-1440.webp",
+          "sourcePath": "assets/photos/portfolio-43-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "b0bcb27365bd2f91c95cc4ce5b43f0940affa8d2516f05e5cc8f3e11a75f8503"
+        }
+      ]
     }
-  ]
+  ],
+  "reviewSummary": {
+    "date": "2026-12-25",
+    "sourceInventory": {
+      "portrait": 30,
+      "portfolio": 51,
+      "commercial": 51,
+      "excludedUnrelatedProperty": 46,
+      "excludedArtisticNude": 16
+    },
+    "reviewedOriginals": 132,
+    "sha256Matches": 132,
+    "dualVerifiedSpeier": 39,
+    "banhalmiAttributedExcluded": 30,
+    "unknownOrEditorOnlyExcluded": 63,
+    "visualDuplicatesExcluded": [
+      "portfolio-10",
+      "portfolio-17",
+      "portfolio-18",
+      "portrait-15",
+      "portrait-29",
+      "portfolio-51"
+    ],
+    "sensitiveOrScopeExcluded": [
+      "portfolio-25",
+      "portfolio-26",
+      "portfolio-42",
+      "portfolio-48",
+      "portfolio-50"
+    ],
+    "selected": 28,
+    "notes": "Six duplicates match already selected visual contexts despite differing inventory IDs; sensitive/ambiguous or more intimate/stylized imagery omitted conservatively. All 51 commercial originals lacked the dual verified Speier credit; no event, production, podcast or streaming photo claim inferred. Earlier paginated Wix API records supplement current HTML for gallery items beyond the initial visible page."
+  }
 }
