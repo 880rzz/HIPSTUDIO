@@ -12,6 +12,18 @@ assert F['services']==[s['key'] for s in C['services']]
 assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','production','podcast','stream']
 assert F['services']==F['serviceGroups'] and len(F['services'])==6
 assert F['originalGraphicsOnly'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
+# White artwork canvas is intentional, including SVGs that are embedded in non-white sections.
+from xml.etree import ElementTree as ET
+for key in ('home','portrait','brand','event','production','podcast','stream','archive'):
+    source=R/'assets/focus-graphics'/f'{key}.svg'
+    root=ET.parse(source).getroot()
+    ns={'s':'http://www.w3.org/2000/svg'}
+    canvas=root.find('s:rect',ns)
+    assert canvas is not None and canvas.attrib['width']==canvas.attrib['height']=='800'
+    assert canvas.attrib['fill']=='url(#g)'
+    base=root.find("s:defs/s:linearGradient[@id='g']",ns)
+    assert base is not None and all(stop.attrib.get('stop-color')=='#ffffff' for stop in base)
+    assert source.read_bytes()==(D/'assets/focus-graphics'/source.name).read_bytes()
 assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
@@ -103,8 +115,11 @@ for route in F['primaryRoutes']:
                 assert html.count('<details>')==5,(route,key)
             if key in C['serviceGalleries']:
                 assert 'class="hs-gallery"' in html
-            for field in ('problem','approach','audience','outcome','next'):
+            for field in ('problem','approach','audience','outcome','next') + (('decision',) if key in C['serviceGroups'] else ()):
                 assert escape(decision[field][lang],quote=True) in html,(route,field)
+            if key in C['serviceGroups']:
+                assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
+                assert html.index('data-buyer-decision=') < html.index('class="hs-faq"') < html.index('id="evidence"') < html.index('class="hs-scenario-grid"'),route
             assert 'mailto:info@hipstudio.hu' in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.
