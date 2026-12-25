@@ -53,13 +53,17 @@ assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==9
 STREAM=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
-assert STREAM['year']==2012 and STREAM['service']=='stream' and len(STREAM['sources'])==3
+assert STREAM['year']==2012 and STREAM['service']=='stream' and len(STREAM['sources'])==6
 EXP=C['streamingExperience']; CONF=EXP['conference']; PARTNER=EXP['partner']
 assert CONF['source']['url'].endswith('#page=22') and len(CONF['names'])==5 and len(PARTNER['projects'])==3
 assert PARTNER['profileUrl']=='https://www.deakandras.com/' and PARTNER['portfolioUrl']=='https://www.deakandras.com/videos'
 assert all(x in (D/'llms.txt').read_text() for x in STREAM['recognition'].values())
-assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-editorial','contemporaneous-advertisement'}
-assert STREAM['mediaUse']=='Public document/article links only; no copied or embedded images, video or music.'
+assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-editorial','contemporaneous-advertisement','first-party-video','organizer-archive'}
+assert STREAM['mediaUse']=='Public document, article and outbound video links only; no copied or embedded images, video or music.'
+AWARD_VIDEO='https://www.youtube.com/watch?v=fnQivsllXbA'
+assert sum(source['url']==AWARD_VIDEO for source in STREAM['sources'])==1
+assert len([source for source in STREAM['sources'] if source['kind']=='organizer-archive'])==2
+assert all('New Kids on the Block' in value and '2012' in value and ('Zsuzsa Varga' in value or 'Varga Zsuzsa' in value) for value in STREAM['recognition'].values())
 WIX=json.loads((R/'content/focus-wix-references.json').read_text())['records']
 assert len(WIX)==12 and len({v['id'] for v in WIX})==12
 assert {v['service'] for v in WIX}=={'event','production'}
@@ -176,6 +180,7 @@ for route in F['primaryRoutes']:
         assert rec['about']['@type']=='Thing' and rec['contentLocation']['name']=='Miskolc'
         assert rec['citation']==[{'@id':source['url']} for source in STREAM['sources']]
         assert all(source['url'] in html and source['url'] in (D/'llms.txt').read_text() for source in STREAM['sources'])
+        assert len([a for tag,a in p.tags if tag=='a' and a.get('href')==AWARD_VIDEO])==1
         assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
         assert 'id="wix-photo-galleries"' in html
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand'))

@@ -1032,15 +1032,57 @@
             "en": "Advertised participation in the prize music video, not a transmission role.",
             "de": "Angekündigte Mitwirkung am Musikvideo als Preis, nicht an der Übertragung."
           }
+        },
+        {
+          "label": {
+            "hu": "Eredeti díjátadó-videó · Brand Art X HIPStudio",
+            "en": "Original awards video · Brand Art X HIPStudio",
+            "de": "Originalvideo der Preisverleihung · Brand Art X HIPStudio"
+          },
+          "url": "https://www.youtube.com/watch?v=fnQivsllXbA",
+          "kind": "first-party-video",
+          "evidence": {
+            "hu": "A 2012. november 26-án közzétett videó leírása Varga Zsuzsát, a Város Hangja projektet, a díj kategóriáját és a díjátadó dátumát nevezi meg.",
+            "en": "The description of the video published on 26 November 2012 identifies Zsuzsa Varga, the Voice of Miskolc project, the award category and the ceremony date.",
+            "de": "Die Beschreibung des am 26. November 2012 veröffentlichten Videos nennt Zsuzsa Varga, das Projekt Város Hangja, die Preiskategorie und das Datum der Preisverleihung."
+          }
+        },
+        {
+          "label": {
+            "hu": "Midnight Meeting · korabeli pályázati kiírás (archívum)",
+            "en": "Midnight Meeting · contemporary competition call (archive)",
+            "de": "Midnight Meeting · damalige Ausschreibung (Archiv)"
+          },
+          "url": "https://web.archive.org/web/20121028023855/http://www.z9consulting.hu/Mm_versenypalyazat",
+          "kind": "organizer-archive",
+          "evidence": {
+            "hu": "A szervező archivált kiírása igazolja a New Kids on the Block kategóriát, de nem közöl nyerteslistát.",
+            "en": "The organizer’s archived competition call confirms the New Kids on the Block category, but does not list winners.",
+            "de": "Die archivierte Ausschreibung des Veranstalters bestätigt die Kategorie New Kids on the Block, enthält jedoch keine Gewinnerliste."
+          }
+        },
+        {
+          "label": {
+            "hu": "Midnight Meeting · megnyitó, 2012. november 24. (archívum)",
+            "en": "Midnight Meeting · opening event, 24 November 2012 (archive)",
+            "de": "Midnight Meeting · Auftaktveranstaltung, 24. November 2012 (Archiv)"
+          },
+          "url": "https://web.archive.org/web/20130430060047/http://www.z9consulting.hu/Hirek/midnight_meeting_opening_party_2012_11_24",
+          "kind": "organizer-archive",
+          "evidence": {
+            "hu": "A szervező archivált eseményoldala igazolja a dátumot és a Symbol Budapest helyszínt.",
+            "en": "The organizer’s archived event page confirms the date and the Symbol Budapest venue.",
+            "de": "Die archivierte Veranstaltungsseite des Organisators bestätigt das Datum und den Veranstaltungsort Symbol Budapest."
+          }
         }
       ],
       "links": [],
       "sourceVerifiedDate": "2026-12-25",
-      "mediaUse": "Public document/article links only; no copied or embedded images, video or music.",
+      "mediaUse": "Public document, article and outbound video links only; no copied or embedded images, video or music.",
       "recognition": {
-        "hu": "A HIPStudio korábbi cégbemutatója szerint a projekt marketing szakmai díjat is kapott.",
-        "en": "HIPStudio’s earlier company brochure also reports that the project received a professional marketing award.",
-        "de": "Laut der früheren HIPStudio-Unternehmensbroschüre erhielt das Projekt auch eine Auszeichnung im Marketingbereich."
+        "hu": "A HIPStudio korabeli díjátadó-videójának leírása szerint Varga Zsuzsa 2012. november 24-én, a budapesti Symbolban rendezett Midnight Meeting Arany Tűsarok díjátadóján a New Kids on the Block (az év marketingújonca) kategóriában nyert a Város Hangja projekttel. A díjazott Varga Zsuzsa; a HIPStudio az énekverseny élő közvetítésében működött közre.",
+        "en": "According to HIPStudio’s contemporary awards-video description, Zsuzsa Varga won the New Kids on the Block (Marketing Rookie of the Year) category of the Midnight Meeting Golden High Heel Award on 24 November 2012 at Symbol Budapest for the Voice of Miskolc project. The recipient was Zsuzsa Varga; HIPStudio contributed to the singing competition’s live broadcast.",
+        "de": "Laut der Beschreibung des damaligen HIPStudio-Preisverleihungsvideos gewann Zsuzsa Varga am 24. November 2012 im Symbol Budapest für das Projekt Város Hangja (Stimme von Miskolc) den Midnight Meeting Golden High Heel Award in der Kategorie New Kids on the Block (Marketing-Nachwuchs des Jahres). Ausgezeichnet wurde Zsuzsa Varga; HIPStudio wirkte am Livestream des Gesangswettbewerbs mit."
       }
     }
   ],
