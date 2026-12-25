@@ -18,14 +18,15 @@
   const submit=form.querySelector('[type=submit]');
   const endpoint=form.dataset.endpoint || '';
   const locale=form.dataset.language;
-  const allowed=new Set(['streaming','broadcast','photo','video','podcast','event','production','business','other']);
+  const allowed=new Set(['portrait','brand','streaming','podcast','event','production','other']);
   const copy={
     hu:{review:'Az űrlap az előnézetben nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.',sending:'Küldés…',sent:'Köszönjük. A megkeresést rögzítettük és a visszaigazolást továbbítottuk.',pending:'A megkeresést rögzítettük, de az e-mailes visszaigazolás még függőben van. Ne küldje el újra.',manual:'A kézbesítés eredménye nem ellenőrizhető. Kérjük, ne küldje el újra; írjon közvetlenül vagy hívjon bennünket.',error:'A küldést nem sikerült igazolni. Az adatai megmaradtak. Próbálkozzon újra, vagy írjon közvetlenül e-mailt.'},
     en:{review:'This preview does not send the form. Please email or call us directly.',sending:'Sending…',sent:'Thank you. Your enquiry has been recorded and the confirmation sent.',pending:'Your enquiry is recorded, but email confirmation is still pending. Please do not resend it.',manual:'Delivery could not be confirmed. Please do not submit again; email or call us directly.',error:'Delivery could not be verified. Your entries are retained. Try again or email us directly.'},
     de:{review:'In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.',sending:'Wird gesendet…',sent:'Vielen Dank. Ihre Anfrage wurde erfasst und die Bestätigung versendet.',pending:'Ihre Anfrage wurde erfasst, die E-Mail-Bestätigung steht noch aus. Bitte senden Sie sie nicht erneut.',manual:'Die Zustellung konnte nicht bestätigt werden. Bitte senden Sie die Anfrage nicht erneut; schreiben Sie uns direkt oder rufen Sie an.',error:'Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Versuchen Sie es erneut oder schreiben Sie uns direkt.'}
   }[locale];
   const qs=new URLSearchParams(location.search);
-  const preset=qs.get('service');
+  const legacy={photo:'other',broadcast:'streaming',video:'production',business:'other'};
+  const preset=legacy[qs.get('service')]||qs.get('service');
   if(allowed.has(preset))form.elements.service.value=preset;
   let requestId='',pending=false,accepted=false;
   const enabled=endpoint.startsWith('https://') && form.dataset.mode==='production';

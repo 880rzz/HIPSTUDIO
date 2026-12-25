@@ -10,7 +10,8 @@ assert F['contactEndpointConfigured'] is False and F['analyticsConfigured'] is F
 assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
 assert F['services']==[s['key'] for s in C['services']]
 assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','production','podcast','stream']
-assert {'portrait','brand','event','property','broadcast','film','podcast'}.issubset(F['services'])
+assert F['services']==F['serviceGroups'] and len(F['services'])==6
+assert F['originalGraphicsOnly'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
 assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
@@ -35,6 +36,7 @@ for route in F['primaryRoutes']:
     assert p.h1==1,route
     assert 'noindex,nofollow' in html and 'data-hs-mode="review"' in html
     assert '<iframe' not in html
+    assert '/assets/photos/' not in html,route
     # Bibliographic Wix links are permitted; hotlinked assets must never be embedded.
     assert all('wixstatic.com/media' not in a.get('src','') and 'wixstatic.com/media' not in a.get('poster','') for _,a in p.tags)
     assert set(re.findall(r'[A-Za-z0-9._%+-]+@hipstudio\.hu',html)) <= {'info@hipstudio.hu'}
@@ -71,6 +73,9 @@ for route in F['primaryRoutes']:
     if route in C['routes']['about'].values():
         assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
+    assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','about','contact','trust'},route
+    for tag,a in p.tags:
+        if tag=='img':assert a.get('src','').startswith('/assets/focus-graphics/'),(route,a.get('src'))
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['contact'].values():
         assert 'data-mode="review" data-endpoint=""' in html
@@ -87,7 +92,8 @@ for route in F['primaryRoutes']:
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
         assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and '?service=production' in html
-    if route in C['routes']['contact'].values(): assert 'value="production"' in html
+    if route in C['routes']['contact'].values():
+        assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other'}
     if route in C['routes']['private'].values():assert '<img' not in html
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
@@ -113,7 +119,8 @@ for lang in ('hu','en','de'):
     assert home.count('class="hs-service-card hs-editorial-card"')==6
     assert home.count('data-client-need=')==6
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
-    for key in ('film','podcast','broadcast','stream','portrait','brand','event','production'):assert C['routes'][key][lang] in home
+    for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
+    assert home.count('data-original-graphic=')==8 # hero, six services and archive proof graphic
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():
         from html import escape
@@ -121,7 +128,13 @@ for lang in ('hu','en','de'):
     assert escape(C['positioning'][lang],quote=True) in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
-print('HIPStudio focus static PASS: 51 primary routes, exact legal entity, local images, canonical/hreflang, noindex, fail-closed contact and analytics.')
+assert not (D/'assets/photos').exists() and not (D/'assets/logos').exists()
+for old in M['photographyFocusLegacy']:
+    html=(D/old['path'].strip('/')/'index.html').read_text()
+    assert 'noindex,nofollow' in html and '<img' not in html and '<form' not in html,old['path']
+    assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
+    if old['target']:assert old['target'] in html,old['path']
+print('HIPStudio six-service focus static PASS: 39 primary routes, all legacy route notices retained, original graphics, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip
