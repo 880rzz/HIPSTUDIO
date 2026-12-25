@@ -1466,12 +1466,12 @@
       "title": {
         "hu": "Korábbi konferencia-közvetítéseink",
         "en": "Earlier conference streaming work",
-        "de": "Frühere Konferenzübertragungen"
+        "de": "Frühere Livestreams"
       },
       "lead": {
         "hu": "A HIPStudio korábbi nyilvános cégbemutatója az alábbi partnerek számára végzett konferencia-közvetítéseket említi:",
         "en": "HIPStudio’s earlier public company brochure lists conference streaming work for the following partners:",
-        "de": "Die frühere öffentliche HIPStudio-Unternehmensbroschüre nennt Konferenzübertragungen für folgende Partner:"
+        "de": "Die frühere öffentliche Broschüre von HIPStudio nennt Livestreams für folgende Partner:"
       },
       "names": [
         "Mapei Kft.",
@@ -1483,14 +1483,14 @@
       "boundary": {
         "hu": "A lista a HIPStudio történeti céges tapasztalatát mutatja. A bizalmas események teljes felvételeit nem tesszük közzé, a résztvevők egyéni szerepét a forrás nem részletezi.",
         "en": "The list documents HIPStudio’s historical company experience. Full recordings of confidential events are not published; the source does not identify individual team members’ roles.",
-        "de": "Die Liste dokumentiert die frühere Unternehmenserfahrung von HIPStudio. Vollständige Aufnahmen vertraulicher Veranstaltungen werden nicht veröffentlicht; die Quelle erläutert keine individuellen Rollen."
+        "de": "Die Liste dokumentiert die frühere Erfahrung von HIPStudio. Vollständige Aufnahmen vertraulicher Veranstaltungen werden nicht veröffentlicht; die Quelle erläutert keine individuellen Rollen."
       },
       "source": {
         "url": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=22",
         "label": {
           "hu": "HIPStudio cégbemutató, 22. oldal",
           "en": "HIPStudio company brochure, page 22",
-          "de": "HIPStudio-Unternehmensbroschüre, Seite 22"
+          "de": "HIPStudio-Broschüre, S. 22"
         },
         "kind": "first-party-public-brochure"
       }
@@ -1537,7 +1537,7 @@
       "boundary": {
         "hu": "Ezek saját fotográfiai portfóliópéldák, nem András igazolt élőközvetítési referenciái. Az adott közvetítés stábját és technikai kereteit az ajánlatban egyeztetjük.",
         "en": "These are his own photography portfolio examples, not verified live-streaming references attributable to András. We agree the crew and technical scope for each broadcast in the proposal.",
-        "de": "Dies sind eigene Fotografie-Portfoliobeispiele, keine András zugeordneten belegten Livestreaming-Referenzen. Team und technischen Umfang der jeweiligen Übertragung stimmen wir im Angebot ab."
+        "de": "Dies sind Beispiele aus seinem Fotoportfolio, keine belegten Liveübertragungen von András. Team und technischen Umfang der jeweiligen Übertragung stimmen wir im Angebot ab."
       },
       "profileUrl": "https://www.deakandras.com/",
       "portfolioUrl": "https://www.deakandras.com/videos",
