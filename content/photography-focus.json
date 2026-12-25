@@ -131,7 +131,7 @@
         "de": "Bewerbung, LinkedIn, persönliche und hochwertige Executive-Porträts."
       },
       "intro": {
-        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végig vezetjük a fotózáson.",
+        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végigvezetjük a fotózáson.",
         "en": "If being in front of a camera feels awkward, or your old picture no longer reflects you, we can help. We agree the purpose, clothing and visual mood, then guide you throughout the shoot.",
         "de": "Wenn Sie sich vor der Kamera unwohl fühlen oder Ihr altes Bild nicht mehr zu Ihnen passt, helfen wir. Wir besprechen Zweck, Kleidung und Bildwirkung und begleiten Sie durch das Shooting."
       },
@@ -239,9 +239,9 @@
         "de": "Visuelle Positionierung, Personal und Corporate Branding, eine einheitliche Bildsprache."
       },
       "intro": {
-        "hu": "Ön elmondja, mit szeretne megmutatni a márkájából. Mi megtervezzük az egységes képi világot, a képlistát és a szükséges formátumokat; a fotózást ezek szerint szervezzük.",
-        "en": "Tell us what you want to communicate about your brand. We plan a consistent visual approach, shot list and formats, then organise the shoot around them.",
-        "de": "Sie erklären, was Ihre Marke vermitteln soll. Wir planen eine einheitliche Bildsprache, Motivliste und Formate und organisieren das Shooting danach."
+        "hu": "A vizuális pozicionálást a célközönségnél kezdjük: milyen benyomást szeretne kelteni, és hol találkoznak Önnel? Megtervezzük a képi világot, a formátumokat és a fotózást.",
+        "en": "Visual positioning starts with your audience: what impression do you want to make, and where will people encounter you? We plan the visual direction, formats and shoot.",
+        "de": "Visuelle Positionierung beginnt beim Publikum: Welchen Eindruck möchten Sie vermitteln, und wo begegnen Ihnen die Menschen? Wir planen die Bildsprache, Formate und das Shooting."
       },
       "scope": {
         "hu": [
@@ -686,9 +686,9 @@
         "de": "Liveübertragungen von Konferenzen, Webinaren, Produktdemos und Live-Commerce."
       },
       "intro": {
-        "hu": "Az online nézőnek is érthető képet, hangot és prezentációt tervezünk. Egyeztetjük a helyszíni feltételeket, a platformot, a hozzáférést és az adás menetét; kérésre a moderálást és a rögzítést is.",
-        "en": "We plan clear picture, sound and presentation for remote viewers. We agree venue conditions, platform, access and the running order, with moderation and recording if requested.",
-        "de": "Wir planen verständliches Bild, Ton und Präsentation für das Onlinepublikum. Ort, Plattform, Zugang und Ablauf werden abgestimmt; auf Wunsch auch Moderation und Aufzeichnung."
+        "hu": "Az online közönségnek is érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, a nézőkhöz és a platformhoz igazítjuk.",
+        "en": "We plan clear picture, sound and presentation for remote audiences. Event streams and live commerce are tailored to the purpose, audience and platform.",
+        "de": "Wir planen verständliches Bild, Ton und Präsentation für das Onlinepublikum. Eventstreams und Live-Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
       },
       "scope": {
         "hu": [
@@ -987,12 +987,12 @@
   "buyerDecisions": {
     "portrait": {
       "problem": {
-        "hu": "A fényképe legyen olyan hiteles, mint Ön.",
-        "en": "Your portrait should be as credible as you are.",
-        "de": "Ihr Porträt soll so glaubwürdig sein wie Sie."
+        "hu": "A portréja még azelőtt bemutatja Önt, hogy megszólalna.",
+        "en": "Your portrait introduces you before you speak.",
+        "de": "Ihr Porträt stellt Sie vor, bevor Sie sprechen."
       },
       "approach": {
-        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végig vezetjük a fotózáson.",
+        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végigvezetjük a fotózáson.",
         "en": "If being in front of a camera feels awkward, or your old picture no longer reflects you, we can help. We agree the purpose, clothing and visual mood, then guide you throughout the shoot.",
         "de": "Wenn Sie sich vor der Kamera unwohl fühlen oder Ihr altes Bild nicht mehr zu Ihnen passt, helfen wir. Wir besprechen Zweck, Kleidung und Bildwirkung und begleiten Sie durch das Shooting."
       },
@@ -1007,16 +1007,21 @@
         "de": "Ein passendes Bewerbungsfoto, persönliches Social-Media-Porträt, Business-Headshot oder Executive-Porträt in redaktioneller Qualität."
       },
       "next": {
-        "hu": "Írja meg, hány emberről és milyen felületre készül a portré.",
-        "en": "Tell us how many people need portraits and where they will appear.",
-        "de": "Teilen Sie uns mit, wie viele Personen fotografiert werden und wo die Porträts erscheinen sollen."
+        "hu": "Írja meg, milyen célra, hány emberről és mikorra készülne portré.",
+        "en": "Tell us the intended use, number of people and timing.",
+        "de": "Teilen Sie uns Zweck, Personenzahl und gewünschten Zeitrahmen mit."
+      },
+      "decision": {
+        "hu": "Egy hiteles arcképhez egy célzott portré; több felülethez vagy egységes csapatmegjelenéshez előre tervezett képsorozat.",
+        "en": "A focused portrait for one clear purpose; a planned series for multiple channels or a consistent team look.",
+        "de": "Ein gezieltes Porträt für einen klaren Zweck; eine geplante Bildserie für mehrere Kanäle oder einen einheitlichen Teamauftritt."
       }
     },
     "brand": {
       "problem": {
-        "hu": "Nem elég, ha a képei szépek. Azt kell mutatniuk, amit Ön képvisel.",
-        "en": "Beautiful images are not enough. They need to convey what you stand for.",
-        "de": "Schöne Bilder allein genügen nicht. Sie müssen zeigen, wofür Sie stehen."
+        "hu": "A sok különböző kép könnyen széttöredezi a márkáját.",
+        "en": "Disconnected images can fragment your brand.",
+        "de": "Uneinheitliche Bilder können Ihren Markenauftritt zersplittern."
       },
       "approach": {
         "hu": "A vizuális pozicionálást a célközönségnél kezdjük: milyen benyomást szeretne kelteni, és hol találkoznak Önnel? Megtervezzük a képi világot, a formátumokat és a fotózást.",
@@ -1034,16 +1039,21 @@
         "de": "Einheitliches Bildmaterial für Website, Kampagnen, Presse und soziale Medien mit vereinbarten Nutzungsrechten."
       },
       "next": {
-        "hu": "Mutassa meg a márkát, a terméket és a felhasználási felületeket.",
-        "en": "Share the brand, product and intended channels.",
-        "de": "Zeigen Sie uns Ihre Marke, das Produkt und die geplanten Einsatzbereiche."
+        "hu": "Mutassa meg a márkát, a célközönséget és azokat a felületeket, ahol a képeket használná.",
+        "en": "Show us your brand, audience and the channels where you would use the images.",
+        "de": "Zeigen Sie uns Ihre Marke, Zielgruppe und die Kanäle, auf denen Sie die Bilder nutzen möchten."
+      },
+      "decision": {
+        "hu": "Egy bemutatkozáshoz célzott képek; több csatornához és hosszabb távú kommunikációhoz egységes képtár. Ha a szervezést is átadná, választhat teljes produkciót.",
+        "en": "Focused images for an introduction; a coherent image library for multiple channels and ongoing communications. Full production is an option if you also need coordination.",
+        "de": "Gezielte Bilder für eine Vorstellung; eine einheitliche Bildbibliothek für mehrere Kanäle und laufende Kommunikation. Wenn Sie auch die Organisation abgeben möchten, ist eine komplette Produktion möglich."
       }
     },
     "event": {
       "problem": {
-        "hu": "A rendezvény egyszer történik meg. A fontos pillanatoknak meg kell maradniuk.",
-        "en": "Your event happens once. The important moments must remain.",
-        "de": "Ihre Veranstaltung findet nur einmal statt. Die wichtigen Momente sollen bleiben."
+        "hu": "Egy rendezvény fontos pillanatait nem lehet újrarendezni.",
+        "en": "Important moments at an event cannot be staged again.",
+        "de": "Wichtige Momente einer Veranstaltung lassen sich nicht wiederholen."
       },
       "approach": {
         "hu": "A program alapján megtervezzük, kikre, mely helyzetekre és milyen időpontokra kell figyelnünk. A fotózást úgy egyeztetjük, hogy a vendégek és az előadók munkáját a lehető legkevésbé zavarjuk.",
@@ -1064,13 +1074,18 @@
         "hu": "Küldje el a programot, a helyszínt és az esemény időpontját.",
         "en": "Send us the programme, venue and event date.",
         "de": "Senden Sie uns Programm, Veranstaltungsort und Termin."
+      },
+      "decision": {
+        "hu": "A fontos pillanatok megőrzéséhez rendezvényfotózás; az online nézők bevonásához élő közvetítés. Egy eseményen mindkettő tervezhető.",
+        "en": "Event photography preserves key moments; live streaming includes remote viewers. Both can be planned for the same event.",
+        "de": "Eventfotografie hält zentrale Momente fest; Livestreaming erreicht das Onlinepublikum. Beides kann für dieselbe Veranstaltung geplant werden."
       }
     },
     "production": {
       "problem": {
-        "hu": "Van egy elképzelése, de nincs ideje megszervezni egy egész fotóprodukciót.",
-        "en": "You have an idea but no time to organise an entire photo production.",
-        "de": "Sie haben eine Idee, aber keine Zeit, eine ganze Fotoproduktion zu organisieren."
+        "hu": "Van elképzelése, de nincs ideje külön-külön helyszínt, modellt és stábot szervezni.",
+        "en": "You have an idea but no time to arrange the location, talent and crew separately.",
+        "de": "Sie haben eine Idee, aber keine Zeit, Ort, Mitwirkende und Team einzeln zu organisieren."
       },
       "approach": {
         "hu": "A cél és a költségkeret alapján megkeressük a helyszínt és a szereplőket, egyeztetjük a szerződéseket, a stábot és a forgatási napot. Ön a jóváhagyási pontokon dönt, mi összehangoljuk a részleteket.",
@@ -1091,13 +1106,18 @@
         "hu": "Kezdjük a termékkel, a kívánt környezettel és a tervezett felhasználással.",
         "en": "Start with the product, desired setting and intended use.",
         "de": "Beginnen Sie mit Produkt, gewünschter Umgebung und geplantem Einsatz."
+      },
+      "decision": {
+        "hu": "Ha a helyszín és a stáb már készen áll, elegendő lehet a fotózás. Ha a szervezést, szereplőket és kivitelezést is össze kell hangolni, teljes produkcióban érdemes gondolkodni.",
+        "en": "If the venue and crew are already arranged, photography alone may be enough. If locations, talent and execution must also be coordinated, choose full production.",
+        "de": "Sind Ort und Team bereits organisiert, kann Fotografie allein genügen. Müssen auch Drehort, Mitwirkende und Umsetzung abgestimmt werden, bietet sich eine komplette Produktion an."
       }
     },
     "podcast": {
       "problem": {
-        "hu": "Szakértelme van. Ideje vagy technikai csapata nincs a rendszeres megszólaláshoz.",
-        "en": "You have expertise, but not the time or technical team to publish regularly.",
-        "de": "Sie haben Fachwissen, aber keine Zeit oder kein Technikteam für regelmäßige Veröffentlichungen."
+        "hu": "Van mondanivalója, de nincs ideje a felvétel technikai részleteivel foglalkozni.",
+        "en": "You have something to say, but no time to manage recording details.",
+        "de": "Sie haben etwas zu sagen, aber keine Zeit für technische Aufnahmedetails."
       },
       "approach": {
         "hu": "Segítünk a beszélgetés formájának kialakításában, megszervezzük a felvételt képpel és hanggal, majd az egyeztetett epizódot és rövid részleteket készítjük el.",
@@ -1118,13 +1138,18 @@
         "hu": "Küldje el a témát, a tervezett vendégeket és a gyakoriságot.",
         "en": "Share the topic, planned guests and frequency.",
         "de": "Teilen Sie Thema, geplante Gäste und Häufigkeit mit."
+      },
+      "decision": {
+        "hu": "A hangalapú epizód a hallgatásra épít; a videós epizód a képi megjelenést is támogatja. Egy adás vagy rendszeres sorozat egyaránt egyeztethető.",
+        "en": "An audio episode focuses on listening; a video episode also supports visual presence. A single episode or a recurring series can be agreed.",
+        "de": "Eine Audiofolge konzentriert sich auf das Hörerlebnis; eine Videofolge unterstützt auch den visuellen Auftritt. Eine einzelne Folge oder eine regelmäßige Serie kann vereinbart werden."
       }
     },
     "stream": {
       "problem": {
-        "hu": "A közönség egy része nem lehet ott. Ettől még részese lehet a rendezvénynek.",
-        "en": "Some of your audience cannot attend. They can still be part of the event.",
-        "de": "Ein Teil Ihres Publikums kann nicht vor Ort sein. Es kann trotzdem teilnehmen."
+        "hu": "A helyszínen minden jól működhet, miközben az online közönség mégsem kap érthető képet és hangot.",
+        "en": "An event can run smoothly on site while remote viewers struggle to see and hear clearly.",
+        "de": "Vor Ort kann alles reibungslos laufen, während das Onlinepublikum Bild und Ton nur schwer versteht."
       },
       "approach": {
         "hu": "Az online közönségnek is érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, a nézőkhöz és a platformhoz igazítjuk.",
@@ -1145,24 +1170,44 @@
         "hu": "Küldje el a programot, a nézői kört és a tervezett platformot.",
         "en": "Share the programme, audience and intended platform.",
         "de": "Senden Sie uns Programm, Zielpublikum und geplante Plattform."
+      },
+      "decision": {
+        "hu": "Élő rendezvényhez a távoli nézői élmény a cél; live commerce esetén a termékbemutatás és a támogatott vásárlási út. Rögzített anyaghoz külön egyeztessen felvételt.",
+        "en": "For a live event, focus on the remote viewing experience; for live commerce, on product demonstrations and supported purchase paths. If you need recorded material, arrange recording separately.",
+        "de": "Bei einem Liveevent steht das Erlebnis des Onlinepublikums im Mittelpunkt; bei Live Commerce die Produktdemonstration und der unterstützte Kaufweg. Eine Aufzeichnung wird bei Bedarf separat vereinbart."
       }
     }
   },
   "homeDecision": {
     "headline": {
-      "hu": "Fotózás és produkció, egy kézben.",
-      "en": "Photography and production, coordinated.",
-      "de": "Fotografie und Produktion aus einer Hand."
+      "hu": "Hiteles képek. Átgondolt produkció.",
+      "en": "Credible images. Well-planned production.",
+      "de": "Glaubwürdige Bilder. Durchdachte Produktion."
     },
     "lead": {
-      "hu": "Ha a megjelenésén, a márkáján vagy egy fontos eseményén múlik, hogyan látják Önt, a részletek számítanak. A fotózástól a teljes produkcióig segítünk egyértelmű vizuális megoldást találni.",
-      "en": "When the way people see you, your brand or an important event matters, so do the details. From photography to complete production, we help you find a clear visual solution.",
-      "de": "Wenn es darauf ankommt, wie Sie, Ihre Marke oder ein wichtiges Ereignis wahrgenommen werden, zählen die Details. Von der Fotografie bis zur gesamten Produktion helfen wir Ihnen, eine klare visuelle Lösung zu finden."
+      "hu": "Ha nem mindegy, hogyan jelenik meg Ön, a márkája vagy a rendezvénye, érdemes a céllal kezdeni. Fotózással, produkcióval, podcasttal és élő közvetítéssel segítünk, hogy a megjelenés és a megvalósítás egyaránt illeszkedjen az Ön feladatához.",
+      "en": "When the way you, your brand or your event appears matters, start with the objective. Photography, production, podcasts and live streaming help align both the message and delivery with your assignment.",
+      "de": "Wenn es darauf ankommt, wie Sie, Ihre Marke oder Ihre Veranstaltung wahrgenommen werden, beginnen wir mit dem Ziel. Fotografie, Produktion, Podcast und Livestreaming stimmen wir in Inhalt und Umsetzung auf Ihre Aufgabe ab."
     },
     "market": {
       "hu": "Önálló budapesti fotó- és produkciós ügynökség. Magyarország egész területén, előzetes egyeztetéssel.",
       "en": "Independent photography and production agency in Budapest, serving Hungary by arrangement.",
       "de": "Eigenständige Foto- und Produktionsagentur in Budapest, in ganz Ungarn nach Vereinbarung tätig."
+    },
+    "decisionTitle": {
+      "hu": "Egy céltól a következő lépésig.",
+      "en": "From the objective to the next step.",
+      "de": "Vom Ziel zum nächsten Schritt."
+    },
+    "decisionText": {
+      "hu": "Egy hiteles arcképhez válassza a portréfotózást; egységes vizuális megjelenéshez a brandfotózást; egy esemény megörökítéséhez a rendezvényfotózást. Ha a szervezést is átadná, produkcióra van szüksége. Rögzített beszélgetéshez podcast, online élő közönséghez streaming illik. Több szolgáltatást is összehangolhatunk egy megbízásban.",
+      "en": "Choose portraits for a credible headshot, brand photography for a coherent visual identity and event photography to document an occasion. If you also need organisation, choose production. Podcasts suit recorded conversations; streaming reaches a live online audience. Several services can be coordinated within one assignment.",
+      "de": "Für ein glaubwürdiges Porträt wählen Sie Porträtfotografie, für einen einheitlichen visuellen Auftritt Brandfotografie und für die Dokumentation einer Veranstaltung Eventfotografie. Wenn auch die Organisation übernommen werden soll, ist Produktion gefragt. Für aufgezeichnete Gespräche eignet sich ein Podcast, für ein Online-Livepublikum Streaming. Mehrere Leistungen können in einem Auftrag abgestimmt werden."
+    },
+    "nextText": {
+      "hu": "Írja meg, mit szeretne elérni, hol és mikorra. Nem kell előre ismernie a technikai megoldást. A feladat, az átadás és a felhasználás kereteit az ajánlatban egyeztetjük.",
+      "en": "Tell us your objective, location and timing. You do not need to know the technical solution in advance. We agree scope, deliverables and usage terms in a proposal.",
+      "de": "Schildern Sie Ihr Ziel, den Ort und den Zeitrahmen. Sie müssen die technische Lösung noch nicht kennen. Umfang, Lieferung und Nutzung stimmen wir im Angebot ab."
     }
   },
   "positioning": {
@@ -1306,5 +1351,10 @@
         "de": "Live-Commerce"
       }
     ]
+  },
+  "serviceTrust": {
+    "hu": "Az ajánlatban tisztázzuk a felelősségeket és a felhasználást. A referenciák között a dokumentált saját és partneri munkákat az eredeti szerepek szerint mutatjuk be.",
+    "en": "The proposal clarifies responsibilities and usage. Our references distinguish documented studio and partner work according to the original roles.",
+    "de": "Im Angebot klären wir Verantwortlichkeiten und Nutzung. Unsere Referenzen unterscheiden dokumentierte Studio- und Partnerarbeiten nach ihren ursprünglichen Rollen."
   }
 }
