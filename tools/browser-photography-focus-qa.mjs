@@ -7,6 +7,7 @@ const root=path.resolve('dist-platform');
 const m=JSON.parse(await fs.readFile(path.join(root,'platform-build.json'),'utf8'));
 const c=JSON.parse(await fs.readFile('content/photography-focus.json','utf8'));
 const portfolio=JSON.parse(await fs.readFile('content/focus-portfolio.json','utf8'));
+const logos=JSON.parse(await fs.readFile('content/focus-partner-logos.json','utf8')).logos;
 const portfolioById=new Map(portfolio.images.map(i=>[i.id,i]));
 const origin=process.env.HIPSTUDIO_FOCUS_ORIGIN||'http://127.0.0.1:4176';
 const prefix=process.env.HIPSTUDIO_FOCUS_PREFIX||'';
@@ -24,9 +25,11 @@ try{
   for(const route of m.photographyFocus.primaryRoutes){
    const response=await page.goto(origin+prefix+route,{waitUntil:'load'});
    await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
-   const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('figure[data-original-graphic]')].filter(n=>getComputedStyle(n).backgroundColor!=='rgb(255, 255, 255)').map(n=>n.dataset.originalGraphic),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.images].filter(i=>!i.getAttribute('src')?.includes('/assets/focus-graphics/')).map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')}))}));
+   const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('figure[data-original-graphic]')].filter(n=>getComputedStyle(n).backgroundColor!=='rgb(255, 255, 255)').map(n=>n.dataset.originalGraphic),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.images].filter(i=>!i.getAttribute('src')?.includes('/assets/focus-graphics/')&&!i.getAttribute('src')?.includes('/assets/focus-partner-logos/')).map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
    const lang=route.split('/')[1]; const expected=portfolio.categories[key]||[];
+   const logoCount=await page.locator('[data-partner-logo]').count();
+   assert.equal(logoCount,Object.values(c.routes.partners).includes(route)?logos.length:0);
    const portfolioInvalid=JSON.stringify(geometry.photoImages.map(i=>i.id))!==JSON.stringify(expected)||geometry.photoImages.some(i=>{const record=portfolioById.get(i.id);return !record||i.alt!==record.alt[lang]||!record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file);});
    if(response?.status()!==200||geometry.overflow||geometry.h1!==1||geometry.broken.length||geometry.nonwhiteGraphics.length||portfolioInvalid||geometry.robots!=='noindex,nofollow')failures.push({route,width,...geometry,status:response?.status()});
    if(width===390||width===1440){const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();if(axe.violations.length)failures.push({route,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});}
@@ -42,8 +45,9 @@ try{
    assert.equal(palette.footer,'rgb(23, 24, 25)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
-   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.serviceGroups);
+   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
    assert.equal(await page.locator('#services [data-service]').count(),6);
+   assert.equal(await page.locator('#services [data-client-need]').count(),3);
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
    const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();

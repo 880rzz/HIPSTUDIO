@@ -48,7 +48,15 @@ for key in ('home','portrait','brand','event','production','podcast','stream','a
     base=root.find("s:defs/s:linearGradient[@id='g']",ns)
     assert base is not None and all(stop.attrib.get('stop-color')=='#ffffff' for stop in base)
     assert source.read_bytes()==(D/'assets/focus-graphics'/source.name).read_bytes()
-assert len(F['primaryRoutes'])==(len(C['services'])+7)*3
+assert len(F['primaryRoutes'])==(len(C['services'])+8)*3
+assert F['clientNeeds']==[{'id':n['id'],'services':n['services']} for n in C['homeNeeds']]
+assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['services'])==sorted(F['services'])
+LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
+assert len(LOGOS)==F['historicalPartnerLogos']==84 and len({x['name'] for x in LOGOS})==len(LOGOS)
+LOGO_PATHS={'/assets/focus-partner-logos/'+x['id']+'.webp':x for x in LOGOS}
+for x in LOGOS:
+    fn=x['id']+'.webp'
+    assert sha256((R/'assets/logos'/fn).read_bytes()).hexdigest()==sha256((D/'assets/focus-partner-logos'/fn).read_bytes()).hexdigest()==x['assetSha256']
 assert (D/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 assert '<loc>' not in (D/'sitemap.xml').read_text()
 assert len(C['references'])==9
@@ -129,11 +137,15 @@ for route in F['primaryRoutes']:
     if route in C['routes']['about'].values():
         assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
-    assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','about','contact','trust'},route
+    assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
     for tag,a in p.tags:
         if tag=='img':
             source=a.get('src','')
             if source.startswith('/assets/focus-graphics/'):continue
+            if source in LOGO_PATHS:
+                logo=LOGO_PATHS[source]
+                assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
+                continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
             assert route in C['routes'][i['service']].values() and a.get('alt')==i['alt'][lang]
@@ -207,6 +219,11 @@ for route in F['primaryRoutes']:
         assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and '?service=production' in html
     if route in C['routes']['contact'].values():
         assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other'}
+    if route in C['routes']['partners'].values():
+        assert len(re.findall(r'data-partner-logo=',html))==len(LOGOS)
+        node=next(x for x in graph if x.get('@type')=='ItemList')
+        assert len(node['itemListElement'])==len(LOGOS)
+        assert all(x['item']['@type']=='ImageObject' and 'provider' not in x['item'] for x in node['itemListElement'])
     if route in C['routes']['private'].values():assert '<img' not in html
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
@@ -239,11 +256,16 @@ assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
     assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
-    assert home.count('class="hs-service-card hs-editorial-card"')==6
-    assert home.count('data-client-need=')==6
+    assert home.count('class="hs-service-card hs-editorial-card"')==3
+    assert home.count('data-client-need=')==3
+    assert len(re.findall(r'data-service="([^"]+)"',home))==6
+    assert set(re.findall(r'data-service="([^"]+)"',home))==set(F['services'])
+    for n in C['homeNeeds']:
+        assert __import__('html').escape(n['title'][lang],quote=True) in home
+        assert __import__('html').escape(n['lead'][lang],quote=True) in home
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
-    assert home.count('data-original-graphic=')==8 # hero, six services and archive proof graphic
+    assert home.count('data-original-graphic=')==5 # hero, three needs and archive proof graphic
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():
         from html import escape
@@ -258,28 +280,28 @@ for old in M['photographyFocusLegacy']:
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
 assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
-print('HIPStudio six-service focus static PASS: 39 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
+print('HIPStudio six-service focus static PASS: 42 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip
 P=json.loads(gzip.decompress((R/'content/partner-reference-index.json.gz').read_bytes()))
-assert len(P['items'])==len({x['id'] for x in P['items']})==290
-assert sum('existingHipIndex' in x for x in P['items'])==10
+assert len(P['items'])==len({x['id'] for x in P['items']})==293
+assert sum('existingHipIndex' in x for x in P['items'])==11
 for lang in ('hu','en','de'):
     path=D/C['routes']['references'][lang].strip('/')/'index.html'; text=path.read_text()
-    assert len(re.findall(r'<article class="hs-partner-card" id="partner-[^"]+"',text))==290
+    assert len(re.findall(r'<article class="hs-partner-card" id="partner-[^"]+"',text))==293
     for x in P['items']:
         assert 'id="partner-'+x['id']+'"' in text
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@type')=='ItemList')
-    assert itemlist['numberOfItems']==280
+    assert itemlist['numberOfItems']==282
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
-print('Partner archive PASS: 290 source records x 3 languages, 10 exact overlaps retained within nine historical projects, separated legal entities, shared work location, no implied transferred commission.')
+print('Partner archive PASS: 293 source records x 3 languages, 11 exact overlaps retained within historical projects, separated legal entities, shared work location, no implied transferred commission.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.
