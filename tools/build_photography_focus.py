@@ -137,7 +137,8 @@ def category_photo(record_id,lang,hero=False):
     srcset=', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
     loading='fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
     cls='hs-category-photo hs-hero-visual' if hero else 'hs-category-photo'
-    return f'<figure class="{cls}" data-category-visual="{e(record_id)}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}><figcaption>{e(photo_credit(record,lang))}</figcaption></figure>'
+    orientation='portrait' if v['height']>v['width'] else 'landscape'
+    return f'<figure class="{cls}" data-category-visual="{e(record_id)}" data-orientation="{orientation}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}><figcaption>{e(photo_credit(record,lang))}</figcaption></figure>'
 def reference_preview(lang):
     record=REFERENCE_PREVIEWS['stream']
     return f'<figure class="hs-reference-preview" data-reference-preview="{e(record["id"])}"><a href="{e(record["videoUrl"])}" rel="noopener noreferrer"><img src="/assets/focus-reference-previews/{e(record["file"])}" width="{record["width"]}" height="{record["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><span>{e(record["label"][lang])} →</span></a><figcaption>{e(record["credit"])}</figcaption></figure>'
@@ -168,7 +169,7 @@ def section(inside,kind='',id=None):
 def home(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     headline=C['homeDecision']['headline'][lang];sub=C['homeDecision']['lead'][lang]
-    out=f'<section class="hs-hero hs-cinema"><div class="hs-wrap hs-cinema-inner"><div class="hs-cinema-copy"><h1>{e(headline)}</h1><p class="hs-cinema-lead">{e(sub)}</p><p>{e(C["homeDecision"]["market"][lang])}</p><div class="hs-actions">{a("#services",L("Megoldásaink","Solutions","Lösungen"),"hs-button hs-button--solid")}{a(h("contact",lang),L("Ajánlatkérés →","Request a quote →","Angebot anfragen →"),"hs-text-link")}{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}</div></div><div class="hs-cinema-picture">{graphics("home",lang,True)}</div></div></section>'
+    out=f'<section class="hs-hero hs-cinema"><div class="hs-wrap hs-cinema-inner"><div class="hs-cinema-copy"><h1>{e(headline)}</h1><p class="hs-cinema-lead">{e(sub)}</p><p>{e(C["homeDecision"]["market"][lang])}</p><div class="hs-actions">{a("#services",L("Megoldásaink","Solutions","Lösungen"),"hs-button hs-button--solid")}{a(h("contact",lang),L("Ajánlatkérés →","Request a quote →","Angebot anfragen →"),"hs-text-link")}{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}</div></div></div></section>'
     cards=[]
     for i,n in enumerate(NEEDS):
         links=''.join(f'<a href="{h(k,lang)}" data-service="{k}" class="hs-text-link">{e(labels(k,lang))} <span aria-hidden="true">→</span></a>' for k in n['services'])
@@ -357,7 +358,7 @@ def graph(key,lang):
         nodes.extend(source_nodes)
         nodes.append({'@type':'CreativeWork','@id':ref_id,'url':ref_id,'name':ref['title'],'inLanguage':lang,'temporalCoverage':str(ref['year']),'description':' '.join(ref[k][lang] for k in ('role','recognition','context','boundary')),'creditText':ref['role'][lang],'about':{'@type':'Thing','name':ref['title'],'description':ref['eventType'][lang]},'contentLocation':{'@type':'Place','name':ref['location']['name'],'address':{'@type':'PostalAddress','addressLocality':ref['location']['name'],'addressCountry':ref['location']['country']}},'mentions':{'@id':oid},'citation':[{'@id':source['url']} for source in ref['sources']]})
         page.setdefault('mentions',[]).append({'@id':ref_id})
-    graphic=key if key in GROUPS or key=='home' else 'portfolio' if key=='references' else None
+    graphic=key if key in GROUPS else 'portfolio' if key in ('home','references') else None
     if key in HERO_PHOTOS or key=='stream':graphic=None
     if graphic:
         asset=BASE+'/assets/focus-graphics/'+graphic+'.svg'
@@ -373,6 +374,7 @@ def graph(key,lang):
             if record['creatorName']=='Speier Vikó':node['creator']={'@id':vid}
             nodes.append(node)
         page['image']=image_refs
+        if key=='home':page['primaryImageOfPage']=image_refs[0]
         if key in HERO_PHOTOS:page['primaryImageOfPage']={'@id':BASE+'/assets/focus-portfolio/'+PORTFOLIO_RECORDS[HERO_PHOTOS[key]]['variants'][1]['file']+'#image'}
     if key=='stream':
         record=REFERENCE_PREVIEWS['stream'];asset=BASE+'/assets/focus-reference-previews/'+record['file']

@@ -330,7 +330,8 @@ for lang in ('hu','en','de'):
         assert __import__('html').escape(n['lead'][lang],quote=True) in home
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
-    assert home.count('data-original-graphic=')==2 # custom hero and portfolio proof graphic
+    assert home.count('data-original-graphic=')==1 # portfolio proof graphic only
+    assert 'class="hs-cinema-picture"' not in home and 'data-original-graphic="home"' not in home
     assert home.count('data-category-visual=')==3
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():

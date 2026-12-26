@@ -31,6 +31,9 @@ try{
    const lang=route.split('/')[1]; const expected=portfolio.categories[key]||[];
    const heroPhotos={portrait:'portrait-12',brand:'portrait-08',event:'commercial-11',production:'commercial-24'};const categoryExpected=Object.values(c.routes.home).includes(route)?['portrait-08','commercial-24','commercial-11']:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
+   const photoGeometry=await page.locator('[data-category-visual] img,[data-stream-partner-photo] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight};}));
+   assert.ok(photoGeometry.every(i=>i.nw>0&&i.nh>0&&Math.abs(i.h-i.w*i.nh/i.nw)<2),`Native photograph aspect ratio: ${route} @ ${width}`);
+   if(Object.values(c.routes.home).includes(route)){assert.equal(await page.locator('.hs-cinema-picture,.hs-cinema img').count(),0);const bg=await page.locator('.hs-cinema').evaluate(n=>({image:getComputedStyle(n,'::after').backgroundImage,opacity:Number(getComputedStyle(n,'::after').opacity)}));assert.match(bg.image,/focus-graphics\/home\.svg/);assert.ok(bg.opacity>0&&bg.opacity<=.08);}
    assert.ok(geometry.categoryImages.every(i=>{const record=portfolioById.get(i.id);return record&&record.alt[lang]===i.alt&&record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file)}));
    assert.deepEqual(geometry.referencePreviews.map(i=>new URL(i).pathname),key==='stream'?[prefix+'/assets/focus-reference-previews/varos-hangja-award.jpg']:[]);
    assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):[]);
@@ -58,7 +61,7 @@ try{
    await page.keyboard.press('Escape');
    await page.setViewportSize({width:1440,height:900});
    const cards=await page.locator('#services [data-client-need] figure').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.top),Math.round(r.width),Math.round(r.height)]}));
-   assert.ok(cards.every(x=>Math.abs(x[0]-cards[0][0])<2&&Math.abs(x[1]-cards[0][1])<2&&Math.abs(x[2]-cards[0][2])<2),'equal top-aligned desktop card artwork');
+   assert.ok(cards.every(x=>Math.abs(x[0]-cards[0][0])<2&&Math.abs(x[1]-cards[0][1])<2),'top-aligned desktop cards with equal widths and native photo ratios');
    await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
