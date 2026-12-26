@@ -35,6 +35,8 @@ jobs:
           python3 -m http.server 4176 --bind 127.0.0.1 --directory /tmp/hipstudio-focus-qa > /tmp/hipstudio-focus-http.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           HIPSTUDIO_FOCUS_PREFIX=/HIPSTUDIO npm run test:focus:browser
+      - name: Validate private future-host candidate and mocked contact/redirects
+        run: npm run build:focus:candidate && npm run test:focus:candidate
       - name: Preserve desktop and mobile focus review screenshots
         if: always()
         uses: actions/upload-artifact@v4
