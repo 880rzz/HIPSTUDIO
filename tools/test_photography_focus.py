@@ -13,7 +13,7 @@ assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','prod
 assert F['services']==F['serviceGroups'] and len(F['services'])==6
 PORT=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}
-assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
+assert F['photoOnlyEditorial'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
 assert PORT['categories']=={'portrait': ['portrait-17', 'portrait-18', 'portrait-12', 'portrait-03', 'portrait-16', 'portrait-10', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49', 'portfolio-37'], 'brand': ['portfolio-27', 'portfolio-35', 'commercial-26', 'portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-28', 'portfolio-34', 'portfolio-41', 'portfolio-43'], 'event': ['commercial-35', 'commercial-11'], 'production': ['portfolio-01', 'commercial-24']}
 assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==34
@@ -60,25 +60,17 @@ for record in STREAM_PHOTOS:
 assert {p.name for p in (D/'assets/focus-streaming-partner').iterdir()}=={v['file'] for r in STREAM_PHOTOS for v in r['variants']}
 
 
-# White artwork canvas is intentional, including SVGs that are embedded in non-white sections.
-from xml.etree import ElementTree as ET
-for key in ('home','portrait','brand','event','production','podcast','stream','portfolio'):
-    source=R/'assets/focus-graphics'/f'{key}.svg'
-    root=ET.parse(source).getroot()
-    ns={'s':'http://www.w3.org/2000/svg'}
-    canvas=root.find('s:rect',ns)
-    assert canvas is not None and canvas.attrib['width']==canvas.attrib['height']=='800'
-    assert canvas.attrib['fill']=='url(#g)'
-    base=root.find("s:defs/s:linearGradient[@id='g']",ns)
-    assert base is not None and all(stop.attrib.get('stop-color')=='#ffffff' for stop in base)
-    assert source.read_bytes()==(D/'assets/focus-graphics'/source.name).read_bytes()
+# No decorative graphic assets appear in the rendered focus release.
+assert not (D/'assets/focus-graphics').exists()
+assert F['photoOnlyEditorial'] is True and F['editorialPhotos']==C['editorialPhotos']
+assert 'focus-graphics/' not in (D/'assets/photography-focus.css').read_text()
 assert len(F['primaryRoutes'])==(len(C['services'])+9)*3==45
 assert C['serviceChildren']=={'portrait':['private']}
 assert F['clientNeeds']==[{'id':n['id'],'services':n['services']} for n in C['homeNeeds']]
 assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['services'])==sorted(F['services'])
 assert F['homeServiceMedia']==C['homeServiceMedia'] and F['serviceHeroMedia']==C['serviceHeroMedia']
 # Art direction contract: exact visually reviewed source selections, each service has a dedicated image.
-assert C['homeServiceMedia']=={'portrait':{'kind':'photo','id':'portrait-17'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'graphic','id':'podcast'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
+assert C['homeServiceMedia']=={'portrait':{'kind':'photo','id':'portrait-17'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'none','id':'podcast'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
 assert C['serviceHeroMedia']=={**C['homeServiceMedia'],'portrait':{'kind':'photo','id':'portrait-12'}}
 for m in (C['homeServiceMedia'],C['serviceHeroMedia']):
     for key,v in m.items():
@@ -150,6 +142,7 @@ for route in F['primaryRoutes']:
             assert a.get('alt') and a.get('width') and a.get('height'),route
             for src in a.get('srcset','').split(','):
                 if src.strip():target(route,src.strip().split()[0])
+    assert 'data-original-graphic=' not in html and '/focus-graphics/' not in html,route
     graphs=re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
     assert len(graphs)==1,route
     graph=json.loads(graphs[0])['@graph'];org=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#organization')
@@ -175,12 +168,16 @@ for route in F['primaryRoutes']:
     home_photos=[v['id'] for v in C['homeServiceMedia'].values() if v['kind']=='photo']
     key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
     is_home=route in C['routes']['home'].values()
-    expected_visuals=home_photos if is_home else [hero_photos[key]] if key in hero_photos else []
+    editorial=C['editorialPhotos']
+    expected_visuals=[editorial['homeBackdrop'],*home_photos,editorial['homeProof']] if is_home else [editorial['referencesHero']] if route in C['routes']['references'].values() else [hero_photos[key]] if key in hero_photos else []
+    if key=='podcast':
+        record=C['podcastEvidence']; assert record['source'] in html and record['description'][lang] in html
+        assert any(n.get('@type')=='CreativeWork' and n.get('name')==record['name'] and n.get('citation')==record['source'] and n.get('description')==record['description'][lang] for n in graph)
     assert re.findall(r'data-category-visual="([^"]+)"',html)==expected_visuals,(route,'category visuals')
     for tag,a in p.tags:
         if tag=='img':
             source=a.get('src','')
-            if source.startswith('/assets/focus-graphics/'):continue
+            assert not source.startswith('/assets/focus-graphics/'),route
             if source in LOGO_PATHS:
                 logo=LOGO_PATHS[source]
                 assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
@@ -196,14 +193,14 @@ for route in F['primaryRoutes']:
                 continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
-            assert (route in C['routes'][i['service']].values() or is_home and i['id'] in home_photos) and a.get('alt')==i['alt'][lang]
+            assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
     assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else ['broadcast-control'] if is_home else [])
     expected=PORT['categories'].get(key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
-    expected_nodes=home_photos if is_home else expected
+    expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected
     assert len(portfolio_nodes)==len(expected_nodes)
     for n,id in zip(portfolio_nodes,expected_nodes):
         i=by_id[id];v=i['variants'][1]
@@ -341,10 +338,10 @@ for lang in ('hu','en','de'):
     for value in C['brandVoice'].values():assert __import__('html').escape(value[lang],quote=True) in home
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
-    assert home.count('data-original-graphic=')==2 # podium graphic only for podcast, plus portfolio proof
-    assert 'data-service-card="podcast"><figure class="hs-service-graphic" data-original-graphic="podcast"' in home
+    assert 'data-original-graphic=' not in home and 'focus-graphics/' not in home
+    assert 'data-service-card="podcast" data-media-kind="none"' in home
     assert 'class="hs-cinema-picture"' not in home and 'data-original-graphic="home"' not in home
-    assert home.count('data-category-visual=')==4
+    assert home.count('data-category-visual=')==6
     assert home.count('data-stream-partner-photo=')==1
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():
@@ -357,7 +354,8 @@ for lang in ('hu','en','de'):
     home_stream=[n for n in home_graph if n.get('@type')=='ImageObject' and '/assets/focus-streaming-partner/' in n.get('contentUrl','')]
     assert len(home_stream)==1 and 'creator' not in home_stream[0] and 'license' not in home_stream[0]
     assert home_stream[0]['caption']==STREAM_PHOTOS[0]['alt'][lang] and {'@id':home_stream[0]['@id']} in home_page['image']
-    assert any(n.get('contentUrl','').endswith('/focus-graphics/podcast.svg') and {'@id':n['@id']} in home_page['image'] for n in home_graph)
+    assert all('/focus-graphics/' not in n.get('contentUrl','') for n in home_graph)
+    assert {'hu':'Meséljen az elképzeléseiről','en':'Tell us about your ideas','de':'Erzählen Sie uns von Ihren Ideen'}[lang] in home
 assert not (D/'assets/photos').exists() and not (D/'assets/logos').exists()
 for old in M['photographyFocusLegacy']:
     html=(D/old['path'].strip('/')/'index.html').read_text()
@@ -365,7 +363,7 @@ for old in M['photographyFocusLegacy']:
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
 assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
-print('HIPStudio six-service focus static PASS: 45 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
+print('HIPStudio six-service focus static PASS: 45 primary routes, all legacy route notices retained, photo-only design and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip

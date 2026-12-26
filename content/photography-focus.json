@@ -1599,7 +1599,6 @@
   "homeNeeds": [
     {
       "id": "appearance",
-      "graphic": "brand",
       "services": [
         "portrait",
         "brand"
@@ -1617,7 +1616,6 @@
     },
     {
       "id": "content",
-      "graphic": "production",
       "services": [
         "production",
         "podcast"
@@ -1635,7 +1633,6 @@
     },
     {
       "id": "live",
-      "graphic": "event",
       "services": [
         "event",
         "stream"
@@ -1733,7 +1730,7 @@
       "id": "portfolio-01"
     },
     "podcast": {
-      "kind": "graphic",
+      "kind": "none",
       "id": "podcast"
     },
     "stream": {
@@ -1759,12 +1756,29 @@
       "id": "portfolio-01"
     },
     "podcast": {
-      "kind": "graphic",
+      "kind": "none",
       "id": "podcast"
     },
     "stream": {
       "kind": "partner-photo",
       "id": "broadcast-control"
+    }
+  },
+  "editorialPhotos": {
+    "homeBackdrop": "commercial-26",
+    "homeProof": "commercial-24",
+    "referencesHero": "commercial-11"
+  },
+  "podcastEvidence": {
+    "id": "bge-business-2023-2024",
+    "name": "BGE Business Podcast",
+    "source": "https://uni-bge.hu/hu/hirek/elindult-a-bge-business-podcast",
+    "yearRange": "2023/2024",
+    "credit": "Szabó-Gamos Attila",
+    "description": {
+      "hu": "A BGE Business podcast korai epizódjain 2023–2024-ben dolgoztunk együtt Szabó-Gamos Attilával. Közösen egyeztettük a produkciót; Attila a podcast videós utómunkáján dolgozott. Az adásokat az egyetem tette közzé.",
+      "en": "In 2023–2024 we collaborated with Attila Szabó-Gamos on early episodes of BGE Business Podcast. We coordinated production together; Attila worked on video post-production. The university published the episodes.",
+      "de": "2023–2024 arbeiteten wir mit Attila Szabó-Gamos an frühen Folgen des BGE Business Podcasts zusammen. Wir stimmten die Produktion gemeinsam ab; Attila arbeitete an der Videonachbearbeitung. Die Universität veröffentlichte die Folgen."
     }
   }
 }
