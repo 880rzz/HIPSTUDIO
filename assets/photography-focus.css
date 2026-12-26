@@ -259,3 +259,9 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 @media(max-width:1024px){.hs-focus .hs-historical-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){.hs-menu .hs-need-menu{padding:0}.hs-focus .hs-production-steps{grid-template-columns:1fr}}
 @media(max-width:600px){.hs-focus .hs-historical-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hs-focus .hs-historical-logo{grid-template-rows:74px auto;padding:10px}.hs-focus .hs-historical-logo img{height:74px}}
+/* The three solution cards use equal image geometry, aligned at the top. */
+.hs-focus .hs-editorial-card[data-client-need]{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);justify-content:initial;align-items:stretch}
+.hs-focus .hs-editorial-card[data-client-need] figure{width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:1;align-self:start;flex:none}
+.hs-focus .hs-editorial-card[data-client-need] figure img{width:100%;height:100%;object-fit:contain;object-position:center}
+.hs-focus .hs-editorial-card[data-client-need]>div{display:flex;flex-direction:column;min-width:0}
+.hs-focus .hs-editorial-card[data-client-need] .hs-need-links{margin-top:auto;padding-top:10px}

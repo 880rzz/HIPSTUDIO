@@ -48,6 +48,11 @@ try{
    assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
    assert.equal(await page.locator('#services [data-service]').count(),6);
    assert.equal(await page.locator('#services [data-client-need]').count(),3);
+   await page.keyboard.press('Escape');
+   await page.setViewportSize({width:1440,height:900});
+   const cards=await page.locator('#services [data-client-need] figure').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.top),Math.round(r.width),Math.round(r.height)]}));
+   assert.ok(cards.every(x=>Math.abs(x[0]-cards[0][0])<2&&Math.abs(x[1]-cards[0][1])<2&&Math.abs(x[2]-cards[0][2])<2),'equal top-aligned desktop card artwork');
+   await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
    const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
