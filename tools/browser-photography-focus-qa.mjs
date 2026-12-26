@@ -97,7 +97,7 @@ try{
      const partner=page.locator('#deak-andras-partner');
      assert.equal(await conference.count(),1);assert.equal(await partner.count(),1);
      assert.equal(await conference.isVisible(),true);assert.equal(await partner.isVisible(),true);
-     assert.equal(await conference.locator('a[href$="#page=22"]').count(),1);
+     assert.equal(await conference.locator('a[href$="#page=22"]').count(),0);
      assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"]').count(),1);
      assert.equal(await partner.locator('li').count(),3);
      assert.equal(await page.locator('#historical-conference-streaming img,#deak-andras-partner img,#historical-conference-streaming video,#deak-andras-partner video').count(),0);
@@ -107,7 +107,9 @@ try{
      const streamingCard=page.locator('#varos-hangja-miskolc-2012');
      assert.equal(await streamingCard.count(),1);
      assert.equal(await streamingCard.isVisible(),true);
-     assert.equal(await streamingCard.locator('.hs-source-links a').count(),6);
+     assert.equal(await streamingCard.locator(':scope > article > .hs-source-links > a').count(),5);
+     assert.equal(await streamingCard.locator('a[href$="#page=21"]').count(),0);
+     assert.ok(await streamingCard.locator('.hs-evidence-links .hs-source-links a').count()>=1);
      assert.equal(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').count(),1);
      assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').innerText(),/BANHALMI X HIPStudio/);
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
