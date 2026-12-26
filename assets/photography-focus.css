@@ -281,3 +281,17 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-archive-search ul:empty{display:none}
 .hs-focus .hs-archive-search a{display:inline-block;padding-block:6px;max-width:100%;overflow-wrap:break-word}
 .hs-focus #at-a-glance,.hs-focus #evidence,.hs-focus #questions,.hs-focus #request,.hs-focus #studio-history,.hs-focus .hs-reference-year,.hs-focus .hs-partner-card{scroll-margin-top:96px}
+
+/* Original HIPStudio portfolio photography, carefully framed without archive labels. */
+.hs-focus .hs-category-photo{margin:0;min-width:0;display:grid;align-content:start;background:#fff;border:1px solid #aa905b;padding:5px}
+.hs-focus .hs-category-photo img{width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:auto}
+.hs-focus .hs-category-photo figcaption{font-size:.77rem;line-height:1.35;padding:8px 4px;color:#444}
+.hs-focus .hs-hero-layout .hs-category-photo{max-width:540px;justify-self:center}
+.hs-focus .hs-hero-layout .hs-category-photo img{max-height:clamp(340px,43vw,560px);object-fit:contain}
+.hs-focus .hs-editorial-card .hs-category-photo img{aspect-ratio:4/3;object-fit:cover}
+.hs-focus .hs-reference-preview{margin:0;max-width:480px;justify-self:center;align-self:start;border:1px solid #aa905b;background:#fff;padding:6px}
+.hs-focus .hs-reference-preview img{display:block;width:100%;height:auto}
+.hs-focus .hs-reference-preview a{display:block;color:#222;text-decoration:underline;text-underline-offset:.18em}
+.hs-focus .hs-reference-preview a span,.hs-focus .hs-reference-preview figcaption{display:block;padding:8px;font-size:.86rem}
+@media(max-width:520px){.hs-focus .hs-hero-layout .hs-category-photo img{max-height:420px}.hs-focus .hs-editorial-card .hs-category-photo figcaption{font-size:.68rem;overflow-wrap:anywhere}.hs-focus .hs-editorial-card .hs-category-photo img{aspect-ratio:1}}
+@media(max-width:370px){.hs-focus .hs-editorial-card .hs-category-photo img{aspect-ratio:16/9}}

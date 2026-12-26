@@ -98,14 +98,14 @@
     },
     "references": {
       "title": {
-        "hu": "Referenciák és szakmai archívum",
-        "en": "References and professional archive",
-        "de": "Referenzen und Facharchiv"
+        "hu": "Referenciák",
+        "en": "References",
+        "de": "Referenzen"
       },
       "description": {
-        "hu": "A HIPStudio történeti munkái és független partnereink dokumentált referenciái, eredeti forrásokkal és pontos szakmai szerepekkel.",
-        "en": "Historical HIPStudio work and documented references from independent professional partners, with original sources and accurately attributed roles.",
-        "de": "Historische HIPStudio-Arbeiten und belegte Referenzen unabhängiger Fachpartner mit Originalquellen und genau zugeordneten Rollen."
+        "hu": "A HIPStudio és független partnereink dokumentált munkái, eredeti forrásokkal és pontos szakmai szerepekkel.",
+        "en": "Documented work by HIPStudio and independent professional partners, with original sources and accurately attributed roles.",
+        "de": "Belegte Arbeiten von HIPStudio und unabhängigen Fachpartnern mit Originalquellen und genau zugeordneten Rollen."
       }
     },
     "partners": {
@@ -115,9 +115,9 @@
         "de": "Partner und frühere Zusammenarbeit"
       },
       "description": {
-        "hu": "Történeti HIPStudio partnerarchívum, válogatott logók és független szakmai partnerek. A régi megjelenés nem igazol mai megbízást.",
-        "en": "HIPStudio historical partner archive, selected logos and independent professional partners. Historical appearance does not establish a current commission.",
-        "de": "Historisches HIPStudio-Partnerarchiv, ausgewählte Logos und unabhängige Fachpartner. Ein früherer Eintrag belegt keinen aktuellen Auftrag."
+        "hu": "A HIPStudio válogatott partnerlogói és független szakmai partnerei. A korábbi együttműködés nem jelent automatikusan mai megbízást.",
+        "en": "Selected HIPStudio partner logos and independent professional partners. Historical appearance does not establish a current commission.",
+        "de": "Ausgewählte HIPStudio-Partnerlogos und selbstständige Fachpartner. Ein früherer Eintrag belegt keinen aktuellen Auftrag."
       }
     },
     "about": {
