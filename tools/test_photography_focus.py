@@ -15,7 +15,7 @@ PORT=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}
 assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
-assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49','portfolio-37'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43','commercial-26'], 'event':['commercial-11','commercial-35'], 'production':['commercial-24','portfolio-01']}
+assert PORT['categories']=={'portrait': ['portrait-17', 'portrait-18', 'portrait-12', 'portrait-03', 'portrait-16', 'portrait-10', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49', 'portfolio-37'], 'brand': ['portfolio-27', 'portfolio-35', 'commercial-26', 'portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-28', 'portfolio-34', 'portfolio-41', 'portfolio-43'], 'event': ['commercial-35', 'commercial-11'], 'production': ['portfolio-01', 'commercial-24']}
 assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==34
 assert {i['id'] for i in pics if i.get('ownerConfirmationDate')=='2026-12-26'}=={'portfolio-37','commercial-26','commercial-11','commercial-24','portfolio-01','commercial-35'}
 assert not {'commercial-14','commercial-16','commercial-17','commercial-29','commercial-31','commercial-33','commercial-41','commercial-44'} & set(by_id)
@@ -76,6 +76,14 @@ assert len(F['primaryRoutes'])==(len(C['services'])+9)*3==45
 assert C['serviceChildren']=={'portrait':['private']}
 assert F['clientNeeds']==[{'id':n['id'],'services':n['services']} for n in C['homeNeeds']]
 assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['services'])==sorted(F['services'])
+assert F['homeServiceMedia']==C['homeServiceMedia'] and F['serviceHeroMedia']==C['serviceHeroMedia']
+# Art direction contract: exact visually reviewed source selections, each service has a dedicated image.
+assert C['homeServiceMedia']=={'portrait':{'kind':'photo','id':'portrait-17'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'graphic','id':'podcast'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
+assert C['serviceHeroMedia']=={**C['homeServiceMedia'],'portrait':{'kind':'photo','id':'portrait-12'}}
+for m in (C['homeServiceMedia'],C['serviceHeroMedia']):
+    for key,v in m.items():
+        if v['kind']=='photo':assert by_id[v['id']]['service']==key
+assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
 assert len(LOGOS)==F['historicalPartnerLogos']==84 and len({x['name'] for x in LOGOS})==len(LOGOS)
 LOGO_PATHS={'/assets/focus-partner-logos/'+x['id']+'.webp':x for x in LOGOS}
@@ -163,8 +171,8 @@ for route in F['primaryRoutes']:
         assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
-    hero_photos={'portrait':'portrait-12','brand':'portrait-08','event':'commercial-11','production':'commercial-24'}
-    home_photos=['portrait-08','commercial-24','commercial-11']
+    hero_photos={k:v['id'] for k,v in C['serviceHeroMedia'].items() if v['kind']=='photo'}
+    home_photos=[v['id'] for v in C['homeServiceMedia'].values() if v['kind']=='photo']
     key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
     is_home=route in C['routes']['home'].values()
     expected_visuals=home_photos if is_home else [hero_photos[key]] if key in hero_photos else []
@@ -178,20 +186,20 @@ for route in F['primaryRoutes']:
                 assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
                 continue
             if source=='/assets/focus-reference-previews/varos-hangja-award.jpg':
-                record=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']; assert key=='stream' and a['alt']==record['alt'][lang] and int(a['width'])==record['width'] and int(a['height'])==record['height']; assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==record['sha256'];continue
+                record=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']; assert (key=='stream' or is_home and record['id']=='broadcast-control') and a['alt']==record['alt'][lang] and int(a['width'])==record['width'] and int(a['height'])==record['height']; assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==record['sha256'];continue
             if source in partner_photo_by_path:
                 record,v=partner_photo_by_path[source]
-                assert key=='stream' and a['alt']==record['alt'][lang]
+                assert (key=='stream' or is_home and record['id']=='broadcast-control') and a['alt']==record['alt'][lang]
                 assert int(a['width'])==v['width'] and int(a['height'])==v['height']
                 assert a['srcset']==', '.join('/assets/focus-streaming-partner/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
-                assert a.get('fetchpriority')=='high' if record['id']=='broadcast-control' else a.get('loading')=='lazy'
+                assert a.get('fetchpriority')=='high' if key=='stream' and record['id']=='broadcast-control' else a.get('loading')=='lazy'
                 continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
             assert (route in C['routes'][i['service']].values() or is_home and i['id'] in home_photos) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
-    assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else [])
+    assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else ['broadcast-control'] if is_home else [])
     expected=PORT['categories'].get(key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
@@ -321,18 +329,23 @@ assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
     assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
-    assert home.count('class="hs-service-card hs-editorial-card"')==3
-    assert home.count('data-client-need=')==3
+    assert home.count('class="hs-service-card hs-editorial-card"')==6
+    assert home.count('data-client-need=')==6
+    assert re.findall(r'data-service-card="([^"]+)"',home)==C['serviceGroups']
     assert len(re.findall(r'data-service="([^"]+)"',home))==6
     assert set(re.findall(r'data-service="([^"]+)"',home))==set(F['services'])
     for n in C['homeNeeds']:
         assert __import__('html').escape(n['title'][lang],quote=True) in home
-        assert __import__('html').escape(n['lead'][lang],quote=True) in home
+    for key in C['serviceGroups']:
+        assert __import__('html').escape(C['cardCopy'][key][lang],quote=True) in home
+    for value in C['brandVoice'].values():assert __import__('html').escape(value[lang],quote=True) in home
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
-    assert home.count('data-original-graphic=')==1 # portfolio proof graphic only
+    assert home.count('data-original-graphic=')==2 # podium graphic only for podcast, plus portfolio proof
+    assert 'data-service-card="podcast"><figure class="hs-service-graphic" data-original-graphic="podcast"' in home
     assert 'class="hs-cinema-picture"' not in home and 'data-original-graphic="home"' not in home
-    assert home.count('data-category-visual=')==3
+    assert home.count('data-category-visual=')==4
+    assert home.count('data-stream-partner-photo=')==1
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():
         from html import escape
@@ -340,6 +353,11 @@ for lang in ('hu','en','de'):
     assert escape(C['positioning'][lang],quote=True) in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
+    home_page=next(n for n in home_graph if n.get('@type')=='WebPage')
+    home_stream=[n for n in home_graph if n.get('@type')=='ImageObject' and '/assets/focus-streaming-partner/' in n.get('contentUrl','')]
+    assert len(home_stream)==1 and 'creator' not in home_stream[0] and 'license' not in home_stream[0]
+    assert home_stream[0]['caption']==STREAM_PHOTOS[0]['alt'][lang] and {'@id':home_stream[0]['@id']} in home_page['image']
+    assert any(n.get('contentUrl','').endswith('/focus-graphics/podcast.svg') and {'@id':n['@id']} in home_page['image'] for n in home_graph)
 assert not (D/'assets/photos').exists() and not (D/'assets/logos').exists()
 for old in M['photographyFocusLegacy']:
     html=(D/old['path'].strip('/')/'index.html').read_text()

@@ -41,8 +41,16 @@ for record in PORTFOLIO['images']:
         shutil.copyfile(src,portfolio_dest/variant['file'])
 
 PORTFOLIO_RECORDS={i['id']:i for i in PORTFOLIO['images']}
-HERO_PHOTOS={'portrait':'portrait-12','brand':'portrait-08','event':'commercial-11','production':'commercial-24'}
-HOME_PHOTOS={'appearance':'portrait-08','content':'commercial-24','live':'commercial-11'}
+HERO_MEDIA=C['serviceHeroMedia']
+HOME_MEDIA=C['homeServiceMedia']
+HERO_PHOTOS={k:v['id'] for k,v in HERO_MEDIA.items() if v['kind']=='photo'}
+HOME_PHOTOS={k:v['id'] for k,v in HOME_MEDIA.items() if v['kind']=='photo'}
+for mapping in (HERO_MEDIA,HOME_MEDIA):
+    if list(mapping)!=C['serviceGroups']:raise SystemExit('Every approved service must have one dedicated visual')
+    for key,media in mapping.items():
+        if media['kind']=='photo' and PORTFOLIO_RECORDS[media['id']]['service']!=key:raise SystemExit('Photograph does not belong to its own service: '+key)
+        if media['kind']=='partner-photo' and (key!='stream' or media['id']!='broadcast-control'):raise SystemExit('Technical partner photo outside streaming')
+        if media['kind']=='graphic' and media['id']!=key:raise SystemExit('Graphic outside its topic')
 REFERENCE_PREVIEWS=json.loads((R/'content/focus-reference-previews.json').read_text(encoding='utf-8'))
 for record in REFERENCE_PREVIEWS.values():
     src=R/'assets/focus-reference-previews'/record['file'];dest=D/'assets/focus-reference-previews'/record['file']
@@ -138,7 +146,9 @@ def category_photo(record_id,lang,hero=False):
     loading='fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
     cls='hs-category-photo hs-hero-visual' if hero else 'hs-category-photo'
     orientation='portrait' if v['height']>v['width'] else 'landscape'
-    return f'<figure class="{cls}" data-category-visual="{e(record_id)}" data-orientation="{orientation}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}><figcaption>{e(photo_credit(record,lang))}</figcaption></figure>'
+    context=t(lang,'Kreatív csoportkép, vizuális koncepció','Creative group portrait, visual concept','Kreatives Gruppenporträt, Bildkonzept') if record_id=='portfolio-01' else t(lang,'Rendezvényfotó-válogatás','Event photograph collage','Auswahl von Eventfotografien') if record_id=='commercial-35' else ''
+    caption=photo_credit(record,lang)+((' · '+context) if context else '')
+    return f'<figure class="{cls}" data-category-visual="{e(record_id)}" data-orientation="{orientation}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}><figcaption>{e(caption)}</figcaption></figure>'
 def reference_preview(lang):
     record=REFERENCE_PREVIEWS['stream']
     return f'<figure class="hs-reference-preview" data-reference-preview="{e(record["id"])}"><a href="{e(record["videoUrl"])}" rel="noopener noreferrer"><img src="/assets/focus-reference-previews/{e(record["file"])}" width="{record["width"]}" height="{record["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><span>{e(record["label"][lang])} →</span></a><figcaption>{e(record["credit"])}</figcaption></figure>'
@@ -157,8 +167,13 @@ def stream_partner_feature(lang):
     text=L('2026. június 13-án a Pestszentimrei Sportkastélyban rendezték meg a nemzetközi versenyt. A szakmai partnerünk által átadott képen a helyszíni képi vezérlőállás és az esemény látható.','The international competition took place on 13 June 2026 at the Pestszentimre Sports Castle. The photograph supplied by our technical partner shows the on-site control desk and the event.','Der internationale Wettbewerb fand am 13. Juni 2026 im Pestszentimrei Sportkastély statt. Das von unserem Fachpartner bereitgestellte Foto zeigt die Bildregie vor Ort und die Veranstaltung.')
     boundary=L('A technikai megvalósítás világába szakmai partnerünk önálló referenciáján keresztül nyerhet betekintést.','Take a closer look at live production through our technical partner’s independent reference.','Diese eigenständige Referenz unseres Fachpartners gibt Einblick in die technische Umsetzung.')
     return section(f'<div class="hs-split" data-stream-partner-project="broadcast-event"><div><p class="hs-eyebrow">{L("Szakmai partnerünk referenciája","Technical partner reference","Referenz unseres Fachpartners")}</p><h2>{e(title)}</h2><p>{e(text)}</p><p>{e(boundary)}</p><p>{ext(info["officialSource"],L("A WRRC hivatalos eseményoldala","Official WRRC event listing","Offizieller Veranstaltungseintrag der WRRC"))}</p></div>{stream_partner_photo(event,lang)}</div>','soft',id='stream-partner-project')
+def service_visual(media,lang,hero=False):
+    if media['kind']=='photo':return category_photo(media['id'],lang,hero)
+    if media['kind']=='partner-photo':return stream_partner_photo(next(r for r in STREAM_PARTNER_PHOTOS if r['id']==media['id']),lang,hero)
+    if media['kind']=='graphic':return graphics(media['id'],lang,hero)
+    raise SystemExit('Unknown service visual type')
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
-    visual=stream_partner_photo(STREAM_PARTNER_PHOTOS[0],lang,True) if key=='stream' else category_photo(HERO_PHOTOS[key],lang,True) if key in HERO_PHOTOS else graphics(key if key in GROUPS else 'portfolio',lang,True) if key in GROUPS or key=='references' else ''
+    visual=service_visual(HERO_MEDIA[key],lang,True) if key in HERO_MEDIA else graphics('portfolio',lang,True) if key=='references' else ''
     clazz='hs-hero hs-hero--compact' if compact else 'hs-hero';layout='hs-hero-layout' if visual else 'hs-wrap'
     action=CTA(lang,service) if key not in ('contact','legal','trust','privacy') else (a('mailto:info@hipstudio.hu',t(lang,'Írjon nekünk','Email us','Schreiben Sie uns'),'hs-button hs-button--solid') if key=='contact' else '')
     problem_html=f'<p class="hs-hero-problem"><strong>{e(problem)}</strong></p>' if problem else ''
@@ -169,12 +184,14 @@ def section(inside,kind='',id=None):
 def home(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     headline=C['homeDecision']['headline'][lang];sub=C['homeDecision']['lead'][lang]
-    out=f'<section class="hs-hero hs-cinema"><div class="hs-wrap hs-cinema-inner"><div class="hs-cinema-copy"><h1>{e(headline)}</h1><p class="hs-cinema-lead">{e(sub)}</p><p>{e(C["homeDecision"]["market"][lang])}</p><div class="hs-actions">{a("#services",L("Megoldásaink","Solutions","Lösungen"),"hs-button hs-button--solid")}{a(h("contact",lang),L("Ajánlatkérés →","Request a quote →","Angebot anfragen →"),"hs-text-link")}{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}</div></div></div></section>'
+    out=f'<section class="hs-hero hs-cinema"><div class="hs-wrap hs-cinema-inner"><div class="hs-cinema-copy"><p class="hs-eyebrow hs-voice-mark">{e(C["brandVoice"]["slogan"][lang])}</p><h1>{e(headline)}</h1><p class="hs-cinema-lead">{e(sub)}</p><p>{e(C["homeDecision"]["market"][lang])}</p><div class="hs-actions">{a("#services",L("Megoldásaink","Solutions","Lösungen"),"hs-button hs-button--solid")}{a(h("contact",lang),L("Ajánlatkérés →","Request a quote →","Angebot anfragen →"),"hs-text-link")}{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}</div></div></div></section>'
     cards=[]
-    for i,n in enumerate(NEEDS):
-        links=''.join(f'<a href="{h(k,lang)}" data-service="{k}" class="hs-text-link">{e(labels(k,lang))} <span aria-hidden="true">→</span></a>' for k in n['services'])
-        cards.append(f'<article class="hs-service-card hs-editorial-card" data-client-need="{e(n["id"])}">{category_photo(HOME_PHOTOS[n["id"]],lang)}<div><p class="hs-index" aria-hidden="true">0{i+1}</p><h3>{e(n["title"][lang])}</h3><p class="hs-card-need">{e(n["lead"][lang])}</p><div class="hs-need-links">{links}</div></div></article>')
-    out+=section(f'<p class="hs-eyebrow">{L("Miben segíthetünk?","How can we help?","Wie können wir helfen?")}</p><h2>{L("Ne az eszközből induljunk ki. Mi a cél?","Forget the equipment for a moment. What’s the goal?","Vergessen wir kurz die Technik. Was ist das Ziel?")}</h2><div class="hs-editorial-list">{"".join(cards)}</div><p class="hs-undecided">{a(h("contact",lang)+"?service=other",L("Még nem tudom, melyik megoldásra van szükségem →","I am not sure which solution I need →","Ich weiß noch nicht, welche Lösung ich benötige →"))}</p>','soft',id='services')
+    for i,key in enumerate(GROUPS):
+        n=next(n for n in NEEDS if key in n['services']);label=labels(key,lang)
+        link=f'<a href="{h(key,lang)}" data-service="{key}" class="hs-text-link" aria-label="{e(L("Ismerje meg a szolgáltatást","Explore the service","Leistung entdecken")+": "+label)}">{e(L("Ismerje meg a szolgáltatást","Explore the service","Leistung entdecken"))} <span aria-hidden="true">→</span></a>'
+        cards.append(f'<article class="hs-service-card hs-editorial-card" data-client-need="{e(n["id"])}" data-service-card="{e(key)}">{service_visual(HOME_MEDIA[key],lang)}<div><p class="hs-index" aria-hidden="true">0{i+1}</p><h3>{e(label)}</h3><p class="hs-card-need">{e(C["cardCopy"][key][lang])}</p><div class="hs-need-links">{link}</div></div></article>')
+    out+=section(f'<p class="hs-eyebrow">{L("Szolgáltatások","Services","Leistungen")}</p><h2>{L("Mire van szüksége?","What do you need?","Was brauchen Sie?")}</h2><div class="hs-editorial-list">{"".join(cards)}</div><p class="hs-undecided">{a(h("contact",lang)+"?service=other",L("Még nem tudom, melyik megoldásra van szükségem →","I am not sure which solution I need →","Ich weiß noch nicht, welche Lösung ich benötige →"))}</p>','soft',id='services')
+    out+=section(f'<div class="hs-split"><div><p class="hs-eyebrow hs-voice-mark">{e(C["brandVoice"]["slogan"][lang])}</p><h2>{L("A jó reklám kapcsolatot teremt.","Good advertising makes connections.","Gute Werbung verbindet.")}</h2></div><div><p>{e(C["brandVoice"]["principle"][lang])}</p>{a(h("about",lang),labels("about",lang)+" →","hs-text-link")}</div></div>',id='brand-philosophy')
     out+=section(f'<div class="hs-proof"><div><p class="hs-eyebrow">2006 — {L("MA","TODAY","HEUTE")}</p><h2>{e(C["teamStory"]["title"][lang])}</h2><p>{e(C["teamStory"]["body"][lang])}</p><div class="hs-actions">{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}{a(h("partners",lang),labels("partners",lang)+" →","hs-text-link")}</div></div>{graphics('portfolio',lang)}</div>',id='evidence')
     steps=''.join(f'<article><p class="hs-index" aria-hidden="true">0{i+1}</p><h3>{e(step["name"][lang])}</h3><p>{e(step["text"][lang])}</p></article>' for i,step in enumerate(C['productionProcess']))
     out+=section(f'<h2>{L("Egy értelmes gondolatból használható tartalom","From a clear idea to useful content","Von einer klaren Idee zum nutzbaren Content")}</h2><div class="hs-process hs-production-steps">{steps}</div>','soft',id='production-process')
@@ -364,7 +381,7 @@ def graph(key,lang):
         asset=BASE+'/assets/focus-graphics/'+graphic+'.svg'
         nodes.append({'@type':'ImageObject','@id':asset+'#image','contentUrl':asset,'width':800,'height':800,'caption':t(lang,'Eredeti grafikai illusztráció, nem referenciafotó','Original graphic illustration, not a portfolio photograph','Eigene grafische Illustration, kein Referenzfoto'),'inLanguage':lang,'representativeOfPage':True})
         page['primaryImageOfPage']={'@id':asset+'#image'}
-    portfolio=PORTFOLIO_BY_SERVICE.get(key,[]) if key!='home' else [PORTFOLIO_RECORDS[HOME_PHOTOS[n['id']]] for n in NEEDS]
+    portfolio=PORTFOLIO_BY_SERVICE.get(key,[]) if key!='home' else [PORTFOLIO_RECORDS[HOME_PHOTOS[k]] for k in GROUPS if k in HOME_PHOTOS]
     if portfolio:
         image_refs=[]
         for record in portfolio:
@@ -376,6 +393,16 @@ def graph(key,lang):
         page['image']=image_refs
         if key=='home':page['primaryImageOfPage']=image_refs[0]
         if key in HERO_PHOTOS:page['primaryImageOfPage']={'@id':BASE+'/assets/focus-portfolio/'+PORTFOLIO_RECORDS[HERO_PHOTOS[key]]['variants'][1]['file']+'#image'}
+    if key=='home':
+        for k,media in HOME_MEDIA.items():
+            if media['kind']=='graphic':
+                asset=BASE+'/assets/focus-graphics/'+media['id']+'.svg';image_id=asset+'#image'
+                nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':800,'height':800,'caption':labels(k,lang)+' · '+t(lang,'Saját grafikai illusztráció','Original graphic illustration','Eigene grafische Illustration'),'inLanguage':lang})
+                page.setdefault('image',[]).append({'@id':image_id})
+            elif media['kind']=='partner-photo':
+                photo=next(r for r in STREAM_PARTNER_PHOTOS if r['id']==media['id']);v=photo['variants'][1];asset=BASE+'/assets/focus-streaming-partner/'+v['file'];image_id=asset+'#image'
+                nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':photo['alt'][lang],'inLanguage':lang,'creditText':t(lang,'Deák András szakmai referenciaanyaga','Reference material supplied by András Deák','Von András Deák bereitgestelltes Referenzmaterial')})
+                page.setdefault('image',[]).append({'@id':image_id})
     if key=='stream':
         record=REFERENCE_PREVIEWS['stream'];asset=BASE+'/assets/focus-reference-previews/'+record['file']
         nodes.append({'@type':'ImageObject','@id':asset+'#image','contentUrl':asset,'width':record['width'],'height':record['height'],'caption':record['label'][lang],'inLanguage':lang,'creditText':record['credit'],'subjectOf':{'@type':'CreativeWork','url':record['videoUrl']}})
@@ -449,7 +476,7 @@ for path in (D/'assets').iterdir():
         else:path.unlink()
 M['pages']=[row for row in M['pages'] if row['path'] in primary]
 M['photographyFocusLegacy']=legacy_routes
-M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'originalGraphicsOnly':False,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; recorded owner permission, verified photographer metadata where available; no unverified attribution'}
+M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'homeServiceMedia':HOME_MEDIA,'serviceHeroMedia':HERO_MEDIA,'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'originalGraphicsOnly':False,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; recorded owner permission, verified photographer metadata where available; no unverified attribution'}
 (D/'platform-build.json').write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding='utf-8')
 migrations=json.loads((R/'content/photography-focus-migrations.json').read_text(encoding='utf-8'))
 assert migrations['status']=='REVIEW_NOT_ACTIVE' and all(row['to'] in primary for row in migrations['routes'])
@@ -465,7 +492,7 @@ for lang in LANGS:
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Customer needs and integrated production\n')
     for lang in LANGS:
-        file.write(C['homeDecision']['headline'][lang]+'\n'+C['homeDecision']['lead'][lang]+'\n'+C['homeDecision']['market'][lang]+'\n'+C['teamStory']['body'][lang]+'\n'+C['teamStory']['source']+'\n')
+        file.write(C['brandVoice']['slogan'][lang]+'\n'+C['brandVoice']['principle'][lang]+'\n'+C['homeDecision']['headline'][lang]+'\n'+C['homeDecision']['lead'][lang]+'\n'+C['homeDecision']['market'][lang]+'\n'+C['teamStory']['body'][lang]+'\n'+C['teamStory']['source']+'\n')
         for n in NEEDS:file.write(n['title'][lang]+': '+n['lead'][lang]+' '+', '.join(absolute(k,lang) for k in n['services'])+'\n')
         file.write(C['homeDecision']['decisionText'][lang]+'\n'+absolute('partners',lang)+'\n')
     file.write('\n## Private and artistic portrait — secondary to portrait photography\n')
