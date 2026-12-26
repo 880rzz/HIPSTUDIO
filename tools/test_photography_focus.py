@@ -315,3 +315,29 @@ assert 'inputs.confirmation' in production and 'HIPSTUDIO-LIVE' in production
 assert '\n  push:' not in production
 assert 'run: npm run build:focus' in production
 print('Production isolation PASS: manual exact confirmation, focus build, guarded preview custom-domain separation.')
+
+# Editorial copy is one source of truth across visible text, search metadata, JSON-LD and LLM text.
+# Assert the complete FAQ answer, rather than only the question, across all 18 service routes.
+from html import unescape
+class EditorialMetaParser(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.tags=[]
+    def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
+for lang in ('hu','en','de'):
+    for service in C['services']:
+        key=service['key']
+        html=(D/C['routes'][key][lang].strip('/')/'index.html').read_text()
+        parser=EditorialMetaParser();parser.feed(html)
+        schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
+        page=next(x for x in schema if x.get('@type')=='WebPage')
+        tags={(a.get('name') or a.get('property')):a.get('content') for tag,a in parser.tags if tag=='meta'}
+        assert page['description']==tags['description']==tags['og:description']==tags['twitter:description']
+        node=next(x for x in schema if x.get('@type')=='FAQPage')
+        faq=[(i['name'],i['acceptedAnswer']['text']) for i in node['mainEntity']]
+        assert faq==[tuple(q) for q in service['faq'][lang]]
+        displayed=unescape(re.sub(r'<[^>]+>','',re.search(r'<div class="hs-faq">(.*?)</div></section>',html,re.S)[1]))
+        for question,answer in faq:
+            assert question in displayed and answer in displayed,(key,lang,question)
+            assert question+' '+answer in (D/'llms.txt').read_text()
+        assert C['cardCopy'][key][lang]==service['tag'][lang]
+        assert C['buyerDecisions'][key]['approach'][lang]==service['intro'][lang]
+print('Editorial parity PASS: all 90 FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')

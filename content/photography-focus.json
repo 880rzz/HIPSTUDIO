@@ -1,5 +1,5 @@
 {
-  "version": "hipstudio-integrated-production-2026-12-26",
+  "version": "hipstudio-own-voice-2026-12-26",
   "status": "review",
   "brand": "HIPStudio",
   "domain": "https://www.hipstudio.hu",
@@ -136,14 +136,14 @@
         "de": "Porträtfotografie"
       },
       "tag": {
-        "hu": "Önéletrajz, LinkedIn, személyes vagy magazinszintű vezetői portré.",
-        "en": "CV, LinkedIn, personal and editorial-quality executive portraits.",
-        "de": "Bewerbung, LinkedIn, persönliche und hochwertige Executive-Porträts."
+        "hu": "Egy ember, a maga valójában. CV, LinkedIn, személyes és magazinszintű vezetői portré.",
+        "en": "One person, as they are. CV, LinkedIn, personal and editorial-quality executive portraits.",
+        "de": "Ein Mensch, wie er ist. Bewerbung, LinkedIn, persönliche und hochwertige Führungskräfteporträts."
       },
       "intro": {
-        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végigvezetjük a fotózáson.",
-        "en": "If being in front of a camera feels awkward, or your old picture no longer reflects you, we can help. We agree the purpose, clothing and visual mood, then guide you throughout the shoot.",
-        "de": "Wenn Sie sich vor der Kamera unwohl fühlen oder Ihr altes Bild nicht mehr zu Ihnen passt, helfen wir. Wir besprechen Zweck, Kleidung und Bildwirkung und begleiten Sie durch das Shooting."
+        "hu": "Egy jó portré nem jelmez. Megbeszéljük, hol és kinek mutatkozik be, milyen legyen a képi hang, a ruházat és a háttér. A kamera előtt végig segítünk, hogy ne egy felvett szerepet, hanem Önt lássuk.",
+        "en": "A good portrait is not a costume. We discuss where and to whom you will introduce yourself, the visual tone, clothing and background. We guide you in front of the camera so the picture shows you rather than a role you're playing.",
+        "de": "Ein gutes Porträt ist kein Kostüm. Wir besprechen, wo und wem Sie sich vorstellen, die Bildwirkung, Kleidung und Hintergrund. Vor der Kamera begleiten wir Sie, damit das Bild Sie zeigt und keine einstudierte Rolle."
       },
       "scope": {
         "hu": [
@@ -168,68 +168,68 @@
       "faq": {
         "hu": [
           [
-            "Mikor elég egy headshot, és mikor érdemes több portrét készíteni?",
-            "Önéletrajzhoz és LinkedInhez gyakran elég egy jól kiválasztott arckép. Vezetői bemutatkozáshoz, sajtóhoz vagy céges képtárhoz több környezet, képkivágás és öltözék lehet indokolt. A magazinportré, a divat- vagy művészi aktfotózás felnőtteknek, előre egyeztetett, diszkrét keretek között szintén elérhető. Intim képeket csak külön kifejezett megállapodás alapján hozunk nyilvánosságra."
+            "Egy jó kép vagy egy egész sorozat?",
+            "Egy önéletrajzhoz és LinkedInhez sokszor egyetlen, jól megválasztott arckép a megoldás. Vezetői bemutatkozáshoz, sajtóhoz vagy céges képtárhoz több környezet, képkivágás és öltözék lehet indokolt. A magazinportré, a divat- vagy művészi aktfotózás felnőtteknek, előre egyeztetett, diszkrét keretek között szintén elérhető. Intim képeket csak külön kifejezett megállapodás alapján hozunk nyilvánosságra."
           ],
           [
-            "Hol készülhet a portré, és fotózhatnak teljes csapatot is?",
-            "A budapesti stúdióban vagy egyeztetett céges helyszínen dolgozunk. Előre megbeszéljük a létszámot, a képi egységességet, az időpontokat és a szükséges környezetet."
+            "Stúdió vagy saját helyszín? Egy ember vagy egész csapat?",
+            "Budapesti stúdiónkban vagy az Önnel egyeztetett céges helyszínen dolgozunk. Előre megbeszéljük a létszámot, a képi egységességet, az időpontokat és a szükséges környezetet."
           ],
           [
-            "Hogyan készüljön fel, ha nem szeret a kamera előtt állni?",
-            "A cél és a kívánt megjelenés alapján egyeztetjük a ruházatot, a hátteret és a fotózás menetét. A fotózáskor segítünk a testtartásban és a természetes arckifejezésben. Igény esetén a smink vagy haj előkészítését külön egyeztetjük; nem kell modellnek lennie ahhoz, hogy természetes képe szülessen."
+            "Nem szeret a kamera elé állni?",
+            "Nem kell modellnek lennie: előre megbeszéljük a célt, ruházatot, hátteret és a fotózás menetét. A fotózáskor segítünk a testtartásban és a természetes arckifejezésben. Igény esetén a smink vagy haj előkészítését külön egyeztetjük; nem kell modellnek lennie ahhoz, hogy természetes képe szülessen."
           ],
           [
-            "Mit kap meg, és ki használhatja a képeket?",
-            "Előre rögzítjük a kiválasztott képek számát, a szerkesztés, az átadás, a képarányok és a felhasználás feltételeit. Bizalmas képek publikálásáról külön állapodunk meg. A képkiválasztást, a kézi retus mértékét, a háttér és az egyéb változatokat a megbízás előtt egyeztetjük."
+            "Mi lesz a képből, és ki használhatja?",
+            "A képek száma, szerkesztése, átadása, képaránya és felhasználása nem marad nyitott kérdés: előre rögzítjük. Bizalmas képek publikálásáról külön állapodunk meg. A képkiválasztást, a kézi retus mértékét, a háttér és az egyéb változatokat a megbízás előtt egyeztetjük."
           ],
           [
-            "Hogyan kap személyre szabott ajánlatot?",
-            "Írja meg a felhasználási célt, a létszámot, a helyszínt és az időkeretet. Ezek, az átadandó képek és jogok alapján állítjuk össze az ajánlatot. Az öltözékváltást, a sminket, a sürgős átadást és az esetleges külön költséget az írásos ajánlatban tisztázzuk."
+            "Mit írjon meg, hogy pontos ajánlatot kapjon?",
+            "Négy kiindulópont elég: felhasználási cél, létszám, helyszín és időkeret. Ezek, az átadandó képek és jogok alapján állítjuk össze az ajánlatot. Az öltözékváltást, a sminket, a sürgős átadást és az esetleges külön költséget az írásos ajánlatban tisztázzuk."
           ]
         ],
         "en": [
           [
-            "When is a headshot enough, and when do you need several portraits?",
-            "For a CV or LinkedIn, one carefully chosen headshot may be enough. Executive profiles, press or company libraries may call for multiple settings, crops and outfits. Editorial portraits, fashion and artistic nude photography for adults are also available within discreet, pre-agreed boundaries. Intimate images are published only by separate explicit agreement."
+            "One good picture or a whole series?",
+            "For a CV or LinkedIn, a single, well-chosen headshot often does the job. Executive profiles, press or company libraries may call for multiple settings, crops and outfits. Editorial portraits, fashion and artistic nude photography for adults are also available within discreet, pre-agreed boundaries. Intimate images are published only by separate explicit agreement."
           ],
           [
-            "Where can the portraits be taken, and can you photograph a whole team?",
-            "We work at the Budapest studio or an agreed company site. We agree headcount, consistent visual style, scheduling and setting in advance."
+            "Studio or your own premises? One person or a whole team?",
+            "We can work in the Budapest studio or at a company location agreed with you. We agree headcount, consistent visual style, scheduling and setting in advance."
           ],
           [
-            "How should you prepare if you dislike being photographed?",
-            "We agree clothing, background and the session flow based on your purpose and desired look. During the session we guide posture and natural expression. Makeup or hair preparation can be discussed separately; you do not need modelling experience to look natural."
+            "Not keen on being in front of a camera?",
+            "You don't have to be a model: we agree purpose, clothing, background and the session flow beforehand. During the session we guide posture and natural expression. Makeup or hair preparation can be discussed separately; you do not need modelling experience to look natural."
           ],
           [
-            "What do you receive, and who may use the images?",
-            "We agree the number of selected images, editing, delivery, crops and usage conditions beforehand. Publication of confidential images is separately agreed. Selection, the extent of manual retouching, background and alternative versions are agreed before booking."
+            "What happens to the image, and who can use it?",
+            "The number of images, editing, delivery, crops and usage are not left open: we agree them upfront. Publication of confidential images is separately agreed. Selection, the extent of manual retouching, background and alternative versions are agreed before booking."
           ],
           [
-            "How do you receive a tailored quote?",
-            "Tell us the purpose, headcount, venue and timing. We prepare a proposal based on these, the images required and usage rights. Outfit changes, grooming, urgent delivery and any separate costs are clarified in the written proposal."
+            "What should you tell us for an accurate proposal?",
+            "Four starting points suffice: purpose, headcount, location and timing. We prepare a proposal based on these, the images required and usage rights. Outfit changes, grooming, urgent delivery and any separate costs are clarified in the written proposal."
           ]
         ],
         "de": [
           [
-            "Wann reicht ein Headshot, wann sind mehrere Porträts sinnvoll?",
-            "Für Lebenslauf und LinkedIn reicht oft ein sorgfältig gewähltes Porträt. Für Führungskräfteprofile, Presse oder Unternehmensbildmaterial können mehrere Umgebungen, Ausschnitte und Outfits sinnvoll sein. Magazinporträts, Mode- und künstlerische Aktfotografie für Erwachsene sind ebenfalls in diskreten, vorab vereinbarten Rahmen möglich. Intime Bilder werden nur nach gesonderter ausdrücklicher Vereinbarung veröffentlicht."
+            "Ein gutes Bild oder eine ganze Serie?",
+            "Für Lebenslauf und LinkedIn tut es oft ein einziges, gut gewähltes Porträt. Für Führungskräfteprofile, Presse oder Unternehmensbildmaterial können mehrere Umgebungen, Ausschnitte und Outfits sinnvoll sein. Magazinporträts, Mode- und künstlerische Aktfotografie für Erwachsene sind ebenfalls in diskreten, vorab vereinbarten Rahmen möglich. Intime Bilder werden nur nach gesonderter ausdrücklicher Vereinbarung veröffentlicht."
           ],
           [
-            "Wo entstehen die Porträts, und können ganze Teams fotografiert werden?",
-            "Wir arbeiten im Budapester Studio oder am vereinbarten Unternehmensstandort. Anzahl, einheitliche Bildsprache, Zeitplan und Umgebung stimmen wir vorab ab."
+            "Studio oder eigener Standort? Eine Person oder das ganze Team?",
+            "Wir arbeiten im Budapester Studio oder an einem mit Ihnen vereinbarten Unternehmensstandort. Anzahl, einheitliche Bildsprache, Zeitplan und Umgebung stimmen wir vorab ab."
           ],
           [
-            "Wie bereiten Sie sich vor, wenn Sie ungern vor der Kamera stehen?",
-            "Wir stimmen Kleidung, Hintergrund und Ablauf auf Zweck und gewünschte Wirkung ab. Beim Shooting unterstützen wir Haltung und natürlichen Ausdruck. Make-up oder Haarstyling können gesondert abgestimmt werden; Sie brauchen keine Modelerfahrung, um natürlich zu wirken."
+            "Sie stehen nicht gern vor der Kamera?",
+            "Sie müssen kein Model sein: Zweck, Kleidung, Hintergrund und Ablauf besprechen wir vorab. Beim Shooting unterstützen wir Haltung und natürlichen Ausdruck. Make-up oder Haarstyling können gesondert abgestimmt werden; Sie brauchen keine Modelerfahrung, um natürlich zu wirken."
           ],
           [
-            "Was erhalten Sie, und wer darf die Bilder verwenden?",
-            "Anzahl der ausgewählten Bilder, Bearbeitung, Übergabe, Ausschnitte und Nutzungsbedingungen werden vorab vereinbart. Eine Veröffentlichung vertraulicher Bilder wird separat geregelt. Auswahl, Umfang der manuellen Retusche, Hintergrund und weitere Varianten werden vor der Beauftragung vereinbart."
+            "Was passiert mit dem Bild, und wer darf es nutzen?",
+            "Anzahl, Bearbeitung, Übergabe, Ausschnitte und Nutzung der Bilder bleiben nicht offen: Wir vereinbaren sie im Voraus. Eine Veröffentlichung vertraulicher Bilder wird separat geregelt. Auswahl, Umfang der manuellen Retusche, Hintergrund und weitere Varianten werden vor der Beauftragung vereinbart."
           ],
           [
-            "Wie erhalten Sie ein individuelles Angebot?",
-            "Teilen Sie Zweck, Anzahl der Personen, Ort und Zeitrahmen mit. Daraus sowie aus Bildumfang und Nutzungsrechten erstellen wir das Angebot. Kleidungswechsel, Styling, dringende Übergabe und etwaige Zusatzkosten werden im schriftlichen Angebot geklärt."
+            "Was brauchen wir für ein genaues Angebot?",
+            "Vier Angaben genügen als Ausgangspunkt: Zweck, Personenzahl, Ort und Zeitrahmen. Daraus sowie aus Bildumfang und Nutzungsrechten erstellen wir das Angebot. Kleidungswechsel, Styling, dringende Übergabe und etwaige Zusatzkosten werden im schriftlichen Angebot geklärt."
           ]
         ]
       }
@@ -244,14 +244,14 @@
         "de": "Brandfotografie"
       },
       "tag": {
-        "hu": "Vizuális pozicionálás, személyes és vállalati márka, egy következetes képi világ.",
-        "en": "Visual positioning, personal and corporate branding, one coherent image language.",
-        "de": "Visuelle Positionierung, Personal und Corporate Branding, eine einheitliche Bildsprache."
+        "hu": "A képnek dolga van. Vizuális pozicionálás személyes és vállalati márkáknak.",
+        "en": "A picture has a job to do. Visual positioning for personal and corporate brands.",
+        "de": "Ein Bild hat eine Aufgabe. Visuelle Positionierung für persönliche und Unternehmensmarken."
       },
       "intro": {
-        "hu": "A vizuális pozicionálást a célközönségnél kezdjük: milyen benyomást szeretne kelteni, és hol találkoznak Önnel? Megtervezzük a képi világot, a formátumokat és a fotózást.",
-        "en": "Visual positioning starts with your audience: what impression do you want to make, and where will people encounter you? We plan the visual direction, formats and shoot.",
-        "de": "Visuelle Positionierung beginnt beim Publikum: Welchen Eindruck möchten Sie vermitteln, und wo begegnen Ihnen die Menschen? Wir planen die Bildsprache, Formate und das Shooting."
+        "hu": "A márka nem attól lesz felismerhető, hogy minden kép hivalkodik. Előbb a célközönséget és az üzenetet tisztázzuk. Utána tervezzük meg a képi irányt, a fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat, a megfelelő formátumokban.",
+        "en": "A brand doesn't become recognisable because every picture shouts. We start with the audience and the message. Then we plan a visual direction, photography, editorial and product images, campaign video and social content in the right formats.",
+        "de": "Eine Marke wird nicht dadurch erkennbar, dass jedes Bild laut ist. Zuerst klären wir Zielgruppe und Botschaft. Dann planen wir Bildsprache, Fotografie, Magazin- und Produktbilder, Kampagnenvideos und Social-Media-Inhalte in passenden Formaten."
       },
       "scope": {
         "hu": [
@@ -279,68 +279,68 @@
       "faq": {
         "hu": [
           [
-            "Mikor érdemes egységes képanyagban gondolkodni?",
-            "Ha a weboldal, sajtó, közösségi média és kampány más arcát mutatja a márkának, érdemes egy közös vizuális irányt kialakítani. A képeket a felületekhez és a célközönséghez tervezzük. Nem csak a cégeknek: szakértők, művészek, sportolók és előadók saját történetét és pozícióját is a célközönségük felől tervezzük meg."
+            "Mitől lesz egységes a márka képi világa?",
+            "Ha weboldala, sajtója, közösségi médiája és kampánya más-más arcot mutat, a közös képi irány a megoldás. A képeket a felületekhez és a célközönséghez tervezzük. Nem csak a cégeknek: szakértők, művészek, sportolók és előadók saját történetét és pozícióját is a célközönségük felől tervezzük meg."
           ],
           [
-            "Egy portré, termékfotó vagy teljes képtár?",
-            "A céltól függ. Egy személyes bemutatkozás kevesebb képet, egy termékbevezetés vagy vállalati kampány több helyzetet, terméket és formátumot igényelhet. A közösségi médiához egyetlen produkciós napon is készülhetnek álló, fekvő, álló videós és rövid formátumú változatok. A tartalmak gyártása külön vagy egyeztetett, rendszeres együttműködésként is kérhető; fiókkezelést nem ígérünk automatikusan."
+            "Egy portré, termékfotó vagy egy teljes képtár?",
+            "A mennyiséget nem mi találjuk ki: a felhasználás dönti el. Egy személyes bemutatkozás kevesebb képet, egy termékbevezetés vagy vállalati kampány több helyzetet, terméket és formátumot igényelhet. A közösségi médiához egyetlen produkciós napon is készülhetnek álló, fekvő, álló videós és rövid formátumú változatok. A tartalmak gyártása külön vagy egyeztetett, rendszeres együttműködésként is kérhető; fiókkezelést nem ígérünk automatikusan."
           ],
           [
-            "Mi történik, ha helyszínt, modelleket és stábot is kell találni?",
-            "A kreatív produkciós szolgáltatásunkkal összehangoljuk a szervezést, a helyszín és szereplők jóváhagyását, valamint a szükséges szakembereket. A költségeket előre egyeztetjük."
+            "Helyszín, modellek és stáb nélkül is belekezdhet?",
+            "Igen: kreatív produkciónkban a szervezést, a helyszín és szereplők jóváhagyását, valamint a szükséges szakembereket hangoljuk össze. A költségeket előre egyeztetjük."
           ],
           [
-            "Milyen felületekre és milyen jogokkal kapja meg az anyagot?",
-            "Már a briefben tisztázzuk a webes, sajtó-, közösségi vagy fizetett kampányfelhasználást, a képarányokat és a szükséges változatokat. Az egyedi felhasználási jogok a megállapodásban szerepelnek. Álló és fekvő kivágás, feliratozható negatív tér, belső és külső felhasználás, időtartam és terület előre egyeztethető."
+            "Hol és meddig használhatja a tartalmat?",
+            "A felhasználás már az első megbeszélés része: web, sajtó, közösségi vagy fizetett kampány, képarányok és szükséges változatok. Az egyedi felhasználási jogok a megállapodásban szerepelnek. Álló és fekvő kivágás, feliratozható negatív tér, belső és külső felhasználás, időtartam és terület előre egyeztethető."
           ],
           [
-            "Mi alapján készül az ajánlat?",
-            "A cél, a képlista, a helyszín, a stáb, az időkeret, az átadások és a felhasználási jogok alapján. A külső produkciós költségeket külön egyeztetjük."
+            "Miből áll össze az ár?",
+            "A cél, képlista, helyszín, stáb, időkeret, átadás és felhasználási jogok együtt adják a számítás alapját. A külső produkciós költségeket külön egyeztetjük."
           ]
         ],
         "en": [
           [
-            "When do you need a consistent image library?",
-            "When your website, press, social media and campaigns show different sides of your brand, a shared visual approach helps. We plan images for your channels and audience. Not only for companies: we also plan the personal stories and positioning of experts, artists, athletes and speakers around their audiences."
+            "What makes a brand's imagery coherent?",
+            "If your website, press, social media and campaigns show different faces, a shared visual direction is the answer. We plan images for your channels and audience. Not only for companies: we also plan the personal stories and positioning of experts, artists, athletes and speakers around their audiences."
           ],
           [
-            "One portrait, product photos or a full image library?",
-            "It depends on the objective. A personal profile may need fewer images, whereas a product launch or company campaign can require several settings, products and formats. A single production day can also deliver vertical and horizontal stills and short-form video variants for social channels. Content production can be a single project or an agreed recurring collaboration; account management is not automatically included."
+            "A portrait, product shoot or a whole library?",
+            "The quantity is not arbitrary: the intended use decides. A personal profile may need fewer images, whereas a product launch or company campaign can require several settings, products and formats. A single production day can also deliver vertical and horizontal stills and short-form video variants for social channels. Content production can be a single project or an agreed recurring collaboration; account management is not automatically included."
           ],
           [
-            "What if you need locations, models and a full crew?",
-            "Our creative production service coordinates organisation, approval of locations and talent, and the specialists required. Costs are agreed beforehand."
+            "Can you start without a location, models or crew?",
+            "Yes: our creative production service coordinates planning, location and cast approval and the required specialists. Costs are agreed beforehand."
           ],
           [
-            "What channels and usage rights are included?",
-            "We clarify website, press, social or paid campaign use, crops and variants in the brief. Individual usage rights are specified in the agreement. Portrait and landscape crops, space for copy, internal and external use, duration and territory can be agreed in advance."
+            "Where and for how long can you use the content?",
+            "Usage starts with the brief: web, press, social or paid campaigns, aspect ratios and required versions. Individual usage rights are specified in the agreement. Portrait and landscape crops, space for copy, internal and external use, duration and territory can be agreed in advance."
           ],
           [
-            "What determines the quote?",
-            "The objective, shot list, venue, crew, timing, deliverables and usage rights. External production costs are separately agreed."
+            "What determines the price?",
+            "Objective, shot list, location, team, timing, delivery and usage rights form the basis of the calculation. External production costs are separately agreed."
           ]
         ],
         "de": [
           [
-            "Wann ist ein einheitliches Bildmaterial sinnvoll?",
-            "Wenn Website, Presse, Social Media und Kampagnen unterschiedliche Seiten Ihrer Marke zeigen, hilft eine gemeinsame Bildsprache. Wir planen Motive für Ihre Kanäle und Zielgruppe. Nicht nur für Unternehmen: Auch die persönliche Geschichte und Positionierung von Fachleuten, Künstlern, Sportlern und Vortragenden planen wir aus Sicht ihres Publikums."
+            "Was macht die Bildwelt einer Marke einheitlich?",
+            "Zeigen Website, Presse, Social Media und Kampagnen unterschiedliche Gesichter, hilft eine gemeinsame Bildsprache. Wir planen Motive für Ihre Kanäle und Zielgruppe. Nicht nur für Unternehmen: Auch die persönliche Geschichte und Positionierung von Fachleuten, Künstlern, Sportlern und Vortragenden planen wir aus Sicht ihres Publikums."
           ],
           [
-            "Ein Porträt, Produktfotos oder eine ganze Bildbibliothek?",
-            "Das hängt vom Ziel ab. Ein persönliches Profil braucht weniger Bilder; ein Produktlaunch oder eine Firmenkampagne kann mehrere Situationen, Produkte und Formate erfordern. An einem Produktionstag können auch Hoch- und Querformatfotos sowie kurze Videoformate für Social Media entstehen. Die Content-Produktion ist einzeln oder als vereinbarte laufende Zusammenarbeit möglich; Account-Betreuung ist nicht automatisch enthalten."
+            "Ein Porträt, Produktfoto oder eine ganze Bildbibliothek?",
+            "Die Menge ist nicht willkürlich: Der Verwendungszweck entscheidet. Ein persönliches Profil braucht weniger Bilder; ein Produktlaunch oder eine Firmenkampagne kann mehrere Situationen, Produkte und Formate erfordern. An einem Produktionstag können auch Hoch- und Querformatfotos sowie kurze Videoformate für Social Media entstehen. Die Content-Produktion ist einzeln oder als vereinbarte laufende Zusammenarbeit möglich; Account-Betreuung ist nicht automatisch enthalten."
           ],
           [
-            "Was, wenn Locations, Models und ein Team benötigt werden?",
-            "Unsere Kreativproduktion koordiniert Organisation, Freigabe von Locations und Mitwirkenden sowie notwendige Fachleute. Kosten werden vorab abgestimmt."
+            "Können Sie ohne Location, Models und Team starten?",
+            "Ja: Mit unserer Kreativproduktion koordinieren wir Organisation, Freigaben für Location und Mitwirkende sowie die nötigen Fachleute. Kosten werden vorab abgestimmt."
           ],
           [
-            "Für welche Kanäle und mit welchen Rechten erhalten Sie das Material?",
-            "Website-, Presse-, Social-Media- oder bezahlte Kampagnennutzung, Ausschnitte und Varianten klären wir im Briefing. Individuelle Nutzungsrechte stehen in der Vereinbarung. Hoch- und Querformat, Platz für Text, interne und externe Nutzung, Laufzeit und Gebiet können vorab abgestimmt werden."
+            "Wo und wie lange können Sie den Content nutzen?",
+            "Die Nutzung gehört ins Briefing: Website, Presse, Social Media oder bezahlte Kampagne, Bildformate und benötigte Varianten. Individuelle Nutzungsrechte stehen in der Vereinbarung. Hoch- und Querformat, Platz für Text, interne und externe Nutzung, Laufzeit und Gebiet können vorab abgestimmt werden."
           ],
           [
-            "Wovon hängt das Angebot ab?",
-            "Von Ziel, Motivliste, Ort, Team, Zeitrahmen, Lieferumfang und Nutzungsrechten. Externe Produktionskosten werden separat abgestimmt."
+            "Was bestimmt den Preis?",
+            "Ziel, Motivliste, Ort, Team, Zeitrahmen, Übergabe und Nutzungsrechte bilden gemeinsam die Kalkulationsgrundlage. Externe Produktionskosten werden separat abgestimmt."
           ]
         ]
       }
@@ -355,14 +355,14 @@
         "de": "Eventfotografie"
       },
       "tag": {
-        "hu": "Üzleti, kulturális és privát események diszkrét dokumentálása.",
-        "en": "Discreet coverage of business, cultural and private events.",
-        "de": "Diskrete Dokumentation von geschäftlichen, kulturellen und privaten Veranstaltungen."
+        "hu": "A pillanat elmúlik. A kép megmarad. Üzleti, kulturális és privát események.",
+        "en": "The moment passes. The picture remains. Business, cultural and private events.",
+        "de": "Der Moment vergeht. Das Bild bleibt. Geschäftliche, kulturelle und private Veranstaltungen."
       },
       "intro": {
-        "hu": "A program alapján megtervezzük, kikre, mely helyzetekre és milyen időpontokra kell figyelnünk. A fotózást úgy egyeztetjük, hogy a vendégek és az előadók munkáját a lehető legkevésbé zavarjuk.",
-        "en": "Using the programme, we plan which people, moments and times matter. We coordinate coverage to minimise disruption to guests and speakers.",
-        "de": "Anhand des Programms planen wir, welche Personen, Situationen und Zeiten wichtig sind. Die Fotografie stimmen wir so ab, dass Gäste und Vortragende möglichst wenig gestört werden."
+        "hu": "A fotósnak tudnia kell, mi történik, és mikor. A programból indulunk ki: megtervezzük a fotó- és videódokumentációt, a fontos szereplőket és a kulcspillanatokat. A helyszín ritmusát követjük; igény szerint az összefoglaló filmet és a streaminget is összehangoljuk.",
+        "en": "A photographer needs to know what happens and when. We start with the programme, planning photo and video coverage around key people and moments. We work with the rhythm of the event; we can coordinate a highlights film and live streaming as needed.",
+        "de": "Ein Fotograf muss wissen, was wann passiert. Wir beginnen beim Programm: Foto- und Videodokumentation, wichtige Personen und Schlüsselmomente planen wir vorab. Wir folgen dem Rhythmus der Veranstaltung; auf Wunsch koordinieren wir auch den Zusammenschnitt und Livestream."
       },
       "scope": {
         "hu": [
@@ -387,68 +387,68 @@
       "faq": {
         "hu": [
           [
-            "Milyen eseményeknél és mennyi ideig érdemes fotózni?",
-            "Konferenciánál, vállalati, kulturális vagy privát eseménynél a program határozza meg, mely időszakokat és helyszíneket kell dokumentálni. A létszám és párhuzamos programok alapján tervezzük a lefedettséget."
+            "Meddig kell ott lennünk az eseményén?",
+            "A konferencia, vállalati, kulturális vagy privát esemény programja mondja meg, mely időszakokat és helyszíneket kell dokumentálnunk. A létszám és párhuzamos programok alapján tervezzük a lefedettséget."
           ],
           [
-            "Mit egyeztetünk a rendezvény előtt?",
-            "A programot, helyszínt, fontos résztvevőket, képkéréseket, sajtó- és átadási igényeket. Jelezze, ha vannak személyek, prezentációk vagy programrészek, amelyek nem fotózhatók."
+            "Mit kell tudnunk, mielőtt elindulunk?",
+            "A program, a helyszín, a fontos résztvevők, a képkérések, a sajtó- és átadási igények adják a térképünket. Jelezze, ha vannak személyek, prezentációk vagy programrészek, amelyek nem fotózhatók."
           ],
           [
-            "Hogyan dolgozunk a vendégek között?",
-            "Előre megismerjük a programot, és a lehető legkevésbé zavarjuk az előadókat, a vendégeket és a rendezvény menetét. Csoportképet vagy külön portrékat is előre beütemezhetünk."
+            "Hogyan marad a rendezvény a középpontban?",
+            "Az esemény nem a fotósról szól: a programot előre megismerjük, és a lehető legkevésbé zavarjuk a vendégeket, előadókat és a rendezvény menetét. Csoportképet vagy külön portrékat is előre beütemezhetünk."
           ],
           [
-            "Mikor kapja meg a képeket, és mire használhatja őket?",
-            "Az első válogatás és a teljes anyag határidejét előre megállapítjuk. A sajtó-, belső, közösségi és kampányfelhasználást, a diszkréciót és az esetleges képkreditet külön rögzítjük. Sajtóhoz gyors első válogatás is kérhető, a teljes anyag méretét és a biztonságos átadást az ajánlatban rögzítjük."
+            "Mikor lesznek képek, és mire használhatja őket?",
+            "Az első válogatás és a teljes anyag határidejét nem az esemény után találjuk ki: előre megállapítjuk. A sajtó-, belső, közösségi és kampányfelhasználást, a diszkréciót és az esetleges képkreditet külön rögzítjük. Sajtóhoz gyors első válogatás is kérhető, a teljes anyag méretét és a biztonságos átadást az ajánlatban rögzítjük."
           ],
           [
-            "Hogyan kérhet ajánlatot fotózásra és élő közvetítésre?",
-            "Küldje el a programot, dátumot, helyszínt, várható létszámot és a kívánt átadást. A fotózást és a streaminget ugyanahhoz az eseményhez, külön meghatározott feladattal is megtervezhetjük. A költségkeretet, párhuzamos termeket, kiemelt személyeket és az első képek határidejét is jelezze. A helyszíni fotózás mellett videós összefoglaló, interjúk és közösségi médiás kivágások is egyeztethetők."
+            "Fotó, film és élő adás: mire kérjen ajánlatot?",
+            "Küldje el a programot, dátumot, helyszínt, várható létszámot és kívánt átadást; ebből indulunk ki. A fotózást és a streaminget ugyanahhoz az eseményhez, külön meghatározott feladattal is megtervezhetjük. A költségkeretet, párhuzamos termeket, kiemelt személyeket és az első képek határidejét is jelezze. A helyszíni fotózás mellett videós összefoglaló, interjúk és közösségi médiás kivágások is egyeztethetők."
           ]
         ],
         "en": [
           [
-            "Which events need coverage, and for how long?",
-            "The programme determines which periods and locations matter at conferences, corporate, cultural or private events. We plan coverage according to attendance and parallel sessions."
+            "How long should we be at your event?",
+            "The programme of a conference, company, cultural or private event tells us which times and locations need covering. We plan coverage according to attendance and parallel sessions."
           ],
           [
-            "What do we agree before the event?",
-            "Programme, venue, key participants, requested images, press and delivery needs. Please tell us about people, slides or sessions that must not be photographed."
+            "What do we need to know before we set off?",
+            "The programme, venue, key participants, shot requests, press and delivery needs are our map. Please tell us about people, slides or sessions that must not be photographed."
           ],
           [
-            "How do we work around guests?",
-            "We learn the programme in advance and minimise disruption to speakers, guests and proceedings. Group photographs or separate portraits can be scheduled in advance."
+            "How do we keep the event centre stage?",
+            "The event is not about the photographer: we learn the programme beforehand and minimise disruption to guests, speakers and proceedings. Group photographs or separate portraits can be scheduled in advance."
           ],
           [
-            "When do you receive the images, and how may you use them?",
-            "We agree the first selection and full delivery deadlines in advance. Press, internal, social and campaign use, discretion and any photo credit are agreed separately. A rapid press selection may be requested; the full delivery and secure handover are specified in the proposal."
+            "When will you have the images and what can you use them for?",
+            "We don't decide first selects and final delivery after the event: we agree their deadlines beforehand. Press, internal, social and campaign use, discretion and any photo credit are agreed separately. A rapid press selection may be requested; the full delivery and secure handover are specified in the proposal."
           ],
           [
-            "How do you request photography and live streaming together?",
-            "Send the programme, date, venue, expected attendance and delivery needs. Photography and streaming can be planned for the same event, with separately defined scopes. Please also specify budget, simultaneous rooms, priority people and the first-image deadline. Alongside photography, event recaps, interviews and social-media edits can be agreed."
+            "Photos, film and live streaming: what should you request?",
+            "Send the programme, date, location, expected headcount and desired delivery; that is our starting point. Photography and streaming can be planned for the same event, with separately defined scopes. Please also specify budget, simultaneous rooms, priority people and the first-image deadline. Alongside photography, event recaps, interviews and social-media edits can be agreed."
           ]
         ],
         "de": [
           [
-            "Bei welchen Veranstaltungen und wie lange ist Fotografie sinnvoll?",
-            "Bei Konferenzen, Firmen-, Kultur- oder Privatveranstaltungen bestimmt das Programm die relevanten Zeiten und Orte. Wir planen anhand von Teilnehmerzahl und parallelen Programmpunkten."
+            "Wie lange sollten wir bei Ihrer Veranstaltung dabei sein?",
+            "Das Programm einer Konferenz, Firmenveranstaltung, eines Kulturprogramms oder privaten Anlasses zeigt, welche Zeiten und Orte dokumentiert werden müssen. Wir planen anhand von Teilnehmerzahl und parallelen Programmpunkten."
           ],
           [
-            "Was besprechen wir vor der Veranstaltung?",
-            "Programm, Ort, wichtige Teilnehmer, Bildwünsche, Presse- und Übergabebedarf. Bitte nennen Sie Personen, Folien oder Programmpunkte, die nicht fotografiert werden dürfen."
+            "Was müssen wir wissen, bevor es losgeht?",
+            "Programm, Ort, wichtige Teilnehmende, Bildwünsche, Presse- und Übergabeanforderungen sind unsere Orientierung. Bitte nennen Sie Personen, Folien oder Programmpunkte, die nicht fotografiert werden dürfen."
           ],
           [
-            "Wie arbeiten wir unter den Gästen?",
-            "Wir kennen das Programm vorab und stören Vortragende, Gäste und Ablauf möglichst wenig. Gruppenbilder oder separate Porträts können vorab eingeplant werden."
+            "Wie bleibt die Veranstaltung im Mittelpunkt?",
+            "Die Veranstaltung dreht sich nicht um den Fotografen: Wir kennen das Programm vorab und stören Gäste, Vortragende und Ablauf so wenig wie möglich. Gruppenbilder oder separate Porträts können vorab eingeplant werden."
           ],
           [
-            "Wann erhalten Sie die Bilder und wie dürfen Sie sie nutzen?",
-            "Fristen für Vorauswahl und vollständige Übergabe legen wir vorab fest. Presse-, interne, Social-Media- und Kampagnennutzung, Diskretion und etwaiger Fotocredit werden separat vereinbart. Eine schnelle erste Presseauswahl ist anfragbar; Gesamtumfang und sichere Übergabe stehen im Angebot."
+            "Wann erhalten Sie Bilder, und wofür können Sie sie nutzen?",
+            "Erste Auswahl und vollständige Übergabe legen wir nicht erst nach der Veranstaltung fest: Die Fristen werden vorher vereinbart. Presse-, interne, Social-Media- und Kampagnennutzung, Diskretion und etwaiger Fotocredit werden separat vereinbart. Eine schnelle erste Presseauswahl ist anfragbar; Gesamtumfang und sichere Übergabe stehen im Angebot."
           ],
           [
-            "Wie fragen Sie Fotografie und Livestream gemeinsam an?",
-            "Senden Sie Programm, Datum, Ort, erwartete Teilnehmerzahl und Übergabewünsche. Fotografie und Streaming können mit getrennt definiertem Umfang für dasselbe Event geplant werden. Bitte nennen Sie auch Budget, parallele Räume, wichtige Personen und die Frist für die ersten Bilder. Neben Fotografie können auch Eventfilme, Interviews und Social-Media-Schnitte vereinbart werden."
+            "Fotos, Film und Livestream: Was sollten Sie anfragen?",
+            "Senden Sie Programm, Datum, Ort, erwartete Personenzahl und gewünschte Übergabe; damit starten wir. Fotografie und Streaming können mit getrennt definiertem Umfang für dasselbe Event geplant werden. Bitte nennen Sie auch Budget, parallele Räume, wichtige Personen und die Frist für die ersten Bilder. Neben Fotografie können auch Eventfilme, Interviews und Social-Media-Schnitte vereinbart werden."
           ]
         ]
       }
@@ -463,14 +463,14 @@
         "de": "Komplette Produktion"
       },
       "tag": {
-        "hu": "A helyszíntől és szereplőktől a stábig, az átadásig megszervezzük a produkciót.",
-        "en": "We coordinate the production from location and talent to crew and delivery.",
-        "de": "Wir koordinieren die Produktion von Location und Mitwirkenden bis zur Übergabe."
+        "hu": "A jó ötletet végig is kell vinni. Helyszín, szereplők, stáb, technika és átadás.",
+        "en": "A good idea needs execution. Location, cast, crew, technology and delivery.",
+        "de": "Eine gute Idee braucht Umsetzung. Location, Mitwirkende, Team, Technik und Übergabe."
       },
       "intro": {
-        "hu": "A cél és a költségkeret alapján megkeressük a helyszínt és a szereplőket, egyeztetjük a szerződéseket, a stábot és a forgatási napot. Ön a jóváhagyási pontokon dönt, mi összehangoljuk a részleteket.",
-        "en": "From the objective and budget we find locations and talent, coordinate contracts, crew and shoot day. You make decisions at agreed approval points; we coordinate the details.",
-        "de": "Aus Ziel und Budget ergeben sich Location und Mitwirkende. Wir koordinieren Verträge, Team und Shootingtag. Sie entscheiden an den vereinbarten Freigabepunkten; wir stimmen die Details ab."
+        "hu": "Mi adjuk össze a részeket. Koncepció, helyszín, szereplők, szerződések, stáb, technika, forgatás és egyeztetett utómunka: a teljes fotó- és videóprodukciót megszervezzük. Ön a jóváhagyási pontokon dönt; a részletek összehangolása a mi feladatunk.",
+        "en": "We make the pieces fit. Concept, location, cast, contracts, crew, technology, shoot and agreed post-production: we coordinate the complete photo and video production. You decide at the approval points; we handle the coordination.",
+        "de": "Wir bringen die Teile zusammen. Konzept, Location, Mitwirkende, Verträge, Team, Technik, Dreh und vereinbarte Nachbearbeitung: Wir organisieren die gesamte Foto- und Videoproduktion. Sie entscheiden an den Freigabepunkten; wir koordinieren die Details."
       },
       "scope": {
         "hu": [
@@ -504,68 +504,68 @@
       "faq": {
         "hu": [
           [
-            "Milyen megbízásokhoz jó a teljes fotóprodukció?",
-            "Termékfotózáshoz valós környezetben, kampányokhoz, reklámhoz, katalógushoz, márkabevezetéshez és olyan kreatív projektekhez, amelyekhez helyszín, szereplő és több szakember együttműködése szükséges. A produkció lehet fotó vagy film: termék- és reklámfilm, interjú vagy színpadi program többkamerás rögzítése, egyeztetett hanggal és utómunkával. Egy kampány fotói, filmjei és közösségi médiás tartalmai közös produkciós tervből is elkészülhetnek."
+            "Mikor érdemes a teljes produkciót egy kézben tartani?",
+            "Amikor a termékfotó, kampány, reklám, katalógus, márkabevezetés vagy kreatív projekt valódi környezetet, szereplőket és több szakember együttműködését kívánja. A produkció lehet fotó vagy film: termék- és reklámfilm, interjú vagy színpadi program többkamerás rögzítése, egyeztetett hanggal és utómunkával. Egy kampány fotói, filmjei és közösségi médiás tartalmai közös produkciós tervből is elkészülhetnek."
           ],
           [
-            "Mi történik, ha még nincs helyszínünk vagy modellünk?",
-            "A brief alapján felkutatjuk és egyeztetjük a lehetőségeket, majd bemutatjuk a megfelelő helyszíneket és szereplőket jóváhagyásra. A foglalásokat és megállapodásokat az egyeztetett feltételek szerint szervezzük."
+            "Még nincs helyszín vagy modell?",
+            "Nem kell kész helyszínnel érkeznie: a brief alapján felkutatjuk a lehetőségeket, és a megfelelő helyszíneket, szereplőket bemutatjuk jóváhagyásra. A foglalásokat és megállapodásokat az egyeztetett feltételek szerint szervezzük."
           ],
           [
-            "Ki intézi a szerződéseket és felhasználási jogokat?",
-            "A produkció részeként koordináljuk a szerződések és hozzájárulások egyeztetését, beleértve a képek felhasználási területét, időtartamát és célját. A szerződő feleket és felelősségeket előre rögzítjük."
+            "Ki intézi a jogokat és szerződéseket?",
+            "Nem maradnak apró betűs utógondolatok: a produkció részeként koordináljuk a szerződéseket és hozzájárulásokat, a felhasználás területét, időtartamát és célját. A szerződő feleket és felelősségeket előre rögzítjük."
           ],
           [
-            "Hogyan alakul a költség és az ütemezés?",
-            "A brief után tételes ajánlatot egyeztetünk a szervezési és fotózási feladatokra, illetve a külső partnerek költségeire. Csak az Ön jóváhagyásával vállalunk költségeket és foglalásokat. A jóváhagyási pontokat, módosítások kezelését és a tervezett átadási formátumokat is rögzítjük."
+            "Ki tartja kézben a költségkeretet és a menetrendet?",
+            "A brief után tételes ajánlatban egyeztetjük a szervezés, a fotózás és a külső partnerek költségeit. Csak az Ön jóváhagyásával vállalunk költségeket és foglalásokat. A jóváhagyási pontokat, módosítások kezelését és a tervezett átadási formátumokat is rögzítjük."
           ],
           [
-            "Elég, ha csak a terméket és a célt adom meg?",
-            "Igen, indulhatunk a termékből, a képek céljából és a rendelkezésre álló keretből. A további kreatív és gyakorlati kérdéseket közösen tisztázzuk."
+            "Elég, ha egy termékkel és egy ötlettel érkezik?",
+            "Igen: a termék, a képek célja és az elérhető keret már jó kiindulópont. A további kreatív és gyakorlati kérdéseket közösen tisztázzuk."
           ]
         ],
         "en": [
           [
-            "What projects benefit from full photo production?",
-            "Product photography in real environments, advertising, campaigns, catalogues, launches and creative assignments that require locations, talent and several specialists. The production may be photo or film: product and advertising film, interviews or multicamera stage recording, with agreed audio and post-production. A campaign’s photography, films and social content can also be created from one production plan."
+            "When does it make sense to keep production together?",
+            "When product photography, a campaign, advertising, a catalogue, a brand launch or a creative project needs a real setting, cast and several specialists. The production may be photo or film: product and advertising film, interviews or multicamera stage recording, with agreed audio and post-production. A campaign’s photography, films and social content can also be created from one production plan."
           ],
           [
-            "What if we have no location or models yet?",
-            "We scout and negotiate options from your brief, present suitable locations and talent for approval, and arrange bookings and agreements within the agreed terms."
+            "No location or cast yet?",
+            "No need to arrive with a location ready: we research options from the brief and present suitable settings and cast for approval."
           ],
           [
-            "Who handles contracts and usage rights?",
-            "Production includes coordinating contracts and releases, including usage scope, duration and purpose. Contracting parties and responsibilities are agreed in advance."
+            "Who handles the rights and contracts?",
+            "These are not afterthoughts in the small print: we coordinate agreements and releases as part of production, including territory, duration and purpose of image use. Contracting parties and responsibilities are agreed in advance."
           ],
           [
-            "How are costs and timing arranged?",
-            "After the brief, we discuss an itemised quotation for coordination, photography and external suppliers. We only commit to costs and bookings with your approval. Approval points, handling of changes and intended delivery formats are also recorded."
+            "Who keeps the budget and schedule under control?",
+            "After the brief, we agree an itemised proposal for coordination, photography and external partner costs. We only commit to costs and bookings with your approval. Approval points, handling of changes and intended delivery formats are also recorded."
           ],
           [
-            "Can I start with just the product and objective?",
-            "Yes. The product, intended use and budget are enough to begin; we clarify the remaining creative and practical questions together."
+            "Is a product and an idea enough to start?",
+            "Yes: the product, purpose of the images and available budget are a good starting point. The product, intended use and budget are enough to begin; we clarify the remaining creative and practical questions together."
           ]
         ],
         "de": [
           [
-            "Für welche Projekte eignet sich eine vollständige Fotoproduktion?",
-            "Für Produktaufnahmen in realer Umgebung, Werbung, Kampagnen, Kataloge, Markteinführungen und kreative Aufträge, bei denen Locations, Darsteller und mehrere Fachkräfte zusammenarbeiten. Die Produktion kann Foto oder Film umfassen: Produkt- und Werbefilm, Interviews oder Mehrkamera-Aufzeichnung von Bühnenprogrammen mit vereinbartem Ton und Postproduktion. Fotos, Filme und Social-Media-Inhalte einer Kampagne können außerdem nach einem gemeinsamen Produktionsplan entstehen."
+            "Wann lohnt sich eine Gesamtproduktion aus einer Hand?",
+            "Wenn Produktfotografie, Kampagne, Werbung, Katalog, Markenlaunch oder Kreativprojekt eine reale Umgebung, Mitwirkende und mehrere Fachleute braucht. Die Produktion kann Foto oder Film umfassen: Produkt- und Werbefilm, Interviews oder Mehrkamera-Aufzeichnung von Bühnenprogrammen mit vereinbartem Ton und Postproduktion. Fotos, Filme und Social-Media-Inhalte einer Kampagne können außerdem nach einem gemeinsamen Produktionsplan entstehen."
           ],
           [
-            "Was, wenn wir noch keine Location oder Models haben?",
-            "Wir recherchieren und verhandeln auf Basis Ihres Briefings, präsentieren geeignete Locations und Darsteller zur Freigabe und koordinieren Buchungen und Vereinbarungen nach den abgestimmten Konditionen."
+            "Noch keine Location oder Modelle?",
+            "Sie müssen keine fertige Location mitbringen: Wir recherchieren anhand des Briefings und stellen passende Orte und Mitwirkende zur Freigabe vor."
           ],
           [
-            "Wer kümmert sich um Verträge und Nutzungsrechte?",
-            "Wir koordinieren die Vertragsabstimmung und Einwilligungen, einschließlich Nutzungsumfang, Dauer und Zweck. Vertragspartner und Verantwortlichkeiten werden vorab festgehalten."
+            "Wer kümmert sich um Rechte und Verträge?",
+            "Das sind keine nachträglichen Kleingedruckten: Wir koordinieren Verträge und Einwilligungen einschließlich Nutzungsgebiet, Dauer und Zweck als Teil der Produktion. Vertragspartner und Verantwortlichkeiten werden vorab festgehalten."
           ],
           [
-            "Wie werden Kosten und Zeitplan vereinbart?",
-            "Nach dem Briefing stimmen wir ein aufgeschlüsseltes Angebot für Organisation, Fotografie und externe Partner ab. Kosten und Buchungen werden nur nach Ihrer Freigabe verbindlich. Freigabepunkte, Umgang mit Änderungen und vorgesehene Lieferformate werden ebenfalls festgehalten."
+            "Wer behält Budget und Zeitplan im Blick?",
+            "Nach dem Briefing vereinbaren wir ein detailliertes Angebot für Organisation, Fotografie und externe Partnerkosten. Kosten und Buchungen werden nur nach Ihrer Freigabe verbindlich. Freigabepunkte, Umgang mit Änderungen und vorgesehene Lieferformate werden ebenfalls festgehalten."
           ],
           [
-            "Reichen zunächst mein Produkt und mein Ziel?",
-            "Ja. Produkt, Verwendungszweck und Budget sind ein guter Ausgangspunkt; die weiteren kreativen und praktischen Fragen klären wir gemeinsam."
+            "Reichen ein Produkt und eine Idee für den Anfang?",
+            "Ja: Produkt, Bildzweck und verfügbares Budget sind ein guter Ausgangspunkt. Produkt, Verwendungszweck und Budget sind ein guter Ausgangspunkt; die weiteren kreativen und praktischen Fragen klären wir gemeinsam."
           ]
         ]
       }
@@ -580,14 +580,14 @@
         "de": "Podcastproduktion"
       },
       "tag": {
-        "hu": "Hang- és videópodcast a tervezéstől az egyeztetett kész epizódig.",
-        "en": "Audio and video podcasts from planning to the agreed finished episode.",
-        "de": "Audio- und Videopodcasts von der Planung bis zur vereinbarten fertigen Folge."
+        "hu": "Beszélgetés, amelyre érdemes figyelni. Hang- és videópodcast az elkészült epizódig.",
+        "en": "A conversation worth listening to. Audio and video podcasts through to the finished episode.",
+        "de": "Ein Gespräch, das Aufmerksamkeit verdient. Audio- und Videopodcast bis zur fertigen Folge."
       },
       "intro": {
-        "hu": "Segítünk a beszélgetés formájának kialakításában, megszervezzük a felvételt képpel és hanggal, majd az egyeztetett epizódot és rövid részleteket készítjük el.",
-        "en": "We help shape the conversation, organise audio and video recording, and prepare the agreed episode and short clips.",
-        "de": "Wir helfen bei der Gestaltung des Gesprächs, organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge sowie kurze Ausschnitte."
+        "hu": "A beszélgetés formáját a közönséghez és a témához igazítjuk. Megszervezzük a kép- és hangfelvételt, majd az egyeztetés szerinti epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
+        "en": "We shape the conversation around the audience and topic. We organise picture and sound recording, then produce the agreed episode and short excerpts. You can concentrate on the conversation.",
+        "de": "Wir stimmen die Gesprächsform auf Publikum und Thema ab. Wir organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge samt kurzen Ausschnitten. Sie können sich auf das Gespräch konzentrieren."
       },
       "scope": {
         "hu": [
@@ -615,68 +615,68 @@
       "faq": {
         "hu": [
           [
-            "Kinek és milyen célra érdemes podcastot készíteni?",
-            "Szakértői beszélgetésekre, munkáltatói vagy vállalati kommunikációra, illetve belső tájékoztatásra is alkalmas. A témát és a formátumot a közönséghez igazítjuk."
+            "Kinek érdemes megszólalnia podcastban?",
+            "Szakértői beszélgetés, munkáltatói vagy vállalati kommunikáció, belső tájékoztatás: mindegyikhez jó eszköz lehet a podcast. A témát és a formátumot a közönséghez igazítjuk."
           ],
           [
-            "Kell kész műsorformátummal vagy forgatókönyvvel érkezni?",
-            "Nem. Témákból és célközönségből is kiindulhatunk, egyeztetve a vendégeket, a beszélgetés szerkezetét, helyszínét és a felvétel időkeretét."
+            "Ötlet már van, műsorformátum még nincs?",
+            "Nem kell kész forgatókönyv. Témákból és célközönségből is kiindulhatunk, egyeztetve a vendégeket, a beszélgetés szerkezetét, helyszínét és a felvétel időkeretét."
           ],
           [
-            "Lehet hangalapú és videós epizódot is készíteni?",
-            "A brief alapján a hangot, a képet és a felvételi helyszínt egyeztetjük. Rendszeres epizódoknál közösen megtervezzük az ütemezést. Stúdióban vagy mobil stúdióval a helyszínen; távoli vendég technikai feltételeit és az esetleges külön hangsávokat előre tisztázzuk."
+            "Hang, kép vagy mindkettő?",
+            "A briefben eldöntjük, milyen hangra, képre és felvételi helyszínre van szükség. Rendszeres epizódoknál közösen megtervezzük az ütemezést. Stúdióban vagy mobil stúdióval a helyszínen; távoli vendég technikai feltételeit és az esetleges külön hangsávokat előre tisztázzuk."
           ],
           [
-            "Mit kap meg az epizódfelvétel után?",
-            "A szerkesztett epizódot, a rövid részleteket, formátumokat és átadás határidejét az ajánlat szerint rögzítjük. A publikálás, vendég-hozzájárulás és jogok külön egyeztetendők. A nyersanyag, rövid klipek, feliratok vagy publikációs segítség külön egyeztetett, nem automatikus tartozék."
+            "Mi történik, amikor elhangzott az utolsó mondat?",
+            "A szerkesztett epizód, rövid részletek, formátumok és átadási határidő az ajánlatban rögzítve szerepelnek. A publikálás, vendég-hozzájárulás és jogok külön egyeztetendők. A nyersanyag, rövid klipek, feliratok vagy publikációs segítség külön egyeztetett, nem automatikus tartozék."
           ],
           [
-            "Milyen adatok kellenek az ajánlathoz?",
-            "A téma, vendégek száma, tervezett hossz, helyszín, epizódszám és a kívánt átadandó formátum. Ezek alapján tervezzük a stábot és a költséget."
+            "Mi kell ahhoz, hogy kalkulálni tudjunk?",
+            "A téma, vendégszám, tervezett hossz, helyszín, epizódszám és kívánt formátum mutatja meg a feladatot. Ezek alapján tervezzük a stábot és a költséget."
           ]
         ],
         "en": [
           [
-            "Who is podcast production for, and why?",
-            "It can support expert conversations, employer or company communications, and internal information. We adapt topic and format to the audience."
+            "Who has something to say in a podcast?",
+            "Expert conversations, employer or company communications and internal updates can all work as podcasts. We adapt topic and format to the audience."
           ],
           [
-            "Do you need a finished format or script?",
-            "No. We can start with topics and an audience, then agree guests, conversation structure, venue and recording time."
+            "You have the idea, not the show format?",
+            "You don't need a finished script. We can start with topics and an audience, then agree guests, conversation structure, venue and recording time."
           ],
           [
-            "Can you produce audio-only and video episodes?",
-            "We agree sound, image and recording location based on the brief. For regular episodes we align a production schedule. Studio or mobile on-location recording; remote guest requirements and any separate audio tracks are clarified in advance."
+            "Sound, picture or both?",
+            "The brief determines sound, picture and the recording location. For regular episodes we align a production schedule. Studio or mobile on-location recording; remote guest requirements and any separate audio tracks are clarified in advance."
           ],
           [
-            "What do you receive after recording?",
-            "The edited episode, short clips, formats and delivery timing are agreed in the proposal. Publishing, guest permissions and rights are agreed separately. Raw footage, short clips, captions or publication assistance are agreed separately, not automatically included."
+            "What happens after the last word?",
+            "The edited episode, short excerpts, formats and delivery deadline are defined in the proposal. Publishing, guest permissions and rights are agreed separately. Raw footage, short clips, captions or publication assistance are agreed separately, not automatically included."
           ],
           [
-            "What information is needed for a quote?",
-            "Topic, guest count, intended length, recording location, number of episodes and deliverable formats. These define the crew and cost."
+            "What do we need to calculate a proposal?",
+            "Topic, guest count, planned duration, location, episode count and desired format define the assignment. These define the crew and cost."
           ]
         ],
         "de": [
           [
-            "Für wen und zu welchem Zweck eignen sich Podcasts?",
-            "Für Expertengespräche, Arbeitgeber- oder Unternehmenskommunikation sowie interne Information. Thema und Format stimmen wir auf das Publikum ab."
+            "Für wen lohnt sich ein Podcast?",
+            "Fachgespräche, Arbeitgeber- oder Unternehmenskommunikation sowie interne Information können im Podcast funktionieren. Thema und Format stimmen wir auf das Publikum ab."
           ],
           [
-            "Brauchen Sie ein fertiges Format oder Drehbuch?",
-            "Nein. Wir können mit Themen und Zielgruppe beginnen und Gäste, Gesprächsstruktur, Ort und Aufnahmezeit abstimmen."
+            "Die Idee steht, das Format noch nicht?",
+            "Sie brauchen kein fertiges Drehbuch. Wir können mit Themen und Zielgruppe beginnen und Gäste, Gesprächsstruktur, Ort und Aufnahmezeit abstimmen."
           ],
           [
-            "Sind reine Audiofolgen und Videopodcasts möglich?",
-            "Ton, Bild und Aufnahmeort stimmen wir anhand des Briefings ab. Regelmäßige Folgen planen wir gemeinsam im Zeitplan. Studio oder mobiles Studio vor Ort; technische Voraussetzungen für Gäste aus der Ferne und eventuelle getrennte Tonspuren klären wir vorab."
+            "Ton, Bild oder beides?",
+            "Im Briefing klären wir Ton, Bild und Aufnahmeort. Regelmäßige Folgen planen wir gemeinsam im Zeitplan. Studio oder mobiles Studio vor Ort; technische Voraussetzungen für Gäste aus der Ferne und eventuelle getrennte Tonspuren klären wir vorab."
           ],
           [
-            "Was erhalten Sie nach der Aufnahme?",
-            "Geschnittene Folge, Ausschnitte, Formate und Übergabetermin stehen im Angebot. Veröffentlichung, Zustimmung der Gäste und Rechte werden separat abgestimmt. Rohmaterial, kurze Clips, Untertitel oder Publikationshilfe werden gesondert vereinbart und sind nicht automatisch enthalten."
+            "Was passiert nach dem letzten Satz?",
+            "Bearbeitete Folge, kurze Ausschnitte, Formate und Übergabefrist stehen im Angebot. Veröffentlichung, Zustimmung der Gäste und Rechte werden separat abgestimmt. Rohmaterial, kurze Clips, Untertitel oder Publikationshilfe werden gesondert vereinbart und sind nicht automatisch enthalten."
           ],
           [
-            "Welche Angaben brauchen wir für ein Angebot?",
-            "Thema, Gästezahl, geplante Dauer, Aufnahmeort, Folgenzahl und Lieferformate. Daraus ergeben sich Team und Kosten."
+            "Was brauchen wir für die Kalkulation?",
+            "Thema, Anzahl der Gäste, geplante Länge, Ort, Folgenzahl und gewünschtes Format definieren den Auftrag. Daraus ergeben sich Team und Kosten."
           ]
         ]
       }
@@ -691,14 +691,14 @@
         "de": "Livestreaming"
       },
       "tag": {
-        "hu": "Konferenciák, webináriumok, termékbemutatók és live commerce élő közvetítése.",
-        "en": "Live broadcasts of conferences, webinars, product demos and live commerce.",
-        "de": "Liveübertragungen von Konferenzen, Webinaren, Produktdemos und Live-Commerce."
+        "hu": "Nem csak a helyszínen történik. Konferencia, webinárium, termékbemutató és live commerce élőben.",
+        "en": "Beyond the room. Conferences, webinars, product presentations and live commerce.",
+        "de": "Über den Veranstaltungsraum hinaus. Konferenzen, Webinare, Produktpräsentationen und Live Commerce."
       },
       "intro": {
-        "hu": "Az online közönségnek is érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, a nézőkhöz és a platformhoz igazítjuk.",
-        "en": "We plan clear picture, sound and presentation for remote audiences. Event streams and live commerce are tailored to the purpose, audience and platform.",
-        "de": "Wir planen verständliches Bild, Ton und Präsentation für das Onlinepublikum. Eventstreams und Live-Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
+        "hu": "Az adás nem pusztán kamera és internet. A nézőnek érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
+        "en": "A broadcast takes more than a camera and internet connection. We plan clear picture, sound and presentation for the viewer. Event streaming and live commerce are shaped around the objective, audience and chosen platform.",
+        "de": "Eine Übertragung braucht mehr als Kamera und Internet. Wir planen verständliches Bild, Ton und Präsentation für die Zuschauer. Eventstreaming und Live Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
       },
       "scope": {
         "hu": [
@@ -726,68 +726,68 @@
       "faq": {
         "hu": [
           [
-            "Rendezvényközvetítés vagy live commerce adás?",
-            "Rendezvényközvetítésnél a programot és az előadásokat visszük el a távoli közönséghez. Live commerce esetén a termék vagy szolgáltatás bemutatása a cél: élő kérdések, moderátor, webshop- vagy foglalási linkek is kérhetők, ahol a platform támogatja."
+            "Közvetítsünk eseményt vagy mutassunk be terméket?",
+            "Rendezvényközvetítésnél a program és az előadások eljutnak a távoli közönséghez. Live commerce esetén a termék vagy szolgáltatás bemutatása a cél: élő kérdések, moderátor, webshop- vagy foglalási linkek is kérhetők, ahol a platform támogatja."
           ],
           [
-            "Mit kell ellenőrizni az adás előtt?",
-            "A helyszín, internetkapcsolat, hang, prezentáció, kameraigény, platform, hozzáférés és adásmenet feltételeit. Az elvárásokat és a technikai lehetőségeket előzetesen egyeztetjük. Próba, tartalék megoldás, képi/hangtechnikai és hozzáférési feltételek a helyszín és a platform szerint kerülnek az ajánlatba."
+            "Mit kell rendbe tenni, mielőtt élőbe kapcsolunk?",
+            "A helyszín, internet, hang, prezentáció, kameraigény, platform, hozzáférés és adásmenet feltételeit ellenőrizzük. Az elvárásokat és a technikai lehetőségeket előzetesen egyeztetjük. Próba, tartalék megoldás, képi/hangtechnikai és hozzáférési feltételek a helyszín és a platform szerint kerülnek az ajánlatba."
           ],
           [
-            "Lehet több platformra közvetíteni vagy online kérdéseket fogadni?",
-            "Kompatibilis felületek, megfelelő hozzáférés és egyeztetett műsorvezetés esetén igen. A platformszabályok, a nézői jogosultságok és a moderálás előzetesen ellenőrzendők. A saját weboldal, YouTube vagy Facebook párhuzamos közvetítése, online kérdések és képernyőre helyezett linkek csak kompatibilitás és jogosultság esetén."
+            "Egy adás, több felület, nézői kérdések?",
+            "Lehetséges, ha a felületek kompatibilisek, a hozzáférések rendelkezésre állnak és egyeztettük a műsorvezetést. A platformszabályok, a nézői jogosultságok és a moderálás előzetesen ellenőrzendők. A saját weboldal, YouTube vagy Facebook párhuzamos közvetítése, online kérdések és képernyőre helyezett linkek csak kompatibilitás és jogosultság esetén."
           ],
           [
-            "Megmarad az adás, és hogyan használhatja később?",
-            "Az adás rögzítése, esetleges vágása, hozzáférése és továbbadása külön megállapodás kérdése. Előre tisztázzuk a résztvevők és a bemutatott anyagok felhasználását."
+            "Mi marad az adásból a végén?",
+            "A felvétel, vágás, hozzáférés és továbbadás terjedelmét külön megállapodásban rendezzük. Előre tisztázzuk a résztvevők és a bemutatott anyagok felhasználását."
           ],
           [
-            "Mi alapján készül a streaming ajánlat?",
-            "Küldje el a programot, időpontot, helyszínt, online közönség méretét és a tervezett platformot. A szolgáltatás, stáb, technika és rögzítés terjedelmét ezek alapján egyeztetjük. A kampánymérés vagy az adás utáni stratégia külön kérhető; elérési, értékesítési vagy konverziós eredményt nem garantálunk."
+            "Mi alapján tudunk adást és árat tervezni?",
+            "A program, időpont, helyszín, online közönség mérete és tervezett platform az első öt kérdésünk. A szolgáltatás, stáb, technika és rögzítés terjedelmét ezek alapján egyeztetjük. A kampánymérés vagy az adás utáni stratégia külön kérhető; elérési, értékesítési vagy konverziós eredményt nem garantálunk."
           ]
         ],
         "en": [
           [
-            "Event streaming or live commerce?",
-            "Event streaming brings the programme and presentations to remote viewers. Live commerce showcases a product or service: live questions, moderation and webshop or booking links can be arranged where the platform supports them."
+            "Stream an event or showcase a product?",
+            "Event streaming takes the programme and presentations to the remote audience. Live commerce showcases a product or service: live questions, moderation and webshop or booking links can be arranged where the platform supports them."
           ],
           [
-            "What must be checked before going live?",
-            "Venue, internet, sound, presentation, camera requirements, platform, access and running order. Expectations and technical feasibility are agreed in advance. Rehearsal, contingency arrangements, AV and access conditions are scoped for the venue and platform."
+            "What needs checking before we go live?",
+            "We check location, internet, sound, presentation, camera needs, platform, access and running order. Expectations and technical feasibility are agreed in advance. Rehearsal, contingency arrangements, AV and access conditions are scoped for the venue and platform."
           ],
           [
-            "Can you stream to multiple platforms or take audience questions?",
-            "Yes, where platforms are compatible, access is available and moderation is agreed. Platform rules, viewer permissions and moderation are checked beforehand. Simultaneous streams to your website, YouTube or Facebook, audience questions and on-screen links depend on compatibility and permissions."
+            "One broadcast, several platforms, viewer questions?",
+            "Possible when the platforms are compatible, access is available and hosting is agreed. Platform rules, viewer permissions and moderation are checked beforehand. Simultaneous streams to your website, YouTube or Facebook, audience questions and on-screen links depend on compatibility and permissions."
           ],
           [
-            "Can the stream be retained and reused?",
-            "Recording, editing, access and onward use are separately agreed. Participant and presentation-material usage is clarified in advance."
+            "What remains after the broadcast?",
+            "We agree recording, editing, access and onward sharing separately. Participant and presentation-material usage is clarified in advance."
           ],
           [
-            "What determines the streaming quote?",
-            "Send the programme, date, venue, online audience size and planned platform. We agree scope, crew, equipment and recording based on these. Campaign measurement or post-broadcast strategy can be requested separately; reach, sales or conversions are not guaranteed."
+            "What do we need to plan a broadcast and quote?",
+            "Programme, time, venue, online audience size and intended platform are our first five questions. We agree scope, crew, equipment and recording based on these. Campaign measurement or post-broadcast strategy can be requested separately; reach, sales or conversions are not guaranteed."
           ]
         ],
         "de": [
           [
-            "Eventstream oder Live-Commerce?",
-            "Eventstreaming bringt Programm und Präsentationen zum Onlinepublikum. Live-Commerce präsentiert ein Produkt oder eine Dienstleistung: Livefragen, Moderation sowie Shop- oder Buchungslinks sind möglich, soweit die Plattform dies unterstützt."
+            "Eine Veranstaltung übertragen oder ein Produkt präsentieren?",
+            "Eventstreaming bringt Programm und Vorträge zum entfernten Publikum. Live-Commerce präsentiert ein Produkt oder eine Dienstleistung: Livefragen, Moderation sowie Shop- oder Buchungslinks sind möglich, soweit die Plattform dies unterstützt."
           ],
           [
-            "Was muss vor der Sendung geprüft werden?",
-            "Ort, Internetverbindung, Ton, Präsentation, Kamerabedarf, Plattform, Zugang und Ablauf. Erwartungen und technische Machbarkeit werden vorab abgestimmt. Probe, Ausweichlösung, Bild-/Tonbedingungen und Zugänge werden passend zu Ort und Plattform im Angebot definiert."
+            "Was muss geklärt sein, bevor wir live gehen?",
+            "Wir prüfen Ort, Internet, Ton, Präsentation, Kamerabedarf, Plattform, Zugang und Ablauf. Erwartungen und technische Machbarkeit werden vorab abgestimmt. Probe, Ausweichlösung, Bild-/Tonbedingungen und Zugänge werden passend zu Ort und Plattform im Angebot definiert."
           ],
           [
-            "Sind mehrere Plattformen oder Zuschauerfragen möglich?",
-            "Ja, bei kompatiblen Plattformen, passenden Zugängen und abgestimmter Moderation. Plattformregeln, Zuschauerrechte und Moderation werden vorab geprüft. Parallele Streams zur eigenen Website, YouTube oder Facebook, Publikumsfragen und eingeblendete Links hängen von Kompatibilität und Berechtigungen ab."
+            "Eine Übertragung, mehrere Plattformen, Zuschauerfragen?",
+            "Möglich, wenn die Plattformen kompatibel sind, Zugänge vorliegen und die Moderation abgestimmt ist. Plattformregeln, Zuschauerrechte und Moderation werden vorab geprüft. Parallele Streams zur eigenen Website, YouTube oder Facebook, Publikumsfragen und eingeblendete Links hängen von Kompatibilität und Berechtigungen ab."
           ],
           [
-            "Bleibt die Sendung erhalten und wie darf sie später genutzt werden?",
-            "Aufzeichnung, Schnitt, Zugang und Weiterverwendung werden gesondert vereinbart. Nutzung der Teilnehmer- und Präsentationsmaterialien klären wir vorab."
+            "Was bleibt nach der Übertragung?",
+            "Aufzeichnung, Schnitt, Zugang und Weitergabe werden separat vereinbart. Nutzung der Teilnehmer- und Präsentationsmaterialien klären wir vorab."
           ],
           [
-            "Wovon hängt das Streamingangebot ab?",
-            "Senden Sie Programm, Termin, Ort, Größe des Onlinepublikums und geplante Plattform. Umfang, Team, Technik und Aufzeichnung stimmen wir danach ab. Kampagnenmessung oder Strategie nach der Sendung kann gesondert angefragt werden; Reichweite, Umsatz oder Konversionen werden nicht garantiert."
+            "Was brauchen wir für Übertragung und Angebot?",
+            "Programm, Zeitpunkt, Ort, Größe des Onlinepublikums und geplante Plattform sind unsere ersten fünf Fragen. Umfang, Team, Technik und Aufzeichnung stimmen wir danach ab. Kampagnenmessung oder Strategie nach der Sendung kann gesondert angefragt werden; Reichweite, Umsatz oder Konversionen werden nicht garantiert."
           ]
         ]
       }
@@ -1137,265 +1137,265 @@
   "buyerDecisions": {
     "portrait": {
       "problem": {
-        "hu": "A portréja még azelőtt bemutatja Önt, hogy megszólalna.",
-        "en": "Your portrait introduces you before you speak.",
-        "de": "Ihr Porträt stellt Sie vor, bevor Sie sprechen."
+        "hu": "Az első benyomásnak nincs próbaideje.",
+        "en": "A first impression gets no rehearsal.",
+        "de": "Der erste Eindruck hat keine Probezeit."
       },
       "approach": {
-        "hu": "Ha feszeng a kamera előtt vagy a régi fotója már nem tükrözi, ki Ön, segítünk. Megbeszéljük a célt, a ruházatot és a képi hangot, majd végigvezetjük a fotózáson.",
-        "en": "If being in front of a camera feels awkward, or your old picture no longer reflects you, we can help. We agree the purpose, clothing and visual mood, then guide you throughout the shoot.",
-        "de": "Wenn Sie sich vor der Kamera unwohl fühlen oder Ihr altes Bild nicht mehr zu Ihnen passt, helfen wir. Wir besprechen Zweck, Kleidung und Bildwirkung und begleiten Sie durch das Shooting."
+        "hu": "Egy jó portré nem jelmez. Megbeszéljük, hol és kinek mutatkozik be, milyen legyen a képi hang, a ruházat és a háttér. A kamera előtt végig segítünk, hogy ne egy felvett szerepet, hanem Önt lássuk.",
+        "en": "A good portrait is not a costume. We discuss where and to whom you will introduce yourself, the visual tone, clothing and background. We guide you in front of the camera so the picture shows you rather than a role you're playing.",
+        "de": "Ein gutes Porträt ist kein Kostüm. Wir besprechen, wo und wem Sie sich vorstellen, die Bildwirkung, Kleidung und Hintergrund. Vor der Kamera begleiten wir Sie, damit das Bild Sie zeigt und keine einstudierte Rolle."
       },
       "audience": {
-        "hu": "Álláskeresőknek, szakembereknek, vezetőknek, csapatoknak, művészeknek és személyes portrét keresőknek.",
-        "en": "For job seekers, professionals, executives, teams, artists and anyone seeking a personal portrait.",
-        "de": "Für Bewerber, Fach- und Führungskräfte, Teams, Künstler und Interessierte an einem persönlichen Porträt."
+        "hu": "Attól, aki állásra jelentkezik, addig, akit egy magazin mutat be: szakembereknek, vezetőknek, csapatoknak, művészeknek és személyes portrét keresőknek.",
+        "en": "From a job applicant to someone featured in a magazine: professionals, executives, teams, artists and anyone looking for a personal portrait.",
+        "de": "Von der Bewerbung bis zum Magazinporträt: für Fachleute, Führungskräfte, Teams, Künstlerinnen und Künstler sowie Menschen, die ein persönliches Porträt suchen."
       },
       "outcome": {
-        "hu": "A célhoz illeszkedő CV-fotó, közösségi vagy üzleti arckép, magazinszintű portré, illetve személyes vagy művészi képsorozat.",
-        "en": "CV, social or business headshots, editorial-quality portraits, or personal and artistic photo series suited to the intended use.",
-        "de": "Bewerbungs-, Social-Media- oder Businessporträts, Magazinporträts sowie persönliche oder künstlerische Bildserien passend zum Einsatz."
+        "hu": "CV-fotó, üzleti vagy közösségi arckép, magazinszintű vezetői portré vagy személyes és művészi képsorozat. Mindegyiknek a felhasználása adja meg az irányt.",
+        "en": "CV photograph, business or social profile image, editorial-quality executive portrait or personal and artistic series. The intended use sets the direction.",
+        "de": "Bewerbungsfoto, Business- oder Social-Media-Porträt, Führungskräfteporträt auf Magazinniveau oder persönliche und künstlerische Bildserie. Die Verwendung gibt die Richtung vor."
       },
       "next": {
-        "hu": "Írja meg, milyen célra, hány emberről és mikorra készülne portré.",
-        "en": "Tell us the intended use, number of people and timing.",
-        "de": "Teilen Sie uns Zweck, Personenzahl und gewünschten Zeitrahmen mit."
+        "hu": "Kinek, mire, mikorra kell a portré?",
+        "en": "Who's the portrait for, what is it for, and when?",
+        "de": "Für wen, wofür und bis wann brauchen Sie Ihr Porträt?"
       },
       "decision": {
-        "hu": "Egy hiteles arcképhez egy célzott portré; több felülethez vagy egységes csapatmegjelenéshez előre tervezett képsorozat.",
-        "en": "A focused portrait for one clear purpose; a planned series for multiple channels or a consistent team look.",
-        "de": "Ein gezieltes Porträt für einen klaren Zweck; eine geplante Bildserie für mehrere Kanäle oder einen einheitlichen Teamauftritt."
+        "hu": "Egyetlen erős arckép elég lehet egy bemutatkozáshoz. Ha több felületre kell kép, vagy egy teljes csapat megjelenését hangolná össze, tervezzünk sorozatot.",
+        "en": "One strong headshot may be enough for an introduction. If you need images for several channels or a coordinated team appearance, plan a series with us.",
+        "de": "Ein starkes Porträt kann für die Vorstellung genügen. Benötigen Sie Bilder für mehrere Kanäle oder einen einheitlichen Teamauftritt, planen wir eine Serie."
       }
     },
     "brand": {
       "problem": {
-        "hu": "A sok különböző kép könnyen széttöredezi a márkáját.",
-        "en": "Disconnected images can fragment your brand.",
-        "de": "Uneinheitliche Bilder können Ihren Markenauftritt zersplittern."
+        "hu": "Ha a márkája minden felületen mást mond, mit jegyez meg róla a közönség?",
+        "en": "If your brand says something different everywhere, what will people remember?",
+        "de": "Wenn Ihre Marke überall etwas anderes sagt, was bleibt beim Publikum hängen?"
       },
       "approach": {
-        "hu": "A vizuális pozicionálást a célközönségnél kezdjük. Megtervezzük a márkához illeszkedő fotókat, magazin- és termékképeket, kampányvideókat és közösségi médiás tartalmakat, a megfelelő formátumokkal.",
-        "en": "We start visual positioning with the target audience. We plan brand photographs, editorial and product images, campaign video and social media content in the right formats.",
-        "de": "Wir beginnen die visuelle Positionierung bei der Zielgruppe. Wir planen Markenfotos, Magazin- und Produktbilder, Kampagnenvideos und Social-Media-Inhalte in passenden Formaten."
+        "hu": "A márka nem attól lesz felismerhető, hogy minden kép hivalkodik. Előbb a célközönséget és az üzenetet tisztázzuk. Utána tervezzük meg a képi irányt, a fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat, a megfelelő formátumokban.",
+        "en": "A brand doesn't become recognisable because every picture shouts. We start with the audience and the message. Then we plan a visual direction, photography, editorial and product images, campaign video and social content in the right formats.",
+        "de": "Eine Marke wird nicht dadurch erkennbar, dass jedes Bild laut ist. Zuerst klären wir Zielgruppe und Botschaft. Dann planen wir Bildsprache, Fotografie, Magazin- und Produktbilder, Kampagnenvideos und Social-Media-Inhalte in passenden Formaten."
       },
       "audience": {
-        "hu": "Döntéshozóknak, vállalkozóknak, szakértőknek, előadóknak, művészeknek, sportolóknak, cégeknek és szervezeteknek.",
-        "en": "For decision-makers, entrepreneurs, experts, speakers, artists, athletes, businesses and organisations.",
-        "de": "Für Entscheidungsträger, Unternehmer, Fachleute, Vortragende, Künstler, Sportler, Unternehmen und Organisationen."
+        "hu": "Önálló szakembereknek, döntéshozóknak, vállalkozóknak, előadóknak, művészeknek, sportolóknak, valamint cégeknek és szervezeteknek, amelyek szeretnének felismerhetők maradni.",
+        "en": "For independent professionals, decision-makers, entrepreneurs, speakers, artists, athletes, companies and organisations that want a recognisable presence.",
+        "de": "Für Selbstständige, Entscheidungsträger, Unternehmer, Vortragende, Kunstschaffende, Sportler, Unternehmen und Organisationen, die erkennbar bleiben wollen."
       },
       "outcome": {
-        "hu": "Egységes fotó- és videós tartalom weboldalhoz, magazinhoz, sajtóhoz, kampányokhoz és közösségi médiához, egyeztetett jogokkal.",
+        "hu": "Egymással összhangban készült fotó- és videóanyag weboldalra, magazinba, sajtóba, kampányokhoz és közösségi médiára, egyeztetett jogokkal.",
         "en": "Coherent photo and video content for websites, magazines, press, campaigns and social media, with agreed usage rights.",
-        "de": "Einheitliche Foto- und Videoinhalte für Websites, Magazine, Presse, Kampagnen und Social Media mit vereinbarten Nutzungsrechten."
+        "de": "Aufeinander abgestimmte Fotos und Videos für Website, Magazin, Presse, Kampagnen und Social Media mit vereinbarten Nutzungsrechten."
       },
       "next": {
-        "hu": "Mutassa meg a márkát, a célközönséget és azokat a felületeket, ahol a képeket használná.",
-        "en": "Show us your brand, audience and the channels where you would use the images.",
-        "de": "Zeigen Sie uns Ihre Marke, Zielgruppe und die Kanäle, auf denen Sie die Bilder nutzen möchten."
+        "hu": "Mit mondjon el Önről a márkája?",
+        "en": "What should your brand say about you?",
+        "de": "Was soll Ihre Marke über Sie erzählen?"
       },
       "decision": {
-        "hu": "Egy bemutatkozáshoz célzott képek; több csatornához és hosszabb távú kommunikációhoz egységes képtár. Ha a szervezést is átadná, választhat teljes produkciót.",
-        "en": "Focused images for an introduction; a coherent image library for multiple channels and ongoing communications. Full production is an option if you also need coordination.",
-        "de": "Gezielte Bilder für eine Vorstellung; eine einheitliche Bildbibliothek für mehrere Kanäle und laufende Kommunikation. Wenn Sie auch die Organisation abgeben möchten, ist eine komplette Produktion möglich."
+        "hu": "Egy bemutatkozáshoz elég lehet néhány célzott kép. Ha több csatornán és hosszabb ideig kommunikál, legyen közös képtára. A szervezést is átadhatja nekünk teljes produkcióban.",
+        "en": "A handful of purposeful images may be enough for an introduction. For several channels and longer-term communications, build a coherent image library. You can hand us the coordination in a full production.",
+        "de": "Für eine Vorstellung können wenige gezielte Bilder genügen. Kommunizieren Sie länger und auf mehreren Kanälen, lohnt sich eine gemeinsame Bildbibliothek. Die Organisation können Sie uns im Rahmen einer Gesamtproduktion überlassen."
       }
     },
     "event": {
       "problem": {
-        "hu": "Egy rendezvény fontos pillanatait nem lehet újrarendezni.",
-        "en": "Important moments at an event cannot be staged again.",
-        "de": "Wichtige Momente einer Veranstaltung lassen sich nicht wiederholen."
+        "hu": "Egy eseményt nem lehet visszatekerni.",
+        "en": "An event has no rewind button.",
+        "de": "Eine Veranstaltung lässt sich nicht zurückspulen."
       },
       "approach": {
-        "hu": "A program alapján megtervezzük a fotó- és videódokumentációt, a kiemelt szereplőket és a kulcspillanatokat. A helyszíni munkát a rendezvény ritmusához igazítjuk; igény esetén a streaminget és az összefoglaló filmet is összehangoljuk.",
-        "en": "We plan photography and video coverage, key people and moments around the programme. We adapt on-site work to the event’s rhythm and can coordinate live streaming and recap films as required.",
-        "de": "Wir planen die Foto- und Videodokumentation, wichtige Personen und Momente anhand des Programms. Vor Ort passen wir uns dem Veranstaltungsablauf an; Livestreaming und Zusammenfassungsfilm können wir bei Bedarf koordinieren."
+        "hu": "A fotósnak tudnia kell, mi történik, és mikor. A programból indulunk ki: megtervezzük a fotó- és videódokumentációt, a fontos szereplőket és a kulcspillanatokat. A helyszín ritmusát követjük; igény szerint az összefoglaló filmet és a streaminget is összehangoljuk.",
+        "en": "A photographer needs to know what happens and when. We start with the programme, planning photo and video coverage around key people and moments. We work with the rhythm of the event; we can coordinate a highlights film and live streaming as needed.",
+        "de": "Ein Fotograf muss wissen, was wann passiert. Wir beginnen beim Programm: Foto- und Videodokumentation, wichtige Personen und Schlüsselmomente planen wir vorab. Wir folgen dem Rhythmus der Veranstaltung; auf Wunsch koordinieren wir auch den Zusammenschnitt und Livestream."
       },
       "audience": {
-        "hu": "Konferenciák, szakmai találkozók, céges és kulturális események, valamint privát rendezvények szervezőinek.",
-        "en": "For organisers of conferences, business meetings, corporate and cultural events, and private occasions.",
-        "de": "Für Veranstalter von Konferenzen, Fachtagungen, Firmen- und Kulturveranstaltungen sowie privaten Anlässen."
+        "hu": "Konferenciák, szakmai találkozók, céges, kulturális és privát események szervezőinek, akiknek fontos, hogy a történtek méltó módon megmaradjanak.",
+        "en": "Organisers of conferences, professional meetings, corporate, cultural and private events who want an accurate record of what mattered.",
+        "de": "Für Organisatoren von Konferenzen, Fachtreffen, Firmenveranstaltungen, Kulturprogrammen und privaten Anlässen, denen eine angemessene Dokumentation wichtig ist."
       },
       "outcome": {
-        "hu": "Fotó- és videós beszámoló a fontos történésekről, előre egyeztetett átadással és kommunikációs felhasználással.",
-        "en": "Photo and video coverage of the key moments, with agreed delivery and communication use.",
-        "de": "Foto- und Videodokumentation der wichtigen Momente mit vereinbarter Lieferung und Kommunikationsnutzung."
+        "hu": "Fotók és videós beszámoló a lényeges történésekről, előre egyeztetett átadással és kommunikációs felhasználással.",
+        "en": "Photographs and video coverage of the key moments, with delivery and communications use agreed beforehand.",
+        "de": "Fotos und Videodokumentation der wesentlichen Momente mit vorab vereinbarter Übergabe und kommunikativer Nutzung."
       },
       "next": {
-        "hu": "Küldje el a programot, a helyszínt és az esemény időpontját.",
-        "en": "Send us the programme, venue and event date.",
-        "de": "Senden Sie uns Programm, Veranstaltungsort und Termin."
+        "hu": "Mi a program, hol lesz és mikor?",
+        "en": "What's the programme, where and when?",
+        "de": "Was ist das Programm, wo und wann findet es statt?"
       },
       "decision": {
-        "hu": "A fontos pillanatok megőrzéséhez rendezvényfotózás; az online nézők bevonásához élő közvetítés. Egy eseményen mindkettő tervezhető.",
-        "en": "Event photography preserves key moments; live streaming includes remote viewers. Both can be planned for the same event.",
-        "de": "Eventfotografie hält zentrale Momente fest; Livestreaming erreicht das Onlinepublikum. Beides kann für dieselbe Veranstaltung geplant werden."
+        "hu": "Ha a pillanatokat szeretné megőrizni, fotózzunk. Ha a távol lévőket is be szeretné vonni, közvetítsünk élőben. A kettő egy eseményre összehangolható.",
+        "en": "To preserve the moments, choose photography. To involve people who cannot attend, go live. Both can be coordinated for one event.",
+        "de": "Wenn Sie die Momente festhalten möchten, fotografieren wir. Wenn auch Abwesende teilnehmen sollen, übertragen wir live. Beides lässt sich für eine Veranstaltung abstimmen."
       }
     },
     "production": {
       "problem": {
-        "hu": "Van elképzelése, de nincs ideje külön-külön helyszínt, szereplőket, fotóst, videóst és utómunkát szervezni.",
-        "en": "You have an idea but no time to coordinate locations, talent, photographers, video crews and post separately.",
-        "de": "Sie haben eine Idee, aber keine Zeit, Location, Mitwirkende, Fotografen, Videoteam und Postproduktion einzeln zu koordinieren."
+        "hu": "Önnek van egy ötlete. Ne külön szervezési feladatok sora legyen belőle.",
+        "en": "You have an idea. Don't turn it into a list of coordination jobs.",
+        "de": "Sie haben eine Idee. Daraus soll keine Liste von Organisationsaufgaben werden."
       },
       "approach": {
-        "hu": "A HIPStudio a teljes fotó- és videóprodukciót megszervezi: koncepció, helyszín, szereplők, szerződések, stáb, technika, forgatás és egyeztetett utómunka. Ön a jóváhagyási pontokon dönt, mi összehangoljuk a részleteket.",
-        "en": "HIPStudio coordinates full photo and video production: concept, locations, talent, agreements, crew, technical setup, shoot and agreed post-production. You decide at key approval stages; we coordinate the details.",
-        "de": "HIPStudio koordiniert die gesamte Foto- und Videoproduktion: Konzept, Locations, Mitwirkende, Vereinbarungen, Team, Technik, Dreh und vereinbarte Postproduktion. Sie entscheiden an den Freigabepunkten; wir koordinieren die Details."
+        "hu": "Mi adjuk össze a részeket. Koncepció, helyszín, szereplők, szerződések, stáb, technika, forgatás és egyeztetett utómunka: a teljes fotó- és videóprodukciót megszervezzük. Ön a jóváhagyási pontokon dönt; a részletek összehangolása a mi feladatunk.",
+        "en": "We make the pieces fit. Concept, location, cast, contracts, crew, technology, shoot and agreed post-production: we coordinate the complete photo and video production. You decide at the approval points; we handle the coordination.",
+        "de": "Wir bringen die Teile zusammen. Konzept, Location, Mitwirkende, Verträge, Team, Technik, Dreh und vereinbarte Nachbearbeitung: Wir organisieren die gesamte Foto- und Videoproduktion. Sie entscheiden an den Freigabepunkten; wir koordinieren die Details."
       },
       "audience": {
-        "hu": "Termékmárkáknak, reklám- és marketingcsapatoknak, ügynökségeknek, amelyek teljes szervezést igényelnek.",
-        "en": "For product brands, advertising and marketing teams and agencies needing full production coordination.",
-        "de": "Für Produktmarken, Werbe- und Marketingteams sowie Agenturen mit Bedarf an vollständiger Produktionsorganisation."
+        "hu": "Termékmárkák, reklám- és marketingcsapatok, ügynökségek számára, amikor a fotó- vagy videóprodukció teljes szervezésére van szükség.",
+        "en": "For product brands, advertising and marketing teams and agencies that need the whole photo or video production organised.",
+        "de": "Für Produktmarken, Werbe- und Marketingteams sowie Agenturen, wenn eine Foto- oder Videoproduktion vollständig organisiert werden soll."
       },
       "outcome": {
-        "hu": "Jóváhagyott költségterv és összehangolt produkció, egyeztetett felhasználási jogokkal és átadással.",
-        "en": "An approved budget and coordinated production, with agreed usage rights and delivery.",
+        "hu": "Jóváhagyott költségterv és egy kézben összehangolt produkció, egyeztetett felhasználási jogokkal és átadással.",
+        "en": "An approved budget and a coordinated production, with agreed usage rights and delivery.",
         "de": "Ein freigegebener Kostenplan und eine abgestimmte Produktion mit vereinbarten Nutzungsrechten und Übergabe."
       },
       "next": {
-        "hu": "Kezdjük a termékkel, a kívánt környezettel és a tervezett felhasználással.",
-        "en": "Start with the product, desired setting and intended use.",
-        "de": "Beginnen Sie mit Produkt, gewünschter Umgebung und geplantem Einsatz."
+        "hu": "Mutassa meg a terméket, a környezetet és a célt.",
+        "en": "Show us the product, the setting and the objective.",
+        "de": "Zeigen Sie uns das Produkt, die Umgebung und das Ziel."
       },
       "decision": {
-        "hu": "Ha a helyszín és a stáb már készen áll, elegendő lehet a fotózás. Ha a szervezést, szereplőket és kivitelezést is össze kell hangolni, teljes produkcióban érdemes gondolkodni.",
-        "en": "If the venue and crew are already arranged, photography alone may be enough. If locations, talent and execution must also be coordinated, choose full production.",
-        "de": "Sind Ort und Team bereits organisiert, kann Fotografie allein genügen. Müssen auch Drehort, Mitwirkende und Umsetzung abgestimmt werden, bietet sich eine komplette Produktion an."
+        "hu": "Ha adott a helyszín és a stáb, elég lehet a fotózás. Ha a szereplőktől a kivitelezésig mindent össze kell rakni, a teljes produkció a jó kiindulópont.",
+        "en": "If the location and crew are ready, a shoot may suffice. If everything from cast to execution must come together, start with full production.",
+        "de": "Stehen Location und Team bereits fest, kann ein Shooting genügen. Muss alles von den Mitwirkenden bis zur Umsetzung organisiert werden, ist die Gesamtproduktion der richtige Ausgangspunkt."
       }
     },
     "podcast": {
       "problem": {
-        "hu": "Van mondanivalója, de nincs ideje a felvétel technikai részleteivel foglalkozni.",
-        "en": "You have something to say, but no time to manage recording details.",
-        "de": "Sie haben etwas zu sagen, aber keine Zeit für technische Aufnahmedetails."
+        "hu": "A mondanivaló az Öné. A mikrofon ne vonja el róla a figyelmet.",
+        "en": "The message is yours. The microphone should not distract from it.",
+        "de": "Die Botschaft gehört Ihnen. Das Mikrofon soll nicht davon ablenken."
       },
       "approach": {
-        "hu": "Segítünk a beszélgetés formájának kialakításában, megszervezzük a felvételt képpel és hanggal, majd az egyeztetett epizódot és rövid részleteket készítjük el.",
-        "en": "We help shape the conversation, organise audio and video recording, and prepare the agreed episode and short clips.",
-        "de": "Wir helfen bei der Gestaltung des Gesprächs, organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge sowie kurze Ausschnitte."
+        "hu": "A beszélgetés formáját a közönséghez és a témához igazítjuk. Megszervezzük a kép- és hangfelvételt, majd az egyeztetés szerinti epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
+        "en": "We shape the conversation around the audience and topic. We organise picture and sound recording, then produce the agreed episode and short excerpts. You can concentrate on the conversation.",
+        "de": "Wir stimmen die Gesprächsform auf Publikum und Thema ab. Wir organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge samt kurzen Ausschnitten. Sie können sich auf das Gespräch konzentrieren."
       },
       "audience": {
-        "hu": "Szakértőknek, vezetőknek, vállalatoknak és olyan csapatoknak, amelyek rendszeresen szeretnének tartalmat készíteni.",
-        "en": "For experts, leaders, companies and teams that want to publish regularly.",
-        "de": "Für Experten, Führungskräfte, Unternehmen und Teams, die regelmäßig Inhalte erstellen möchten."
+        "hu": "Szakértőknek, vezetőknek, cégeknek és csapatoknak, amelyeknek van rendszeresen megosztható mondanivalójuk.",
+        "en": "For experts, leaders, businesses and teams with something worth sharing regularly.",
+        "de": "Für Fachleute, Führungskräfte, Unternehmen und Teams, die regelmäßig etwas zu erzählen haben."
       },
       "outcome": {
-        "hu": "Egy vagy több, egyeztetett formátumú epizód; a publikálási feladatokat külön megállapodás rögzíti.",
-        "en": "One or more episodes in agreed formats; publishing tasks are separately agreed.",
-        "de": "Eine oder mehrere Folgen im vereinbarten Format; Veröffentlichung wird gesondert geregelt."
+        "hu": "Egy vagy több, egyeztetett formátumú hang- vagy videóepizód. A publikálás feladatait külön megállapodás rögzíti.",
+        "en": "One or more audio or video episodes in agreed formats. Publication tasks are covered by a separate agreement.",
+        "de": "Eine oder mehrere Audio- oder Videofolgen in vereinbarten Formaten. Veröffentlichungsaufgaben werden separat vereinbart."
       },
       "next": {
-        "hu": "Küldje el a témát, a tervezett vendégeket és a gyakoriságot.",
-        "en": "Share the topic, planned guests and frequency.",
-        "de": "Teilen Sie Thema, geplante Gäste und Häufigkeit mit."
+        "hu": "Miről szólna, kikkel és milyen gyakran?",
+        "en": "What's the topic, who is taking part, and how often?",
+        "de": "Worum soll es gehen, wer macht mit und wie oft?"
       },
       "decision": {
-        "hu": "A hangalapú epizód a hallgatásra épít; a videós epizód a képi megjelenést is támogatja. Egy adás vagy rendszeres sorozat egyaránt egyeztethető.",
-        "en": "An audio episode focuses on listening; a video episode also supports visual presence. A single episode or a recurring series can be agreed.",
-        "de": "Eine Audiofolge konzentriert sich auf das Hörerlebnis; eine Videofolge unterstützt auch den visuellen Auftritt. Eine einzelne Folge oder eine regelmäßige Serie kann vereinbart werden."
+        "hu": "Amit útközben hallgatnak, annak hang kell. Aminek a szereplői és képi világa is számít, annak videó. Egyetlen adás vagy rendszeres sorozat egyaránt egyeztethető.",
+        "en": "Audio works for listening on the move. Video adds the people and setting when the picture matters. We can agree a single episode or a regular series.",
+        "de": "Für unterwegs eignet sich Audio. Wenn auch Menschen und Bildwelt eine Rolle spielen, bietet sich Video an. Eine einzelne Folge oder regelmäßige Serie lässt sich vereinbaren."
       }
     },
     "stream": {
       "problem": {
-        "hu": "A helyszínen minden jól működhet, miközben az online közönség mégsem kap érthető képet és hangot.",
-        "en": "An event can run smoothly on site while remote viewers struggle to see and hear clearly.",
-        "de": "Vor Ort kann alles reibungslos laufen, während das Onlinepublikum Bild und Ton nur schwer versteht."
+        "hu": "A helyszínen minden rendben lehet. Vajon az otthoni néző is érti és hallja, ami történik?",
+        "en": "Everything may run perfectly on site. But can the remote audience hear and understand what's happening?",
+        "de": "Vor Ort kann alles stimmen. Doch versteht und hört auch das entfernte Publikum, was passiert?"
       },
       "approach": {
-        "hu": "Az online közönségnek is érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, a nézőkhöz és a platformhoz igazítjuk.",
-        "en": "We plan clear picture, sound and presentation for remote audiences. Event streams and live commerce are tailored to the purpose, audience and platform.",
-        "de": "Wir planen verständliches Bild, Ton und Präsentation für das Onlinepublikum. Eventstreams und Live-Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
+        "hu": "Az adás nem pusztán kamera és internet. A nézőnek érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
+        "en": "A broadcast takes more than a camera and internet connection. We plan clear picture, sound and presentation for the viewer. Event streaming and live commerce are shaped around the objective, audience and chosen platform.",
+        "de": "Eine Übertragung braucht mehr als Kamera und Internet. Wir planen verständliches Bild, Ton und Präsentation für die Zuschauer. Eventstreaming und Live Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
       },
       "audience": {
         "hu": "Konferenciák, vállalati tájékoztatók, webináriumok, képzések és élő termékbemutatók szervezőinek.",
-        "en": "For organisers of conferences, company briefings, webinars, training and live product demonstrations.",
-        "de": "Für Veranstalter von Konferenzen, Firmeninformationen, Webinaren, Schulungen und Live-Produktpräsentationen."
+        "en": "For organisers of conferences, company briefings, webinars, training and live product presentations.",
+        "de": "Für Veranstalter von Konferenzen, Unternehmensinformationen, Webinaren, Schulungen und Live-Produktpräsentationen."
       },
       "outcome": {
-        "hu": "Előzetesen egyeztetett élő adás, a választott platform feltételeihez igazítva; felvétel külön kérhető.",
-        "en": "An agreed live broadcast adapted to the chosen platform; recording can be requested separately.",
-        "de": "Eine abgestimmte Liveübertragung passend zur gewählten Plattform; Aufzeichnung gesondert anfragbar."
+        "hu": "Előzetesen egyeztetett élő adás a választott platform feltételeihez igazítva. Felvétel külön kérhető.",
+        "en": "An agreed live broadcast adapted to the platform's requirements. Recording can be requested separately.",
+        "de": "Eine vorab vereinbarte Liveübertragung entsprechend den Bedingungen der gewählten Plattform. Eine Aufzeichnung ist separat anfragbar."
       },
       "next": {
-        "hu": "Küldje el a programot, a nézői kört és a tervezett platformot.",
-        "en": "Share the programme, audience and intended platform.",
-        "de": "Senden Sie uns Programm, Zielpublikum und geplante Plattform."
+        "hu": "Mi lesz élőben, kik nézik és melyik felületen?",
+        "en": "What's going live, who's watching and on which platform?",
+        "de": "Was geht live, wer schaut zu und auf welcher Plattform?"
       },
       "decision": {
-        "hu": "Élő rendezvényhez a távoli nézői élmény a cél; live commerce esetén a termékbemutatás és a támogatott vásárlási út. Rögzített anyaghoz külön egyeztessen felvételt.",
-        "en": "For a live event, focus on the remote viewing experience; for live commerce, on product demonstrations and supported purchase paths. If you need recorded material, arrange recording separately.",
-        "de": "Bei einem Liveevent steht das Erlebnis des Onlinepublikums im Mittelpunkt; bei Live Commerce die Produktdemonstration und der unterstützte Kaufweg. Eine Aufzeichnung wird bei Bedarf separat vereinbart."
+        "hu": "Rendezvénynél az online néző is részese legyen a programnak. Live commerce esetén a termékbemutatás és a támogatott vásárlási út a kérdés. Visszanézhető anyaghoz külön egyeztessünk rögzítést.",
+        "en": "At an event, make the remote viewer part of the programme. For live commerce, focus on product presentation and the supported purchase path. If you need something to watch later, agree recording separately.",
+        "de": "Bei einer Veranstaltung soll auch das entfernte Publikum am Programm teilhaben. Beim Live Commerce geht es um Produktpräsentation und den unterstützten Kaufweg. Eine spätere Abrufbarkeit erfordert eine separat vereinbarte Aufzeichnung."
       }
     }
   },
   "homeDecision": {
     "headline": {
-      "hu": "Egy összeszokott csapat. A teljes digitális produkció.",
-      "en": "One established team. Your entire digital production.",
-      "de": "Ein eingespieltes Team. Ihre gesamte digitale Produktion."
+      "hu": "Professzionális digitális tartalomgyártás. Minőségből nem engedünk.",
+      "en": "Professional digital content production. Quality is not negotiable.",
+      "de": "Professionelle digitale Content-Produktion. Qualität ist nicht verhandelbar."
     },
     "lead": {
-      "hu": "Ha egy kampányhoz, márkához vagy eseményhez többféle tartalomra van szüksége, ne Önnek kelljen összehangolnia a fotóst, az operatőrt, a technikát és az utómunkát. A HIPStudio a céltól a kész anyagig megszervezi és megvalósítja a produkciót.",
-      "en": "When a campaign, brand or event needs different kinds of content, you should not have to coordinate the photographer, camera crew, technical team and post-production yourself. HIPStudio plans and delivers production from the objective to the finished material.",
-      "de": "Wenn eine Kampagne, Marke oder Veranstaltung verschiedene Inhalte benötigt, müssen Sie Fotografie, Kamerateam, Technik und Postproduktion nicht selbst koordinieren. HIPStudio plant und realisiert die Produktion vom Ziel bis zum fertigen Material."
+      "hu": "A figyelmet nem hangerővel kell megszerezni. Egy jó fotó, film vagy podcast érthető gondolatot közvetít, és nyomot hagy. A HIPStudio megszervezi és elkészíti a márkájához, kampányához vagy eseményéhez szükséges fotókat, videókat, közösségi médiás tartalmat, podcastot és élő közvetítést.",
+      "en": "Attention is not won by shouting. A good photograph, film or podcast makes an idea clear and leaves an impression. HIPStudio coordinates and produces photography, video, social content, podcasts and live streaming for your brand, campaign or event.",
+      "de": "Aufmerksamkeit gewinnt man nicht durch Lautstärke. Ein gutes Foto, ein Film oder ein Podcast vermittelt einen klaren Gedanken und bleibt im Gedächtnis. HIPStudio organisiert und produziert Fotos, Videos, Social-Media-Inhalte, Podcasts und Livestreams für Ihre Marke, Kampagne oder Veranstaltung."
     },
     "market": {
-      "hu": "Több mint húsz éve együtt dolgozó szakmai mag, budapesti stúdió és országos szakmai kapcsolatrendszer. A megfelelő szakembert a feladathoz választjuk ki, Magyarország egész területén.",
-      "en": "A professional core working together for more than twenty years, a Budapest studio and a nationwide network of specialists. We select the right people for the assignment across Hungary.",
-      "de": "Ein seit über zwanzig Jahren zusammenarbeitender professioneller Kern, ein Studio in Budapest und ein landesweites Fachnetzwerk. Wir wählen in ganz Ungarn die passenden Fachleute für Ihren Auftrag aus."
+      "hu": "A fotózás, a film, a technika és az utómunka nem külön világok. Több mint húsz éve együtt dolgozó szakmai magunk Budapestről, országos kapcsolati hálóval állítja össze a feladathoz illő csapatot.",
+      "en": "Photography, film, technology and post-production are not separate worlds. Our core team has worked together for over twenty years, bringing the right people together from our Budapest studio and nationwide network.",
+      "de": "Fotografie, Film, Technik und Nachbearbeitung gehören zusammen. Unser seit über zwanzig Jahren zusammenarbeitender Kern stellt von Budapest aus mit einem landesweiten Netzwerk das passende Team zusammen."
     },
     "decisionTitle": {
-      "hu": "Egy megjelenés vagy hosszú távú tartalomgyártás?",
-      "en": "One project or ongoing content production?",
-      "de": "Ein einzelnes Projekt oder laufende Content-Produktion?"
+      "hu": "Egyszeri feladat vagy folyamatos jelenlét?",
+      "en": "One project or an ongoing presence?",
+      "de": "Einmaliger Auftrag oder kontinuierliche Präsenz?"
     },
     "decisionText": {
-      "hu": "Egy egyszeri portréhoz, forgatáshoz vagy rendezvényhez is összeállítjuk a megfelelő csapatot. Ha rendszeresen szüksége van fotókra, videókra, podcastokra vagy közösségi médiás tartalomra, közös tartalomtervet és ütemezést is kialakíthatunk. Az ajánlat mindig a konkrét feladathoz igazodik.",
-      "en": "We assemble the right team for a single portrait, shoot or event. If you regularly need photography, video, podcasts or social content, we can agree on a shared content plan and schedule. Each proposal is tailored to the assignment.",
-      "de": "Für ein einzelnes Porträt, einen Dreh oder ein Event stellen wir das passende Team zusammen. Wenn Sie regelmäßig Fotos, Videos, Podcasts oder Social-Media-Inhalte benötigen, können wir einen gemeinsamen Contentplan und Zeitrahmen vereinbaren. Jedes Angebot richtet sich nach dem konkreten Auftrag."
+      "hu": "Nem kell mindig kampányban gondolkodni. Egy portré, forgatás vagy rendezvény is megérdemli a megfelelő szakembereket. Ha rendszeresen szeretne fotót, videót, podcastot vagy közösségi médiás tartalmat, közösen tervezzük meg, mi készüljön és mikor. Az ajánlat a feladathoz igazodik, nem fordítva.",
+      "en": "Not everything needs to be a campaign. A portrait, a shoot or an event deserves the right specialists too. If you need photographs, video, podcasts or social content regularly, we can plan what to make and when. The proposal follows the assignment, not the other way around.",
+      "de": "Nicht alles muss eine Kampagne sein. Auch ein Porträt, ein Dreh oder eine Veranstaltung verdient die passenden Fachleute. Wenn Sie regelmäßig Fotos, Videos, Podcasts oder Social-Media-Inhalte benötigen, planen wir gemeinsam, was wann entsteht. Das Angebot richtet sich nach dem Auftrag, nicht umgekehrt."
     },
     "nextText": {
-      "hu": "Mondja el, mit szeretne elérni, hol és mikorra. Nem kell előre tudnia, melyik szakemberre vagy technikára van szüksége. A megvalósítást, költségkeretet, átadást és felhasználási feltételeket írásban egyeztetjük.",
-      "en": "Tell us your objective, location and timing. You do not need to know in advance which specialists or equipment you need. We agree production, budget, deliverables and usage terms in writing.",
-      "de": "Schildern Sie Ihr Ziel, den Ort und den Zeitrahmen. Sie müssen im Voraus nicht wissen, welche Fachleute oder Technik erforderlich sind. Umsetzung, Budget, Lieferung und Nutzungsbedingungen vereinbaren wir schriftlich."
+      "hu": "Mondja el, mit szeretne elérni, hol és mikorra. A kamerát, a stábot és a technikát nem Önnek kell kiválasztania. A megvalósítástól a költségkereten át az átadásig és a felhasználásig mindent írásban tisztázunk.",
+      "en": "Tell us what you want to achieve, where and by when. Choosing the camera, crew and technology is not your job. We agree the implementation, budget, deliverables and usage terms in writing.",
+      "de": "Sagen Sie uns, was Sie erreichen möchten, wo und bis wann. Kamera, Team und Technik müssen Sie nicht selbst auswählen. Umsetzung, Budget, Übergabe und Nutzungsbedingungen klären wir schriftlich."
     }
   },
   "positioning": {
-    "hu": "A Hipstudió Kft. magyarországi projektek önálló szerződő partnere. A BANHALMI Photography elsősorban Bécsben működő önálló fotográfiai vállalkozás; Bánhalmi Norbert saját cégén keresztül, Speier Vikó pedig önálló fotográfusként és produkciós partnerként működik közre az egyeztetett HIPStudio-projektekben. Vikó a közös budapesti stúdió üzemeltetője. A szakértelmünk kiegészíti egymást, de az ajánlatban és a szerződésben mindig az adott szolgáltató szerepel.",
-    "en": "Hipstudió Kft. is an independent contracting partner for projects in Hungary. BANHALMI Photography is a separate photography business primarily based in Vienna; Norbert Bánhalmi works through his own business, and Vikó Speier participates in agreed HIPStudio projects as an independent photographer and production partner. Vikó operates the shared Budapest studio. Our expertise complements each other, and each proposal and contract identifies the actual provider.",
-    "de": "Hipstudió Kft. ist eigenständiger Vertragspartner für Projekte in Ungarn. BANHALMI Photography ist ein separates, vorwiegend in Wien tätiges Fotounternehmen; Norbert Bánhalmi wirkt über sein eigenes Unternehmen und Vikó Speier als selbstständige Fotografin und Produktionspartnerin an vereinbarten HIPStudio-Projekten mit. Vikó betreibt das gemeinsame Budapester Studio. Unsere Kompetenzen ergänzen sich; Angebot und Vertrag nennen stets den jeweiligen Leistungserbringer."
+    "hu": "Egy stúdió, több önálló szakmai vállalkozás. A Hipstudió Kft. magyarországi projektek önálló szerződő partnere; a BANHALMI Photography elsősorban Bécsben működő független fotográfiai vállalkozás. Bánhalmi Norbert saját cégével, Speier Vikó önálló fotográfusként és produkciós partnerként működik közre az egyeztetett HIPStudio-projektekben. Vikó a közös budapesti stúdió üzemeltetője. A szakértelem közös munka során találkozik; az ajánlatban és a szerződésben az adott szolgáltató szerepel.",
+    "en": "One studio, separate professional businesses. Hipstudió Kft. is an independent contracting partner for Hungarian projects; BANHALMI Photography is an independent photography business focused primarily on Vienna. Norbert Bánhalmi through his own business and Vikó Speier as an independent photographer and production partner contribute to agreed HIPStudio projects. Vikó operates the shared Budapest studio. We bring expertise together when we work; the proposal and contract name the actual provider.",
+    "de": "Ein Studio, mehrere eigenständige Fachunternehmen. Hipstudió Kft. ist eigenständiger Vertragspartner für Projekte in Ungarn; BANHALMI Photography ist ein unabhängiges, vorwiegend in Wien tätiges Fotografieunternehmen. Norbert Bánhalmi wirkt über sein eigenes Unternehmen, Vikó Speier als selbstständige Fotografin und Produktionspartnerin an vereinbarten HIPStudio-Projekten mit. Vikó betreibt das gemeinsame Budapester Studio. In der Zusammenarbeit kommt die Fachkompetenz zusammen; Angebot und Vertrag nennen den jeweiligen Anbieter."
   },
   "serviceGalleries": {},
   "cardCopy": {
     "portrait": {
-      "hu": "Önéletrajz, LinkedIn, személyes vagy magazinszintű vezetői portré.",
-      "en": "CV, LinkedIn, personal and editorial-quality executive portraits.",
-      "de": "Bewerbung, LinkedIn, persönliche und hochwertige Executive-Porträts."
+      "hu": "Egy ember, a maga valójában. CV, LinkedIn, személyes és magazinszintű vezetői portré.",
+      "en": "One person, as they are. CV, LinkedIn, personal and editorial-quality executive portraits.",
+      "de": "Ein Mensch, wie er ist. Bewerbung, LinkedIn, persönliche und hochwertige Führungskräfteporträts."
     },
     "brand": {
-      "hu": "Vizuális pozicionálás, személyes és vállalati márka, egy következetes képi világ.",
-      "en": "Visual positioning, personal and corporate branding, one coherent image language.",
-      "de": "Visuelle Positionierung, Personal und Corporate Branding, eine einheitliche Bildsprache."
+      "hu": "A képnek dolga van. Vizuális pozicionálás személyes és vállalati márkáknak.",
+      "en": "A picture has a job to do. Visual positioning for personal and corporate brands.",
+      "de": "Ein Bild hat eine Aufgabe. Visuelle Positionierung für persönliche und Unternehmensmarken."
     },
     "event": {
-      "hu": "Üzleti, kulturális és privát események diszkrét dokumentálása.",
-      "en": "Discreet coverage of business, cultural and private events.",
-      "de": "Diskrete Dokumentation von geschäftlichen, kulturellen und privaten Veranstaltungen."
+      "hu": "A pillanat elmúlik. A kép megmarad. Üzleti, kulturális és privát események.",
+      "en": "The moment passes. The picture remains. Business, cultural and private events.",
+      "de": "Der Moment vergeht. Das Bild bleibt. Geschäftliche, kulturelle und private Veranstaltungen."
     },
     "production": {
-      "hu": "A helyszíntől és szereplőktől a stábig, az átadásig megszervezzük a produkciót.",
-      "en": "We coordinate the production from location and talent to crew and delivery.",
-      "de": "Wir koordinieren die Produktion von Location und Mitwirkenden bis zur Übergabe."
+      "hu": "A jó ötletet végig is kell vinni. Helyszín, szereplők, stáb, technika és átadás.",
+      "en": "A good idea needs execution. Location, cast, crew, technology and delivery.",
+      "de": "Eine gute Idee braucht Umsetzung. Location, Mitwirkende, Team, Technik und Übergabe."
     },
     "podcast": {
-      "hu": "Hang- és videópodcast a tervezéstől az egyeztetett kész epizódig.",
-      "en": "Audio and video podcasts from planning to the agreed finished episode.",
-      "de": "Audio- und Videopodcasts von der Planung bis zur vereinbarten fertigen Folge."
+      "hu": "Beszélgetés, amelyre érdemes figyelni. Hang- és videópodcast az elkészült epizódig.",
+      "en": "A conversation worth listening to. Audio and video podcasts through to the finished episode.",
+      "de": "Ein Gespräch, das Aufmerksamkeit verdient. Audio- und Videopodcast bis zur fertigen Folge."
     },
     "stream": {
-      "hu": "Konferenciák, webináriumok, termékbemutatók és live commerce élő közvetítése.",
-      "en": "Live broadcasts of conferences, webinars, product demos and live commerce.",
-      "de": "Liveübertragungen von Konferenzen, Webinaren, Produktdemos und Live-Commerce."
+      "hu": "Nem csak a helyszínen történik. Konferencia, webinárium, termékbemutató és live commerce élőben.",
+      "en": "Beyond the room. Conferences, webinars, product presentations and live commerce.",
+      "de": "Über den Veranstaltungsraum hinaus. Konferenzen, Webinare, Produktpräsentationen und Live Commerce."
     }
   },
   "serviceScenarios": {
@@ -1503,9 +1503,9 @@
     ]
   },
   "serviceTrust": {
-    "hu": "Az ajánlatban tisztázzuk a felelősségeket és a felhasználást. A referenciák között a dokumentált saját és partneri munkákat az eredeti szerepek szerint mutatjuk be.",
-    "en": "The proposal clarifies responsibilities and usage. Our references distinguish documented studio and partner work according to the original roles.",
-    "de": "Im Angebot klären wir Verantwortlichkeiten und Nutzung. Unsere Referenzen unterscheiden dokumentierte Studio- und Partnerarbeiten nach ihren ursprünglichen Rollen."
+    "hu": "Nem a hangzatos jelzők döntenek. Nézze meg a dokumentált munkáinkat: a saját és a partnereink referenciáit eredeti szerepük szerint mutatjuk be. Az ajánlatban a felelősséget és a felhasználást is tisztázzuk.",
+    "en": "Big adjectives aren't proof. Look at the documented work: we show our own and our partners' references with their original roles. The proposal makes responsibilities and usage terms clear.",
+    "de": "Große Worte sind kein Beleg. Sehen Sie sich die dokumentierten Arbeiten an: Unsere eigenen Referenzen und die unserer Partner zeigen wir mit den ursprünglichen Rollen. Verantwortlichkeiten und Nutzung klären wir im Angebot."
   },
   "streamingExperience": {
     "conference": {
@@ -1601,14 +1601,14 @@
         "brand"
       ],
       "title": {
-        "hu": "Professzionális megjelenés",
-        "en": "Professional presence",
-        "de": "Professioneller Auftritt"
+        "hu": "A megjelenésnek mondanivalója van.",
+        "en": "Looks that say something.",
+        "de": "Ein Auftritt, der etwas aussagt."
       },
       "lead": {
-        "hu": "Ha Önnek, csapatának vagy márkájának hiteles, karakteres megjelenésre van szüksége. Önéletrajzi és magazinportré, személyes márka, reklám- és termékfotó, divat vagy diszkrét művészi portré.",
-        "en": "For people, teams and brands that need a credible, distinctive presence. CV and editorial portraits, personal branding, advertising and product photography, fashion or discreet artistic portraiture.",
-        "de": "Für Menschen, Teams und Marken, die einen glaubwürdigen, eigenständigen Auftritt benötigen. Bewerbungs- und Magazinporträts, Personal Branding, Werbe- und Produktfotografie, Mode oder diskrete künstlerische Porträts."
+        "hu": "Nem a szebb képet keressük, hanem azt, amelyik Önről, a csapatáról vagy a márkájáról a megfelelő gondolatot közvetíti. CV- és magazinportré, személyes márka, reklám- és termékfotó, divat vagy diszkrét művészi portré.",
+        "en": "We aren't just looking for a prettier picture. We're looking for one that communicates the right idea about you, your team or your brand. CV and editorial portraits, personal branding, advertising and product photography, fashion or discreet artistic portraiture.",
+        "de": "Es geht nicht einfach um ein schöneres Bild. Es geht um das Bild, das die richtige Botschaft über Sie, Ihr Team oder Ihre Marke vermittelt. Bewerbungs- und Magazinporträts, Personal Branding, Werbe- und Produktfotografie, Mode oder diskrete künstlerische Porträts."
       }
     },
     {
@@ -1619,14 +1619,14 @@
         "podcast"
       ],
       "title": {
-        "hu": "Digitális tartalom és kampány",
-        "en": "Digital content and campaigns",
-        "de": "Digitale Inhalte und Kampagnen"
+        "hu": "Az ötletből legyen tartalom.",
+        "en": "Turn the idea into content.",
+        "de": "Aus einer Idee wird Content."
       },
       "lead": {
-        "hu": "Ha egy ötletből kész kampányt vagy rendszeresen használható tartalmat szeretne. Fotó, film, videó, social videók, podcast, helyszín, szereplők, stáb és egyeztetett utómunka egy összehangolt produkcióban.",
-        "en": "When an idea needs to become a finished campaign or a repeatable content series. Photography, film, video, social content, podcasts, locations, talent, crew and agreed post-production in one coordinated production.",
-        "de": "Wenn aus einer Idee eine fertige Kampagne oder regelmäßig nutzbarer Content entstehen soll. Fotografie, Film, Video, Social Content, Podcasts, Locations, Mitwirkende, Team und vereinbarte Postproduktion in einer abgestimmten Produktion."
+        "hu": "Ha fotó, film, rövid közösségi videó vagy podcast kell, ne az öt beszállító egyeztetése vigye el az idejét. Helyszín, szereplők, stáb és egyeztetett utómunka egy közös produkciós terv szerint.",
+        "en": "Need photography, film, short social videos or a podcast? Don't spend your time coordinating five suppliers. We plan the location, cast, crew and agreed post-production together.",
+        "de": "Brauchen Sie Fotos, Film, kurze Social-Media-Videos oder einen Podcast? Verlieren Sie Ihre Zeit nicht mit der Abstimmung von fünf Dienstleistern. Location, Mitwirkende, Team und vereinbarte Nachbearbeitung planen wir gemeinsam."
       }
     },
     {
@@ -1637,65 +1637,65 @@
         "stream"
       ],
       "title": {
-        "hu": "Rendezvény és élő közvetítés",
-        "en": "Events and live coverage",
-        "de": "Veranstaltungen und Liveübertragung"
+        "hu": "A pillanat nem vár.",
+        "en": "The moment won't wait.",
+        "de": "Der Moment wartet nicht."
       },
       "lead": {
-        "hu": "Ha egy esemény pillanatai nem ismételhetők meg. Konferencia, kulturális program, vállalati vagy privát esemény fotó- és videódokumentációja, élő közvetítés és egyeztetett összefoglaló anyag.",
-        "en": "When the moments of an event cannot be repeated. Photo and video coverage of conferences, cultural programmes, corporate or private events, live streaming and agreed recap material.",
-        "de": "Wenn die Momente eines Events unwiederholbar sind. Foto- und Videodokumentation von Konferenzen, Kulturprogrammen, Firmen- oder privaten Veranstaltungen, Livestreaming und vereinbarte Zusammenfassungen."
+        "hu": "Konferencia, céges, kulturális vagy privát esemény: a programnak akkor van értéke, ha az élménye megmarad, és a távoli nézők sem maradnak ki. Fotó- és videódokumentáció, élő közvetítés, egyeztetett összefoglaló.",
+        "en": "A conference, company, cultural or private event matters in the moment. Capture what happened and let remote viewers be part of it. Photo and video documentation, live streaming and an agreed highlights edit.",
+        "de": "Konferenz, Firmenveranstaltung, Kulturprogramm oder privater Anlass: Halten Sie das Geschehen fest und lassen Sie auch das entfernte Publikum daran teilhaben. Foto- und Videodokumentation, Livestream und vereinbarter Zusammenschnitt."
       }
     }
   ],
   "teamStory": {
     "title": {
-      "hu": "2006 óta. Nem alkalmi stáb.",
-      "en": "Since 2006. Not an ad hoc crew.",
-      "de": "Seit 2006. Kein kurzfristig zusammengestelltes Team."
+      "hu": "Nem tegnap kezdtük.",
+      "en": "We didn't start yesterday.",
+      "de": "Wir haben nicht gestern angefangen."
     },
     "body": {
-      "hu": "A HIPStudio története 2005-ben négy fotós együttműködésével kezdődött; 2006-ban elindult a márka. A fotó- és videóstúdióból digitális tartalomgyártó csapat lett. Az együttműködésre, a tapasztalatra és az évek alatt kiépült magyarországi szakmai kapcsolatokra építünk.",
-      "en": "HIPStudio’s history began in 2005 when four photographers started working together; the brand launched in 2006. The photography and video studio grew into a digital content production team. We build on collaboration, experience and the professional network established across Hungary over the years.",
-      "de": "Die Geschichte von HIPStudio begann 2005, als vier Fotografen zusammenarbeiteten; 2006 entstand die Marke. Aus dem Foto- und Videostudio entwickelte sich ein Team für digitale Content-Produktion. Grundlage sind Zusammenarbeit, Erfahrung und das über Jahre gewachsene Fachnetzwerk in Ungarn."
+      "hu": "Négy fotós fogott össze 2005-ben. 2006-ban elindult a HIPStudio márka. A fotó- és videóstúdióból az évek során digitális tartalomgyártó csapat lett. A szakmát azóta is gyakoroljuk, a magyarországi kapcsolatrendszerünket pedig a közös munkák építették fel.",
+      "en": "Four photographers joined forces in 2005. The HIPStudio brand launched in 2006. What began as a photo and video studio grew into a digital content production team. We have kept working at the craft, building our Hungarian professional network project by project.",
+      "de": "2005 schlossen sich vier Fotografen zusammen. 2006 startete die Marke HIPStudio. Aus dem Foto- und Videostudio wurde über die Jahre ein Team für digitale Content-Produktion. Wir üben unser Handwerk weiter aus; unser Netzwerk in Ungarn ist aus gemeinsamen Projekten gewachsen."
     },
     "source": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=3"
   },
   "productionProcess": [
     {
       "name": {
-        "hu": "Megértjük a célt",
-        "en": "Understand the objective",
-        "de": "Ziel verstehen"
+        "hu": "Előbb értsük meg.",
+        "en": "Understand it first.",
+        "de": "Erst verstehen."
       },
       "text": {
-        "hu": "A célközönséget, felhasználást, határidőt és költségkeretet tisztázzuk.",
-        "en": "We clarify audience, use, timeline and budget.",
-        "de": "Wir klären Zielgruppe, Nutzung, Zeitrahmen und Budget."
+        "hu": "Kihez szól, mire kell, mikorra és mekkora keretből? Ezeket a kérdéseket tisztázzuk először.",
+        "en": "Who is it for, what is it for, when is it needed and what is the budget? We settle those questions first.",
+        "de": "Für wen, wofür, bis wann und mit welchem Budget? Diese Fragen klären wir zuerst."
       }
     },
     {
       "name": {
-        "hu": "Megtervezzük és megszervezzük",
-        "en": "Plan and coordinate",
-        "de": "Planen und koordinieren"
+        "hu": "A részletek nálunk összeérnek.",
+        "en": "Make the pieces fit.",
+        "de": "Die Teile zusammenbringen."
       },
       "text": {
-        "hu": "A megfelelő stábot, helyszínt, technikát, szereplőket és jóváhagyási pontokat egyeztetjük.",
-        "en": "We agree the crew, location, equipment, talent and approval points.",
-        "de": "Wir stimmen Team, Location, Technik, Mitwirkende und Freigaben ab."
+        "hu": "Helyszín, szereplők, stáb, technika és jóváhagyási pontok: megtervezzük és egyeztetjük, mielőtt elindul a produkció.",
+        "en": "Location, cast, crew, technology and approval points: we plan and agree them before production begins.",
+        "de": "Location, Mitwirkende, Team, Technik und Freigabepunkte: Wir planen und stimmen sie ab, bevor die Produktion beginnt."
       }
     },
     {
       "name": {
-        "hu": "Elkészítjük és átadjuk",
-        "en": "Produce and deliver",
-        "de": "Produzieren und liefern"
+        "hu": "Legyen belőle használható anyag.",
+        "en": "Make it useful.",
+        "de": "Material, das Sie einsetzen können."
       },
       "text": {
-        "hu": "A kivitelezést és az egyeztetett utómunkát a felhasználásnak megfelelő formátumokkal zárjuk.",
-        "en": "We complete production and agreed post-production in the formats suited to the planned use.",
-        "de": "Wir schließen die Produktion und vereinbarte Postproduktion in den passenden Formaten ab."
+        "hu": "Elkészítjük, elvégezzük az egyeztetett utómunkát, és azokra a felületekre, olyan formátumban adjuk át, ahogyan használni szeretné.",
+        "en": "We produce, complete the agreed post-production and deliver in the formats suited to the channels you intend to use.",
+        "de": "Wir produzieren, erledigen die vereinbarte Nachbearbeitung und liefern in den Formaten für die von Ihnen vorgesehenen Kanäle."
       }
     }
   ]
