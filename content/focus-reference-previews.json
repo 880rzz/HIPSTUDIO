@@ -1,0 +1,24 @@
+{
+  "stream": {
+    "id": "varos-hangja-award",
+    "file": "varos-hangja-award.jpg",
+    "sha256": "9b87a3c6705fe206aa6bd6a429cace023317a06e8674bcd67debfe16e7e6413e",
+    "width": 480,
+    "height": 360,
+    "sourceUrl": "https://i.ytimg.com/vi/fnQivsllXbA/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=fnQivsllXbA",
+    "sourceVerifiedDate": "2026-12-26",
+    "label": {
+      "hu": "Város Hangja – a díjátadó eredeti videóelőképe",
+      "en": "Város Hangja – original award ceremony video preview",
+      "de": "Város Hangja – Originalvorschaubild der Preisverleihung"
+    },
+    "alt": {
+      "hu": "Mikrofonnal beszélő férfi a díjátadón",
+      "en": "Man speaking into a microphone at the award ceremony",
+      "de": "Mann spricht bei der Preisverleihung in ein Mikrofon"
+    },
+    "credit": "BANHALMI X HIPStudio",
+    "boundary": "Original provider thumbnail of the owner-supplied award video, not a photograph of the live streaming setup or a claim identifying the speaker."
+  }
+}

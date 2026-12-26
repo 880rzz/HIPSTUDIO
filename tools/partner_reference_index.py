@@ -10,13 +10,13 @@ ITEMS=P['items']; URLS=P['urls']; BY_HIP=defaultdict(list)
 for item in ITEMS:
     if 'existingHipIndex' in item: BY_HIP[item['existingHipIndex']].append(item)
 KINDS={
-'hip_archive':('HIPStudio történeti archívumában szerepel','Historical HIPStudio archive credit','Historischer HIPStudio-Archivnachweis'),
+'hip_archive':('HIPStudio korábbi dokumentált munkája','HIPStudio documented previous work','Dokumentierte frühere HIPStudio-Arbeit'),
 'norbert':('Bánhalmi Norbert · eredeti szakmai kredit','Norbert Bánhalmi · original professional credit','Norbert Bánhalmi · ursprünglicher Fachcredit'),
 'viko':('Speier Vikó · eredeti szakmai kredit','Vikó Speier · original professional credit','Vikó Speier · ursprünglicher Fachcredit'),
 'joint':('Bánhalmi Norbert és Speier Vikó · eredeti kreditek','Norbert Bánhalmi and Vikó Speier · original credits','Norbert Bánhalmi und Vikó Speier · ursprüngliche Credits'),
 'norbert_appearance':('Bánhalmi Norbert · személyes megjelenés','Norbert Bánhalmi · personal appearance','Norbert Bánhalmi · persönliche Veröffentlichung'),
 'viko_appearance':('Speier Vikó · személyes megjelenés','Vikó Speier · personal appearance','Vikó Speier · persönliche Veröffentlichung'),
-'network':('BANHALMI Photography · partneri archívum','BANHALMI Photography · partner archive','BANHALMI Photography · Partnerarchiv')}
+'network':('BANHALMI Photography · partneri referenciák','BANHALMI Photography · partner references','BANHALMI Photography · Partnerreferenzen')}
 L={'hu':0,'en':1,'de':2}
 def t(lang,a,b,c):return (a,b,c)[L[lang]]
 def e(x):return escape(str(x),quote=True)
@@ -33,7 +33,7 @@ def row(item,lang,exclude_urls=()):
 def extra_sources(i,lang,exclude_urls=()):
     records=BY_HIP.get(i,[])
     if not records:return ''
-    return f'<details class="hs-evidence-links"><summary>{t(lang,"Kapcsolódó archív bejegyzések","Related archive entries","Verwandte Archiveinträge")} ({len(records)})</summary>'+''.join(row(x,lang,exclude_urls) for x in records)+'</details>'
+    return f'<details class="hs-evidence-links"><summary>{t(lang,"Kapcsolódó referenciák","Related references","Verwandte Referenzen")} ({len(records)})</summary>'+''.join(row(x,lang,exclude_urls) for x in records)+'</details>'
 def render_partner(lang):
     groups=defaultdict(list)
     for x in ITEMS:
@@ -45,13 +45,13 @@ def render_partner(lang):
         year_id='archive-year-'+(y if y.isdigit() else 'undated')
         jumps.append(f'<a href="#{year_id}" class="hs-text-link">{e(name)} ({len(groups[y])})</a>')
         sections.append(f'<details class="hs-reference-year" id="{year_id}" name="hs-archive-years"><summary>{e(name)} <span>({len(groups[y])})</span></summary><div class="hs-partner-grid">'+''.join(row(x,lang) for x in groups[y])+'</div></details>')
-    guide=t(lang,'Keresés a 293 partneri archívum bejegyzése között','Search the 293 partner archive entries','293 Einträge im Partnerarchiv durchsuchen')
+    guide=t(lang,'Keresés a 293 partneri referenciák bejegyzése között','Search the 293 partner references entries','293 Einträge im Partnerreferenzen durchsuchen')
     hint=t(lang,'Írjon be legalább két karaktert: nevet, projektet vagy évet.','Enter at least two characters: a name, project or year.','Geben Sie mindestens zwei Zeichen ein: Name, Projekt oder Jahr.')
     count=t(lang,'találat','matches','Treffer')
     more=t(lang,'Az első 25 találat látható. Pontosítsa a keresést.','The first 25 matches are shown. Refine your search.','Die ersten 25 Treffer werden angezeigt. Präzisieren Sie die Suche.')
     search=f'<div class="hs-archive-search" data-archive-search hidden data-count-label="{e(count)}" data-more-label="{e(more)}"><label for="hs-archive-query">{e(guide)}</label><input id="hs-archive-query" type="search" autocomplete="off" aria-controls="hs-archive-results" aria-describedby="hs-archive-hint"><p id="hs-archive-hint">{e(hint)}</p><p data-archive-count role="status" aria-live="polite"></p><ul id="hs-archive-results" data-archive-results></ul></div>'
-    nav=f'<nav aria-label="{e(t(lang,"Archívum évei","Archive years","Archivjahre"))}" class="hs-section-nav hs-year-nav">{"".join(jumps)}</nav>'
-    return f'<p>{t(lang,"Az alábbi szakmai archívum a három önálló vállalkozás együttműködéséhez kapcsolódik. Az eredeti krediteket, megjelenéseket és forrásokat változatlan szerepkörrel közöljük. Az alapító vagy a partner saját munkája nem válik ettől HIPStudio-megbízássá; egy másik fotós kreditjét sem tulajdonítjuk át.","This professional archive reflects cooperation between three independent businesses. Original credits, publications and sources retain their original roles. A founder’s or partner’s own work is not thereby a HIPStudio commission; other photographers retain their credits.","Dieses Facharchiv spiegelt die Zusammenarbeit dreier selbstständiger Unternehmen. Originalcredits, Veröffentlichungen und Quellen behalten ihre ursprüngliche Rolle. Eigene Arbeiten des Gründers oder von Partnern werden dadurch nicht zu HIPStudio-Aufträgen; Credits anderer Fotografen bleiben erhalten.")}</p>'+search+nav+''.join(sections)
+    nav=f'<nav aria-label="{e(t(lang,"Referenciák évei","Reference years","Referenzjahre"))}" class="hs-section-nav hs-year-nav">{"".join(jumps)}</nav>'
+    return f'<p>{t(lang,"Az alábbi referencia-válogatás a három önálló vállalkozás együttműködéséhez kapcsolódik. Az eredeti krediteket, megjelenéseket és forrásokat változatlan szerepkörrel közöljük. Az alapító vagy a partner saját munkája nem válik ettől HIPStudio-megbízássá; egy másik fotós kreditjét sem tulajdonítjuk át.","This reference selection reflects cooperation between three independent businesses. Original credits, publications and sources retain their original roles. A founder’s or partner’s own work is not thereby a HIPStudio commission; other photographers retain their credits.","Dieses Referenzauswahl spiegelt die Zusammenarbeit dreier selbstständiger Unternehmen. Originalcredits, Veröffentlichungen und Quellen behalten ihre ursprüngliche Rolle. Eigene Arbeiten des Gründers oder von Partnern werden dadurch nicht zu HIPStudio-Aufträgen; Credits anderer Fotografen bleiben erhalten.")}</p>'+search+nav+''.join(sections)
 
 def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id):
     values=[]

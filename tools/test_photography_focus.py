@@ -15,9 +15,9 @@ PORT=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}
 assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
-assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49','portfolio-37'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43','commercial-26'], 'event':['commercial-11'], 'production':['commercial-24','portfolio-01']}
-assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==33
-assert {i['id'] for i in pics if i.get('ownerConfirmationDate')=='2026-12-26'}=={'portfolio-37','commercial-26','commercial-11','commercial-24','portfolio-01'}
+assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49','portfolio-37'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43','commercial-26'], 'event':['commercial-11','commercial-35'], 'production':['commercial-24','portfolio-01']}
+assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==34
+assert {i['id'] for i in pics if i.get('ownerConfirmationDate')=='2026-12-26'}=={'portfolio-37','commercial-26','commercial-11','commercial-24','portfolio-01','commercial-35'}
 assert not {'commercial-14','commercial-16','commercial-17','commercial-29','commercial-31','commercial-33','commercial-41','commercial-44'} & set(by_id)
 assert set(PORT['unavailableCategories'])=={'podcast','stream'}
 from hashlib import sha256
@@ -44,7 +44,7 @@ assert {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for 
 
 # White artwork canvas is intentional, including SVGs that are embedded in non-white sections.
 from xml.etree import ElementTree as ET
-for key in ('home','portrait','brand','event','production','podcast','stream','archive'):
+for key in ('home','portrait','brand','event','production','podcast','stream','portfolio'):
     source=R/'assets/focus-graphics'/f'{key}.svg'
     root=ET.parse(source).getroot()
     ns={'s':'http://www.w3.org/2000/svg'}
@@ -145,6 +145,12 @@ for route in F['primaryRoutes']:
         assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
+    hero_photos={'portrait':'portrait-12','brand':'portrait-08','event':'commercial-11','production':'commercial-24'}
+    home_photos=['portrait-08','commercial-24','commercial-11']
+    key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
+    is_home=route in C['routes']['home'].values()
+    expected_visuals=home_photos if is_home else [hero_photos[key]] if key in hero_photos else []
+    assert re.findall(r'data-category-visual="([^"]+)"',html)==expected_visuals,(route,'category visuals')
     for tag,a in p.tags:
         if tag=='img':
             source=a.get('src','')
@@ -153,17 +159,19 @@ for route in F['primaryRoutes']:
                 logo=LOGO_PATHS[source]
                 assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
                 continue
+            if source=='/assets/focus-reference-previews/varos-hangja-award.jpg':
+                record=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']; assert key=='stream' and a['alt']==record['alt'][lang] and int(a['width'])==record['width'] and int(a['height'])==record['height']; assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==record['sha256'];continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
-            assert route in C['routes'][i['service']].values() and a.get('alt')==i['alt'][lang]
-            assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and a.get('loading')=='lazy' and a.get('decoding')=='async'
+            assert (route in C['routes'][i['service']].values() or is_home and i['id'] in home_photos) and a.get('alt')==i['alt'][lang]
+            assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
-    key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
     expected=PORT['categories'].get(key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
-    assert len(portfolio_nodes)==len(expected)
-    for n,id in zip(portfolio_nodes,expected):
+    expected_nodes=home_photos if is_home else expected
+    assert len(portfolio_nodes)==len(expected_nodes)
+    for n,id in zip(portfolio_nodes,expected_nodes):
         i=by_id[id];v=i['variants'][1]
         assert n['contentUrl']==M['base']+'/assets/focus-portfolio/'+v['file']
         if i['creatorName']=='Speier Vikó':assert n['creator']['@id']==viko['@id'] and n['creditText']=='Vikó Speier'
@@ -172,13 +180,14 @@ for route in F['primaryRoutes']:
         assert 'license' not in n and 'copyrightHolder' not in n
         assert i['sourcePage'] in html
         if i['creatorName']=='Speier Vikó':assert ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
-    assert ('data-portfolio-status="archived-references"' in html)==(key=='event')
+    assert 'data-portfolio-status="archived-' not in html
     assert 'data-portfolio-status="no-verified-photos"' not in html
     if expected:
         assert ('class="hs-more-portfolio"' in html)==(len(expected)>3)
     if key=='podcast':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
     if key=='stream':
-        assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-streaming-reference"' in html
+        assert 'data-portfolio-gallery=' not in html and 'data-reference-preview="varos-hangja-award"' in html
+        assert len([n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-reference-previews/' in n.get('contentUrl','')])==1
         assert C['routes']['references'][lang]+'#'+STREAM['id'] in html
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
         assert html.count('id="'+CONF['id']+'"')==1 and html.count('id="'+PARTNER['id']+'"')==1
@@ -193,7 +202,7 @@ for route in F['primaryRoutes']:
         assert all(x['item']['citation']==PARTNER['portfolioUrl'] and 'creator' not in x['item'] for x in projects_node['itemListElement'])
     else:
         assert 'id="'+CONF['id']+'"' not in html and 'id="'+PARTNER['id']+'"' not in html
-    if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' in html
+    if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' not in html
 
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
@@ -206,15 +215,13 @@ for route in F['primaryRoutes']:
         assert rec['citation']==[{'@id':source['url']} for source in STREAM['sources']]
         assert all(source['url'] in html and source['url'] in (D/'llms.txt').read_text() for source in STREAM['sources'])
         assert len([a for tag,a in p.tags if tag=='a' and a.get('href')==AWARD_VIDEO])==1
-        assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
+        assert 'data-wix-film-reference=' not in html and 'id="wix-film-catalogue"' not in html
         assert 'id="wix-photo-galleries"' in html
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
         assert 'id="studio-history"' in html and 'data-archive-search hidden' in html
-        assert all('#'+id in html for id in ('wix-photo-galleries','studio-history','wix-film-catalogue','partner-references'))
-        for record in WIX:
-            assert record['originalReferenceUrl'] in html and record['sourcePage'] in html
+        assert all('#'+id in html for id in ('wix-photo-galleries','studio-history','partner-references'))
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
-        assert len(wix_nodes)==12 and all('creator' not in n and 'datePublished' not in n for n in wix_nodes)
+        assert len(wix_nodes)==0
         assert not any(n.get('@type')=='VideoObject' for n in graph)
     if route in C['routes']['contact'].values():
         assert 'data-mode="review" data-endpoint=""' in html
@@ -267,7 +274,9 @@ for route in F['primaryRoutes']:
                 if attrs.get('data-portfolio-source'):
                     id=attrs['data-portfolio-source']
                     assert id in expected and attrs['href']==by_id[id]['sourcePage'],(route,'exact portfolio provenance link')
-                else: assert attrs.get('href')!=old_service_source,(route,'legacy Wix service navigation')
+                elif attrs.get('data-category-source'):
+                    id=attrs['data-category-source'];assert id in expected_visuals and attrs['href']==by_id[id]['sourcePage']
+                else: assert attrs.get('href')!=old_service_source or attrs.get('href')=='https://www.hipstudio.hu/referencia-vide%C3%B3k' and key in ('event','production'),(route,'legacy Wix service navigation')
 
     assert 'commercial-30-' not in html
 assert (D/'assets/fonts/hipstudio-anton.woff').is_file() and (D/'assets/fonts/Anton-OFL.txt').is_file()
@@ -285,7 +294,8 @@ for lang in ('hu','en','de'):
         assert __import__('html').escape(n['lead'][lang],quote=True) in home
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
-    assert home.count('data-original-graphic=')==5 # hero, three needs and archive proof graphic
+    assert home.count('data-original-graphic=')==2 # custom hero and portfolio proof graphic
+    assert home.count('data-category-visual=')==3
     assert '1111 Budapest' in home
     for value in C['homeDecision'].values():
         from html import escape
@@ -321,7 +331,7 @@ for lang in ('hu','en','de'):
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
-print('Partner archive PASS: 293 source records x 3 languages, 11 exact overlaps retained within historical projects, separated legal entities, shared work location, no implied transferred commission.')
+print('Partner reference PASS: 293 source records x 3 languages, 11 exact overlaps retained within historical projects, separated legal entities, shared work location, no implied transferred commission.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.

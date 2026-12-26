@@ -62,10 +62,15 @@ for lang in ('hu','en','de'):
 for path in D.rglob('*.html'):
     assert 'content="noindex,nofollow"' in path.read_text(), path
 photos=json.loads((R/'content/focus-portfolio.json').read_text())
-assert len(photos['images'])==33
+assert len(photos['images'])==34
+assert {i['id'] for i in photos['images']}==set(F['curatedPortfolioIds'])
+assert 'commercial-35' in photos['categories']['event']
 for item in photos['images']:
     for variant in item['variants']:
         assert hashlib.sha256((D/'assets/focus-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
+preview=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']
+assert hashlib.sha256((D/'assets/focus-reference-previews'/preview['file']).read_bytes()).hexdigest()==preview['sha256']
+assert hashlib.sha256((D/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()==hashlib.sha256((R/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()
 # Gate refuses production credentials/flags and foreign origins BEFORE any build.
 for settings in ({'QUOTE_FORM_ENDPOINT':'https://example.invalid/mock'}, {'PRODUCTION_CUTOVER_APPROVED':'1'}, {'BUILD_MODE':'production'}, {'PLATFORM_URL':'https://example.invalid'}):
     env={**os.environ,'BUILD_MODE':'candidate','PLATFORM_URL':ORIGIN,**settings}
@@ -79,4 +84,4 @@ with tempfile.TemporaryDirectory() as name:
         (r/'dist-platform/platform-build.json').write_text(json.dumps({'mode':mode,'photographyFocus':focus}))
         result=subprocess.run(['python3',str(r/'tools/prepare_pages_production.py')],capture_output=True,text=True,cwd=r)
         assert result.returncode!=0 and 'Production artifact blocked' in result.stderr and not (r/'dist-pages-production').exists(),mode
-print('Candidate artifact PASS: 45 exact future-host paths, localized metadata/links, 99 allowed images, all HTML noindex, no publication markers, no live contact/analytics/redirects, forbidden configuration rejected.')
+print('Candidate artifact PASS: 45 exact future-host paths, localized metadata/links, 102 allowed photo variants and one exact original video preview, all HTML noindex, no publication markers, no live contact/analytics/redirects, forbidden configuration rejected.')

@@ -37,7 +37,8 @@
       "commercial-26"
     ],
     "event": [
-      "commercial-11"
+      "commercial-11",
+      "commercial-35"
     ],
     "production": [
       "commercial-24",
@@ -45,8 +46,8 @@
     ]
   },
   "unavailableCategories": {
-    "podcast": "No verified permitted photographs of podcast service; original explanatory graphics retained.",
-    "stream": "No verified permitted photographs of live streaming service; original explanatory graphics retained."
+    "podcast": "Both Wix podcast page photos have explicit third-party copyright (Rawpixel Ltd. and Dragos Condrea). No verified HIPStudio-owned podcast picture; original non-photographic illustration retained.",
+    "stream": "No verified HIPStudio-owned streaming photograph; first-party Város Hangja award-video preview is labelled as such, with service illustration."
   },
   "images": [
     {
@@ -1544,6 +1545,55 @@
       ]
     },
     {
+      "id": "commercial-35",
+      "service": "event",
+      "sourceCategory": "commercial",
+      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_98cba0ea53bc462f8dcb8e04febde949~mv2_d_3264_3264_s_4_2.jpg",
+      "originalSha256": "09a79976e6f7a07746b5029b29a8090d57ffe2d2e10d5f1257b49d271b1ab45b",
+      "originalSize": [
+        3264,
+        3264
+      ],
+      "sourceAlt": "",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Exact full Wix API gallery listing f0fc3187-ffbb-42e3-8643-1dc18afa3fd6; re-downloaded original byte SHA-256 matches inventory; collage visually reviewed",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "EXIF Artist/Copyright and IPTC By-line/Copyright absent; no claim of photographer or commissioner",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "rightsScope": "User-confirmed Wix image reuse for HIPStudio site; original published collage showing event participants; no specific client, commission or public reuse licence is inferred",
+      "alt": {
+        "hu": "Szabadtéri rendezvény mosolygó résztvevőiből készült képkollázs",
+        "en": "Collage of smiling participants at an outdoor event",
+        "de": "Fotocollage lächelnder Teilnehmender einer Veranstaltung im Freien"
+      },
+      "variants": [
+        {
+          "file": "commercial-35-480.webp",
+          "sourcePath": "assets/photos/commercial-35-480.webp",
+          "width": 480,
+          "height": 480,
+          "sha256": "c2e2f822ad62b26e4e5de5977d82f5898e2d25d12a61d4d27aa0d016180029c7"
+        },
+        {
+          "file": "commercial-35-960.webp",
+          "sourcePath": "assets/photos/commercial-35-960.webp",
+          "width": 960,
+          "height": 960,
+          "sha256": "adc50401afc3cd69a2709071fbf2fda9a7448d9d802acce885ca4f9ef59cebff"
+        },
+        {
+          "file": "commercial-35-1440.webp",
+          "sourcePath": "assets/photos/commercial-35-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "sha256": "a83d9cc219db263fd566ea6548cfe4122ce5a71ffbe4399d18ee02f8bbda2eb6"
+        }
+      ]
+    },
+    {
       "id": "commercial-24",
       "service": "production",
       "sourceCategory": "commercial",
@@ -1673,7 +1723,7 @@
       "portfolio-48",
       "portfolio-50"
     ],
-    "selected": 33,
+    "selected": 34,
     "notes": "Six duplicates match already selected visual contexts despite differing inventory IDs; sensitive/ambiguous or more intimate/stylized imagery omitted conservatively. All 51 commercial originals lacked the dual verified Speier credit; no event, production, podcast or streaming photo claim inferred. Earlier paginated Wix API records supplement current HTML for gallery items beyond the initial visible page.",
     "newSelection": {
       "date": "2026-12-26",
@@ -1702,6 +1752,15 @@
         "commercial-41"
       ],
       "notes": "Creator not verified for new selection. No transferred film or stock reference, no identified client or project claim. The former 28 dual-verified Speier images retain their original evidence."
+    },
+    "latestSelection": {
+      "date": "2026-12-26",
+      "eventCollage": "Original public Wix gallery composite, exact bytes and no competing author metadata; not proof of any named commission",
+      "podcastExclusions": [
+        "Rawpixel Ltd., Felix",
+        "Dragos Condrea"
+      ],
+      "streamImage": "First-party award-video official preview only; not a photo of a live-streaming workflow"
     }
   }
 }
