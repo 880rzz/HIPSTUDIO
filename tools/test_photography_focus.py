@@ -227,6 +227,9 @@ for route in F['primaryRoutes']:
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
         assert html.count('id="'+CONF['id']+'"')==1 and html.count('id="'+PARTNER['id']+'"')==1
         assert all(name in html for name in CONF['names']) and CONF['source']['url'] in html
+        assert 'href="'+CONF['source']['url']+'"' not in html
+        from html import escape
+        assert escape(CONF['lead'][lang]) in html
         partner_node=next(n for n in graph if n.get('@id')==PARTNER['profileUrl']+'#person')
         assert partner_node['@type']=='Person' and not any(k in partner_node for k in ('worksFor','employee','affiliation','telephone','email'))
         conf_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+CONF['id'])
@@ -239,6 +242,8 @@ for route in F['primaryRoutes']:
         assert 'id="'+CONF['id']+'"' not in html and 'id="'+PARTNER['id']+'"' not in html
     if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' not in html
 
+    assert 'href="'+C['teamStory']['source']+'"' not in html
+    assert 'href="'+STREAM['sources'][0]['url']+'"' not in html
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
         assert html.count('id="'+STREAM['id']+'"')==1 and html.count('data-historical-service="stream"')==1
