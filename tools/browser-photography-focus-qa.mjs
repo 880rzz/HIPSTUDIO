@@ -63,9 +63,22 @@ try{
    assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
    for(const key of c.serviceGroups){
      await page.goto(origin+prefix+c.routes[key][lang],{waitUntil:'load'});
+     const nav=page.locator('.hs-section-nav').first();
+     assert.equal(await nav.locator('a').count(),4);
+     await nav.locator('a[href="#questions"]').click();
+     assert.equal(new URL(page.url()).hash,'#questions');
+     const more=page.locator('.hs-more-portfolio');
+     if((portfolio.categories[key]||[]).length>3){assert.equal(await more.count(),1);assert.equal(await more.evaluate(n=>n.open),false);await more.locator('summary').click();assert.equal(await more.evaluate(n=>n.open),true);}
      const details=page.locator('.hs-faq details');assert.equal(await details.count(),5);assert.equal(await page.locator('.hs-faq details[open]').count(),0);
      await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
+   await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
+   await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').click();
+   assert.equal(new URL(page.url()).pathname,prefix+c.routes.private[lang]);
+   assert.equal(await page.locator('main img').count(),0);
+   await page.locator('main a[href*="service=portrait"]').first().click();
+   assert.equal(new URL(page.url()).pathname,prefix+c.routes.contact[lang]);
+   assert.equal(await page.locator('[name=service]').inputValue(),'portrait');
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    const alternate=lang==='hu'?'en':'hu';
    await page.locator('.hs-header .hs-langs a[hreflang="'+alternate+'"]').click();
@@ -93,6 +106,17 @@ try{
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
      assert.equal(await streamingCard.locator('img,video,audio,iframe').count(),0);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+     await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
+     const search=page.locator('[data-archive-search]');
+     assert.equal(await search.isVisible(),true);
+     const query=await page.locator('.hs-partner-card h3').first().textContent();
+     await search.locator('input').fill(query.trim());
+     const result=search.locator('[data-archive-results] a').first();
+     assert.ok(await result.isVisible());
+     const anchor=await result.getAttribute('href');
+     await result.click();
+     assert.equal(new URL(page.url()).hash,anchor);
+     assert.equal(await page.locator(anchor).isVisible(),true);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      const year=page.locator('.hs-reference-year').first();
      await year.locator(':scope > summary').click();

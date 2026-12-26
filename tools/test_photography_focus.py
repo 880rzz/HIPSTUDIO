@@ -15,9 +15,11 @@ PORT=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}
 assert F['originalGraphicsOnly'] is False and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
-assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43']}
-assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==28
-assert set(PORT['unavailableCategories'])=={'event','production','podcast','stream'}
+assert PORT['categories']=={'portrait': ['portrait-03', 'portrait-12', 'portrait-16', 'portrait-10', 'portrait-17', 'portrait-18', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49','portfolio-37'], 'brand': ['portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-27', 'portfolio-28', 'portfolio-34', 'portfolio-35', 'portfolio-41', 'portfolio-43','commercial-26'], 'event':['commercial-11'], 'production':['commercial-24','portfolio-01']}
+assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==33
+assert {i['id'] for i in pics if i.get('ownerConfirmationDate')=='2026-12-26'}=={'portfolio-37','commercial-26','commercial-11','commercial-24','portfolio-01'}
+assert not {'commercial-14','commercial-16','commercial-17','commercial-29','commercial-31','commercial-33','commercial-41','commercial-44'} & set(by_id)
+assert set(PORT['unavailableCategories'])=={'podcast','stream'}
 from hashlib import sha256
 inventory={i['id']:i for i in json.loads((R/'content/images.json').read_text())}
 allowed_portfolio={}
@@ -25,9 +27,13 @@ for i in pics:
     old=inventory[i['id']]
     assert i['rightsStatus']==old['publicationRights']=='user_confirmed_2026-09-07'
     assert i['sourcePage']==old['sourcePage'] and i['originalUrl']==old['original'] and i['originalSha256']==old['sha256']
-    assert i['creatorName']=='Speier Vikó' and i['creatorMetadataExact']=='Viktoria Speier' and i['creatorEvidence']=='EXIF Artist and IPTC By-line both match'
-    assert i['sourceCategory'] in ('portrait','portfolio') and i['alt']==old['alt']
-    assert i['sourceVerifiedDate']=='2026-12-25' and i['sourcePage'].startswith('https://www.hipstudio.hu/')
+    if i['creatorName']=='Speier Vikó':
+        assert i['creatorMetadataExact']=='Viktoria Speier' and i['creatorEvidence']=='EXIF Artist and IPTC By-line both match'
+        assert i['sourceCategory'] in ('portrait','portfolio') and i['sourceVerifiedDate']=='2026-12-25'
+    else:
+        assert i['creatorName'] is None and i['creatorMetadataExact'] is None and i['ownerConfirmationDate']=='2026-12-26'
+        assert i['sourceCategory'] in ('commercial','portfolio') and i['sourceVerifiedDate']==('2026-12-25' if i['id']=='commercial-11' else '2026-12-26')
+    assert i['alt']==old['alt'] and i['sourcePage'].startswith('https://www.hipstudio.hu/')
     assert 'public reuse licence' in i['rightsScope'] and i['service'] in PORT['categories']
     for v in i['variants']:
         src=R/v['sourcePath'];dst=D/'assets/focus-portfolio'/v['file']
@@ -48,7 +54,8 @@ for key in ('home','portrait','brand','event','production','podcast','stream','a
     base=root.find("s:defs/s:linearGradient[@id='g']",ns)
     assert base is not None and all(stop.attrib.get('stop-color')=='#ffffff' for stop in base)
     assert source.read_bytes()==(D/'assets/focus-graphics'/source.name).read_bytes()
-assert len(F['primaryRoutes'])==(len(C['services'])+8)*3
+assert len(F['primaryRoutes'])==(len(C['services'])+9)*3==45
+assert C['serviceChildren']=={'portrait':['private']}
 assert F['clientNeeds']==[{'id':n['id'],'services':n['services']} for n in C['homeNeeds']]
 assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['services'])==sorted(F['services'])
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
@@ -158,12 +165,17 @@ for route in F['primaryRoutes']:
     assert len(portfolio_nodes)==len(expected)
     for n,id in zip(portfolio_nodes,expected):
         i=by_id[id];v=i['variants'][1]
-        assert n['contentUrl']==M['base']+'/assets/focus-portfolio/'+v['file'] and n['creator']['@id']==viko['@id']
-        assert n['creditText']=='Vikó Speier' and n['subjectOf']['url']==i['sourcePage'] and n['caption']==i['alt'][lang]
+        assert n['contentUrl']==M['base']+'/assets/focus-portfolio/'+v['file']
+        if i['creatorName']=='Speier Vikó':assert n['creator']['@id']==viko['@id'] and n['creditText']=='Vikó Speier'
+        else:assert 'creator' not in n and n['creditText'].startswith('HIPStudio')
+        assert n['subjectOf']['url']==i['sourcePage'] and n['caption']==i['alt'][lang]
         assert 'license' not in n and 'copyrightHolder' not in n
-        assert i['sourcePage'] in html and ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
+        assert i['sourcePage'] in html
+        if i['creatorName']=='Speier Vikó':assert ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
     assert ('data-portfolio-status="archived-references"' in html)==(key=='event')
     assert 'data-portfolio-status="no-verified-photos"' not in html
+    if expected:
+        assert ('class="hs-more-portfolio"' in html)==(len(expected)>3)
     if key=='podcast':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status=' not in html
     if key=='stream':
         assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-streaming-reference"' in html
@@ -181,7 +193,7 @@ for route in F['primaryRoutes']:
         assert all(x['item']['citation']==PARTNER['portfolioUrl'] and 'creator' not in x['item'] for x in projects_node['itemListElement'])
     else:
         assert 'id="'+CONF['id']+'"' not in html and 'id="'+PARTNER['id']+'"' not in html
-    if key=='production':assert 'data-portfolio-gallery=' not in html and 'data-portfolio-status="archived-film-catalogue"' in html
+    if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' in html
 
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
@@ -196,7 +208,9 @@ for route in F['primaryRoutes']:
         assert len([a for tag,a in p.tags if tag=='a' and a.get('href')==AWARD_VIDEO])==1
         assert html.count('data-wix-film-reference=')==12 and 'id="wix-film-catalogue"' in html
         assert 'id="wix-photo-galleries"' in html
-        assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand'))
+        assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
+        assert 'id="studio-history"' in html and 'data-archive-search hidden' in html
+        assert all('#'+id in html for id in ('wix-photo-galleries','studio-history','wix-film-catalogue','partner-references'))
         for record in WIX:
             assert record['originalReferenceUrl'] in html and record['sourcePage'] in html
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
@@ -224,7 +238,13 @@ for route in F['primaryRoutes']:
         node=next(x for x in graph if x.get('@type')=='ItemList')
         assert len(node['itemListElement'])==len(LOGOS)
         assert all(x['item']['@type']=='ImageObject' and 'provider' not in x['item'] for x in node['itemListElement'])
-    if route in C['routes']['private'].values():assert '<img' not in html
+    if route in C['routes']['private'].values():
+        assert '<img' not in html and not any(n.get('@type')=='Service' for n in graph)
+        assert C['routes']['portrait'][lang] in html and '?service=portrait' in html
+        assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
+    if key=='portrait':assert C['routes']['private'][lang] in html
+    if key:
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('at-a-glance','evidence','questions','request'))
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
             from html import escape
@@ -237,7 +257,7 @@ for route in F['primaryRoutes']:
                 assert escape(decision[field][lang],quote=True) in html,(route,field)
             if key in C['serviceGroups']:
                 assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
-                assert html.index('data-buyer-decision=') < html.index('class="hs-faq"') < html.index('id="evidence"') < html.index('class="hs-scenario-grid"'),route
+                assert html.index('data-buyer-decision=') < html.index('id="evidence"') < html.index('class="hs-faq"') < html.index('class="hs-scenario-grid"'),route
             assert 'mailto:info@hipstudio.hu' in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.
@@ -280,7 +300,7 @@ for old in M['photographyFocusLegacy']:
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
 assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
-print('HIPStudio six-service focus static PASS: 42 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
+print('HIPStudio six-service focus static PASS: 45 primary routes, all legacy route notices retained, original graphics and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
 import gzip
@@ -341,3 +361,31 @@ for lang in ('hu','en','de'):
         assert C['cardCopy'][key][lang]==service['tag'][lang]
         assert C['buyerDecisions'][key]['approach'][lang]==service['intro'][lang]
 print('Editorial parity PASS: all 90 FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')
+
+# All 45 human routes share unique locale metadata and machine route indexes. Review remains non-indexable.
+J=json.loads((R/'content/focus-journey.json').read_text())
+for lang in ('hu','en','de'):
+    index=json.loads((D/('routes-'+lang+'.json')).read_text())
+    assert index['status']=='review_only_noindex' and index['language']==lang
+    assert len(index['routes'])==15 and sum(r['service'] for r in index['routes'])==6
+    assert len({r['title'] for r in index['routes']})==len({r['description'] for r in index['routes']})==15
+    assert next(r for r in index['routes'] if r['key']=='private')['parent']=='portrait'
+    entity=json.loads((D/('entity-'+lang+'.json')).read_text())
+    assert next(n for n in entity['@graph'] if n.get('@type')=='WebPage')['inLanguage']==lang
+    for r in index['routes']:
+        path=r['canonical'][len(M['base']):]
+        assert path in F['primaryRoutes']
+        page=(D/path.strip('/')/'index.html').read_text()
+        parser=EditorialMetaParser();parser.feed(page)
+        tags={(a.get('name') or a.get('property')):a.get('content') for tag,a in parser.tags if tag=='meta'}
+        assert r['description']==tags['description']==tags['og:description']==tags['twitter:description']
+        assert 10<=len(r['title']+' | HIPStudio')<=70 and 30<=len(r['description'])<=165
+        assert r['canonical'] in (D/'llms.txt').read_text()
+        assert r['description'] in (D/'llms.txt').read_text()
+        assert 'content="noindex,nofollow"' in page
+    private=(D/C['routes']['private'][lang].strip('/')/'index.html').read_text()
+    assert all(escape(part['title'][lang],quote=True) in private and escape(part['body'][lang],quote=True) in private for part in J['private']['parts'])
+    trust=(D/C['routes']['trust'][lang].strip('/')/'index.html').read_text()
+    assert all(escape(part['title'][lang],quote=True) in trust and escape(part['body'][lang],quote=True) in trust for part in J['trust'])
+    assert C['routes']['portrait'][lang] in private
+print('Localized journey PASS: 45 pages, 3 route indexes + entity graphs, 15 unique metadata pairs per language, discreet secondary portrait not a seventh offer, noindex retained.')

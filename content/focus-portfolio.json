@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-25",
-  "scope": "Public HIPStudio Wix gallery examples with verified creator and recorded owner approval; current CDN original SHA-256 matches inventory and EXIF/IPTC credit. No BANHALMI-owned material or unidentified author.",
+  "version": "2026-12-26",
+  "scope": "Public HIPStudio Wix photo examples with recorded migration permission. Existing credited independent partner photographs retain their exact authorship. Additional owner-cleared archive examples do not assert unverified authorship or commissions; BANHALMI-credited and intimate assets remain excluded.",
   "categories": {
     "portrait": [
       "portrait-03",
@@ -14,7 +14,8 @@
       "portfolio-23",
       "portrait-01",
       "portrait-27",
-      "portfolio-49"
+      "portfolio-49",
+      "portfolio-37"
     ],
     "brand": [
       "portrait-08",
@@ -32,12 +33,18 @@
       "portfolio-34",
       "portfolio-35",
       "portfolio-41",
-      "portfolio-43"
+      "portfolio-43",
+      "commercial-26"
+    ],
+    "event": [
+      "commercial-11"
+    ],
+    "production": [
+      "commercial-24",
+      "portfolio-01"
     ]
   },
   "unavailableCategories": {
-    "event": "All 51 commercial Wix gallery originals inspected; no dual EXIF/IPTC verified Speier photographer. Named public Wix event film listings and documented historical event records remain accessible; not evidence of photography credit.",
-    "production": "Public Wix historical film catalogue listings are source-linked; no separately cleared production photography or transferable film assets.",
     "podcast": "No verified permitted photographs of podcast service; original explanatory graphics retained.",
     "stream": "No verified permitted photographs of live streaming service; original explanatory graphics retained."
   },
@@ -1385,6 +1392,256 @@
           "sha256": "b0bcb27365bd2f91c95cc4ce5b43f0940affa8d2516f05e5cc8f3e11a75f8503"
         }
       ]
+    },
+    {
+      "id": "portfolio-37",
+      "service": "portrait",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_ad345db5aa1c4002b422f5eaa6c6ec9e~mv2.jpg",
+      "originalSha256": "e8c27f6d46291ca2fa5793d376f1ee2d608d347906ccbf9ef3e9779695611e8d",
+      "originalSize": [
+        2821,
+        4231
+      ],
+      "sourceAlt": "Férfi modell kék zakóban, portfóliófotózás galéria részlet.",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Szemüveges férfi öltönyben, lépcsőn ülve",
+        "en": "Man wearing glasses and a suit seated on steps",
+        "de": "Mann mit Brille im Anzug auf einer Treppe"
+      },
+      "variants": [
+        {
+          "file": "portfolio-37-480.webp",
+          "sourcePath": "assets/photos/portfolio-37-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "96216919ba23932bae08ac608ef396c309c0f0ea9b54daa737bf387e0f5d4574"
+        },
+        {
+          "file": "portfolio-37-960.webp",
+          "sourcePath": "assets/photos/portfolio-37-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "12fb81c19e028a051096585b42e55c73d664575cb093c20e7d33b4da7daa7724"
+        },
+        {
+          "file": "portfolio-37-1440.webp",
+          "sourcePath": "assets/photos/portfolio-37-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "585235a26424692f615729a6791726221b847817a61adb86ca3a2b8b5a5f2387"
+        }
+      ]
+    },
+    {
+      "id": "commercial-26",
+      "service": "brand",
+      "sourceCategory": "commercial",
+      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_af40ef289923487185fb06065711d6eb~mv2_d_5472_3648_s_4_2.jpg",
+      "originalSha256": "ed77d4c15358fda4bc0ab944bcaa77e54eea33b6d703840447b56cc2cf082e3e",
+      "originalSize": [
+        5472,
+        3648
+      ],
+      "sourceAlt": "",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Mosolygó nő nyitott könyvvel egy pult mögött",
+        "en": "Smiling woman with an open book behind a counter",
+        "de": "Lächelnde Frau mit offenem Buch hinter einem Tresen"
+      },
+      "variants": [
+        {
+          "file": "commercial-26-480.webp",
+          "sourcePath": "assets/photos/commercial-26-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "f8d48e02ee39aaca202fe8e11e75170d2d1e123bf5668017ef6663c7b0282987"
+        },
+        {
+          "file": "commercial-26-960.webp",
+          "sourcePath": "assets/photos/commercial-26-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "e3b59d3aef1b3f597014ab9e91412324ff5f73a4c83426b19257eac950d6f0fb"
+        },
+        {
+          "file": "commercial-26-1440.webp",
+          "sourcePath": "assets/photos/commercial-26-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "f750e7a7d2d257b27364d727dbde20e9058ad69b4b5d588f623172e980a191a6"
+        }
+      ]
+    },
+    {
+      "id": "commercial-11",
+      "service": "event",
+      "sourceCategory": "commercial",
+      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_60d0e3686d114b2abf06c8f41b59f031~mv2_d_2048_1365_s_2.jpg",
+      "originalSha256": "40927504b09d0156bf07994ed249ee69b0fe5f4d5d0b66b32a54c92d6b781c79",
+      "originalSize": [
+        2048,
+        1365
+      ],
+      "sourceAlt": "",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Prior exact original SHA-256 and gallery inventory verification on 2026-12-25; exact current public gallery media ID independently confirmed on 2026-12-26, repeated original CDN request timed out.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "Individual creator not verified in the prior gallery audit; no photographer attribution claimed. Repeat original request on 2026-12-26 timed out.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Nő virágos fejdísszel kültéri rendezvényen",
+        "en": "Woman wearing a floral headpiece at an outdoor event",
+        "de": "Frau mit Blumenkopfschmuck bei einer Außenveranstaltung"
+      },
+      "variants": [
+        {
+          "file": "commercial-11-480.webp",
+          "sourcePath": "assets/photos/commercial-11-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "f1d33a7b64e57cbbe865f353413361241b7e94b1e2a46e97a8d89731a4f70ba0"
+        },
+        {
+          "file": "commercial-11-960.webp",
+          "sourcePath": "assets/photos/commercial-11-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "36eed9896529d21a443db22a4fce069ea510fd6de2c6789f9bca6c02d34c1401"
+        },
+        {
+          "file": "commercial-11-1440.webp",
+          "sourcePath": "assets/photos/commercial-11-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "52c16977162cbb27546f1dba48234a22a2bb22410df8ba6beb7694b5e9cda413"
+        }
+      ]
+    },
+    {
+      "id": "commercial-24",
+      "service": "production",
+      "sourceCategory": "commercial",
+      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_a43c94e17d3844649a0050433281033b~mv2_d_3648_5472_s_4_2.jpg",
+      "originalSha256": "442f3c5905c7ab4abc941e1883eb51617d0080a690a865c2ce69c7d8dc3b111e",
+      "originalSize": [
+        3648,
+        5472
+      ],
+      "sourceAlt": "",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Nő hegedűvel, erős fény-árnyék hatással",
+        "en": "Woman holding a violin in contrasting light",
+        "de": "Frau mit Geige in kontrastreichem Licht"
+      },
+      "variants": [
+        {
+          "file": "commercial-24-480.webp",
+          "sourcePath": "assets/photos/commercial-24-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "b1fd19cc1a3ec6523ca7e66a884890e7c040e3b6d4ea28d5887585c86d2bbea4"
+        },
+        {
+          "file": "commercial-24-960.webp",
+          "sourcePath": "assets/photos/commercial-24-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "3e069e139742fb07b23b9fa6e71ffe7e7d95373b077182607747502ec742475c"
+        },
+        {
+          "file": "commercial-24-1440.webp",
+          "sourcePath": "assets/photos/commercial-24-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "9f57e71287b843eac6aec72f082c066d92085cce0deead95c5b3f709293f7be2"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-01",
+      "service": "production",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/94a708_72ef898f59bb4cd0bb9a767cd1fa30c6~mv2.jpg",
+      "originalSha256": "8ffeff0a9e5464b3871270fc0dcf22020f2e5fba8c61f40e229a4b305e32f14d",
+      "originalSize": [
+        1500,
+        1000
+      ],
+      "sourceAlt": "Elegáns férfiak kalappal a portfóliófotózás galéria részeként.",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Négy férfi összehangolt öltözékben, kalapokkal",
+        "en": "Four men in coordinated outfits holding hats",
+        "de": "Vier Männer in abgestimmter Kleidung mit Hüten"
+      },
+      "variants": [
+        {
+          "file": "portfolio-01-480.webp",
+          "sourcePath": "assets/photos/portfolio-01-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "5772f891e694995bf9b73b4c6fddf8eca3c78e38d7389f0c93b33e17a59ae64b"
+        },
+        {
+          "file": "portfolio-01-960.webp",
+          "sourcePath": "assets/photos/portfolio-01-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "f3b8fbf00d17a3444b0afaea865a5bca8e45adcb294297721c6ef7c855f83cfc"
+        },
+        {
+          "file": "portfolio-01-1440.webp",
+          "sourcePath": "assets/photos/portfolio-01-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "dc44762cb9ded7f0a50aedc5d8cd04fc9e6a3ed17d6d0b428642fa36e8bf2ec0"
+        }
+      ]
     }
   ],
   "reviewSummary": {
@@ -1416,7 +1673,35 @@
       "portfolio-48",
       "portfolio-50"
     ],
-    "selected": 28,
-    "notes": "Six duplicates match already selected visual contexts despite differing inventory IDs; sensitive/ambiguous or more intimate/stylized imagery omitted conservatively. All 51 commercial originals lacked the dual verified Speier credit; no event, production, podcast or streaming photo claim inferred. Earlier paginated Wix API records supplement current HTML for gallery items beyond the initial visible page."
+    "selected": 33,
+    "notes": "Six duplicates match already selected visual contexts despite differing inventory IDs; sensitive/ambiguous or more intimate/stylized imagery omitted conservatively. All 51 commercial originals lacked the dual verified Speier credit; no event, production, podcast or streaming photo claim inferred. Earlier paginated Wix API records supplement current HTML for gallery items beyond the initial visible page.",
+    "newSelection": {
+      "date": "2026-12-26",
+      "ownerApproved": true,
+      "ids": [
+        "portfolio-37",
+        "commercial-26",
+        "commercial-11",
+        "commercial-24",
+        "portfolio-01"
+      ],
+      "originalHashRechecked": 4,
+      "earlierHashAndCurrentGalleryIdConfirmed": [
+        "commercial-11"
+      ],
+      "excludedBanhalmiAttributed": [
+        "commercial-14",
+        "commercial-16",
+        "commercial-17",
+        "commercial-29",
+        "commercial-31",
+        "commercial-33",
+        "commercial-44"
+      ],
+      "excludedIntimateOrAmbiguous": [
+        "commercial-41"
+      ],
+      "notes": "Creator not verified for new selection. No transferred film or stock reference, no identified client or project claim. The former 28 dual-verified Speier images retain their original evidence."
+    }
   }
 }

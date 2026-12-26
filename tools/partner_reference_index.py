@@ -29,7 +29,7 @@ def row(item,lang,exclude_urls=()):
     summary_html=(f'<p><strong>{t(lang,"Az eredeti referencia leírása:","Original reference description:","Beschreibung der Originalreferenz:")}</strong> {e(summary)}</p>' if summary else '')
     links=''.join(link(URLS[i],text) for i,text in item['sources'][lang] if URLS[i] not in exclude_urls)
     origin=link(source(item,lang),t(lang,'Eredeti referencia, képek és részletes leírás','Original reference, images and full details','Originalreferenz, Bilder und ausführliche Beschreibung'))
-    return f'<article class="hs-partner-card" id="partner-{e(item["id"])}"><p class="hs-partner-role">{e(label(item,lang))}</p><h3>{e(name)}</h3><p>{e(meta)}</p><p>{e(pub)}</p>{summary_html}<p>{origin}</p><details class="hs-evidence-links"><summary>{t(lang,"További eredeti források","Additional original sources","Weitere Originalquellen")}</summary><div class="hs-source-links">{links}</div></details></article>'
+    return f'<article class="hs-partner-card" id="partner-{e(item["id"])}" data-archive-year="{e(item["year"])}"><p class="hs-partner-role">{e(label(item,lang))}</p><h3>{e(name)}</h3><p>{e(meta)}</p><p>{e(pub)}</p>{summary_html}<p>{origin}</p><details class="hs-evidence-links"><summary>{t(lang,"További eredeti források","Additional original sources","Weitere Originalquellen")}</summary><div class="hs-source-links">{links}</div></details></article>'
 def extra_sources(i,lang,exclude_urls=()):
     records=BY_HIP.get(i,[])
     if not records:return ''
@@ -39,11 +39,20 @@ def render_partner(lang):
     for x in ITEMS:
         if 'existingHipIndex' not in x:groups[x['year']].append(x)
     years=sorted(groups,key=lambda y:int(y) if y.isdigit() else -1,reverse=True)
-    sections=[]
+    sections=[];jumps=[]
     for y in years:
         name=y if y.isdigit() else t(lang,'Pontos dátum nélkül','Date not verified','Datum nicht bestätigt')
-        sections.append(f'<details class="hs-reference-year"><summary>{e(name)} <span>({len(groups[y])})</span></summary><div class="hs-partner-grid">'+''.join(row(x,lang) for x in groups[y])+'</div></details>')
-    return f'<p>{t(lang,"Az alábbi szakmai archívum a három önálló vállalkozás együttműködéséhez kapcsolódik. Az eredeti krediteket, megjelenéseket és forrásokat változatlan szerepkörrel közöljük. Az alapító vagy a partner saját munkája nem válik ettől HIPStudio-megbízássá; egy másik fotós kreditjét sem tulajdonítjuk át.","This professional archive reflects cooperation between three independent businesses. Original credits, publications and sources retain their original roles. A founder’s or partner’s own work is not thereby a HIPStudio commission; other photographers retain their credits.","Dieses Facharchiv spiegelt die Zusammenarbeit dreier selbstständiger Unternehmen. Originalcredits, Veröffentlichungen und Quellen behalten ihre ursprüngliche Rolle. Eigene Arbeiten des Gründers oder von Partnern werden dadurch nicht zu HIPStudio-Aufträgen; Credits anderer Fotografen bleiben erhalten.")}</p>'+''.join(sections)
+        year_id='archive-year-'+(y if y.isdigit() else 'undated')
+        jumps.append(f'<a href="#{year_id}" class="hs-text-link">{e(name)} ({len(groups[y])})</a>')
+        sections.append(f'<details class="hs-reference-year" id="{year_id}" name="hs-archive-years"><summary>{e(name)} <span>({len(groups[y])})</span></summary><div class="hs-partner-grid">'+''.join(row(x,lang) for x in groups[y])+'</div></details>')
+    guide=t(lang,'Keresés a 293 partneri archívum bejegyzése között','Search the 293 partner archive entries','293 Einträge im Partnerarchiv durchsuchen')
+    hint=t(lang,'Írjon be legalább két karaktert: nevet, projektet vagy évet.','Enter at least two characters: a name, project or year.','Geben Sie mindestens zwei Zeichen ein: Name, Projekt oder Jahr.')
+    count=t(lang,'találat','matches','Treffer')
+    more=t(lang,'Az első 25 találat látható. Pontosítsa a keresést.','The first 25 matches are shown. Refine your search.','Die ersten 25 Treffer werden angezeigt. Präzisieren Sie die Suche.')
+    search=f'<div class="hs-archive-search" data-archive-search hidden data-count-label="{e(count)}" data-more-label="{e(more)}"><label for="hs-archive-query">{e(guide)}</label><input id="hs-archive-query" type="search" autocomplete="off" aria-controls="hs-archive-results" aria-describedby="hs-archive-hint"><p id="hs-archive-hint">{e(hint)}</p><p data-archive-count role="status" aria-live="polite"></p><ul id="hs-archive-results" data-archive-results></ul></div>'
+    nav=f'<nav aria-label="{e(t(lang,"Archívum évei","Archive years","Archivjahre"))}" class="hs-section-nav hs-year-nav">{"".join(jumps)}</nav>'
+    return f'<p>{t(lang,"Az alábbi szakmai archívum a három önálló vállalkozás együttműködéséhez kapcsolódik. Az eredeti krediteket, megjelenéseket és forrásokat változatlan szerepkörrel közöljük. Az alapító vagy a partner saját munkája nem válik ettől HIPStudio-megbízássá; egy másik fotós kreditjét sem tulajdonítjuk át.","This professional archive reflects cooperation between three independent businesses. Original credits, publications and sources retain their original roles. A founder’s or partner’s own work is not thereby a HIPStudio commission; other photographers retain their credits.","Dieses Facharchiv spiegelt die Zusammenarbeit dreier selbstständiger Unternehmen. Originalcredits, Veröffentlichungen und Quellen behalten ihre ursprüngliche Rolle. Eigene Arbeiten des Gründers oder von Partnern werden dadurch nicht zu HIPStudio-Aufträgen; Credits anderer Fotografen bleiben erhalten.")}</p>'+search+nav+''.join(sections)
+
 def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id):
     values=[]
     for x in ITEMS:

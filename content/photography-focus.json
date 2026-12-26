@@ -1,5 +1,5 @@
 {
-  "version": "hipstudio-own-voice-2026-12-26",
+  "version": "hipstudio-quick-journey-2026-12-26",
   "status": "review",
   "brand": "HIPStudio",
   "domain": "https://www.hipstudio.hu",
@@ -1133,7 +1133,11 @@
     "podcast",
     "stream"
   ],
-  "serviceChildren": {},
+  "serviceChildren": {
+    "portrait": [
+      "private"
+    ]
+  },
   "buyerDecisions": {
     "portrait": {
       "problem": {
