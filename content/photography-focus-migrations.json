@@ -1,181 +1,554 @@
 {
   "status": "REVIEW_NOT_ACTIVE",
-  "policy": "Keep Wix live, indexed and unchanged until explicit migration approval, independently verified target routes and actual server-side redirect mechanism. No blanket homepage redirect. No intimate media, names, private data, or model identities in destination or artifacts. Preserve existing source paths in GSC monitoring.",
-  "source": "Existing verified 29-path September Wix inventory and December focused review routes; refresh current sitemap and search landing inventory before activation.",
+  "canonicalOrigin": "https://www.hipstudio.hu",
+  "policy": "38 individually reviewed source paths (34 observed Google Search Console web landing URLs in the available 2025-08-29 through 2026-12-24 window, plus four earlier Wix-inventory URLs). Dec 21 Search Console Pages indexed report had 18 URLs, all in this union; fresh inspection of the 38-path union on Dec 26: 19 PASS and 19 NEUTRAL. All destinations are final review primary routes, not generic stubs. No redirect, booking activation, indexing change or DNS switch in preview. Related targets disclose the current offered scope and do not claim discontinued services. Before production recheck current sitemap/index inventory, approve cutover and configure an actual HTTP 301 edge/host mechanism. The browser, not the server, receives URL fragments; do not insert a replacement fragment in Location. On December 26 the actual sitemap index and both children returned HTTP 200; their exact 29-path union matches the prior Wix matrix.",
+  "sources": {
+    "gscHistorical": [
+      "/",
+      "/fotostudio-budapest",
+      "/muveszi-aktfotozas-budapest",
+      "/oneletrajz-cv-fotozas-budapest",
+      "/rendezvenyfotozas-budapest",
+      "/muveszi-aktfotozas-galeria",
+      "/service-page/m%C5%B1v%C3%A9szi-aktfot%C3%B3z%C3%A1s",
+      "/fotozas-arak-idopontfoglalas",
+      "/rovidfilm-keszites",
+      "/kapcsolat",
+      "/portfolio-fotozas-budapest",
+      "/service-page/glamour-boudoir-fot%C3%B3z%C3%A1s",
+      "/reklam-fotozas-budapest",
+      "/service-page/mini-portf%C3%B3li%C3%B3-t%C3%A1rskeres%C5%91-fot%C3%B3z%C3%A1s-1",
+      "/ingatlanfotozas",
+      "/epulet-fotozas-galeria",
+      "/impresszum",
+      "/portfolio-fotozas-galeria",
+      "/portrefotozas-galeria",
+      "/reklamfoto-galeria",
+      "/catering",
+      "/copywriter",
+      "/fotostudio",
+      "/fotozas-arak-idopontfoglalas/portf%C3%B3li%C3%B3-smink-haj",
+      "/grafika",
+      "/gyerekiatora",
+      "/hu/",
+      "/online-marketing",
+      "/partnereink",
+      "/podcast-keszites",
+      "/referencia-vide%C3%B3k",
+      "/service-page/cv-%C3%B6n%C3%A9letrajz-fot%C3%B3z%C3%A1s",
+      "/service-page/szem%C3%A9lyes-egyeztet%C3%A9s-online",
+      "/webdesign"
+    ],
+    "additionalWixInventory": [
+      "/rendezvenyfotozas",
+      "/service-page/portfólió-és-divatfotózás",
+      "/service-page/személyes-egyeztetés-a-stúdióban",
+      "/service-page/üzleti-kreatív-portréfotózás"
+    ],
+    "previousInventoryCount": 29,
+    "inspectionDate": "2026-12-26",
+    "indexedReportDate": "2026-12-21",
+    "sitemapLastDownloadedDate": "2026-12-24",
+    "liveSitemapVerifiedDate": "2026-12-26",
+    "liveSitemapIndex": "https://www.hipstudio.hu/sitemap.xml",
+    "liveSitemapChildren": [
+      {
+        "url": "https://www.hipstudio.hu/booking-services-sitemap.xml",
+        "count": 8
+      },
+      {
+        "url": "https://www.hipstudio.hu/pages-sitemap.xml",
+        "count": 21
+      }
+    ],
+    "liveSitemapPaths": [
+      "/",
+      "/kapcsolat",
+      "/impresszum",
+      "/partnereink",
+      "/fotostudio-budapest",
+      "/fotozas-arak-idopontfoglalas",
+      "/oneletrajz-cv-fotozas-budapest",
+      "/portrefotozas-galeria",
+      "/portfolio-fotozas-budapest",
+      "/portfolio-fotozas-galeria",
+      "/muveszi-aktfotozas-budapest",
+      "/muveszi-aktfotozas-galeria",
+      "/reklam-fotozas-budapest",
+      "/reklamfoto-galeria",
+      "/ingatlanfotozas",
+      "/epulet-fotozas-galeria",
+      "/rendezvenyfotozas-budapest",
+      "/rendezvenyfotozas",
+      "/rovidfilm-keszites",
+      "/referencia-videók",
+      "/podcast-keszites",
+      "/service-page/portfólió-és-divatfotózás",
+      "/service-page/cv-önéletrajz-fotózás",
+      "/service-page/mini-portfólió-társkereső-fotózás-1",
+      "/service-page/személyes-egyeztetés-a-stúdióban",
+      "/service-page/művészi-aktfotózás",
+      "/service-page/glamour-boudoir-fotózás",
+      "/service-page/személyes-egyeztetés-online",
+      "/service-page/üzleti-kreatív-portréfotózás"
+    ]
+  },
   "routes": [
     {
       "from": "/",
       "to": "/hu/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Hungarian root moves to the localized Hungarian home."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Hungarian root enters the Hungarian homepage.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/kapcsolat",
-      "to": "/hu/kapcsolat/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Direct contact intent is preserved."
+      "from": "/catering",
+      "to": "/hu/fotoprodukcio/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Former catering service; production coordination only, no current catering promise.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/impresszum",
-      "to": "/hu/impresszum/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The replacement legal/privacy route carries the governed controller information."
+      "from": "/copywriter",
+      "to": "/hu/brandfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical copywriting; creative brand/content direction, not a stand-alone copywriting promise.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/partnereink",
-      "to": "/hu/rolunk/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The governed About route preserves partner/collaboration context."
+      "from": "/epulet-fotozas-galeria",
+      "to": "/hu/fotoprodukcio/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical architecture gallery; no promise of property photography or 3D service; explore current production scope.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/fotostudio",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical studio intent; portrait studio and location, no unconfirmed standalone studio-rental promise.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/fotostudio-budapest",
-      "to": "/hu/fotografia/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The old studio hub spans multiple photography families and maps to the governed HIPStudio service hub."
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Studio and portrait photography; broad content options remain linked through the menu.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/fotozas-arak-idopontfoglalas",
       "to": "/hu/kapcsolat/",
-      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
-      "intent": "quote and booking; do not activate or replace existing live booking before approval"
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Individual price and appointment inquiry; real booking must be verified before activation.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
-      "from": "/oneletrajz-cv-fotozas-budapest",
+      "from": "/fotozas-arak-idopontfoglalas/portfólió-smink-haj",
       "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "CV/headshot portrait"
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Personal/portfolio portrait with individually agreed makeup/hair and quote; old package price not asserted.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/portrefotozas-galeria",
-      "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The broad portrait gallery consolidates to the portrait family without over-narrowing intent."
+      "from": "/grafika",
+      "to": "/hu/brandfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical graphic design; visual brand direction, not a stand-alone graphics service promise.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/portfolio-fotozas-budapest",
-      "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Exact portfolio-photography replacement."
+      "from": "/gyerekiatora",
+      "to": "/hu/kapcsolat/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical indexed/search-observed path could not be retrieved; direct inquiry is least misleading, no inferred former service.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/portfolio-fotozas-galeria",
-      "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The portfolio gallery and service share the same governed intent."
+      "from": "/hu/",
+      "to": "/hu/",
+      "kind": "identity",
+      "relation": "identity",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Already canonical Hungarian route: no self-redirect.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/impresszum",
+      "to": "/hu/impresszum/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Current company details and legal notice.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/ingatlanfotozas",
+      "to": "/hu/fotoprodukcio/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical property photography not advertised as an active stand-alone service; related visual-production scope and explicit clarification.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/kapcsolat",
+      "to": "/hu/kapcsolat/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Contact and inquiry.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/muveszi-aktfotozas-budapest",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "artistic adult photography, text-only and private consultation; no gallery republish"
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Adult artistic nude/privately agreed portraits, discreet text-only page.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/muveszi-aktfotozas-galeria",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "artistic photography gallery search; target explains privacy boundary, no intimate assets"
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Artistic portrait gallery intent; text-only privacy boundary, no republication of intimate photos.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/reklam-fotozas-budapest",
+      "from": "/oneletrajz-cv-fotozas-budapest",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "CV, LinkedIn and headshot portrait.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/online-marketing",
       "to": "/hu/brandfotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Exact product/advertising-photography replacement."
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical marketing; current visual content and campaign assets, no automatic account or ad management.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/reklamfoto-galeria",
-      "to": "/hu/brandfotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The advertising gallery consolidates to the governed advertising service."
-    },
-    {
-      "from": "/ingatlanfotozas",
-      "to": "/hu/ingatlan-enterior-fotozas/",
-      "status": "HOLD_PROPERTY_3D_CAPABILITY_AND_GALLERY_VERIFICATION",
-      "intent": "Exact property/interior/architecture replacement."
-    },
-    {
-      "from": "/epulet-fotozas-galeria",
-      "to": "/hu/ingatlan-enterior-fotozas/",
-      "status": "HOLD_PROPERTY_3D_CAPABILITY_AND_GALLERY_VERIFICATION",
-      "intent": "The architecture gallery maps to the same governed service intent."
-    },
-    {
-      "from": "/rendezvenyfotozas-budapest",
-      "to": "/hu/rendezvenyfotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Exact event/conference-photography replacement."
-    },
-    {
-      "from": "/rendezvenyfotozas",
-      "to": "/hu/rendezvenyfotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Collapse the existing Wix redirect chain directly to the final governed target."
-    },
-    {
-      "from": "/rovidfilm-keszites",
-      "to": "/hu/film-video/",
-      "status": "HOLD_NEEDS_EXACT_VIDEO_TARGET_VERIFICATION",
-      "intent": "video production; retain legacy or develop exact dedicated target if verified before cutover, not automatic streaming equivalence"
-    },
-    {
-      "from": "/referencia-videók",
-      "to": "/hu/film-video/#film-archive",
-      "status": "HOLD_FILM_ARCHIVE_PARITY_VERIFICATION",
-      "intent": "Broad video-reference intent consolidates to the governed video family."
+      "from": "/partnereink",
+      "to": "/hu/partnerek/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Current historical partner archive and independent partner relationships.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/podcast-keszites",
       "to": "/hu/podcast-keszites/",
-      "status": "HOLD_PODCAST_CURRENT_SCOPE_VERIFICATION",
-      "intent": "Exact governed video-podcast replacement."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Audio/video podcast production.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
-      "from": "/service-page/portfólió-és-divatfotózás",
+      "from": "/portfolio-fotozas-budapest",
       "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "The Wix page combines portfolio and fashion photography, so the shared portrait family preserves both intents without discarding the fashion half."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Personal and portfolio portraits.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/portfolio-fotozas-galeria",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Selected portfolio photos on the portrait service page.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/portrefotozas-galeria",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Portrait photos on the portrait service page.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/referencia-videók",
+      "to": "/hu/referenciak/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Current reference page links directly to the historical film catalogue; no server-generated fragment overrides original fragments.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/reklam-fotozas-budapest",
+      "to": "/hu/brandfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Advertising, product and brand photography.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/reklamfoto-galeria",
+      "to": "/hu/brandfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Brand and advertising visual examples.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/rendezvenyfotozas",
+      "to": "/hu/rendezvenyfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "earlier_wix_inventory"
+      ],
+      "intent": "Event photography; avoid chaining old Wix redirect.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/rendezvenyfotozas-budapest",
+      "to": "/hu/rendezvenyfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Event photography and video.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/rovidfilm-keszites",
+      "to": "/hu/fotoprodukcio/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Short film and video production.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/service-page/cv-önéletrajz-fotózás",
       "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Exact governed CV service."
-    },
-    {
-      "from": "/service-page/mini-portfólió-társkereső-fotózás-1",
-      "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Closest governed personal-portrait/dating replacement."
-    },
-    {
-      "from": "/service-page/személyes-egyeztetés-a-stúdióban",
-      "to": "/hu/kapcsolat/",
-      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
-      "intent": "Consultation/booking intent maps safely to governed contact while submission remains gated."
-    },
-    {
-      "from": "/service-page/művészi-aktfotózás",
-      "to": "/hu/privat-portre-es-muveszi-fotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Governed specialist fine-art route."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "CV/headshot portrait.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
       "from": "/service-page/glamour-boudoir-fotózás",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Governed specialist glamour/boudoir route."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Private glamour/boudoir specialization.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/service-page/mini-portfólió-társkereső-fotózás-1",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Personal/dating portrait scope.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/service-page/művészi-aktfotózás",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Adult artistic portrait specialization.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/service-page/portfólió-és-divatfotózás",
+      "to": "/hu/portrefotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "earlier_wix_inventory"
+      ],
+      "intent": "Portfolio and fashion portrait scope.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/service-page/személyes-egyeztetés-a-stúdióban",
+      "to": "/hu/kapcsolat/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "earlier_wix_inventory"
+      ],
+      "intent": "Direct appointment/consultation; verify current flow before activation.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/személyes-egyeztetés-online",
       "to": "/hu/kapcsolat/",
-      "status": "HOLD_BOOKING_FLOW_VERIFICATION",
-      "intent": "Online consultation maps to governed contact while submission remains gated."
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Direct consultation and inquiry, not automatic booking; verify current flow before activation.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/üzleti-kreatív-portréfotózás",
       "to": "/hu/portrefotozas/",
-      "status": "CANDIDATE_NOT_ACTIVE",
-      "intent": "Exact governed business-portrait replacement."
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "earlier_wix_inventory"
+      ],
+      "intent": "Business and creative portrait.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/webdesign",
+      "to": "/hu/brandfotozas/",
+      "kind": "http_301_candidate",
+      "relation": "related",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_web_history"
+      ],
+      "intent": "Historical web design; visuals for websites, not a current web-development offer.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     }
   ]
 }

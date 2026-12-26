@@ -8,6 +8,7 @@ from partner_reference_index import render_partner,extra_sources,schema_list,ITE
 R=Path(__file__).resolve().parents[1]
 D=R/'dist-platform'
 C=json.loads((R/'content/photography-focus.json').read_text(encoding='utf-8'))
+J=json.loads((R/'content/focus-journey.json').read_text(encoding='utf-8'))
 M=json.loads((D/'platform-build.json').read_text(encoding='utf-8'))
 if M.get('mode')!='review' or os.environ.get('BUILD_MODE','review')!='review':
     raise SystemExit('Photography focus is a review-only source until separate publication and contact/privacy approvals')
@@ -24,13 +25,14 @@ STREAM_REFERENCE=next(x for x in C['references'] if x.get('id')=='varos-hangja-m
 STREAM_EXPERIENCE=C['streamingExperience']
 PORTFOLIO=json.loads((R/'content/focus-portfolio.json').read_text(encoding='utf-8'))
 WIX_REFERENCES=json.loads((R/'content/focus-wix-references.json').read_text(encoding='utf-8'))['records']
-PORTFOLIO_BY_SERVICE={k:[i for i in PORTFOLIO['images'] if i['service']==k] for k in ('portrait','brand')}
+PORTFOLIO_BY_SERVICE={k:[i for i in PORTFOLIO['images'] if i['service']==k] for k in ('portrait','brand','event','production')}
 if {i['service'] for i in PORTFOLIO['images']}!=set(PORTFOLIO_BY_SERVICE):raise SystemExit('Unapproved portfolio service category')
 portfolio_dest=D/'assets/focus-portfolio'
 shutil.rmtree(portfolio_dest,ignore_errors=True)
 portfolio_dest.mkdir(parents=True,exist_ok=True)
 for record in PORTFOLIO['images']:
-    if record['rightsStatus']!='user_confirmed_2026-09-07' or record['creatorMetadataExact']!='Viktoria Speier':raise SystemExit('Unverified image rights or creator '+record['id'])
+    if record['rightsStatus']!='user_confirmed_2026-09-07':raise SystemExit('Unverified image rights '+record['id'])
+    if record['creatorMetadataExact']!='Viktoria Speier' and not (record.get('creatorName') is None and record.get('creatorMetadataExact') is None and record.get('ownerConfirmationDate')=='2026-12-26'):raise SystemExit('Unverified or unapproved image credit '+record['id'])
     if not record['sourcePage'].startswith('https://www.hipstudio.hu/') or not record['originalUrl'].startswith('https://static.wixstatic.com/media/'):raise SystemExit('Unapproved source '+record['id'])
     for variant in record['variants']:
         src=R/variant['sourcePath']
@@ -49,7 +51,7 @@ for logo in PARTNER_LOGOS['logos']:
     shutil.copyfile(logo_src,logo_dest/logo_src.name)
 GROUPS=C['serviceGroups']
 CHILDREN=C['serviceChildren']
-PUBLIC=('home',*GROUPS,'references','partners','about','contact','trust','legal','privacy')
+PUBLIC=('home',*GROUPS,'private','references','partners','about','contact','trust','legal','privacy')
 ROUTES['privacy']=PRIVACY
 SERVICE_PRESET={'portrait':'portrait','brand':'brand','event':'event','production':'production','podcast':'podcast','stream':'streaming'}
 GRAPHICS=('home',*GROUPS,'archive')
@@ -79,24 +81,8 @@ def labels(key,lang):
     if key in SERVICES:return SERVICES[key]['name'][lang]
     vals={'home':('Főoldal','Home','Start'),'private':('Privát és művészi portré','Private and artistic portrait','Private und künstlerische Porträts'),'references':('Referenciák','References','Referenzen'),'partners':('Partnerek','Partners','Partner'),'about':('Rólunk','About','Über uns'),'contact':('Kapcsolat','Contact','Kontakt'),'trust':('Adatvédelem és AI Trust','Privacy and AI Trust','Datenschutz und AI Trust'),'legal':('Impresszum','Legal notice','Impressum'),'quote':('Ajánlatkérés','Request a quote','Angebot anfragen'),'privacy':('Adatkezelési tájékoztató','Privacy notice','Datenschutzhinweise')}
     return t(lang,*vals[key])
-def title(key,lang):
-    if key=='home':return t(lang,'Digitális tartalomgyártó ügynökség | Budapest','Digital content production agency | Hungary','Digitale Content-Produktion | Budapest, Ungarn')
-    if key=='portrait':return t(lang,'Üzleti, executive, önéletrajzi és személyes portréfotózás Budapesten','Business, executive, CV and personal portrait photography in Budapest','Business-, Executive-, Bewerbungs- und persönliche Porträtfotografie in Budapest')
-    if key=='brand':return t(lang,'Brandfotózás, magazin- és kampánytartalom Budapesten','Brand photography, editorial and campaign content in Budapest','Brandfotografie, Magazin- und Kampagnencontent in Budapest')
-    if key=='event':return t(lang,'Rendezvényfotózás és rendezvényvideózás | Budapest és Magyarország','Event photography and videography | Budapest and Hungary','Eventfotografie und Eventvideo | Budapest und Ungarn')
-    if key=='production':return t(lang,'Teljes fotó- és videóprodukció, tartalomgyártás Budapesten','Full photo and video production, content creation in Budapest','Vollständige Foto- und Videoproduktion, Content-Produktion in Budapest')
-    if key in SERVICES:return labels(key,lang)+' '+t(lang,'Budapest és Magyarország','in Budapest and Hungary','in Budapest und Ungarn')
-    if key=='private':return t(lang,'Privát portré és művészi aktfotózás Budapesten','Private portraits and artistic nude photography in Budapest','Private Porträts und künstlerische Aktfotografie in Budapest')
-    return labels(key,lang)
-def desc(key,lang):
-    if key=='home':return t(lang,'HIPStudio 2006 óta. Fotó, film, közösségi médiás tartalom, podcast, élő közvetítés és teljes produkció Budapestről, egész Magyarországon.','HIPStudio since 2006. Photography, film, social content, podcasts, live streaming and full production from Budapest across Hungary.','HIPStudio seit 2006. Fotografie, Film, Social-Media-Content, Podcasts, Livestreaming und Gesamtproduktion von Budapest aus in ganz Ungarn.')
-    if key in SERVICES:return DECISIONS[key]['outcome'][lang]+' '+t(lang,'Budapesten és Magyarországon, előzetes egyeztetéssel.','In Budapest and across Hungary by arrangement.','In Budapest und ganz Ungarn nach Vereinbarung.')
-    if key=='private':return t(lang,'Privát portré, glamour és művészi aktfotózás Budapesten felnőtteknek, diszkrét, előre egyeztetett keretekkel. Képek publikálása csak külön megállapodással.','Private portraits, glamour and artistic nude photography for adults in Budapest, with discreet, agreed boundaries and separate publication permissions.','Private Porträts, Glamour- und künstlerische Aktfotografie für Erwachsene in Budapest, diskret und nach Vereinbarung. Veröffentlichung nur nach gesonderter Vereinbarung.')
-    if key=='references':return t(lang,'A HIPStudio történeti referenciái, valamint Bánhalmi Norbert és Speier Vikó dokumentált szakmai munkái, eredeti kreditekkel és forrásokkal.','Historical HIPStudio references and documented professional work by Norbert Bánhalmi and Vikó Speier, with original credits and sources.','Historische HIPStudio-Referenzen sowie dokumentierte Arbeiten von Norbert Bánhalmi und Vikó Speier mit ursprünglichen Credits und Quellen.')
-    if key=='partners':return t(lang,'A HIPStudio több mint húsz éves szakmai múltjához kapcsolódó válogatott történeti partnerlogók. A jelenlegi jogi vagy megbízási kapcsolatot nem jelzik.','Selected historical partner logos from HIPStudio’s professional history of over twenty years, not evidence of current engagements or endorsements.','Ausgewählte historische Partnerlogos aus über zwanzig Jahren HIPStudio-Geschichte, kein Nachweis aktueller Aufträge oder Empfehlungen.')
-    if key=='about':return t(lang,'Ismerje meg a több mint 20 éve együtt dolgozó HIPStudio szakmai magját, budapesti stúdióját és független magyarországi szakmai partnereit.','Meet HIPStudio’s professional core, working together for over twenty years, its Budapest studio and independent production partners in Hungary.','Lernen Sie den seit über zwanzig Jahren zusammenarbeitenden HIPStudio-Kern, das Budapester Studio und die unabhängigen Fachpartner kennen.')
-    if key=='contact':return t(lang,'Kérjen egyedi ajánlatot egyszeri vagy rendszeres digitális tartalomgyártásra, fotó- és videóprodukcióra Budapesten és Magyarországon.','Request an individual proposal for one-off or ongoing digital content and photo/video production in Budapest and Hungary.','Individuelles Angebot für einmalige oder laufende digitale Content-, Foto- und Videoproduktion in Budapest und Ungarn anfragen.')
-    return t(lang,'A HIPStudio budapesti fotó- és produkciós stúdió szakmai, kapcsolati és dokumentációs információi.','Professional, contact and documentation information for HIPStudio, the Budapest photography and production studio.','Fach-, Kontakt- und Dokumentationsinformationen für HIPStudio, das Foto- und Produktionsstudio in Budapest.')
+def title(key,lang):return J['metadata'][key]['title'][lang]
+def desc(key,lang):return J['metadata'][key]['description'][lang]
 def CTA(lang,service=''):
     q=h('contact',lang)+('?service='+service if service else '')
     return a(q,t(lang,'Beszéljünk a feladatról','Let’s talk about your project','Sprechen wir über Ihr Projekt'),'hs-button hs-button--solid')
@@ -108,7 +94,7 @@ def header(key,lang,paths=None):
     descriptions={'home':L('A fotó, a film és a hang egy csapatban','Photography, film and sound in one team','Foto, Film und Ton in einem Team'),'references':L('Ne a szavainknak higgyen: nézze meg','See the documented work, not just the words','Nicht nur Worte: dokumentierte Arbeiten'),'partners':L('Korábbi szakmai együttműködések','Historical professional collaborations','Frühere fachliche Zusammenarbeiten'),'about':L('Honnan indultunk és kikkel dolgozunk','Where we started and who we work with','Woher wir kommen und mit wem wir arbeiten'),'contact':L('Mondja el, mi a feladat','Tell us about the assignment','Sagen Sie uns, worum es geht'),'trust':L('Diszkréció, adatvédelem és források','Discretion, privacy and sources','Diskretion, Datenschutz und Quellen')}
     def menu_item(k):
         blurb=C['cardCopy'][k][lang] if k in GROUPS else descriptions[k]
-        return f'<div class="hs-menu-group"><a class="hs-menu-link" data-menu-destination="{k}" href="{h(k,lang)}"'+(' aria-current="page"' if k==key else '')+f'><strong>{e(labels(k,lang))}</strong><span>{e(blurb)}</span></a></div>'
+        return f'<div class="hs-menu-group"><a class="hs-menu-link" data-menu-destination="{k}" href="{h(k,lang)}"'+(' aria-current="page"' if k==key else ' aria-current="true"' if key=='private' and k=='portrait' else '')+f'><strong>{e(labels(k,lang))}</strong><span>{e(blurb)}</span></a></div>'
     nav=''.join(f'<div class="hs-need-menu"><p class="hs-menu-heading">{e(n["title"][lang])}</p>'+''.join(menu_item(k) for k in n['services'])+'</div>' for n in NEEDS);other=''.join(menu_item(k) for k in ('home','references','partners','about','contact','trust'))
     logo=f'<a class="hs-brand hs-brand-lockup" href="{h("home",lang)}"><span class="hs-wordmark">HIP<span>Studio</span></span><small>{L("Budapest · 2006 óta","Budapest · since 2006","Budapest · seit 2006")}</small></a>'
     openlabel=L('Menü megnyitása','Open menu','Menü öffnen');closelabel=L('Menü bezárása','Close menu','Menü schließen')
@@ -150,9 +136,11 @@ def home(lang):
     out+=section(f'<h2>{e(C["homeDecision"]["decisionTitle"][lang])}</h2><p>{e(C["homeDecision"]["decisionText"][lang])}</p>',id='decision')
     out+=section(f'<div class="hs-split"><div><p class="hs-eyebrow">HIPStudio / 1111 BUDAPEST</p><h2>{L("Kezdjük egy értelmes párbeszéddel.","Start with a good conversation.","Beginnen wir mit einem guten Gespräch.")}</h2></div><div><p>{e(C["operator"]["studio"])} · {L("Helyszíni produkció egyeztetett keretben egész Magyarországon.","On-location production across Hungary by arrangement.","Vor-Ort-Produktion in ganz Ungarn nach Vereinbarung.")}</p><p>{e(C["homeDecision"]["nextText"][lang])}</p>{CTA(lang)}</div></div>','dark')
     return out
+def section_nav(lang,items,label=None):
+    return '<nav class="hs-section-nav" aria-label="'+e(label or t(lang,'Gyors tájékozódás','Quick navigation','Schnellnavigation'))+'">'+''.join(a('#'+target,txt,'hs-text-link') for target,txt in items)+'</nav>'
 def decision_section(key,lang):
     d=DECISIONS[key]
-    return section(f'<div class="hs-buyer-grid" data-buyer-decision="{e(key)}"><div><h2>{t(lang,"Kinek szól?","Who needs it?","Für wen?")}</h2><p class="hs-outcome">{e(d["audience"][lang])}</p></div><div><h2>{t(lang,"Mi lesz az eredmény?","What comes out of it?","Was entsteht daraus?")}</h2><p class="hs-outcome">{e(d["outcome"][lang])}</p></div></div>','soft')
+    return section(f'<div class="hs-buyer-grid" data-buyer-decision="{e(key)}"><div><h2>{t(lang,"Kinek szól?","Who needs it?","Für wen?")}</h2><p class="hs-outcome">{e(d["audience"][lang])}</p></div><div><h2>{t(lang,"Mi lesz az eredmény?","What comes out of it?","Was entsteht daraus?")}</h2><p class="hs-outcome">{e(d["outcome"][lang])}</p></div></div>','soft',id='at-a-glance')
 def streaming_experience(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     conference=STREAM_EXPERIENCE['conference'];partner=STREAM_EXPERIENCE['partner']
@@ -183,27 +171,49 @@ def portfolio_gallery(key,lang):
         src='/assets/focus-portfolio/'+v['file']
         srcset=', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in variants)
         source_label=L('Forrás: korábbi HIPStudio-galéria','Source: previous HIPStudio gallery','Quelle: bisherige HIPStudio-Galerie')
-        credit=L('Fotó: Speier Vikó','Photography: Vikó Speier','Foto: Vikó Speier')
+        credit=L('Fotó: Speier Vikó','Photography: Vikó Speier','Foto: Vikó Speier') if record['creatorName']=='Speier Vikó' else L('HIPStudio-archívum · egyéni alkotói kredit nem igazolt','HIPStudio archive · individual photographer not verified','HIPStudio-Archiv · individueller Fotocredit nicht bestätigt')
         figures.append(f'<figure data-portfolio-image="{e(record["id"])}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) calc((100vw - 72px) / 2), 420px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><figcaption><span>{e(credit)}</span><span><a href="{e(record["sourcePage"])}" data-portfolio-source="{e(record["id"])}" rel="noopener noreferrer">{e(source_label)} <span aria-hidden="true">→</span></a></span></figcaption></figure>')
-    title=L('Válogatott portréfotók','Selected portrait photographs','Ausgewählte Porträtfotografien') if key=='portrait' else L('Válogatott vizuális portfólió','Selected visual portfolio','Ausgewähltes visuelles Portfolio')
-    intro=L('Speier Vikó önálló szakmai partnerünk fotográfiáiból, amelyek a HIPStudio korábbi nyilvános galériáin is szerepelnek. A képek vizuális megközelítéseket mutatnak, nem egy adott ügyfél vagy jelenlegi megbízás igazolásai.','Photographs by our independent professional partner Vikó Speier, also published in previous public HIPStudio galleries. These images show visual approaches, not evidence of a particular client or current commission.','Fotografien unserer selbstständigen Fachpartnerin Vikó Speier, die auch in den bisherigen öffentlichen HIPStudio-Galerien gezeigt werden. Die Bilder vermitteln visuelle Ansätze, belegen jedoch keine bestimmte Kundenbeziehung oder einen aktuellen Auftrag.')
-    return section(f'<h2>{e(title)}</h2><p>{e(intro)}</p><div class="hs-gallery" data-portfolio-gallery="{e(key)}">{"".join(figures)}</div>',id='portfolio')
+    title={'portrait':L('Válogatott portréfotók','Selected portrait photographs','Ausgewählte Porträtfotografien'),'brand':L('Válogatott vizuális portfólió','Selected visual portfolio','Ausgewähltes visuelles Portfolio'),'event':L('Egy pillanat az archívumból','A moment from the archive','Ein Moment aus dem Archiv'),'production':L('Vizuális koncepciók az archívumból','Visual concepts from the archive','Visuelle Konzepte aus dem Archiv')}[key]
+    intro=L('A HIPStudio korábbi nyilvános galériáiból. A fotósi kreditet kizárólag igazolt esetben tüntetjük fel. A képek vizuális példák; nem igazolnak konkrét ügyfélmegbízást, teljes produkciós szerepet vagy szabad képfelhasználást.','From earlier public HIPStudio galleries. Individual photography credits appear only when verified. The images illustrate visual approaches, not a particular commission, full production role or a public reuse licence.','Aus früheren öffentlichen HIPStudio-Galerien. Individuelle Fotografencredits erscheinen nur, wenn sie belegt sind. Die Bilder zeigen visuelle Ansätze, keinen bestimmten Auftrag, keine vollständige Produktionsrolle und keine freie Nutzung.')
+    first=''.join(figures[:3]);more=''
+    if len(figures)>3:
+        more=f'<details class="hs-more-portfolio"><summary>{e(L("További képek","More images","Weitere Bilder"))} ({len(figures)-3})</summary><div class="hs-gallery" data-portfolio-gallery="{e(key)}">{"".join(figures[3:])}</div></details>'
+    return section(f'<h2>{e(title)}</h2><p>{e(intro)}</p><div class="hs-gallery" data-portfolio-gallery="{e(key)}">{first}</div>{more}','compact',id='portfolio')
+
 def service(key,lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     s=SERVICES[key];d=DECISIONS[key];preset=SERVICE_PRESET[key]
     out=hero(key,lang,L('Budapest · Magyarország','Budapest · Hungary','Budapest · Ungarn'),s['name'][lang],d['approach'][lang],service=preset,compact=True,problem=d['problem'][lang])
+    items=[('at-a-glance',L('Kinek és mire?','Who and what?','Für wen und wofür?')),('evidence',L('Referenciák','References','Referenzen')),('questions',L('Gyakori kérdések','FAQ','Fragen')),('request',L('Ajánlatkérés','Request a quote','Angebot anfragen'))]
+    out+=section(section_nav(lang,items),'compact')
     out+=decision_section(key,lang)
+    if key=='brand':
+        out+=section(f'<p class="hs-portfolio-note">{L("Korábbi grafikai, szövegírási, online marketing- vagy webes feladathoz keres megoldást? A mai HIPStudio-ajánlat a márkához szükséges fotó- és videótartalomra, vizuális koncepcióra koncentrál. Önálló webfejlesztést, szövegírást vagy hirdetéskezelést nem ígérünk automatikusan.","Looking for an earlier graphics, copywriting, online marketing or web service? Today HIPStudio focuses on brand photography, video content and visual direction. Stand-alone web development, copywriting or ad management is not automatically included.","Suchen Sie frühere Grafik-, Text-, Online-Marketing- oder Webleistungen? Heute konzentriert sich HIPStudio auf Foto- und Videoinhalte sowie visuelle Konzepte für Marken. Eigenständige Webentwicklung, Text- oder Anzeigenbetreuung ist nicht automatisch enthalten.")}</p>','compact')
+    if key=='production':
+        out+=section(f'<p class="hs-portfolio-note">{L("Korábbi ingatlan- vagy épületfotózási, illetve catering-megkeresés? A jelenlegi ajánlat a fotó- és videóprodukció megszervezése; önálló ingatlanfotózást, 3D- vagy catering-szolgáltatást nem hirdetünk. A szükséges külső részfeladatokat csak egyeztetett keretben szervezzük.","Looking for earlier property or architecture photography, or catering? Our current offer is photo and video production coordination; we do not advertise stand-alone property photography, 3D or catering. External elements are coordinated only within the agreed production scope.","Suchen Sie frühere Immobilien- oder Architekturfotografie oder Catering? Unser aktuelles Angebot ist die Koordination von Foto- und Videoproduktion; eigenständige Immobilienfotografie, 3D oder Catering werden nicht beworben. Externe Teilaufgaben koordinieren wir nur im vereinbarten Produktionsrahmen.")}</p>','compact')
+    if key=='portrait':
+        out+=section(f'<p>{L("Személyes portré, glamour, boudoir vagy művészi aktfotózás felnőtteknek, diszkrét keretek között.","Personal portraits, glamour, boudoir or artistic nudes for adults, within discreet boundaries.","Persönliche Porträts, Glamour, Boudoir oder künstlerische Aktfotografie für Erwachsene im diskreten Rahmen.")}</p>{a(h("private",lang),labels("private",lang)+" →","hs-text-link")}','compact')
+    out+=section(f'<div class="hs-split"><div><h2>{L("A munkáink beszéljenek helyettünk.","Let the work speak for itself.","Lassen wir die Arbeiten für sich sprechen.")}</h2><p>{e(C["serviceTrust"][lang])}</p></div><div class="hs-actions">{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}{a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</div></div>','compact',id='evidence')
+    out+=portfolio_gallery(key,lang)
+    # Event/production gallery examples do not erase verified historical film and event links.
+    if key in ('event','production'):
+        if key=='event':out+=section(f'<p class="hs-portfolio-note" data-portfolio-status="archived-references">{L("A dokumentált rendezvényreferenciák forrásait külön mutatjuk be.","The documented event references retain their sources.","Dokumentierte Eventreferenzen behalten ihre Quellen.")}</p><div class="hs-actions">{a(h("references",lang),L("Dokumentált rendezvényreferenciák →","Documented event references →","Dokumentierte Eventreferenzen →"),"hs-text-link")}{a(h("references",lang)+"#wix-film-catalogue",L("Korábbi Wix-filmjegyzék →","Historical Wix film catalogue →","Historischer Wix-Filmkatalog →"),"hs-text-link")}</div>','compact')
+        else:out+=section(f'<p class="hs-portfolio-note" data-portfolio-status="archived-film-catalogue">{L("A korábbi Wix-videógaléria nyilvános filmcímei a forrásjegyzékben szerepelnek; önmagukban nem igazolják a készítő vagy a megrendelő szerepét.","The earlier Wix video titles are listed in our source catalogue; a title alone does not establish a creator or commissioned role.","Die früheren Wix-Filmtitel stehen im Quellenkatalog; ein Titel allein belegt weder Urheberschaft noch Auftraggeber.")}</p>{a(h("references",lang)+"#wix-film-catalogue",L("Korábbi Wix-filmjegyzék →","Historical Wix film catalogue →","Historischer Wix-Filmkatalog →"),"hs-text-link")}','compact')
     faqs=[]
     for i,(q,ans) in enumerate(s['faq'][lang]):
         first,sep,rest=ans.partition('. ')
         content=f'<strong>{e(first+("." if sep else ""))}</strong>'+(' '+e(rest) if sep else '')
         faqs.append(f'<details><summary>{e(q)}</summary><div class="hs-disclosure"><p>{content}</p></div></details>')
-    out+=section(f'<p class="hs-eyebrow">{L("Mielőtt dönt","Before you decide","Vor Ihrer Entscheidung")}</p><h2>{L("Kérdések, amelyekre jobb előre válaszolni","Questions worth answering first","Fragen, die wir besser vorher klären")}</h2><div class="hs-faq">{"".join(faqs)}</div>')
-    out+=section(f'<div class="hs-split"><div><h2>{L("A munkáink beszéljenek helyettünk.","Let the work speak for itself.","Lassen wir die Arbeiten für sich sprechen.")}</h2><p>{e(C["serviceTrust"][lang])}</p></div><div class="hs-actions">{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}{a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</div></div>',id='evidence')
-    out+=portfolio_gallery(key,lang)
+    out+=section(f'<p class="hs-eyebrow">{L("Mielőtt dönt","Before you decide","Vor Ihrer Entscheidung")}</p><h2>{L("Kérdések, amelyekre jobb előre válaszolni","Questions worth answering first","Fragen, die wir besser vorher klären")}</h2><div class="hs-faq">{"".join(faqs)}</div>',id='questions')
     scenarios=''.join(f'<article><span aria-hidden="true">0{i+1}</span><h3>{e(x[lang])}</h3></article>' for i,x in enumerate(C['serviceScenarios'][key]))
     out+=section(f'<p class="hs-eyebrow">{L("Milyen helyzetekben?","Which situations?","In welchen Situationen?")}</p><h2>{L("A célhoz válasszunk eszközt.","Choose the tools to fit the goal.","Wählen wir die Mittel passend zum Ziel.")}</h2><p>{e(d["decision"][lang])}</p><div class="hs-scenario-grid">{scenarios}</div>','soft')
-    out+=section(f'<div class="hs-split"><div><h2>{e(d["next"][lang])}</h2></div><div><p>{L("A jó munka tiszta feltételekkel indul. Egyedi írásos ajánlatban egyeztetjük az időpontot, helyszínt, átadást, felhasználást és azt, ki miért felel.","Good work starts with clear terms. Our written proposal agrees timing, location, deliverables, usage and exactly who is responsible for what.","Gute Arbeit beginnt mit klaren Bedingungen. Im individuellen schriftlichen Angebot vereinbaren wir Termin, Ort, Lieferumfang, Nutzung und wer wofür verantwortlich ist.")}</p>{CTA(lang,preset)}</div></div>','dark')
+    out+=section(f'<div class="hs-split"><div><h2>{e(d["next"][lang])}</h2></div><div><p>{L("A jó munka tiszta feltételekkel indul. Egyedi írásos ajánlatban egyeztetjük az időpontot, helyszínt, átadást, felhasználást és azt, ki miért felel.","Good work starts with clear terms. Our written proposal agrees timing, location, deliverables, usage and exactly who is responsible for what.","Gute Arbeit beginnt mit klaren Bedingungen. Im individuellen schriftlichen Angebot vereinbaren wir Termin, Ort, Lieferumfang, Nutzung und wer wofür verantwortlich ist.")}</p>{CTA(lang,preset)}</div></div>','dark',id='request')
+    return out
+def private(lang):
+    L=lambda hu,en,de:t(lang,hu,en,de); d=J['private']
+    out=hero('private',lang,L('Budapest · Portréfotózás','Budapest · Portrait photography','Budapest · Porträtfotografie'),d['heading'][lang],d['lead'][lang],service='portrait',compact=True)
+    out+=section(f'<p>{a(h("portrait",lang),labels("portrait",lang)+" →","hs-text-link")} · {a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</p>','compact')
+    out+=section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in d['parts'])+CTA(lang,'portrait'),'soft')
     return out
 def wix_film_catalogue(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
@@ -222,7 +232,7 @@ def wix_film_catalogue(lang):
     return section(f'<h2>{L("Korábbi Wix-filmjegyzék","Historical Wix film catalogue","Historischer Wix-Filmkatalog")}</h2><p>{e(intro)}</p><p>{source}</p>{"".join(groups)}',id='wix-film-catalogue')
 def references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
-    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("A korábbi nyilvános HIPStudio-galériákból válogatott, forrásjelölt Speier Vikó-fotók a szolgáltatásoknál tekinthetők meg.","Selected source-credited photographs by Vikó Speier from earlier public HIPStudio galleries are available on the service pages.","Ausgewählte Fotografien von Vikó Speier mit Quellenangabe aus früheren öffentlichen HIPStudio-Galerien finden Sie auf den Leistungsseiten.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}</div>',id='wix-photo-galleries')
+    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("A HIPStudio nyilvános galériáiból válogatott, forrásjelölt fotók a szolgáltatásoknál tekinthetők meg; az igazolt fotóskreditet feltüntetjük.","Selected source-attributed photographs from earlier public HIPStudio galleries are on the service pages; verified individual credits are shown.","Ausgewählte Fotos aus früheren öffentlichen HIPStudio-Galerien mit Quellenangabe finden Sie auf den Leistungsseiten; belegte individuelle Credits werden genannt.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-példa →","Event photography example →","Eventfotobeispiel →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}</div>',id='wix-photo-galleries')
     rows=[]
     for i,x in sorted(enumerate(C['references']),key=lambda pair:-pair[1]['year']):
         if x.get('id')==STREAM_REFERENCE['id']:
@@ -231,7 +241,8 @@ def references(lang):
         else:
             rows.append(f'<li><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><div class="hs-source-links">{"".join(ext(url,label) for label,url in x["links"])}</div>{extra_sources(i,lang)}</article></li>')
     rows=''.join(rows)
-    return hero('references',lang,'HIPStudio · 2006',labels('references',lang),t(lang,"A jelzőknél többet mondanak az elvégzett munkák. Saját stúdiótörténetünk és önálló szakmai partnereink dokumentált munkái szerepelnek itt; mindegyiknél látható a forrás és az igazolható szerep.","Completed work says more than adjectives. Here is our studio history and documented work by our independent professional partners; each reference shows its source and the role that can be documented.","Abgeschlossene Arbeiten sagen mehr als Adjektive. Hier finden Sie unsere Studiogeschichte und dokumentierte Arbeiten unserer selbstständigen Fachpartner; jede Referenz zeigt die Quelle und die belegbare Rolle."),compact=True)+gallery_links+section(f'<h2>{t(lang,"A HIPStudio történetéből","From HIPStudio’s history","Aus der Geschichte von HIPStudio")}</h2><ul class="hs-reference-list">{rows}</ul>')+wix_film_catalogue(lang)+section(f'<h2>{t(lang,"Bánhalmi Norbert és Speier Vikó szakmai referenciái","Norbert Bánhalmi and Vikó Speier’s professional references","Fachreferenzen von Norbert Bánhalmi und Vikó Speier")}</h2>{render_partner(lang)}','soft',id='partner-references')
+    jump=section(section_nav(lang,[('wix-photo-galleries',L('Fotók','Photos','Fotos')),('studio-history',L('Saját referenciák','Studio references','Studioreferenzen')),('wix-film-catalogue',L('Filmek','Films','Filme')),('partner-references',L('Partneri archívum','Partner archive','Partnerarchiv'))]),'compact')
+    return hero('references',lang,'HIPStudio · 2006',labels('references',lang),t(lang,"A jelzőknél többet mondanak az elvégzett munkák. Saját stúdiótörténetünk és önálló szakmai partnereink dokumentált munkái szerepelnek itt; mindegyiknél látható a forrás és az igazolható szerep.","Completed work says more than adjectives. Here is our studio history and documented work by our independent professional partners; each reference shows its source and the role that can be documented.","Abgeschlossene Arbeiten sagen mehr als Adjektive. Hier finden Sie unsere Studiogeschichte und dokumentierte Arbeiten unserer selbstständigen Fachpartner; jede Referenz zeigt die Quelle und die belegbare Rolle."),compact=True)+jump+gallery_links+section(f'<h2>{t(lang,"A HIPStudio történetéből","From HIPStudio’s history","Aus der Geschichte von HIPStudio")}</h2><ul class="hs-reference-list">{rows}</ul>',id='studio-history')+wix_film_catalogue(lang)+section(f'<h2>{t(lang,"Bánhalmi Norbert és Speier Vikó szakmai referenciái","Norbert Bánhalmi and Vikó Speier’s professional references","Fachreferenzen von Norbert Bánhalmi und Vikó Speier")}</h2>{render_partner(lang)}','soft',id='partner-references')
 def partners(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     cards=''.join(f'<figure class="hs-historical-logo" data-partner-logo="{e(x["id"])}"><img src="/assets/focus-partner-logos/{e(x["id"])}.webp" width="{x["width"]}" height="{x["height"]}" alt="{e(x["name"])}" loading="lazy" decoding="async"><figcaption>{e(x["name"])}</figcaption></figure>' for x in PARTNER_LOGOS['logos'])
@@ -252,11 +263,12 @@ def contact(lang):
 <div class="hs-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="hs-checkbox"><input type="checkbox" name="privacy_acknowledged" required><span>{L("Elolvastam az adatkezelési tájékoztatót.","I have read the privacy notice.","Ich habe die Datenschutzhinweise gelesen.")} {a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz"))}</span></label>
 <button class="hs-button hs-button--solid" type="submit" disabled>{L("Üzenet küldése","Send enquiry","Anfrage senden")}</button><p data-status role="status" aria-live="polite">{L("Az előnézetben az űrlap nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.","This preview does not send the form. Please email or call us directly.","In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.")}</p></form>'''
-    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Nem kell kész brief, de jó, ha tudjuk, mi a cél. Írja meg röviden a feladatot, helyszínt és időkeretet. Az ajánlatot az Ön igényeire szabjuk.","You don’t need a finished brief, but it helps to know the goal. Briefly describe the assignment, location and timing. We shape the proposal around your requirements.","Sie brauchen kein fertiges Briefing, aber das Ziel hilft uns. Beschreiben Sie kurz Auftrag, Ort und Zeitrahmen. Das Angebot richtet sich nach Ihrem Bedarf."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Kezdjük a beszélgetést","Start the conversation","Beginnen wir das Gespräch")}</h2>{form}</div><div><h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("Stúdióüzemeltető: Speier Vikó. A HIPStudio bérlőként használja a budapesti stúdiót.","Studio operator: Vikó Speier. HIPStudio uses the Budapest studio as a tenant.","Studiobetreiberin: Vikó Speier. HIPStudio nutzt das Budapester Studio als Mieter.")}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')
+    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Nem kell kész brief, de jó, ha tudjuk, mi a cél. Írja meg röviden a feladatot, helyszínt és időkeretet. Az ajánlatot az Ön igényeire szabjuk; a korábbi csomagárak és időpontok nem automatikusan érvényesek.","You don’t need a finished brief, but it helps to know the goal. Describe the assignment, location and timing. We shape the proposal around your requirements; earlier packages and appointment slots do not automatically apply.","Sie brauchen kein fertiges Briefing, aber das Ziel hilft uns. Beschreiben Sie kurz Auftrag, Ort und Zeitrahmen. Das Angebot richtet sich nach Ihrem Bedarf; frühere Paketpreise und Termine gelten nicht automatisch."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Kezdjük a beszélgetést","Start the conversation","Beginnen wir das Gespräch")}</h2>{form}</div><div><h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("Stúdióüzemeltető: Speier Vikó. A HIPStudio bérlőként használja a budapesti stúdiót.","Studio operator: Vikó Speier. HIPStudio uses the Budapest studio as a tenant.","Studiobetreiberin: Vikó Speier. HIPStudio nutzt das Budapester Studio als Mieter.")}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')
 def trust(lang):
-    return hero('trust',lang,'HIPStudio',labels('trust',lang),t(lang,"A tiszta beszéd az adatoknál is fontos. Emberi kontroll és a megbízás céljához igazított adatkezelés.","Straight talk matters when it comes to data, too. Human oversight and data handling suited to the assignment.","Klare Worte sind auch bei Daten wichtig. Menschliche Kontrolle und zweckbezogene Datenverarbeitung."),compact=True)+section(f'<h2>{t(lang,"Adatminimalizálás","Data minimisation","Datenminimierung")}</h2><p>{t(lang,"A megkereséshez csak a feladat megértéséhez szükséges adatokat kérjük. Az előnézet nem küld űrlapadatot, nem tölt be külső videót vagy analitikai címkét.","We ask only for the data needed to understand an enquiry. This preview does not send form data or load third-party video or analytics tags.","Wir erfragen nur die zur Bearbeitung der Anfrage erforderlichen Daten. Diese Vorschau versendet keine Formulardaten und lädt keine externen Videos oder Analyse-Tags.")}</p><h2>{t(lang,"Emberi döntés és források","Human decisions and sources","Menschliche Entscheidungen und Quellen")}</h2><p>{t(lang,"Az ajánlatot és a szerződés feltételeit ember ellenőrzi. Nem állítunk nem ellenőrzött ügyfélkapcsolatot, eredményt vagy képlicencet. A mesterséges intelligenciával kapcsolatos konkrét felhasználást a feladat és a megállapodás alapján tisztázzuk.","A person verifies the quote and contractual terms. We do not assert unverified client relationships, results or image licences. Any specific AI use is clarified according to the assignment and agreement.","Ein Mensch prüft Angebot und Vertragsbedingungen. Wir behaupten keine unbelegten Kundenbeziehungen, Ergebnisse oder Bildlizenzen. Eine konkrete KI-Nutzung wird entsprechend Auftrag und Vereinbarung geklärt.")}</p>{a(PRIVACY[lang],t(lang,"Adatkezelési tájékoztató","Privacy notice","Datenschutzhinweise"),"hs-button")}')
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    return hero('trust',lang,'HIPStudio',labels('trust',lang),L('A bizalmat nem fotóval vagy hangzatos jelzővel szerezzük meg, hanem egyértelmű felelősséggel, diszkrécióval és emberi döntésekkel.','Trust is built through clear responsibilities, discretion and human decisions, not grand claims.','Vertrauen entsteht durch klare Verantwortung, Diskretion und menschliche Entscheidungen, nicht durch große Worte.'),compact=True)+section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in J['trust'])+f'<div class="hs-actions">{a(PRIVACY[lang],labels("privacy",lang),"hs-button")}{a(h("legal",lang),labels("legal",lang)+" →","hs-text-link")}{a(h("contact",lang),labels("contact",lang)+" →","hs-text-link")}</div>')
 def legal(lang):
-    return hero('legal',lang,'Hipstudió Kft.',labels('legal',lang),t(lang,"Egyértelműen: a stúdió és a szerződő jogi személy adatai.","In plain terms: studio details and the contracting legal entity.","Klartext: Studiokontakt und vertragliche Rechtsperson."),compact=True)+section(f'<h2>{e(C["operator"]["name"])}</h2><p>{t(lang,"Székhely","Registered office","Firmensitz")}: {e(C["operator"]["registered"])}<br>{t(lang,"Cégjegyzékszám","Company registration","Firmenbuchnummer")}: {e(C["operator"]["companyRegistration"])}<br>{t(lang,"Adószám","Tax number","Steuernummer")}: {e(C["operator"]["taxNumber"])}<br>{t(lang,"Nyilvántartó cégbíróság","Register court","Registergericht")}: {e(C["operator"]["registryCourt"])}<br>{t(lang,"Ügyvezető","Managing director","Geschäftsführerin")}: Németh Tímea<br>{t(lang,"Stúdió","Studio","Studio")}: {e(C["operator"]["studio"])}<br>info@hipstudio.hu · +36 30 221 5506</p><p>{t(lang,"Az adószámot 2026. december 24-én a NAV nyilvános adatbázisában ellenőriztük.","The tax number was verified in the official NAV public database on 24 December 2026.","Die Steuernummer wurde am 24. Dezember 2026 in der öffentlichen NAV-Datenbank überprüft.")}</p>{ext(C["operator"]["taxVerification"]["source"],t(lang,"NAV adóalany-nyilvántartás","NAV taxpayer register","NAV-Steuerregister"))}')
+    return hero('legal',lang,'Hipstudió Kft.',labels('legal',lang),t(lang,"Egyértelműen: a stúdió és a szerződő jogi személy adatai.","In plain terms: studio details and the contracting legal entity.","Klartext: Studiokontakt und vertragliche Rechtsperson."),compact=True)+section(f'<h2>{e(C["operator"]["name"])}</h2><p>{t(lang,"Székhely","Registered office","Firmensitz")}: {e(C["operator"]["registered"])}<br>{t(lang,"Cégjegyzékszám","Company registration","Firmenbuchnummer")}: {e(C["operator"]["companyRegistration"])}<br>{t(lang,"Adószám","Tax number","Steuernummer")}: {e(C["operator"]["taxNumber"])}<br>{t(lang,"Nyilvántartó cégbíróság","Register court","Registergericht")}: {e(C["operator"]["registryCourt"])}<br>{t(lang,"Ügyvezető","Managing director","Geschäftsführerin")}: Németh Tímea<br>{t(lang,"Stúdió","Studio","Studio")}: {e(C["operator"]["studio"])}<br>info@hipstudio.hu · +36 30 221 5506</p><p>{t(lang,"Az adószámot 2026. december 24-én a NAV nyilvános adatbázisában ellenőriztük. A domain átvezetése előtt ismételt ellenőrzés szükséges.","The tax number was verified in the official NAV public database on 24 December 2026. A fresh check is required before domain cutover.","Die Steuernummer wurde am 24. Dezember 2026 in der öffentlichen NAV-Datenbank überprüft. Vor der Domainumstellung ist eine erneute Prüfung erforderlich.")}</p>{ext(C["operator"]["taxVerification"]["source"],t(lang,"NAV adóalany-nyilvántartás","NAV taxpayer register","NAV-Steuerregister"))}')
 def privacy(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     cfg=json.loads((R/'content/privacy-governance.json').read_text(encoding='utf-8'));controller=cfg['controller'];authority=cfg['supervisoryAuthority']
@@ -274,7 +286,11 @@ def graph(key,lang):
     web={'@type':'WebSite','@id':wid,'name':'HIPStudio','url':DOMAIN+'/','inLanguage':list(LANGS),'publisher':{'@id':oid}}
     page={'@type':'WebPage','@id':url+'#webpage','url':url,'name':title(key,lang),'description':desc(key,lang),'inLanguage':lang,'isPartOf':{'@id':wid}}
     trail=[{'@type':'ListItem','position':1,'name':labels('home',lang),'item':absolute('home',lang)}]
-    if key!='home':trail.append({'@type':'ListItem','position':2,'name':labels(key,lang),'item':url})
+    if key=='private':
+        trail.append({'@type':'ListItem','position':2,'name':labels('portrait',lang),'item':absolute('portrait',lang)})
+        trail.append({'@type':'ListItem','position':3,'name':labels(key,lang),'item':url})
+        page['about']={'@id':absolute('portrait',lang)+'#service'}
+    elif key!='home':trail.append({'@type':'ListItem','position':2,'name':labels(key,lang),'item':url})
     nid="https://www.banhalmi.art/#about"
     vid="https://www.banhalmiphotography.com/speier-viko/#person"
     bid="https://www.banhalmiphotography.com/#organization"
@@ -337,7 +353,9 @@ def graph(key,lang):
         for record in portfolio:
             v=record['variants'][1];asset=BASE+'/assets/focus-portfolio/'+v['file']
             image_id=asset+'#image';image_refs.append({'@id':image_id})
-            nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':record['alt'][lang],'inLanguage':lang,'creator':{'@id':vid},'creditText':'Vikó Speier','subjectOf':{'@type':'WebPage','url':record['sourcePage']}})
+            node={'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':record['alt'][lang],'inLanguage':lang,'subjectOf':{'@type':'WebPage','url':record['sourcePage']},'creditText':'Vikó Speier' if record['creatorName']=='Speier Vikó' else t(lang,'HIPStudio-archívum · egyéni alkotói kredit nem igazolt','HIPStudio archive · individual photographer not verified','HIPStudio-Archiv · individueller Fotocredit nicht bestätigt')}
+            if record['creatorName']=='Speier Vikó':node['creator']={'@id':vid}
+            nodes.append(node)
         page['image']=image_refs
     return {'@context':'https://schema.org','@graph':nodes}
 def render(key,lang,body):
@@ -351,7 +369,7 @@ def render(key,lang,body):
     M['pages']=[x for x in M['pages'] if x['path']!=page['path']]+[page]
 for lang in LANGS:
     for key in PUBLIC:
-        body=service(key,lang) if key in SERVICES else {'home':home,'references':references,'partners':partners,'about':about,'contact':contact,'trust':trust,'legal':legal,'privacy':privacy}[key](lang)
+        body=service(key,lang) if key in SERVICES else {'home':home,'private':private,'references':references,'partners':partners,'about':about,'contact':contact,'trust':trust,'legal':legal,'privacy':privacy}[key](lang)
         render(key,lang,body)
 # Existing project-path URLs survive in the review artifact but no obsolete service,
 # unknown photo, private material or previous business/Flúgos offer is republished.
@@ -362,12 +380,13 @@ for route in known_alias:
     p=D/route.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.touch(exist_ok=True)
 def legacy_target(route,lang):
     known=known_alias.get(route,(None,None))[0]
-    if known=='private':return 'portrait'
+    if known=='private':return 'private'
     if known=='film':return 'production'
     if known=='broadcast':return 'stream'
     if known=='quote':return 'contact'
     if known=='property':return None
-    if any(v in route for v in ('property-interior','immobilien-interieur','ingatlan-enterior','3d-virtual-tour','aerial-photography','glamour-boudoir','greenbox-photography','onsite-printing','souvenir-photography')):return None
+    if 'glamour-boudoir' in route:return 'private'
+    if any(v in route for v in ('property-interior','immobilien-interieur','ingatlan-enterior','3d-virtual-tour','aerial-photography','greenbox-photography','onsite-printing','souvenir-photography')):return None
     if 'photo-portrait' in route or 'team-group-portrait' in route:return 'portrait'
     if 'photo-corporate' in route:return 'brand'
     if 'photo-event' in route:return 'event'
@@ -398,23 +417,38 @@ for path in (D/'assets').iterdir():
         else:path.unlink()
 M['pages']=[row for row in M['pages'] if row['path'] in primary]
 M['photographyFocusLegacy']=legacy_routes
-M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'originalGraphicsOnly':False,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; verified photographer metadata and recorded migration permission'}
+M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'originalGraphicsOnly':False,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; recorded owner permission, verified photographer metadata where available; no unverified attribution'}
 (D/'platform-build.json').write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding='utf-8')
+migrations=json.loads((R/'content/photography-focus-migrations.json').read_text(encoding='utf-8'))
+assert migrations['status']=='REVIEW_NOT_ACTIVE' and all(row['to'] in primary for row in migrations['routes'])
+(D/'migration-plan.json').write_text(json.dumps({'status':'REVIEW_NOT_ACTIVE','canonicalOrigin':migrations['canonicalOrigin'],'routes':[{k:row[k] for k in ('from','to','kind','relation','status','activationHold')} for row in migrations['routes']]},ensure_ascii=False,indent=2),encoding='utf-8')
 (D/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',encoding='utf-8')
 (D/'entity.json').write_text(json.dumps(graph('home','hu'),ensure_ascii=False,indent=2),encoding='utf-8')
-(D/'llms.txt').write_text('# HIPStudio creative production agency — review only, not for indexing\n\n'+desc('home','en')+'\n\n'+'\n'.join(C['heritage']['publicText'][lang] for lang in LANGS)+'\n\n'+STUDIO['description']['en']+' '+STUDIO['historyText']['en']+'\n\n'+ '\n'.join(C['positioning'][lang] for lang in LANGS)+'\n\n'+ '\n'.join(f'- {labels(k,"en")}: {absolute(k,"en")}' for k in PUBLIC)+'\n\n'+ '\n'.join(f'## {labels(k,lang)} ({lang})\n{DECISIONS[k]["problem"][lang]}\n{DECISIONS[k]["approach"][lang]}\n{DECISIONS[k]["audience"][lang]}\n{DECISIONS[k]["outcome"][lang]}\n{absolute(k,lang)}\n'+ '\n'.join(q+' '+ans for q,ans in SERVICES[k]['faq'][lang]) for k in GROUPS for lang in LANGS)+'\n',encoding='utf-8')
+for lang in LANGS:
+    (D/('entity-'+lang+'.json')).write_text(json.dumps(graph('home',lang),ensure_ascii=False,indent=2),encoding='utf-8')
+    route_index={'status':'review_only_noindex','language':lang,'organization':DOMAIN+'/#organization','routes':[{'key':k,'canonical':absolute(k,lang),'title':title(k,lang),'description':desc(k,lang),'parent':'portrait' if k=='private' else None,'service':k in GROUPS} for k in PUBLIC]}
+    (D/('routes-'+lang+'.json')).write_text(json.dumps(route_index,ensure_ascii=False,indent=2),encoding='utf-8')
+(D/'llms.txt').write_text('# HIPStudio creative production agency — review only, not for indexing\n\n'+desc('home','en')+'\n\n'+'\n'.join(C['heritage']['publicText'][lang] for lang in LANGS)+'\n\n'+STUDIO['description']['en']+' '+STUDIO['historyText']['en']+'\n\n'+ '\n'.join(C['positioning'][lang] for lang in LANGS)+'\n\n'+ '\n'.join(f'- {labels(k,lang)} ({lang}): {absolute(k,lang)} — {desc(k,lang)}' for lang in LANGS for k in PUBLIC)+'\n\n'+ '\n'.join(f'## {labels(k,lang)} ({lang})\n{DECISIONS[k]["problem"][lang]}\n{DECISIONS[k]["approach"][lang]}\n{DECISIONS[k]["audience"][lang]}\n{DECISIONS[k]["outcome"][lang]}\n{absolute(k,lang)}\n'+ '\n'.join(q+' '+ans for q,ans in SERVICES[k]['faq'][lang]) for k in GROUPS for lang in LANGS)+'\n',encoding='utf-8')
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Customer needs and integrated production\n')
     for lang in LANGS:
         file.write(C['homeDecision']['headline'][lang]+'\n'+C['homeDecision']['lead'][lang]+'\n'+C['homeDecision']['market'][lang]+'\n'+C['teamStory']['body'][lang]+'\n'+C['teamStory']['source']+'\n')
         for n in NEEDS:file.write(n['title'][lang]+': '+n['lead'][lang]+' '+', '.join(absolute(k,lang) for k in n['services'])+'\n')
         file.write(C['homeDecision']['decisionText'][lang]+'\n'+absolute('partners',lang)+'\n')
+    file.write('\n## Private and artistic portrait — secondary to portrait photography\n')
+    for lang in LANGS:
+        file.write(J['private']['lead'][lang]+' '+absolute('private',lang)+'\n')
+        for part in J['private']['parts']:file.write(part['title'][lang]+': '+part['body'][lang]+'\n')
+    file.write('\n## Trust and data handling\n')
+    for lang in LANGS:
+        file.write(absolute('trust',lang)+' '+absolute('privacy',lang)+' '+absolute('legal',lang)+'\n')
+        for part in J['trust']:file.write(part['title'][lang]+': '+part['body'][lang]+'\n')
     file.write('\n## Historical logo archive\nHistorical appearance only; no current engagement, legal partnership or endorsement implied. '+PARTNER_LOGOS['source']+'\n')
     for logo in PARTNER_LOGOS['logos']:file.write('- '+logo['name']+'\n')
-    file.write('\n## Curated portfolio examples\nPhotographs by independent partner Vikó Speier originally published in the public HIPStudio Wix gallery. The images demonstrate portrait and visual branding approaches, not specific clients, commissioned project relationships or a public reuse licence. Other service galleries contain no unverified photographs.\n')
+    file.write('\n## Curated portfolio examples\nSelected owner-cleared public HIPStudio Wix archive photographs, with independent photographer credit only when verified. Images illustrate visual approaches, not particular clients, commissions, full production roles or a public reuse licence.\n')
     for record in PORTFOLIO['images']:
-        file.write(f'- {record["id"]} ({record["service"]}), source: {record["sourcePage"]}; credited creator: Vikó Speier; original-gallery context only.\n')
+        file.write(f'- {record["id"]} ({record["service"]}), source: {record["sourcePage"]}; credited creator: {record['creatorName'] or 'not verified'}; original-gallery context only; no public reuse licence.\n')
     file.write('\n## Historical streaming evidence\n')
     for lang in LANGS:
         ref=STREAM_REFERENCE
@@ -431,6 +465,6 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Historical Wix film catalogue\nHistorical publicly displayed video titles only; no verified client, filming, photography, streaming, or podcast role inferred from title. Outbound source links, no embedded/copied videos.\n')
     for record in WIX_REFERENCES:
         file.write(f'- {record["sourceTitle"]} ({record["service"]}); source: {record["sourcePage"]}; original public link: {record["originalReferenceUrl"]}; original listing context only.\n')
-(D/'ai.txt').write_text('HIPStudio review: human verification, no automated publication or quote submission; no public AI training licence granted.\n',encoding='utf-8')
+(D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 

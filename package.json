@@ -42,7 +42,7 @@
     "test:lighthouse": "node tools/lighthouse.mjs",
     "test:lighthouse:platform": "node tools/lighthouse-platform.mjs",
     "build:focus": "npm run build:platform && python3 tools/build_photography_focus.py",
-    "test:focus": "python3 tools/test_photography_focus.py && node tools/test-contact-backend.cjs",
+    "test:focus": "python3 tools/test_photography_focus.py && node tools/test-contact-backend.cjs && node tools/test-focus-migration.mjs",
     "test:focus:browser": "node tools/browser-photography-focus-qa.mjs",
     "test:focus:analytics": "node tools/test-hipstudio-analytics-consent.mjs"
   },

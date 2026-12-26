@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "home": {
+      "title": {
+        "hu": "Digitális tartalomgyártás Budapest",
+        "en": "Digital content production Budapest",
+        "de": "Digitale Content-Produktion Budapest"
+      },
+      "description": {
+        "hu": "Fotó, videó, social tartalom, podcast, élő közvetítés és teljes produkció. HIPStudio 2006 óta, Budapestről egész Magyarországon.",
+        "en": "Photography, video, social content, podcasts, live streaming and full production. HIPStudio since 2006, from Budapest across Hungary.",
+        "de": "Foto, Video, Social Content, Podcasts, Livestreaming und Gesamtproduktion. HIPStudio seit 2006, von Budapest aus in ganz Ungarn."
+      }
+    },
+    "portrait": {
+      "title": {
+        "hu": "Portréfotózás, CV és üzleti portré Budapest",
+        "en": "Business, CV and personal portraits Budapest",
+        "de": "Business- und Bewerbungsfotos Budapest"
+      },
+      "description": {
+        "hu": "CV, LinkedIn, vezetői és személyes portré Budapesten. Magazinminőségű képek, csapatfotózás és diszkrét privát portré, egyeztetett keretekkel.",
+        "en": "CV, LinkedIn, executive and personal portraits in Budapest. Editorial-quality images, team photography and discreet private sessions by arrangement.",
+        "de": "Bewerbung, LinkedIn, Executive- und persönliche Porträts in Budapest. Magazinporträts, Teamfotos und diskrete private Shootings nach Vereinbarung."
+      }
+    },
+    "brand": {
+      "title": {
+        "hu": "Brand- és reklámfotózás Budapest",
+        "en": "Brand and advertising photography Budapest",
+        "de": "Brand- und Werbefotografie Budapest"
+      },
+      "description": {
+        "hu": "Személyes és vállalati márka, reklám- és termékfotók, magazin- és kampánytartalom Budapesten, egységes vizuális pozicionálással.",
+        "en": "Personal and corporate branding, advertising and product photography, editorial and campaign content in Budapest with a coherent visual direction.",
+        "de": "Personal und Corporate Branding, Werbe- und Produktfotografie, Magazin- und Kampagnencontent in Budapest mit einheitlicher Bildsprache."
+      }
+    },
+    "event": {
+      "title": {
+        "hu": "Rendezvényfotózás és videó Budapest",
+        "en": "Event photography and video Budapest",
+        "de": "Eventfotografie und Eventvideo Budapest"
+      },
+      "description": {
+        "hu": "Konferencia, céges, kulturális és privát esemény fotó- és videódokumentációja Budapesten és Magyarországon, egyeztetett átadással.",
+        "en": "Photo and video coverage of conferences, corporate, cultural and private events in Budapest and across Hungary, with agreed delivery.",
+        "de": "Foto- und Videodokumentation von Konferenzen, Firmen-, Kultur- und Privatveranstaltungen in Budapest und Ungarn mit vereinbarter Übergabe."
+      }
+    },
+    "production": {
+      "title": {
+        "hu": "Teljes fotó- és videóprodukció Budapest",
+        "en": "Full photo and video production Budapest",
+        "de": "Foto- und Videoproduktion Budapest"
+      },
+      "description": {
+        "hu": "Koncepció, helyszín, modell, stáb, technika, forgatás és utómunka. Teljes fotó- és videóprodukció Budapesten és országosan.",
+        "en": "Concept, location, cast, crew, technology, filming and post-production. Complete photo and video production in Budapest and across Hungary.",
+        "de": "Konzept, Location, Mitwirkende, Team, Technik, Dreh und Nachbearbeitung. Foto- und Videoproduktion in Budapest und ganz Ungarn."
+      }
+    },
+    "podcast": {
+      "title": {
+        "hu": "Podcastkészítés Budapest",
+        "en": "Podcast production Budapest",
+        "de": "Podcast-Produktion Budapest"
+      },
+      "description": {
+        "hu": "Hang- és videópodcast cégeknek, vezetőknek és szakértőknek Budapesten. Tervezés, felvétel, szerkesztés és egyeztetett epizódok.",
+        "en": "Audio and video podcasts for businesses, leaders and experts in Budapest. Planning, recording, editing and agreed episodes.",
+        "de": "Audio- und Videopodcasts für Unternehmen, Führungskräfte und Fachleute in Budapest. Planung, Aufnahme, Bearbeitung und vereinbarte Folgen."
+      }
+    },
+    "stream": {
+      "title": {
+        "hu": "Élő közvetítés, live streaming Budapest",
+        "en": "Live streaming and live commerce Budapest",
+        "de": "Livestreaming und Live Commerce Budapest"
+      },
+      "description": {
+        "hu": "Élő rendezvényközvetítés, konferencia, webinárium és live commerce Budapesten és Magyarországon. Többkamerás adás egyeztetett feltételekkel.",
+        "en": "Live event broadcasts, conferences, webinars and live commerce in Budapest and Hungary. Multicamera production by arrangement.",
+        "de": "Liveübertragung von Events, Konferenzen, Webinaren und Live Commerce in Budapest und Ungarn. Mehrkameraproduktion nach Vereinbarung."
+      }
+    },
+    "private": {
+      "title": {
+        "hu": "Privát portré, glamour és aktfotózás Budapest",
+        "en": "Private portraits and artistic nudes Budapest",
+        "de": "Private Porträts und Aktfotografie Budapest"
+      },
+      "description": {
+        "hu": "Privát portré, glamour, boudoir és művészi aktfotózás felnőtteknek Budapesten, diszkréten. Publikálás csak külön kifejezett megállapodással.",
+        "en": "Discreet private portraits, glamour, boudoir and artistic nude photography for adults in Budapest. Publication only by separate explicit agreement.",
+        "de": "Diskrete private Porträts, Glamour, Boudoir und künstlerische Aktfotografie für Erwachsene in Budapest. Veröffentlichung nur nach gesonderter Vereinbarung."
+      }
+    },
+    "references": {
+      "title": {
+        "hu": "Referenciák és szakmai archívum",
+        "en": "References and professional archive",
+        "de": "Referenzen und Facharchiv"
+      },
+      "description": {
+        "hu": "A HIPStudio történeti munkái és független partnereink dokumentált referenciái, eredeti forrásokkal és pontos szakmai szerepekkel.",
+        "en": "Historical HIPStudio work and documented references from independent professional partners, with original sources and accurately attributed roles.",
+        "de": "Historische HIPStudio-Arbeiten und belegte Referenzen unabhängiger Fachpartner mit Originalquellen und genau zugeordneten Rollen."
+      }
+    },
+    "partners": {
+      "title": {
+        "hu": "Partnerek és történeti együttműködések",
+        "en": "Partners and historical collaborations",
+        "de": "Partner und frühere Zusammenarbeit"
+      },
+      "description": {
+        "hu": "Történeti HIPStudio partnerarchívum, válogatott logók és független szakmai partnerek. A régi megjelenés nem igazol mai megbízást.",
+        "en": "HIPStudio historical partner archive, selected logos and independent professional partners. Historical appearance does not establish a current commission.",
+        "de": "Historisches HIPStudio-Partnerarchiv, ausgewählte Logos und unabhängige Fachpartner. Ein früherer Eintrag belegt keinen aktuellen Auftrag."
+      }
+    },
+    "about": {
+      "title": {
+        "hu": "A HIPStudio csapata és története",
+        "en": "HIPStudio team and history",
+        "de": "HIPStudio-Team und Geschichte"
+      },
+      "description": {
+        "hu": "HIPStudio, 2006 óta. Budapesti stúdió, több mint húsz éve együtt dolgozó szakmai mag, független partnerek és magyarországi produkciók.",
+        "en": "HIPStudio since 2006. Budapest studio, a core team working together for over twenty years, independent partners and Hungarian production.",
+        "de": "HIPStudio seit 2006. Budapester Studio, seit über zwanzig Jahren zusammenarbeitender Kern, unabhängige Partner und Produktion in Ungarn."
+      }
+    },
+    "contact": {
+      "title": {
+        "hu": "Ajánlatkérés és kapcsolat Budapest",
+        "en": "Request a quote and contact Budapest",
+        "de": "Angebot und Kontakt Budapest"
+      },
+      "description": {
+        "hu": "Írja meg a feladatot, helyszínt és határidőt: egyedi ajánlat fotózásra, videóra, podcastra, streamingre és produkcióra Budapesten.",
+        "en": "Tell us the assignment, location and timing: individual proposals for photography, video, podcasts, streaming and production in Budapest.",
+        "de": "Teilen Sie Auftrag, Ort und Zeitrahmen mit: individuelle Angebote für Fotografie, Video, Podcasts, Streaming und Produktion in Budapest."
+      }
+    },
+    "trust": {
+      "title": {
+        "hu": "AI Trust, diszkréció és adatvédelem",
+        "en": "AI Trust, discretion and privacy",
+        "de": "AI Trust, Diskretion und Datenschutz"
+      },
+      "description": {
+        "hu": "Hogyan kezeljük a forrásokat, képek jogait és az adatokat? Emberi ellenőrzés, diszkréció, AI-használat és az előnézet korlátai.",
+        "en": "How we handle sources, image rights and data: human review, discretion, AI use and the limits of this preview.",
+        "de": "Umgang mit Quellen, Bildrechten und Daten: menschliche Kontrolle, Diskretion, KI-Nutzung und Grenzen dieser Vorschau."
+      }
+    },
+    "legal": {
+      "title": {
+        "hu": "Impresszum – Hipstudió Kft.",
+        "en": "Legal notice – Hipstudió Kft.",
+        "de": "Impressum – Hipstudió Kft."
+      },
+      "description": {
+        "hu": "A Hipstudió Kft. hivatalos cégadatai, székhelye, ügyvezetője, budapesti stúdiócíme és kapcsolati adatai.",
+        "en": "Hipstudió Kft. company details, registered office, managing director, Budapest studio and contact details.",
+        "de": "Unternehmensdaten, Firmensitz, Geschäftsführerin, Budapester Studio und Kontaktdaten der Hipstudió Kft."
+      }
+    },
+    "privacy": {
+      "title": {
+        "hu": "Adatkezelési tájékoztató",
+        "en": "Privacy notice",
+        "de": "Datenschutzhinweise"
+      },
+      "description": {
+        "hu": "Adatkezelő, kapcsolatfelvétel, jogalap, megőrzés, adatfeldolgozók, hozzájárulás és az Ön GDPR szerinti jogai.",
+        "en": "Controller, contact data, legal basis, retention, processors, consent and your GDPR rights.",
+        "de": "Verantwortlicher, Kontaktdaten, Rechtsgrundlage, Speicherung, Auftragsverarbeiter, Einwilligung und Ihre DSGVO-Rechte."
+      }
+    }
+  },
+  "private": {
+    "heading": {
+      "hu": "Privát portré és művészi fotózás",
+      "en": "Private and artistic portraits",
+      "de": "Private und künstlerische Porträts"
+    },
+    "lead": {
+      "hu": "Van kép, amelynek nem kell a nyilvánosság előtt szerepelnie. Személyes portré, glamour, boudoir vagy művészi aktfotózás: felnőtteknek, előre egyeztetett, diszkrét keretek között Budapesten. A portréfotózáson belüli lehetőség, nem nyilvános aktgaléria.",
+      "en": "Some photographs do not need a public audience. Personal portraits, glamour, boudoir or artistic nude photography: for adults in Budapest, within discreet, pre-agreed boundaries. This is part of our portrait service, not a public nude gallery.",
+      "de": "Nicht jedes Foto braucht Öffentlichkeit. Persönliche Porträts, Glamour, Boudoir oder künstlerische Aktfotografie: für Erwachsene in Budapest, diskret und im vorab vereinbarten Rahmen. Ein Teil der Porträtfotografie, keine öffentliche Aktgalerie."
+    },
+    "parts": [
+      {
+        "title": {
+          "hu": "Milyen kép az Öné?",
+          "en": "What kind of image feels right for you?",
+          "de": "Welches Bild passt zu Ihnen?"
+        },
+        "body": {
+          "hu": "Lehet egy személyes arckép, divatos glamourportré vagy művészi testtanulmány. A képi hangot, ruházatot, helyszínt és határokat a fotózás előtt egyeztetjük. Nem kell modellnek lennie.",
+          "en": "It may be a personal portrait, a fashion-inspired glamour portrait or an artistic study of the body. We agree visual tone, clothing, location and boundaries beforehand. You do not need modelling experience.",
+          "de": "Es kann ein persönliches Porträt, ein modisches Glamourporträt oder eine künstlerische Körperstudie sein. Bildwirkung, Kleidung, Ort und Grenzen vereinbaren wir vorher. Modelerfahrung ist nicht nötig."
+        }
+      },
+      {
+        "title": {
+          "hu": "A diszkréció nem extra.",
+          "en": "Discretion is not an extra.",
+          "de": "Diskretion ist kein Extra."
+        },
+        "body": {
+          "hu": "Intim vagy bizalmas képet csak külön kifejezett megállapodással publikálunk. A válogatás, a retus, az átadás és a felhasználás feltételeit előre tisztázzuk. A weboldalon nem jelenítünk meg intim referenciafotókat.",
+          "en": "We publish intimate or confidential images only by separate explicit agreement. Selection, retouching, delivery and usage are agreed beforehand. We do not display intimate reference photographs on this website.",
+          "de": "Intime oder vertrauliche Bilder veröffentlichen wir nur nach gesonderter ausdrücklicher Vereinbarung. Auswahl, Retusche, Übergabe und Nutzung klären wir vorab. Auf dieser Website zeigen wir keine intimen Referenzfotografien."
+        }
+      },
+      {
+        "title": {
+          "hu": "Kezdjük egy rövid egyeztetéssel.",
+          "en": "Start with a short conversation.",
+          "de": "Beginnen wir mit einem kurzen Gespräch."
+        },
+        "body": {
+          "hu": "A cél, a helyszín, az időkeret és az átadandó képek alapján írásos ajánlatot egyeztetünk. Ne küldjön intim képet vagy más érzékeny adatot a kapcsolatfelvételkor; a részleteket diszkréten beszéljük meg.",
+          "en": "We agree a written quote based on your purpose, location, timing and required images. Do not send intimate photographs or other sensitive information when first getting in touch; we discuss details discreetly.",
+          "de": "Wir vereinbaren ein schriftliches Angebot anhand von Zweck, Ort, Zeitrahmen und benötigten Bildern. Senden Sie bei der ersten Kontaktaufnahme keine intimen Bilder oder anderen sensiblen Daten; Details besprechen wir diskret."
+        }
+      }
+    ]
+  },
+  "trust": [
+    {
+      "title": {
+        "hu": "Ami ténylegesen történik az előnézetben",
+        "en": "What actually happens in this preview",
+        "de": "Was in dieser Vorschau tatsächlich passiert"
+      },
+      "body": {
+        "hu": "A GitHub Pages előnézeti oldal nem küld űrlapadatot és nem tölt be külső videót vagy analitikát. Az e-mailes és telefonos megkeresés közvetlen kapcsolat. Éles űrlap és opcionális Google Analytics csak ellenőrzött konfiguráció után aktiválható; az analitika külön hozzájárulást igényel, amely visszavonható.",
+        "en": "The GitHub Pages preview does not send form data or load third-party video or analytics. Email and telephone are direct contact channels. A live form and optional Google Analytics require a verified configuration; analytics requires separate, withdrawable consent.",
+        "de": "Die Vorschau auf GitHub Pages sendet keine Formulardaten und lädt keine externen Videos oder Analyse-Tags. E-Mail und Telefon sind direkte Kontaktwege. Live-Formular und optionale Google Analytics benötigen eine geprüfte Konfiguration; Analyse erfordert eine gesonderte, widerrufbare Einwilligung."
+      }
+    },
+    {
+      "title": {
+        "hu": "A forrás és a szerep külön kérdés",
+        "en": "A source is not the same as a role",
+        "de": "Quelle und Rolle sind unterschiedliche Fragen"
+      },
+      "body": {
+        "hu": "A HIPStudio saját történeti munkái és önálló partnereink referenciái az eredeti forrással és igazolható szakmai szereppel láthatók. Nyilvános megjelenésből önmagában nem következtetünk megbízásra vagy ajánlásra. A fotóink webes megjelenése nem jelent szabad felhasználási vagy AI-tanítási licencet.",
+        "en": "Historical HIPStudio work and independent partner references retain their source and documented role. Public appearance alone does not establish a commission or endorsement. Displaying photographs on the website does not grant a public reuse or AI training licence.",
+        "de": "Historische HIPStudio-Arbeiten und Referenzen unabhängiger Partner behalten Quelle und belegbare Rolle. Eine öffentliche Erwähnung belegt weder Auftrag noch Empfehlung. Die Veröffentlichung von Fotos gewährt keine freie Weiterverwendungs- oder KI-Trainingslizenz."
+      }
+    },
+    {
+      "title": {
+        "hu": "Az ember dönt",
+        "en": "A person makes the decision",
+        "de": "Der Mensch entscheidet"
+      },
+      "body": {
+        "hu": "A konkrét ajánlatot, szerződést, felhasználási jogokat és publikálási feltételeket ember ellenőrzi. Az AI esetleges használatát a feladat és a megállapodás alapján tisztázzuk. A megkeresések során nincs kizárólag automatizált, joghatással járó döntés.",
+        "en": "A person checks the actual proposal, contract, usage rights and publication conditions. Any specific AI use is clarified according to the assignment and agreement. Enquiries do not involve solely automated decisions with legal effect.",
+        "de": "Angebot, Vertrag, Nutzungsrechte und Veröffentlichungsbedingungen werden von einem Menschen geprüft. Eine konkrete KI-Nutzung wird entsprechend Auftrag und Vereinbarung geklärt. Bei Anfragen gibt es keine ausschließlich automatisierte Entscheidung mit Rechtswirkung."
+      }
+    },
+    {
+      "title": {
+        "hu": "Kevesebb adat, egyértelmű felelősség",
+        "en": "Less data, clear responsibility",
+        "de": "Weniger Daten, klare Verantwortung"
+      },
+      "body": {
+        "hu": "A megkeresés megértéséhez szükséges adatokat kérjük, érzékeny vagy intim adatot ne küldjön. Az adatkezelő, megőrzési idő, szolgáltatók és az Ön jogai az adatkezelési tájékoztatóban találhatók; a szerződő felet minden feladatnál az ajánlat nevezi meg.",
+        "en": "We ask for data needed to understand the enquiry; please do not send sensitive or intimate data. The privacy notice identifies the controller, retention, processors and your rights. The proposal names the contracting party for each assignment.",
+        "de": "Wir fragen die für die Anfrage nötigen Daten ab; bitte senden Sie keine sensiblen oder intimen Daten. Verantwortlicher, Speicherung, Auftragsverarbeiter und Ihre Rechte stehen in den Datenschutzhinweisen. Das Angebot nennt den jeweiligen Vertragspartner."
+      }
+    }
+  ]
+}

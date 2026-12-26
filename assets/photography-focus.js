@@ -12,6 +12,46 @@
     menu.addEventListener('click', event => { if (event.target === menu) menu.close(); });
     menu.addEventListener('close', () => { toggle.setAttribute('aria-expanded','false'); toggle.focus(); });
   }
+  // The full archive remains in the static HTML. Search is local, ephemeral, and optional.
+  const archive=document.querySelector('[data-archive-search]');
+  if (archive) {
+    archive.hidden=false;
+    const input=archive.querySelector('input');
+    const results=archive.querySelector('[data-archive-results]');
+    const count=archive.querySelector('[data-archive-count]');
+    const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase().trim();
+    const records=[...document.querySelectorAll('article.hs-partner-card[id]')].map(card=>({
+      id:card.id,title:card.querySelector('h3')?.textContent||'',year:card.dataset.archiveYear||'',
+      text:normalize((card.dataset.archiveYear||'')+' '+card.textContent)
+    }));
+    input.addEventListener('input',()=>{
+      const q=normalize(input.value);
+      results.replaceChildren(); count.textContent='';
+      if(q.length<2)return;
+      const terms=q.split(/\s+/);const matches=records.filter(r=>terms.every(t=>r.text.includes(t)));
+      count.textContent=matches.length+' '+archive.dataset.countLabel+(matches.length>25?' · '+archive.dataset.moreLabel:'');
+      for(const row of matches.slice(0,25)){
+        const li=document.createElement('li'),link=document.createElement('a');
+        link.href='#'+row.id;link.textContent=row.title+(row.year&&/^\d+$/.test(row.year)?' · '+row.year:'');
+        li.append(link);results.append(li);
+      }
+    });
+    const reveal=()=>{
+      let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+      if(!id)return;
+      const target=document.getElementById(id);
+      if(!target||!target.closest('#partner-references')&&!target.closest('#studio-history'))return;
+      if(target.matches('details'))target.open=true;
+      for(let node=target.parentElement;node;node=node.parentElement){if(node.matches('details'))node.open=true;}
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    };
+    addEventListener('hashchange',reveal);
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[href^="#"]');
+      if(a&&a.hash===location.hash)reveal();
+    });
+    reveal();
+  }
   const form=document.querySelector('[data-hs-contact]');
   if (!form) return;
   const status=form.querySelector('[data-status]');
