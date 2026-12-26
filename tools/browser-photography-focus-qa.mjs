@@ -29,14 +29,14 @@ try{
    const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('figure[data-original-graphic]')].filter(n=>getComputedStyle(n).backgroundColor!=='rgb(255, 255, 255)').map(n=>n.dataset.originalGraphic),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.querySelectorAll('[data-portfolio-image] img')].map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')})),categoryImages:[...document.querySelectorAll('[data-category-visual] img')].map(i=>({id:i.closest('[data-category-visual]').dataset.categoryVisual,url:i.currentSrc,alt:i.alt})),referencePreviews:[...document.querySelectorAll('[data-reference-preview] img')].map(i=>i.currentSrc),streamPhotos:[...document.querySelectorAll('[data-stream-partner-photo] img')].map(i=>({id:i.closest('[data-stream-partner-photo]').dataset.streamPartnerPhoto,url:i.currentSrc,alt:i.alt}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
    const lang=route.split('/')[1]; const expected=portfolio.categories[key]||[];
-   const heroPhotos={portrait:'portrait-12',brand:'portrait-08',event:'commercial-11',production:'commercial-24'};const categoryExpected=Object.values(c.routes.home).includes(route)?['portrait-08','commercial-24','commercial-11']:heroPhotos[key]?[heroPhotos[key]]:[];
+   const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>v.kind==='photo').map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?Object.values(c.homeServiceMedia).filter(v=>v.kind==='photo').map(v=>v.id):heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
-   const photoGeometry=await page.locator('[data-category-visual] img,[data-stream-partner-photo] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight};}));
-   assert.ok(photoGeometry.every(i=>i.nw>0&&i.nh>0&&Math.abs(i.h-i.w*i.nh/i.nw)<2),`Native photograph aspect ratio: ${route} @ ${width}`);
+   const photoGeometry=await page.locator('[data-category-visual] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])')};}));
+   assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-i.w*i.nh/i.nw)<2),`Native photograph aspect ratio: ${route} @ ${width}`);
    if(Object.values(c.routes.home).includes(route)){assert.equal(await page.locator('.hs-cinema-picture,.hs-cinema img').count(),0);const bg=await page.locator('.hs-cinema').evaluate(n=>({image:getComputedStyle(n,'::after').backgroundImage,opacity:Number(getComputedStyle(n,'::after').opacity)}));assert.match(bg.image,/focus-graphics\/home\.svg/);assert.ok(bg.opacity>0&&bg.opacity<=.08);}
    assert.ok(geometry.categoryImages.every(i=>{const record=portfolioById.get(i.id);return record&&record.alt[lang]===i.alt&&record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file)}));
    assert.deepEqual(geometry.referencePreviews.map(i=>new URL(i).pathname),key==='stream'?[prefix+'/assets/focus-reference-previews/varos-hangja-award.jpg']:[]);
-   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):[]);
+   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):isHome?['broadcast-control']:[]);
    assert.ok(geometry.streamPhotos.every(i=>{const r=streamPhotos.find(r=>r.id===i.id);return r&&r.alt[lang]===i.alt&&r.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-streaming-partner/'+v.file)}));
    const logoCount=await page.locator('[data-partner-logo]').count();
    assert.equal(logoCount,Object.values(c.routes.partners).includes(route)?logos.length:0);
@@ -57,11 +57,13 @@ try{
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
    assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
    assert.equal(await page.locator('#services [data-service]').count(),6);
-   assert.equal(await page.locator('#services [data-client-need]').count(),3);
+   assert.equal(await page.locator('#services [data-client-need]').count(),6);
+   assert.deepEqual(await page.locator('#services [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard)),c.serviceGroups);
+   for(const [key,media] of Object.entries(c.homeServiceMedia)){const card=page.locator(`[data-service-card="${key}"]`);const attr=media.kind==='photo'?'data-category-visual':media.kind==='graphic'?'data-original-graphic':'data-stream-partner-photo';assert.equal(await card.locator('figure').getAttribute(attr),media.id);assert.equal(await card.locator('[data-service]').getAttribute('data-service'),key);}
    await page.keyboard.press('Escape');
    await page.setViewportSize({width:1440,height:900});
    const cards=await page.locator('#services [data-client-need] figure').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.top),Math.round(r.width),Math.round(r.height)]}));
-   assert.ok(cards.every(x=>Math.abs(x[0]-cards[0][0])<2&&Math.abs(x[1]-cards[0][1])<2),'top-aligned desktop cards with equal widths and native photo ratios');
+   assert.equal(cards.length,6);assert.ok(cards.every((x,i)=>Math.abs(x[0]-cards[Math.floor(i/3)*3][0])<2&&Math.abs(x[1]-cards[0][1])<2)&&cards[3][0]>cards[0][0],'two rows of three top-aligned desktop cards with equal widths and native photo ratios');
    await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');

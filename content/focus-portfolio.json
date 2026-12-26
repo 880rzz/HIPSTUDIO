@@ -3,12 +3,12 @@
   "scope": "Public HIPStudio Wix photo examples with recorded migration permission. Existing credited independent partner photographs retain their exact authorship. Additional owner-cleared archive examples do not assert unverified authorship or commissions; BANHALMI-credited and intimate assets remain excluded.",
   "categories": {
     "portrait": [
-      "portrait-03",
-      "portrait-12",
-      "portrait-16",
-      "portrait-10",
       "portrait-17",
       "portrait-18",
+      "portrait-12",
+      "portrait-03",
+      "portrait-16",
+      "portrait-10",
       "portrait-14",
       "portrait-20",
       "portfolio-23",
@@ -18,6 +18,9 @@
       "portfolio-37"
     ],
     "brand": [
+      "portfolio-27",
+      "portfolio-35",
+      "commercial-26",
       "portrait-08",
       "portfolio-02",
       "portfolio-04",
@@ -28,21 +31,18 @@
       "portfolio-07",
       "portfolio-11",
       "portfolio-22",
-      "portfolio-27",
       "portfolio-28",
       "portfolio-34",
-      "portfolio-35",
       "portfolio-41",
-      "portfolio-43",
-      "commercial-26"
+      "portfolio-43"
     ],
     "event": [
-      "commercial-11",
-      "commercial-35"
+      "commercial-35",
+      "commercial-11"
     ],
     "production": [
-      "commercial-24",
-      "portfolio-01"
+      "portfolio-01",
+      "commercial-24"
     ]
   },
   "unavailableCategories": {
@@ -51,15 +51,15 @@
   },
   "images": [
     {
-      "id": "portrait-03",
+      "id": "portrait-17",
       "service": "portrait",
       "sourceCategory": "portrait",
       "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/279667_63cbc572200b43a5bd7aafcf01731d46~mv2.jpg",
-      "originalSha256": "f9a00b1ce30ec4f342f9aee7637c09728ac9a1f2065ba0c3438d789049510535",
+      "originalUrl": "https://static.wixstatic.com/media/279667_3a9fb5f726604424809410675421ecb9~mv2_d_6000_4000_s_4_2.jpg",
+      "originalSha256": "5d9bf49430015ec874abef645dd461a1c082c6752463184b9c66b675b985b1cd",
       "originalSize": [
-        1000,
-        1500
+        6000,
+        4000
       ],
       "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
       "sourceVerifiedDate": "2026-12-25",
@@ -70,31 +70,79 @@
       "rightsStatus": "user_confirmed_2026-09-07",
       "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
       "alt": {
-        "hu": "Kék pólós férfi karba tett kézzel",
-        "en": "Man in a blue polo shirt with folded arms",
-        "de": "Mann im blauen Poloshirt mit verschränkten Armen"
+        "hu": "Férfi stúdióportréja fehér ingben",
+        "en": "Studio portrait of a man in a white shirt",
+        "de": "Studioporträt eines Mannes im weißen Hemd"
       },
       "variants": [
         {
-          "file": "portrait-03-480.webp",
-          "sourcePath": "assets/photos/portrait-03-480.webp",
+          "file": "portrait-17-480.webp",
+          "sourcePath": "assets/photos/portrait-17-480.webp",
           "width": 480,
-          "height": 720,
-          "sha256": "d7d7a9ea73ebb9a8256c55baef3489d7ce7c2b74bee811e982b7d9cc2a55c83b"
+          "height": 320,
+          "sha256": "64cc11831cd90d000b69677785ae6cff89b3111903a95be1010bb46b144301e3"
         },
         {
-          "file": "portrait-03-960.webp",
-          "sourcePath": "assets/photos/portrait-03-960.webp",
+          "file": "portrait-17-960.webp",
+          "sourcePath": "assets/photos/portrait-17-960.webp",
           "width": 960,
-          "height": 1440,
-          "sha256": "aebe08d6e8b5221f23134a360eafc3781043a1f0a1d76cc6366315ceecd74c64"
+          "height": 640,
+          "sha256": "d2a7d3071dc02e95a8da29fab9683937b429a86453b5362c7ea7aa27e1090c9d"
         },
         {
-          "file": "portrait-03-1440.webp",
-          "sourcePath": "assets/photos/portrait-03-1440.webp",
-          "width": 1000,
-          "height": 1500,
-          "sha256": "d01691e966f6aadd2194dd7beca0a26ee7662a79938e2925da42367e917b8443"
+          "file": "portrait-17-1440.webp",
+          "sourcePath": "assets/photos/portrait-17-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "ddcd68b69ad20c1d65e718ba423fc47c86e30373b7e982fb0727286e3df3ff70"
+        }
+      ]
+    },
+    {
+      "id": "portrait-18",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_7d9a36125c2f49448c3d9f3df29b917c~mv2.jpg",
+      "originalSha256": "9d92040e10d93a034acdc67191e97491080a4154cee9551af1761a5816615d8c",
+      "originalSize": [
+        6000,
+        4000
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő oldalra fordulva, haján meleg fénnyel",
+        "en": "Woman turned to the side with warm light on her hair",
+        "de": "Seitlich gedrehte Frau mit warmem Licht im Haar"
+      },
+      "variants": [
+        {
+          "file": "portrait-18-480.webp",
+          "sourcePath": "assets/photos/portrait-18-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "1baf0d67f51debf358055eb944105710f681560883735ee1bb138600d83c19fd"
+        },
+        {
+          "file": "portrait-18-960.webp",
+          "sourcePath": "assets/photos/portrait-18-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "36a928f27f89ec1f9856ebe30c1a14e3899508b131c3f2a6c7a1bc0eee748c39"
+        },
+        {
+          "file": "portrait-18-1440.webp",
+          "sourcePath": "assets/photos/portrait-18-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "c6e2b94bd99e312ca6562304f6aeb8038bbe46c86789a03e90e6ac5798832870"
         }
       ]
     },
@@ -143,6 +191,54 @@
           "width": 1440,
           "height": 2160,
           "sha256": "ab25b88e0d4def46d2b1cc49772a6316fa547e9968689e379fd69731e964aada"
+        }
+      ]
+    },
+    {
+      "id": "portrait-03",
+      "service": "portrait",
+      "sourceCategory": "portrait",
+      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/279667_63cbc572200b43a5bd7aafcf01731d46~mv2.jpg",
+      "originalSha256": "f9a00b1ce30ec4f342f9aee7637c09728ac9a1f2065ba0c3438d789049510535",
+      "originalSize": [
+        1000,
+        1500
+      ],
+      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Kék pólós férfi karba tett kézzel",
+        "en": "Man in a blue polo shirt with folded arms",
+        "de": "Mann im blauen Poloshirt mit verschränkten Armen"
+      },
+      "variants": [
+        {
+          "file": "portrait-03-480.webp",
+          "sourcePath": "assets/photos/portrait-03-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "d7d7a9ea73ebb9a8256c55baef3489d7ce7c2b74bee811e982b7d9cc2a55c83b"
+        },
+        {
+          "file": "portrait-03-960.webp",
+          "sourcePath": "assets/photos/portrait-03-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "aebe08d6e8b5221f23134a360eafc3781043a1f0a1d76cc6366315ceecd74c64"
+        },
+        {
+          "file": "portrait-03-1440.webp",
+          "sourcePath": "assets/photos/portrait-03-1440.webp",
+          "width": 1000,
+          "height": 1500,
+          "sha256": "d01691e966f6aadd2194dd7beca0a26ee7662a79938e2925da42367e917b8443"
         }
       ]
     },
@@ -239,102 +335,6 @@
           "width": 1334,
           "height": 1000,
           "sha256": "543648c51660fd0072b07bcdf23d896a9d624f348312b866acd7b6dca9228b50"
-        }
-      ]
-    },
-    {
-      "id": "portrait-17",
-      "service": "portrait",
-      "sourceCategory": "portrait",
-      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/279667_3a9fb5f726604424809410675421ecb9~mv2_d_6000_4000_s_4_2.jpg",
-      "originalSha256": "5d9bf49430015ec874abef645dd461a1c082c6752463184b9c66b675b985b1cd",
-      "originalSize": [
-        6000,
-        4000
-      ],
-      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
-      "sourceVerifiedDate": "2026-12-25",
-      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
-      "creatorName": "Speier Vikó",
-      "creatorMetadataExact": "Viktoria Speier",
-      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
-      "alt": {
-        "hu": "Férfi stúdióportréja fehér ingben",
-        "en": "Studio portrait of a man in a white shirt",
-        "de": "Studioporträt eines Mannes im weißen Hemd"
-      },
-      "variants": [
-        {
-          "file": "portrait-17-480.webp",
-          "sourcePath": "assets/photos/portrait-17-480.webp",
-          "width": 480,
-          "height": 320,
-          "sha256": "64cc11831cd90d000b69677785ae6cff89b3111903a95be1010bb46b144301e3"
-        },
-        {
-          "file": "portrait-17-960.webp",
-          "sourcePath": "assets/photos/portrait-17-960.webp",
-          "width": 960,
-          "height": 640,
-          "sha256": "d2a7d3071dc02e95a8da29fab9683937b429a86453b5362c7ea7aa27e1090c9d"
-        },
-        {
-          "file": "portrait-17-1440.webp",
-          "sourcePath": "assets/photos/portrait-17-1440.webp",
-          "width": 1440,
-          "height": 960,
-          "sha256": "ddcd68b69ad20c1d65e718ba423fc47c86e30373b7e982fb0727286e3df3ff70"
-        }
-      ]
-    },
-    {
-      "id": "portrait-18",
-      "service": "portrait",
-      "sourceCategory": "portrait",
-      "sourcePage": "https://www.hipstudio.hu/portrefotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_7d9a36125c2f49448c3d9f3df29b917c~mv2.jpg",
-      "originalSha256": "9d92040e10d93a034acdc67191e97491080a4154cee9551af1761a5816615d8c",
-      "originalSize": [
-        6000,
-        4000
-      ],
-      "sourceAlt": "Portréfotózás, CV / Önéletrajz fotózás",
-      "sourceVerifiedDate": "2026-12-25",
-      "sourceVerifiedMethod": "Exact public Wix media ID on gallery HTML; downloaded original SHA-256 matches existing inventory",
-      "creatorName": "Speier Vikó",
-      "creatorMetadataExact": "Viktoria Speier",
-      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
-      "alt": {
-        "hu": "Nő oldalra fordulva, haján meleg fénnyel",
-        "en": "Woman turned to the side with warm light on her hair",
-        "de": "Seitlich gedrehte Frau mit warmem Licht im Haar"
-      },
-      "variants": [
-        {
-          "file": "portrait-18-480.webp",
-          "sourcePath": "assets/photos/portrait-18-480.webp",
-          "width": 480,
-          "height": 320,
-          "sha256": "1baf0d67f51debf358055eb944105710f681560883735ee1bb138600d83c19fd"
-        },
-        {
-          "file": "portrait-18-960.webp",
-          "sourcePath": "assets/photos/portrait-18-960.webp",
-          "width": 960,
-          "height": 640,
-          "sha256": "36a928f27f89ec1f9856ebe30c1a14e3899508b131c3f2a6c7a1bc0eee748c39"
-        },
-        {
-          "file": "portrait-18-1440.webp",
-          "sourcePath": "assets/photos/portrait-18-1440.webp",
-          "width": 1440,
-          "height": 960,
-          "sha256": "c6e2b94bd99e312ca6562304f6aeb8038bbe46c86789a03e90e6ac5798832870"
         }
       ]
     },
@@ -623,6 +623,202 @@
           "width": 1000,
           "height": 1500,
           "sha256": "db87e99e5581e96851fe71548f3da2254c9f3425e65a43c0ac2a985fec069615"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-37",
+      "service": "portrait",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_ad345db5aa1c4002b422f5eaa6c6ec9e~mv2.jpg",
+      "originalSha256": "e8c27f6d46291ca2fa5793d376f1ee2d608d347906ccbf9ef3e9779695611e8d",
+      "originalSize": [
+        2821,
+        4231
+      ],
+      "sourceAlt": "Férfi modell kék zakóban, portfóliófotózás galéria részlet.",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Szemüveges férfi öltönyben, lépcsőn ülve",
+        "en": "Man wearing glasses and a suit seated on steps",
+        "de": "Mann mit Brille im Anzug auf einer Treppe"
+      },
+      "variants": [
+        {
+          "file": "portfolio-37-480.webp",
+          "sourcePath": "assets/photos/portfolio-37-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "96216919ba23932bae08ac608ef396c309c0f0ea9b54daa737bf387e0f5d4574"
+        },
+        {
+          "file": "portfolio-37-960.webp",
+          "sourcePath": "assets/photos/portfolio-37-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "12fb81c19e028a051096585b42e55c73d664575cb093c20e7d33b4da7daa7724"
+        },
+        {
+          "file": "portfolio-37-1440.webp",
+          "sourcePath": "assets/photos/portfolio-37-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "585235a26424692f615729a6791726221b847817a61adb86ca3a2b8b5a5f2387"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-27",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_38cade19838c48fd8f92053ab862e18e~mv2.jpg",
+      "originalSha256": "a285451c423d0aa4ae871a65bdba6e8ec4230aebe812aa45e6448e8bcfba6ea7",
+      "originalSize": [
+        6000,
+        4000
+      ],
+      "sourceAlt": "Női modell elegáns kabátban a portfóliófotózás galériában.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Nő öltönyben és meglazított nyakkendővel a stúdió padlóján",
+        "en": "Woman in a suit and loose tie seated on a studio floor",
+        "de": "Frau im Anzug mit lockerer Krawatte auf dem Studioboden"
+      },
+      "variants": [
+        {
+          "file": "portfolio-27-480.webp",
+          "sourcePath": "assets/photos/portfolio-27-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "7e25a7454c276de00718a0a0db40016dda34c199e9d634adfb770709f959b5af"
+        },
+        {
+          "file": "portfolio-27-960.webp",
+          "sourcePath": "assets/photos/portfolio-27-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "7c30cbd38e1d5f3da58ae5e920b5da04e895e75fe7472514a324c3e3e2cd34d4"
+        },
+        {
+          "file": "portfolio-27-1440.webp",
+          "sourcePath": "assets/photos/portfolio-27-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "a2a4534802ed60ba5c9dbd47f161e4f8e6c1221fb7ef9758cc53a230ad0de9db"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-35",
+      "service": "brand",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_19deb7f36ce54c72a1dd4d47cfffe788~mv2.jpg",
+      "originalSha256": "155ad9239c3b89108a3fb1df762c4334cec0d7393bd5be9cdd16eeae5251fe2e",
+      "originalSize": [
+        4000,
+        6000
+      ],
+      "sourceAlt": "Sportoló portfóliófotózás galéria futócipővel a szabadban.",
+      "sourceVerifiedDate": "2026-12-25",
+      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
+      "creatorName": "Speier Vikó",
+      "creatorMetadataExact": "Viktoria Speier",
+      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
+      "alt": {
+        "hu": "Férfi futócipőkkel a kezében egy kőpárkányon",
+        "en": "Man holding running shoes on a stone ledge",
+        "de": "Mann mit Laufschuhen in den Händen auf einem Steinvorsprung"
+      },
+      "variants": [
+        {
+          "file": "portfolio-35-480.webp",
+          "sourcePath": "assets/photos/portfolio-35-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "d0adcc4833e9595394fe0b4a4608025681d7bb9e2e6b60264c3aff88c0a44d80"
+        },
+        {
+          "file": "portfolio-35-960.webp",
+          "sourcePath": "assets/photos/portfolio-35-960.webp",
+          "width": 960,
+          "height": 1440,
+          "sha256": "f8a4e8cb187860de8750c43de191f0d9eeccc25645654f55f70339c07d30c5cf"
+        },
+        {
+          "file": "portfolio-35-1440.webp",
+          "sourcePath": "assets/photos/portfolio-35-1440.webp",
+          "width": 1440,
+          "height": 2160,
+          "sha256": "2fe396c01f83053d43ec2721dd0d7aa6011411c6d91a13b9754389331b7f5b90"
+        }
+      ]
+    },
+    {
+      "id": "commercial-26",
+      "service": "brand",
+      "sourceCategory": "commercial",
+      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_af40ef289923487185fb06065711d6eb~mv2_d_5472_3648_s_4_2.jpg",
+      "originalSha256": "ed77d4c15358fda4bc0ab944bcaa77e54eea33b6d703840447b56cc2cf082e3e",
+      "originalSize": [
+        5472,
+        3648
+      ],
+      "sourceAlt": "",
+      "sourceVerifiedDate": "2026-12-26",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "creatorName": null,
+      "creatorMetadataExact": null,
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "rightsStatus": "user_confirmed_2026-09-07",
+      "ownerConfirmationDate": "2026-12-26",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "alt": {
+        "hu": "Mosolygó nő nyitott könyvvel egy pult mögött",
+        "en": "Smiling woman with an open book behind a counter",
+        "de": "Lächelnde Frau mit offenem Buch hinter einem Tresen"
+      },
+      "variants": [
+        {
+          "file": "commercial-26-480.webp",
+          "sourcePath": "assets/photos/commercial-26-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "f8d48e02ee39aaca202fe8e11e75170d2d1e123bf5668017ef6663c7b0282987"
+        },
+        {
+          "file": "commercial-26-960.webp",
+          "sourcePath": "assets/photos/commercial-26-960.webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "e3b59d3aef1b3f597014ab9e91412324ff5f73a4c83426b19257eac950d6f0fb"
+        },
+        {
+          "file": "commercial-26-1440.webp",
+          "sourcePath": "assets/photos/commercial-26-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "sha256": "f750e7a7d2d257b27364d727dbde20e9058ad69b4b5d588f623172e980a191a6"
         }
       ]
     },
@@ -1107,54 +1303,6 @@
       ]
     },
     {
-      "id": "portfolio-27",
-      "service": "brand",
-      "sourceCategory": "portfolio",
-      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_38cade19838c48fd8f92053ab862e18e~mv2.jpg",
-      "originalSha256": "a285451c423d0aa4ae871a65bdba6e8ec4230aebe812aa45e6448e8bcfba6ea7",
-      "originalSize": [
-        6000,
-        4000
-      ],
-      "sourceAlt": "Női modell elegáns kabátban a portfóliófotózás galériában.",
-      "sourceVerifiedDate": "2026-12-25",
-      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
-      "creatorName": "Speier Vikó",
-      "creatorMetadataExact": "Viktoria Speier",
-      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
-      "alt": {
-        "hu": "Nő öltönyben és meglazított nyakkendővel a stúdió padlóján",
-        "en": "Woman in a suit and loose tie seated on a studio floor",
-        "de": "Frau im Anzug mit lockerer Krawatte auf dem Studioboden"
-      },
-      "variants": [
-        {
-          "file": "portfolio-27-480.webp",
-          "sourcePath": "assets/photos/portfolio-27-480.webp",
-          "width": 480,
-          "height": 320,
-          "sha256": "7e25a7454c276de00718a0a0db40016dda34c199e9d634adfb770709f959b5af"
-        },
-        {
-          "file": "portfolio-27-960.webp",
-          "sourcePath": "assets/photos/portfolio-27-960.webp",
-          "width": 960,
-          "height": 640,
-          "sha256": "7c30cbd38e1d5f3da58ae5e920b5da04e895e75fe7472514a324c3e3e2cd34d4"
-        },
-        {
-          "file": "portfolio-27-1440.webp",
-          "sourcePath": "assets/photos/portfolio-27-1440.webp",
-          "width": 1440,
-          "height": 960,
-          "sha256": "a2a4534802ed60ba5c9dbd47f161e4f8e6c1221fb7ef9758cc53a230ad0de9db"
-        }
-      ]
-    },
-    {
       "id": "portfolio-28",
       "service": "brand",
       "sourceCategory": "portfolio",
@@ -1247,54 +1395,6 @@
           "width": 1440,
           "height": 2160,
           "sha256": "960a74940ef21bcb65faa97215ed5018053093e28e814313327c71b951dfe893"
-        }
-      ]
-    },
-    {
-      "id": "portfolio-35",
-      "service": "brand",
-      "sourceCategory": "portfolio",
-      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_19deb7f36ce54c72a1dd4d47cfffe788~mv2.jpg",
-      "originalSha256": "155ad9239c3b89108a3fb1df762c4334cec0d7393bd5be9cdd16eeae5251fe2e",
-      "originalSize": [
-        4000,
-        6000
-      ],
-      "sourceAlt": "Sportoló portfóliófotózás galéria futócipővel a szabadban.",
-      "sourceVerifiedDate": "2026-12-25",
-      "sourceVerifiedMethod": "Public Wix paginated gallery item in archived API inventory; current CDN original downloaded; SHA-256 and creator metadata match",
-      "creatorName": "Speier Vikó",
-      "creatorMetadataExact": "Viktoria Speier",
-      "creatorEvidence": "EXIF Artist and IPTC By-line both match",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "rightsScope": "User-confirmed website migration and 2026-12-25 request to reuse HIPStudio Wix reference photos; partner-authored examples, not current HIPStudio commission proof or public reuse licence",
-      "alt": {
-        "hu": "Férfi futócipőkkel a kezében egy kőpárkányon",
-        "en": "Man holding running shoes on a stone ledge",
-        "de": "Mann mit Laufschuhen in den Händen auf einem Steinvorsprung"
-      },
-      "variants": [
-        {
-          "file": "portfolio-35-480.webp",
-          "sourcePath": "assets/photos/portfolio-35-480.webp",
-          "width": 480,
-          "height": 720,
-          "sha256": "d0adcc4833e9595394fe0b4a4608025681d7bb9e2e6b60264c3aff88c0a44d80"
-        },
-        {
-          "file": "portfolio-35-960.webp",
-          "sourcePath": "assets/photos/portfolio-35-960.webp",
-          "width": 960,
-          "height": 1440,
-          "sha256": "f8a4e8cb187860de8750c43de191f0d9eeccc25645654f55f70339c07d30c5cf"
-        },
-        {
-          "file": "portfolio-35-1440.webp",
-          "sourcePath": "assets/photos/portfolio-35-1440.webp",
-          "width": 1440,
-          "height": 2160,
-          "sha256": "2fe396c01f83053d43ec2721dd0d7aa6011411c6d91a13b9754389331b7f5b90"
         }
       ]
     },
@@ -1395,102 +1495,51 @@
       ]
     },
     {
-      "id": "portfolio-37",
-      "service": "portrait",
-      "sourceCategory": "portfolio",
-      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_ad345db5aa1c4002b422f5eaa6c6ec9e~mv2.jpg",
-      "originalSha256": "e8c27f6d46291ca2fa5793d376f1ee2d608d347906ccbf9ef3e9779695611e8d",
-      "originalSize": [
-        2821,
-        4231
-      ],
-      "sourceAlt": "Férfi modell kék zakóban, portfóliófotózás galéria részlet.",
-      "sourceVerifiedDate": "2026-12-26",
-      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
-      "creatorName": null,
-      "creatorMetadataExact": null,
-      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "ownerConfirmationDate": "2026-12-26",
-      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
-      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
-      "alt": {
-        "hu": "Szemüveges férfi öltönyben, lépcsőn ülve",
-        "en": "Man wearing glasses and a suit seated on steps",
-        "de": "Mann mit Brille im Anzug auf einer Treppe"
-      },
-      "variants": [
-        {
-          "file": "portfolio-37-480.webp",
-          "sourcePath": "assets/photos/portfolio-37-480.webp",
-          "width": 480,
-          "height": 720,
-          "sha256": "96216919ba23932bae08ac608ef396c309c0f0ea9b54daa737bf387e0f5d4574"
-        },
-        {
-          "file": "portfolio-37-960.webp",
-          "sourcePath": "assets/photos/portfolio-37-960.webp",
-          "width": 960,
-          "height": 1440,
-          "sha256": "12fb81c19e028a051096585b42e55c73d664575cb093c20e7d33b4da7daa7724"
-        },
-        {
-          "file": "portfolio-37-1440.webp",
-          "sourcePath": "assets/photos/portfolio-37-1440.webp",
-          "width": 1440,
-          "height": 2160,
-          "sha256": "585235a26424692f615729a6791726221b847817a61adb86ca3a2b8b5a5f2387"
-        }
-      ]
-    },
-    {
-      "id": "commercial-26",
-      "service": "brand",
+      "id": "commercial-35",
+      "service": "event",
       "sourceCategory": "commercial",
       "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_af40ef289923487185fb06065711d6eb~mv2_d_5472_3648_s_4_2.jpg",
-      "originalSha256": "ed77d4c15358fda4bc0ab944bcaa77e54eea33b6d703840447b56cc2cf082e3e",
+      "originalUrl": "https://static.wixstatic.com/media/b0aee1_98cba0ea53bc462f8dcb8e04febde949~mv2_d_3264_3264_s_4_2.jpg",
+      "originalSha256": "09a79976e6f7a07746b5029b29a8090d57ffe2d2e10d5f1257b49d271b1ab45b",
       "originalSize": [
-        5472,
-        3648
+        3264,
+        3264
       ],
       "sourceAlt": "",
       "sourceVerifiedDate": "2026-12-26",
-      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
+      "sourceVerifiedMethod": "Exact full Wix API gallery listing f0fc3187-ffbb-42e3-8643-1dc18afa3fd6; re-downloaded original byte SHA-256 matches inventory; collage visually reviewed",
       "creatorName": null,
       "creatorMetadataExact": null,
-      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
+      "creatorEvidence": "EXIF Artist/Copyright and IPTC By-line/Copyright absent; no claim of photographer or commissioner",
       "rightsStatus": "user_confirmed_2026-09-07",
       "ownerConfirmationDate": "2026-12-26",
-      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
-      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
+      "rightsScope": "User-confirmed Wix image reuse for HIPStudio site; original published collage showing event participants; no specific client, commission or public reuse licence is inferred",
       "alt": {
-        "hu": "Mosolygó nő nyitott könyvvel egy pult mögött",
-        "en": "Smiling woman with an open book behind a counter",
-        "de": "Lächelnde Frau mit offenem Buch hinter einem Tresen"
+        "hu": "Szabadtéri rendezvény mosolygó résztvevőiből készült képkollázs",
+        "en": "Collage of smiling participants at an outdoor event",
+        "de": "Fotocollage lächelnder Teilnehmender einer Veranstaltung im Freien"
       },
       "variants": [
         {
-          "file": "commercial-26-480.webp",
-          "sourcePath": "assets/photos/commercial-26-480.webp",
+          "file": "commercial-35-480.webp",
+          "sourcePath": "assets/photos/commercial-35-480.webp",
           "width": 480,
-          "height": 320,
-          "sha256": "f8d48e02ee39aaca202fe8e11e75170d2d1e123bf5668017ef6663c7b0282987"
+          "height": 480,
+          "sha256": "c2e2f822ad62b26e4e5de5977d82f5898e2d25d12a61d4d27aa0d016180029c7"
         },
         {
-          "file": "commercial-26-960.webp",
-          "sourcePath": "assets/photos/commercial-26-960.webp",
+          "file": "commercial-35-960.webp",
+          "sourcePath": "assets/photos/commercial-35-960.webp",
           "width": 960,
-          "height": 640,
-          "sha256": "e3b59d3aef1b3f597014ab9e91412324ff5f73a4c83426b19257eac950d6f0fb"
+          "height": 960,
+          "sha256": "adc50401afc3cd69a2709071fbf2fda9a7448d9d802acce885ca4f9ef59cebff"
         },
         {
-          "file": "commercial-26-1440.webp",
-          "sourcePath": "assets/photos/commercial-26-1440.webp",
+          "file": "commercial-35-1440.webp",
+          "sourcePath": "assets/photos/commercial-35-1440.webp",
           "width": 1440,
-          "height": 960,
-          "sha256": "f750e7a7d2d257b27364d727dbde20e9058ad69b4b5d588f623172e980a191a6"
+          "height": 1440,
+          "sha256": "a83d9cc219db263fd566ea6548cfe4122ce5a71ffbe4399d18ee02f8bbda2eb6"
         }
       ]
     },
@@ -1545,51 +1594,52 @@
       ]
     },
     {
-      "id": "commercial-35",
-      "service": "event",
-      "sourceCategory": "commercial",
-      "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/b0aee1_98cba0ea53bc462f8dcb8e04febde949~mv2_d_3264_3264_s_4_2.jpg",
-      "originalSha256": "09a79976e6f7a07746b5029b29a8090d57ffe2d2e10d5f1257b49d271b1ab45b",
+      "id": "portfolio-01",
+      "service": "production",
+      "sourceCategory": "portfolio",
+      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
+      "originalUrl": "https://static.wixstatic.com/media/94a708_72ef898f59bb4cd0bb9a767cd1fa30c6~mv2.jpg",
+      "originalSha256": "8ffeff0a9e5464b3871270fc0dcf22020f2e5fba8c61f40e229a4b305e32f14d",
       "originalSize": [
-        3264,
-        3264
+        1500,
+        1000
       ],
-      "sourceAlt": "",
+      "sourceAlt": "Elegáns férfiak kalappal a portfóliófotózás galéria részeként.",
       "sourceVerifiedDate": "2026-12-26",
-      "sourceVerifiedMethod": "Exact full Wix API gallery listing f0fc3187-ffbb-42e3-8643-1dc18afa3fd6; re-downloaded original byte SHA-256 matches inventory; collage visually reviewed",
+      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
       "creatorName": null,
       "creatorMetadataExact": null,
-      "creatorEvidence": "EXIF Artist/Copyright and IPTC By-line/Copyright absent; no claim of photographer or commissioner",
+      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
       "rightsStatus": "user_confirmed_2026-09-07",
       "ownerConfirmationDate": "2026-12-26",
-      "rightsScope": "User-confirmed Wix image reuse for HIPStudio site; original published collage showing event participants; no specific client, commission or public reuse licence is inferred",
+      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
+      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
       "alt": {
-        "hu": "Szabadtéri rendezvény mosolygó résztvevőiből készült képkollázs",
-        "en": "Collage of smiling participants at an outdoor event",
-        "de": "Fotocollage lächelnder Teilnehmender einer Veranstaltung im Freien"
+        "hu": "Négy férfi összehangolt öltözékben, kalapokkal",
+        "en": "Four men in coordinated outfits holding hats",
+        "de": "Vier Männer in abgestimmter Kleidung mit Hüten"
       },
       "variants": [
         {
-          "file": "commercial-35-480.webp",
-          "sourcePath": "assets/photos/commercial-35-480.webp",
+          "file": "portfolio-01-480.webp",
+          "sourcePath": "assets/photos/portfolio-01-480.webp",
           "width": 480,
-          "height": 480,
-          "sha256": "c2e2f822ad62b26e4e5de5977d82f5898e2d25d12a61d4d27aa0d016180029c7"
+          "height": 320,
+          "sha256": "5772f891e694995bf9b73b4c6fddf8eca3c78e38d7389f0c93b33e17a59ae64b"
         },
         {
-          "file": "commercial-35-960.webp",
-          "sourcePath": "assets/photos/commercial-35-960.webp",
+          "file": "portfolio-01-960.webp",
+          "sourcePath": "assets/photos/portfolio-01-960.webp",
           "width": 960,
-          "height": 960,
-          "sha256": "adc50401afc3cd69a2709071fbf2fda9a7448d9d802acce885ca4f9ef59cebff"
+          "height": 640,
+          "sha256": "f3b8fbf00d17a3444b0afaea865a5bca8e45adcb294297721c6ef7c855f83cfc"
         },
         {
-          "file": "commercial-35-1440.webp",
-          "sourcePath": "assets/photos/commercial-35-1440.webp",
+          "file": "portfolio-01-1440.webp",
+          "sourcePath": "assets/photos/portfolio-01-1440.webp",
           "width": 1440,
-          "height": 1440,
-          "sha256": "a83d9cc219db263fd566ea6548cfe4122ce5a71ffbe4399d18ee02f8bbda2eb6"
+          "height": 960,
+          "sha256": "dc44762cb9ded7f0a50aedc5d8cd04fc9e6a3ed17d6d0b428642fa36e8bf2ec0"
         }
       ]
     },
@@ -1640,56 +1690,6 @@
           "width": 1440,
           "height": 2160,
           "sha256": "9f57e71287b843eac6aec72f082c066d92085cce0deead95c5b3f709293f7be2"
-        }
-      ]
-    },
-    {
-      "id": "portfolio-01",
-      "service": "production",
-      "sourceCategory": "portfolio",
-      "sourcePage": "https://www.hipstudio.hu/portfolio-fotozas-galeria",
-      "originalUrl": "https://static.wixstatic.com/media/94a708_72ef898f59bb4cd0bb9a767cd1fa30c6~mv2.jpg",
-      "originalSha256": "8ffeff0a9e5464b3871270fc0dcf22020f2e5fba8c61f40e229a4b305e32f14d",
-      "originalSize": [
-        1500,
-        1000
-      ],
-      "sourceAlt": "Elegáns férfiak kalappal a portfóliófotózás galéria részeként.",
-      "sourceVerifiedDate": "2026-12-26",
-      "sourceVerifiedMethod": "Rechecked exact original CDN SHA-256 against the existing Wix source inventory; earlier gallery membership verified on 2026-12-25.",
-      "creatorName": null,
-      "creatorMetadataExact": null,
-      "creatorEvidence": "No EXIF Artist, IPTC By-line or EXIF Copyright found in matching original; individual creator not verified.",
-      "rightsStatus": "user_confirmed_2026-09-07",
-      "ownerConfirmationDate": "2026-12-26",
-      "ownerConfirmation": "User explicitly confirmed ownership of HIPStudio Wix reference photographs and requested reuse; BANHALMI-credited assets remain excluded.",
-      "rightsScope": "Owner-confirmed HIPStudio Wix photo reuse in preview and eventual approved site migration; individual authorship not asserted, no identified client or commission claim and no public reuse licence.",
-      "alt": {
-        "hu": "Négy férfi összehangolt öltözékben, kalapokkal",
-        "en": "Four men in coordinated outfits holding hats",
-        "de": "Vier Männer in abgestimmter Kleidung mit Hüten"
-      },
-      "variants": [
-        {
-          "file": "portfolio-01-480.webp",
-          "sourcePath": "assets/photos/portfolio-01-480.webp",
-          "width": 480,
-          "height": 320,
-          "sha256": "5772f891e694995bf9b73b4c6fddf8eca3c78e38d7389f0c93b33e17a59ae64b"
-        },
-        {
-          "file": "portfolio-01-960.webp",
-          "sourcePath": "assets/photos/portfolio-01-960.webp",
-          "width": 960,
-          "height": 640,
-          "sha256": "f3b8fbf00d17a3444b0afaea865a5bca8e45adcb294297721c6ef7c855f83cfc"
-        },
-        {
-          "file": "portfolio-01-1440.webp",
-          "sourcePath": "assets/photos/portfolio-01-1440.webp",
-          "width": 1440,
-          "height": 960,
-          "sha256": "dc44762cb9ded7f0a50aedc5d8cd04fc9e6a3ed17d6d0b428642fa36e8bf2ec0"
         }
       ]
     }
@@ -1761,6 +1761,37 @@
         "Dragos Condrea"
       ],
       "streamImage": "First-party award-video official preview only; not a photo of a live-streaming workflow"
+    },
+    "artDirection20261226": {
+      "intent": "Choose a directly relevant original per service; open gallery with varied existing subjects rather than three similar portraits. No new asset or inference of commission.",
+      "homeOrder": [
+        "portrait-17",
+        "portfolio-27",
+        "commercial-35",
+        "portfolio-01",
+        "podcast original illustration",
+        "broadcast-control supplied technical partner photograph"
+      ],
+      "galleryLead": {
+        "portrait": [
+          "portrait-17",
+          "portrait-18",
+          "portrait-12"
+        ],
+        "brand": [
+          "portfolio-27",
+          "portfolio-35",
+          "commercial-26"
+        ],
+        "event": [
+          "commercial-35",
+          "commercial-11"
+        ],
+        "production": [
+          "portfolio-01",
+          "commercial-24"
+        ]
+      }
     }
   }
 }

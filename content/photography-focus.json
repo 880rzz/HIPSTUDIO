@@ -1,5 +1,5 @@
 {
-  "version": "hipstudio-quick-journey-2026-12-26",
+  "version": "hipstudio-brand-voice-2026-12-26",
   "status": "review",
   "brand": "HIPStudio",
   "domain": "https://www.hipstudio.hu",
@@ -136,14 +136,14 @@
         "de": "Porträtfotografie"
       },
       "tag": {
-        "hu": "Egy ember, a maga valójában. CV, LinkedIn, személyes és magazinszintű vezetői portré.",
-        "en": "One person, as they are. CV, LinkedIn, personal and editorial-quality executive portraits.",
-        "de": "Ein Mensch, wie er ist. Bewerbung, LinkedIn, persönliche und hochwertige Führungskräfteporträts."
+        "hu": "Az első benyomásnak nincs második próbája. CV, személyes vagy magazinszintű vezetői portré.",
+        "en": "First impressions do not get a second take. CV, personal and editorial executive portraits.",
+        "de": "Der erste Eindruck kennt keine zweite Aufnahme. Bewerbungsfotos, persönliche und hochwertige Führungskräfteporträts."
       },
       "intro": {
-        "hu": "Egy jó portré nem jelmez. Megbeszéljük, hol és kinek mutatkozik be, milyen legyen a képi hang, a ruházat és a háttér. A kamera előtt végig segítünk, hogy ne egy felvett szerepet, hanem Önt lássuk.",
-        "en": "A good portrait is not a costume. We discuss where and to whom you will introduce yourself, the visual tone, clothing and background. We guide you in front of the camera so the picture shows you rather than a role you're playing.",
-        "de": "Ein gutes Porträt ist kein Kostüm. Wir besprechen, wo und wem Sie sich vorstellen, die Bildwirkung, Kleidung und Hintergrund. Vor der Kamera begleiten wir Sie, damit das Bild Sie zeigt und keine einstudierte Rolle."
+        "hu": "A jó portré nem jelmez. Segítünk megmutatni, ki Ön, akár egy önéletrajzhoz, akár egy magazin címlapjára készül a kép. A célt, a hátteret és a megjelenést együtt tisztázzuk; a kamera előtt végig Ön mellett vagyunk.",
+        "en": "A good portrait is not a costume. Whether it is for a CV or a magazine cover, we help you show who you are. We agree the purpose, setting and appearance, and guide you throughout the shoot.",
+        "de": "Ein gutes Porträt ist kein Kostüm. Ob Bewerbung oder Magazincover: Wir helfen Ihnen zu zeigen, wer Sie sind. Ziel, Hintergrund und Erscheinungsbild klären wir gemeinsam und begleiten Sie vor der Kamera."
       },
       "scope": {
         "hu": [
@@ -244,14 +244,14 @@
         "de": "Brandfotografie"
       },
       "tag": {
-        "hu": "A képnek dolga van. Vizuális pozicionálás személyes és vállalati márkáknak.",
-        "en": "A picture has a job to do. Visual positioning for personal and corporate brands.",
-        "de": "Ein Bild hat eine Aufgabe. Visuelle Positionierung für persönliche und Unternehmensmarken."
+        "hu": "Feltűnés nélküli kitűnés. Képi világ, amelyben a márkája felismerhető.",
+        "en": "Stand out without shouting. A visual identity your audience recognises.",
+        "de": "Unaufdringlich auffallen. Eine Bildsprache, an der man Ihre Marke erkennt."
       },
       "intro": {
-        "hu": "A márka nem attól lesz felismerhető, hogy minden kép hivalkodik. Előbb a célközönséget és az üzenetet tisztázzuk. Utána tervezzük meg a képi irányt, a fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat, a megfelelő formátumokban.",
-        "en": "A brand doesn't become recognisable because every picture shouts. We start with the audience and the message. Then we plan a visual direction, photography, editorial and product images, campaign video and social content in the right formats.",
-        "de": "Eine Marke wird nicht dadurch erkennbar, dass jedes Bild laut ist. Zuerst klären wir Zielgruppe und Botschaft. Dann planen wir Bildsprache, Fotografie, Magazin- und Produktbilder, Kampagnenvideos und Social-Media-Inhalte in passenden Formaten."
+        "hu": "A jó reklám nem kiabál. Ráérez arra, kivel beszél. Előbb a közönséget és az üzenetet értjük meg, utána készítünk egységes fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat a megfelelő felületekre.",
+        "en": "Good advertising does not shout. It knows who it is speaking to. We start with the audience and message, then create consistent photographs, editorial and product images, campaign videos and social content for the intended channels.",
+        "de": "Gute Werbung schreit nicht. Sie weiß, wen sie anspricht. Zuerst klären wir Publikum und Botschaft, danach entwickeln wir zusammenpassende Fotos, Magazin- und Produktbilder, Kampagnenvideos und Social Content für die vorgesehenen Kanäle."
       },
       "scope": {
         "hu": [
@@ -355,14 +355,14 @@
         "de": "Eventfotografie"
       },
       "tag": {
-        "hu": "A pillanat elmúlik. A kép megmarad. Üzleti, kulturális és privát események.",
-        "en": "The moment passes. The picture remains. Business, cultural and private events.",
-        "de": "Der Moment vergeht. Das Bild bleibt. Geschäftliche, kulturelle und private Veranstaltungen."
+        "hu": "A pillanat nem vár. Konferencia, céges, kulturális és privát események képei és filmjei.",
+        "en": "Moments do not wait. Images and films of conferences, corporate, cultural and private events.",
+        "de": "Momente warten nicht. Bilder und Filme von Konferenzen, Firmen-, Kultur- und privaten Veranstaltungen."
       },
       "intro": {
-        "hu": "A fotósnak tudnia kell, mi történik, és mikor. A programból indulunk ki: megtervezzük a fotó- és videódokumentációt, a fontos szereplőket és a kulcspillanatokat. A helyszín ritmusát követjük; igény szerint az összefoglaló filmet és a streaminget is összehangoljuk.",
-        "en": "A photographer needs to know what happens and when. We start with the programme, planning photo and video coverage around key people and moments. We work with the rhythm of the event; we can coordinate a highlights film and live streaming as needed.",
-        "de": "Ein Fotograf muss wissen, was wann passiert. Wir beginnen beim Programm: Foto- und Videodokumentation, wichtige Personen und Schlüsselmomente planen wir vorab. Wir folgen dem Rhythmus der Veranstaltung; auf Wunsch koordinieren wir auch den Zusammenschnitt und Livestream."
+        "hu": "A rendezvény nem rólunk szól. A fotó- és videóanyagot a program, az emberek és a fontos pillanatok köré tervezzük. Észrevétlenül követjük az eseményt, és az egyeztetett időben, formátumban adjuk át a képeket. Igény szerint a filmet és az élő adást is összehangoljuk.",
+        "en": "Your event is not about us. We plan photo and video coverage around the programme, people and important moments. We work discreetly and deliver the agreed formats and timing. A film and live broadcast can also be coordinated.",
+        "de": "Ihre Veranstaltung dreht sich nicht um uns. Foto- und Videodokumentation planen wir rund um Programm, Menschen und wichtige Momente. Wir arbeiten diskret und liefern in vereinbartem Format und Zeitrahmen. Film und Liveübertragung lassen sich ebenfalls abstimmen."
       },
       "scope": {
         "hu": [
@@ -463,14 +463,14 @@
         "de": "Komplette Produktion"
       },
       "tag": {
-        "hu": "A jó ötletet végig is kell vinni. Helyszín, szereplők, stáb, technika és átadás.",
-        "en": "A good idea needs execution. Location, cast, crew, technology and delivery.",
-        "de": "Eine gute Idee braucht Umsetzung. Location, Mitwirkende, Team, Technik und Übergabe."
+        "hu": "Önnek az ötlet. Nekünk a szervezés. A helyszíntől és szereplőktől a kész fotóig vagy filmig.",
+        "en": "Your idea. Our coordination. From location and cast to the finished image or film.",
+        "de": "Ihre Idee. Unsere Organisation. Vom Drehort und Casting bis zum fertigen Bild oder Film."
       },
       "intro": {
-        "hu": "Mi adjuk össze a részeket. Koncepció, helyszín, szereplők, szerződések, stáb, technika, forgatás és egyeztetett utómunka: a teljes fotó- és videóprodukciót megszervezzük. Ön a jóváhagyási pontokon dönt; a részletek összehangolása a mi feladatunk.",
-        "en": "We make the pieces fit. Concept, location, cast, contracts, crew, technology, shoot and agreed post-production: we coordinate the complete photo and video production. You decide at the approval points; we handle the coordination.",
-        "de": "Wir bringen die Teile zusammen. Konzept, Location, Mitwirkende, Verträge, Team, Technik, Dreh und vereinbarte Nachbearbeitung: Wir organisieren die gesamte Foto- und Videoproduktion. Sie entscheiden an den Freigabepunkten; wir koordinieren die Details."
+        "hu": "Egy jó ötlet ne vesszen el öt külön telefonszámban. A helyszín, szereplők, szerződések, stáb, technika, forgatás és az egyeztetett utómunka egy közös produkciós terv szerint készül. Ön a jóváhagyási pontokon dönt, mi összehangoljuk a részleteket.",
+        "en": "A good idea should not get lost among five different phone numbers. Location, cast, agreements, crew, equipment, filming and agreed post-production follow one production plan. You decide at the approval points; we coordinate the details.",
+        "de": "Eine gute Idee soll nicht zwischen fünf Telefonnummern verloren gehen. Drehort, Besetzung, Verträge, Team, Technik, Dreh und vereinbarte Postproduktion folgen einem gemeinsamen Produktionsplan. Sie entscheiden an den Freigabepunkten, wir koordinieren die Details."
       },
       "scope": {
         "hu": [
@@ -580,14 +580,14 @@
         "de": "Podcastproduktion"
       },
       "tag": {
-        "hu": "Beszélgetés, amelyre érdemes figyelni. Hang- és videópodcast az elkészült epizódig.",
-        "en": "A conversation worth listening to. Audio and video podcasts through to the finished episode.",
-        "de": "Ein Gespräch, das Aufmerksamkeit verdient. Audio- und Videopodcast bis zur fertigen Folge."
+        "hu": "A mondanivaló számít, nem a mikrofon. Hang- és videópodcast a kész epizódig.",
+        "en": "The message matters, not the microphone. Audio and video podcasts through to the finished episode.",
+        "de": "Die Botschaft zählt, nicht das Mikrofon. Audio- und Videopodcasts bis zur fertigen Folge."
       },
       "intro": {
-        "hu": "A beszélgetés formáját a közönséghez és a témához igazítjuk. Megszervezzük a kép- és hangfelvételt, majd az egyeztetés szerinti epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
-        "en": "We shape the conversation around the audience and topic. We organise picture and sound recording, then produce the agreed episode and short excerpts. You can concentrate on the conversation.",
-        "de": "Wir stimmen die Gesprächsform auf Publikum und Thema ab. Wir organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge samt kurzen Ausschnitten. Sie können sich auf das Gespräch konzentrieren."
+        "hu": "A jó beszélgetésnek nem szabad elvesznie a technikában. A témához és közönséghez igazítjuk a formátumot, megszervezzük a kép- és hangfelvételt, majd az egyeztetett epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
+        "en": "A good conversation should not get lost in the technology. We adapt the format to the topic and audience, organise audio and video recording, and prepare the episode and short extracts as agreed. You can concentrate on the conversation.",
+        "de": "Ein gutes Gespräch soll nicht in der Technik untergehen. Wir passen das Format an Thema und Publikum an, organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge sowie kurze Ausschnitte. Sie können sich auf das Gespräch konzentrieren."
       },
       "scope": {
         "hu": [
@@ -691,14 +691,14 @@
         "de": "Livestreaming"
       },
       "tag": {
-        "hu": "Nem csak a helyszínen történik. Konferencia, webinárium, termékbemutató és live commerce élőben.",
-        "en": "Beyond the room. Conferences, webinars, product presentations and live commerce.",
-        "de": "Über den Veranstaltungsraum hinaus. Konferenzen, Webinare, Produktpräsentationen und Live Commerce."
+        "hu": "A távoli néző sem másodrendű vendég. Konferenciák, webináriumok és live commerce élőben.",
+        "en": "Remote viewers are not second-class guests. Live conferences, webinars and live commerce.",
+        "de": "Auch aus der Ferne sind Zuschauer keine Gäste zweiter Klasse. Konferenzen, Webinare und Live-Commerce."
       },
       "intro": {
-        "hu": "Az adás nem pusztán kamera és internet. A nézőnek érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
-        "en": "A broadcast takes more than a camera and internet connection. We plan clear picture, sound and presentation for the viewer. Event streaming and live commerce are shaped around the objective, audience and chosen platform.",
-        "de": "Eine Übertragung braucht mehr als Kamera und Internet. Wir planen verständliches Bild, Ton und Präsentation für die Zuschauer. Eventstreaming und Live Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
+        "hu": "A közvetítésnek nem a kamerákról, hanem a nézőről kell szólnia. Képet, hangot és prezentációt úgy tervezünk, hogy a távoli közönség is követhesse a történéseket. A rendezvényközvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
+        "en": "A broadcast is about the viewer, not the cameras. We plan picture, sound and presentations so the remote audience can follow what is happening. We adapt event broadcasts and live commerce to the goal, audience and chosen platform.",
+        "de": "Bei einer Übertragung geht es um die Zuschauer, nicht um die Kameras. Bild, Ton und Präsentation planen wir so, dass das entfernte Publikum dem Geschehen folgen kann. Veranstaltungsübertragungen und Live-Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
       },
       "scope": {
         "hu": [
@@ -1146,9 +1146,9 @@
         "de": "Der erste Eindruck hat keine Probezeit."
       },
       "approach": {
-        "hu": "Egy jó portré nem jelmez. Megbeszéljük, hol és kinek mutatkozik be, milyen legyen a képi hang, a ruházat és a háttér. A kamera előtt végig segítünk, hogy ne egy felvett szerepet, hanem Önt lássuk.",
-        "en": "A good portrait is not a costume. We discuss where and to whom you will introduce yourself, the visual tone, clothing and background. We guide you in front of the camera so the picture shows you rather than a role you're playing.",
-        "de": "Ein gutes Porträt ist kein Kostüm. Wir besprechen, wo und wem Sie sich vorstellen, die Bildwirkung, Kleidung und Hintergrund. Vor der Kamera begleiten wir Sie, damit das Bild Sie zeigt und keine einstudierte Rolle."
+        "hu": "A jó portré nem jelmez. Segítünk megmutatni, ki Ön, akár egy önéletrajzhoz, akár egy magazin címlapjára készül a kép. A célt, a hátteret és a megjelenést együtt tisztázzuk; a kamera előtt végig Ön mellett vagyunk.",
+        "en": "A good portrait is not a costume. Whether it is for a CV or a magazine cover, we help you show who you are. We agree the purpose, setting and appearance, and guide you throughout the shoot.",
+        "de": "Ein gutes Porträt ist kein Kostüm. Ob Bewerbung oder Magazincover: Wir helfen Ihnen zu zeigen, wer Sie sind. Ziel, Hintergrund und Erscheinungsbild klären wir gemeinsam und begleiten Sie vor der Kamera."
       },
       "audience": {
         "hu": "Attól, aki állásra jelentkezik, addig, akit egy magazin mutat be: szakembereknek, vezetőknek, csapatoknak, művészeknek és személyes portrét keresőknek.",
@@ -1173,14 +1173,14 @@
     },
     "brand": {
       "problem": {
-        "hu": "Ha a márkája minden felületen mást mond, mit jegyez meg róla a közönség?",
-        "en": "If your brand says something different everywhere, what will people remember?",
-        "de": "Wenn Ihre Marke überall etwas anderes sagt, was bleibt beim Publikum hängen?"
+        "hu": "Ha minden felületen mást mond, mire emlékszik a közönsége?",
+        "en": "If every channel tells a different story, what will your audience remember?",
+        "de": "Wenn jeder Kanal etwas anderes erzählt, woran erinnert sich Ihr Publikum?"
       },
       "approach": {
-        "hu": "A márka nem attól lesz felismerhető, hogy minden kép hivalkodik. Előbb a célközönséget és az üzenetet tisztázzuk. Utána tervezzük meg a képi irányt, a fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat, a megfelelő formátumokban.",
-        "en": "A brand doesn't become recognisable because every picture shouts. We start with the audience and the message. Then we plan a visual direction, photography, editorial and product images, campaign video and social content in the right formats.",
-        "de": "Eine Marke wird nicht dadurch erkennbar, dass jedes Bild laut ist. Zuerst klären wir Zielgruppe und Botschaft. Dann planen wir Bildsprache, Fotografie, Magazin- und Produktbilder, Kampagnenvideos und Social-Media-Inhalte in passenden Formaten."
+        "hu": "A jó reklám nem kiabál. Ráérez arra, kivel beszél. Előbb a közönséget és az üzenetet értjük meg, utána készítünk egységes fotókat, magazin- és termékképeket, kampányvideókat és közösségi tartalmakat a megfelelő felületekre.",
+        "en": "Good advertising does not shout. It knows who it is speaking to. We start with the audience and message, then create consistent photographs, editorial and product images, campaign videos and social content for the intended channels.",
+        "de": "Gute Werbung schreit nicht. Sie weiß, wen sie anspricht. Zuerst klären wir Publikum und Botschaft, danach entwickeln wir zusammenpassende Fotos, Magazin- und Produktbilder, Kampagnenvideos und Social Content für die vorgesehenen Kanäle."
       },
       "audience": {
         "hu": "Önálló szakembereknek, döntéshozóknak, vállalkozóknak, előadóknak, művészeknek, sportolóknak, valamint cégeknek és szervezeteknek, amelyek szeretnének felismerhetők maradni.",
@@ -1210,9 +1210,9 @@
         "de": "Eine Veranstaltung lässt sich nicht zurückspulen."
       },
       "approach": {
-        "hu": "A fotósnak tudnia kell, mi történik, és mikor. A programból indulunk ki: megtervezzük a fotó- és videódokumentációt, a fontos szereplőket és a kulcspillanatokat. A helyszín ritmusát követjük; igény szerint az összefoglaló filmet és a streaminget is összehangoljuk.",
-        "en": "A photographer needs to know what happens and when. We start with the programme, planning photo and video coverage around key people and moments. We work with the rhythm of the event; we can coordinate a highlights film and live streaming as needed.",
-        "de": "Ein Fotograf muss wissen, was wann passiert. Wir beginnen beim Programm: Foto- und Videodokumentation, wichtige Personen und Schlüsselmomente planen wir vorab. Wir folgen dem Rhythmus der Veranstaltung; auf Wunsch koordinieren wir auch den Zusammenschnitt und Livestream."
+        "hu": "A rendezvény nem rólunk szól. A fotó- és videóanyagot a program, az emberek és a fontos pillanatok köré tervezzük. Észrevétlenül követjük az eseményt, és az egyeztetett időben, formátumban adjuk át a képeket. Igény szerint a filmet és az élő adást is összehangoljuk.",
+        "en": "Your event is not about us. We plan photo and video coverage around the programme, people and important moments. We work discreetly and deliver the agreed formats and timing. A film and live broadcast can also be coordinated.",
+        "de": "Ihre Veranstaltung dreht sich nicht um uns. Foto- und Videodokumentation planen wir rund um Programm, Menschen und wichtige Momente. Wir arbeiten diskret und liefern in vereinbartem Format und Zeitrahmen. Film und Liveübertragung lassen sich ebenfalls abstimmen."
       },
       "audience": {
         "hu": "Konferenciák, szakmai találkozók, céges, kulturális és privát események szervezőinek, akiknek fontos, hogy a történtek méltó módon megmaradjanak.",
@@ -1237,14 +1237,14 @@
     },
     "production": {
       "problem": {
-        "hu": "Önnek van egy ötlete. Ne külön szervezési feladatok sora legyen belőle.",
-        "en": "You have an idea. Don't turn it into a list of coordination jobs.",
-        "de": "Sie haben eine Idee. Daraus soll keine Liste von Organisationsaufgaben werden."
+        "hu": "Van egy jó ötlete? Ne a szervezés legyen a második állása.",
+        "en": "Have a good idea? Production coordination should not become your second job.",
+        "de": "Sie haben eine gute Idee? Die Organisation soll nicht zu Ihrem zweiten Beruf werden."
       },
       "approach": {
-        "hu": "Mi adjuk össze a részeket. Koncepció, helyszín, szereplők, szerződések, stáb, technika, forgatás és egyeztetett utómunka: a teljes fotó- és videóprodukciót megszervezzük. Ön a jóváhagyási pontokon dönt; a részletek összehangolása a mi feladatunk.",
-        "en": "We make the pieces fit. Concept, location, cast, contracts, crew, technology, shoot and agreed post-production: we coordinate the complete photo and video production. You decide at the approval points; we handle the coordination.",
-        "de": "Wir bringen die Teile zusammen. Konzept, Location, Mitwirkende, Verträge, Team, Technik, Dreh und vereinbarte Nachbearbeitung: Wir organisieren die gesamte Foto- und Videoproduktion. Sie entscheiden an den Freigabepunkten; wir koordinieren die Details."
+        "hu": "Egy jó ötlet ne vesszen el öt külön telefonszámban. A helyszín, szereplők, szerződések, stáb, technika, forgatás és az egyeztetett utómunka egy közös produkciós terv szerint készül. Ön a jóváhagyási pontokon dönt, mi összehangoljuk a részleteket.",
+        "en": "A good idea should not get lost among five different phone numbers. Location, cast, agreements, crew, equipment, filming and agreed post-production follow one production plan. You decide at the approval points; we coordinate the details.",
+        "de": "Eine gute Idee soll nicht zwischen fünf Telefonnummern verloren gehen. Drehort, Besetzung, Verträge, Team, Technik, Dreh und vereinbarte Postproduktion folgen einem gemeinsamen Produktionsplan. Sie entscheiden an den Freigabepunkten, wir koordinieren die Details."
       },
       "audience": {
         "hu": "Termékmárkák, reklám- és marketingcsapatok, ügynökségek számára, amikor a fotó- vagy videóprodukció teljes szervezésére van szükség.",
@@ -1274,9 +1274,9 @@
         "de": "Die Botschaft gehört Ihnen. Das Mikrofon soll nicht davon ablenken."
       },
       "approach": {
-        "hu": "A beszélgetés formáját a közönséghez és a témához igazítjuk. Megszervezzük a kép- és hangfelvételt, majd az egyeztetés szerinti epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
-        "en": "We shape the conversation around the audience and topic. We organise picture and sound recording, then produce the agreed episode and short excerpts. You can concentrate on the conversation.",
-        "de": "Wir stimmen die Gesprächsform auf Publikum und Thema ab. Wir organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge samt kurzen Ausschnitten. Sie können sich auf das Gespräch konzentrieren."
+        "hu": "A jó beszélgetésnek nem szabad elvesznie a technikában. A témához és közönséghez igazítjuk a formátumot, megszervezzük a kép- és hangfelvételt, majd az egyeztetett epizódot és rövid részleteket készítjük el. Ön a beszélgetésre koncentrálhat.",
+        "en": "A good conversation should not get lost in the technology. We adapt the format to the topic and audience, organise audio and video recording, and prepare the episode and short extracts as agreed. You can concentrate on the conversation.",
+        "de": "Ein gutes Gespräch soll nicht in der Technik untergehen. Wir passen das Format an Thema und Publikum an, organisieren Bild- und Tonaufnahme und erstellen die vereinbarte Folge sowie kurze Ausschnitte. Sie können sich auf das Gespräch konzentrieren."
       },
       "audience": {
         "hu": "Szakértőknek, vezetőknek, cégeknek és csapatoknak, amelyeknek van rendszeresen megosztható mondanivalójuk.",
@@ -1306,9 +1306,9 @@
         "de": "Vor Ort kann alles stimmen. Doch versteht und hört auch das entfernte Publikum, was passiert?"
       },
       "approach": {
-        "hu": "Az adás nem pusztán kamera és internet. A nézőnek érthető képet, hangot és prezentációt tervezünk. A rendezvény-közvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
-        "en": "A broadcast takes more than a camera and internet connection. We plan clear picture, sound and presentation for the viewer. Event streaming and live commerce are shaped around the objective, audience and chosen platform.",
-        "de": "Eine Übertragung braucht mehr als Kamera und Internet. Wir planen verständliches Bild, Ton und Präsentation für die Zuschauer. Eventstreaming und Live Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
+        "hu": "A közvetítésnek nem a kamerákról, hanem a nézőről kell szólnia. Képet, hangot és prezentációt úgy tervezünk, hogy a távoli közönség is követhesse a történéseket. A rendezvényközvetítést és a live commerce adást a célhoz, közönséghez és a választott platformhoz igazítjuk.",
+        "en": "A broadcast is about the viewer, not the cameras. We plan picture, sound and presentations so the remote audience can follow what is happening. We adapt event broadcasts and live commerce to the goal, audience and chosen platform.",
+        "de": "Bei einer Übertragung geht es um die Zuschauer, nicht um die Kameras. Bild, Ton und Präsentation planen wir so, dass das entfernte Publikum dem Geschehen folgen kann. Veranstaltungsübertragungen und Live-Commerce stimmen wir auf Ziel, Publikum und Plattform ab."
       },
       "audience": {
         "hu": "Konferenciák, vállalati tájékoztatók, webináriumok, képzések és élő termékbemutatók szervezőinek.",
@@ -1334,19 +1334,19 @@
   },
   "homeDecision": {
     "headline": {
-      "hu": "Professzionális digitális tartalomgyártás. Minőségből nem engedünk.",
-      "en": "Professional digital content production. Quality is not negotiable.",
-      "de": "Professionelle digitale Content-Produktion. Qualität ist nicht verhandelbar."
+      "hu": "A jó kommunikáció kapcsolatot épít.",
+      "en": "Good communication builds relationships.",
+      "de": "Gute Kommunikation schafft Verbindungen."
     },
     "lead": {
-      "hu": "A figyelmet nem hangerővel kell megszerezni. Egy jó fotó, film vagy podcast érthető gondolatot közvetít, és nyomot hagy. A HIPStudio megszervezi és elkészíti a márkájához, kampányához vagy eseményéhez szükséges fotókat, videókat, közösségi médiás tartalmat, podcastot és élő közvetítést.",
-      "en": "Attention is not won by shouting. A good photograph, film or podcast makes an idea clear and leaves an impression. HIPStudio coordinates and produces photography, video, social content, podcasts and live streaming for your brand, campaign or event.",
-      "de": "Aufmerksamkeit gewinnt man nicht durch Lautstärke. Ein gutes Foto, ein Film oder ein Podcast vermittelt einen klaren Gedanken und bleibt im Gedächtnis. HIPStudio organisiert und produziert Fotos, Videos, Social-Media-Inhalte, Podcasts und Livestreams für Ihre Marke, Kampagne oder Veranstaltung."
+      "hu": "Nem a leghangosabb üzenet marad meg, hanem az, amelyik célba ér. Portré, brandfotó, rendezvény, film, podcast és élő közvetítés: a HIPStudio egy kézben tartja a digitális tartalom és a produkció megvalósítását.",
+      "en": "It is not the loudest message that stays with us, but the one that connects. Portraits, brand photography, events, film, podcasts and live streaming: HIPStudio brings digital content and production together.",
+      "de": "Nicht die lauteste Botschaft bleibt im Gedächtnis, sondern die, die ankommt. Porträts, Brandfotografie, Events, Film, Podcasts und Livestreaming: HIPStudio vereint digitale Inhalte und Produktion."
     },
     "market": {
-      "hu": "A fotózás, a film, a technika és az utómunka nem külön világok. Több mint húsz éve együtt dolgozó szakmai magunk Budapestről, országos kapcsolati hálóval állítja össze a feladathoz illő csapatot.",
-      "en": "Photography, film, technology and post-production are not separate worlds. Our core team has worked together for over twenty years, bringing the right people together from our Budapest studio and nationwide network.",
-      "de": "Fotografie, Film, Technik und Nachbearbeitung gehören zusammen. Unser seit über zwanzig Jahren zusammenarbeitender Kern stellt von Budapest aus mit einem landesweiten Netzwerk das passende Team zusammen."
+      "hu": "A minőségből nem alkuszunk. Több mint húsz éve együtt dolgozó szakmai magunk Budapestről, országos kapcsolati hálóval szervezi meg a feladathoz illő csapatot.",
+      "en": "We do not compromise on quality. Our core team has worked together for over twenty years, bringing the right specialists together from Budapest and across Hungary.",
+      "de": "Bei der Qualität gehen wir keine Kompromisse ein. Unser Kernteam arbeitet seit über zwanzig Jahren zusammen und stellt von Budapest aus die passenden Fachleute aus ganz Ungarn zusammen."
     },
     "decisionTitle": {
       "hu": "Egyszeri feladat vagy folyamatos jelenlét?",
@@ -1372,34 +1372,34 @@
   "serviceGalleries": {},
   "cardCopy": {
     "portrait": {
-      "hu": "Egy ember, a maga valójában. CV, LinkedIn, személyes és magazinszintű vezetői portré.",
-      "en": "One person, as they are. CV, LinkedIn, personal and editorial-quality executive portraits.",
-      "de": "Ein Mensch, wie er ist. Bewerbung, LinkedIn, persönliche und hochwertige Führungskräfteporträts."
+      "hu": "Az első benyomásnak nincs második próbája. CV, személyes vagy magazinszintű vezetői portré.",
+      "en": "First impressions do not get a second take. CV, personal and editorial executive portraits.",
+      "de": "Der erste Eindruck kennt keine zweite Aufnahme. Bewerbungsfotos, persönliche und hochwertige Führungskräfteporträts."
     },
     "brand": {
-      "hu": "A képnek dolga van. Vizuális pozicionálás személyes és vállalati márkáknak.",
-      "en": "A picture has a job to do. Visual positioning for personal and corporate brands.",
-      "de": "Ein Bild hat eine Aufgabe. Visuelle Positionierung für persönliche und Unternehmensmarken."
+      "hu": "Feltűnés nélküli kitűnés. Képi világ, amelyben a márkája felismerhető.",
+      "en": "Stand out without shouting. A visual identity your audience recognises.",
+      "de": "Unaufdringlich auffallen. Eine Bildsprache, an der man Ihre Marke erkennt."
     },
     "event": {
-      "hu": "A pillanat elmúlik. A kép megmarad. Üzleti, kulturális és privát események.",
-      "en": "The moment passes. The picture remains. Business, cultural and private events.",
-      "de": "Der Moment vergeht. Das Bild bleibt. Geschäftliche, kulturelle und private Veranstaltungen."
+      "hu": "A pillanat nem vár. Konferencia, céges, kulturális és privát események képei és filmjei.",
+      "en": "Moments do not wait. Images and films of conferences, corporate, cultural and private events.",
+      "de": "Momente warten nicht. Bilder und Filme von Konferenzen, Firmen-, Kultur- und privaten Veranstaltungen."
     },
     "production": {
-      "hu": "A jó ötletet végig is kell vinni. Helyszín, szereplők, stáb, technika és átadás.",
-      "en": "A good idea needs execution. Location, cast, crew, technology and delivery.",
-      "de": "Eine gute Idee braucht Umsetzung. Location, Mitwirkende, Team, Technik und Übergabe."
+      "hu": "Önnek az ötlet. Nekünk a szervezés. A helyszíntől és szereplőktől a kész fotóig vagy filmig.",
+      "en": "Your idea. Our coordination. From location and cast to the finished image or film.",
+      "de": "Ihre Idee. Unsere Organisation. Vom Drehort und Casting bis zum fertigen Bild oder Film."
     },
     "podcast": {
-      "hu": "Beszélgetés, amelyre érdemes figyelni. Hang- és videópodcast az elkészült epizódig.",
-      "en": "A conversation worth listening to. Audio and video podcasts through to the finished episode.",
-      "de": "Ein Gespräch, das Aufmerksamkeit verdient. Audio- und Videopodcast bis zur fertigen Folge."
+      "hu": "A mondanivaló számít, nem a mikrofon. Hang- és videópodcast a kész epizódig.",
+      "en": "The message matters, not the microphone. Audio and video podcasts through to the finished episode.",
+      "de": "Die Botschaft zählt, nicht das Mikrofon. Audio- und Videopodcasts bis zur fertigen Folge."
     },
     "stream": {
-      "hu": "Nem csak a helyszínen történik. Konferencia, webinárium, termékbemutató és live commerce élőben.",
-      "en": "Beyond the room. Conferences, webinars, product presentations and live commerce.",
-      "de": "Über den Veranstaltungsraum hinaus. Konferenzen, Webinare, Produktpräsentationen und Live Commerce."
+      "hu": "A távoli néző sem másodrendű vendég. Konferenciák, webináriumok és live commerce élőben.",
+      "en": "Remote viewers are not second-class guests. Live conferences, webinars and live commerce.",
+      "de": "Auch aus der Ferne sind Zuschauer keine Gäste zweiter Klasse. Konferenzen, Webinare und Live-Commerce."
     }
   },
   "serviceScenarios": {
@@ -1702,5 +1702,69 @@
         "de": "Wir produzieren, erledigen die vereinbarte Nachbearbeitung und liefern in den Formaten für die von Ihnen vorgesehenen Kanäle."
       }
     }
-  ]
+  ],
+  "brandVoice": {
+    "slogan": {
+      "hu": "PROvokatív · PROgresszív · PROduktív",
+      "en": "PROvocative · PROgressive · PROductive",
+      "de": "PROvokant · PROgressiv · PROduktiv"
+    },
+    "principle": {
+      "hu": "A jó reklám nem akar mindenáron eladni. Kapcsolatot épít a márka és közönsége között. Mi a tiszta gondolatban, a feltűnés nélküli kitűnésben és a minőségben hiszünk.",
+      "en": "Good advertising does not push a sale at any price. It builds a relationship between a brand and its audience. We believe in clear ideas, standing out without shouting, and quality.",
+      "de": "Gute Werbung will nicht um jeden Preis verkaufen. Sie schafft eine Verbindung zwischen Marke und Publikum. Wir glauben an klare Gedanken, unaufdringliches Auffallen und Qualität."
+    }
+  },
+  "homeServiceMedia": {
+    "portrait": {
+      "kind": "photo",
+      "id": "portrait-17"
+    },
+    "brand": {
+      "kind": "photo",
+      "id": "portfolio-27"
+    },
+    "event": {
+      "kind": "photo",
+      "id": "commercial-35"
+    },
+    "production": {
+      "kind": "photo",
+      "id": "portfolio-01"
+    },
+    "podcast": {
+      "kind": "graphic",
+      "id": "podcast"
+    },
+    "stream": {
+      "kind": "partner-photo",
+      "id": "broadcast-control"
+    }
+  },
+  "serviceHeroMedia": {
+    "portrait": {
+      "kind": "photo",
+      "id": "portrait-12"
+    },
+    "brand": {
+      "kind": "photo",
+      "id": "portfolio-27"
+    },
+    "event": {
+      "kind": "photo",
+      "id": "commercial-35"
+    },
+    "production": {
+      "kind": "photo",
+      "id": "portfolio-01"
+    },
+    "podcast": {
+      "kind": "graphic",
+      "id": "podcast"
+    },
+    "stream": {
+      "kind": "partner-photo",
+      "id": "broadcast-control"
+    }
+  }
 }

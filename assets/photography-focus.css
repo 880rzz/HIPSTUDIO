@@ -297,3 +297,13 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-reference-preview a span,.hs-focus .hs-reference-preview figcaption{display:block;padding:8px;font-size:.86rem}
 @media(max-width:520px){.hs-focus .hs-hero-layout .hs-category-photo img{max-height:none}.hs-focus .hs-editorial-card .hs-category-photo figcaption{font-size:.68rem;overflow-wrap:anywhere}.hs-focus .hs-editorial-card .hs-category-photo img{aspect-ratio:auto}}
 @media(max-width:370px){.hs-focus .hs-editorial-card .hs-category-photo img{aspect-ratio:auto}}
+
+/* Six direct offers, BANHALMI-inspired content hierarchy, HIPStudio's own palette. */
+.hs-focus .hs-voice-mark{letter-spacing:.11em;font-weight:600;text-transform:none;color:var(--hs-gold)}
+.hs-focus .hs-editorial-card[data-service-card]{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;gap:14px}
+.hs-focus .hs-editorial-card[data-service-card] figure{width:100%;margin:0;padding:0;max-height:none;align-self:start;overflow:visible;background:#fff;aspect-ratio:auto}
+.hs-focus .hs-editorial-card[data-service-card] figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
+.hs-focus .hs-editorial-card[data-service-card] .hs-service-graphic{aspect-ratio:auto}
+.hs-focus .hs-editorial-card[data-service-card]>div{flex:1;display:flex;flex-direction:column;min-width:0}
+.hs-focus .hs-editorial-card[data-service-card] .hs-need-links{margin-top:auto}
+.hs-focus #brand-philosophy .hs-split{align-items:center}
