@@ -311,12 +311,8 @@ for route in F['primaryRoutes']:
             old_service_source=next((q['source'] for q in C['services'] if q['key']==key),None)
             for tag,attrs in p.tags:
                 if tag!='a':continue
-                if attrs.get('data-portfolio-source'):
-                    id=attrs['data-portfolio-source']
-                    assert id in expected and attrs['href']==by_id[id]['sourcePage'],(route,'exact portfolio provenance link')
-                elif attrs.get('data-category-source'):
-                    id=attrs['data-category-source'];assert id in expected_visuals and attrs['href']==by_id[id]['sourcePage']
-                else: assert attrs.get('href')!=old_service_source or attrs.get('href')=='https://www.hipstudio.hu/referencia-vide%C3%B3k' and key in ('event','production'),(route,'legacy Wix service navigation')
+                assert not attrs.get('data-portfolio-source') and not attrs.get('data-category-source'),(route,'gallery credit must not navigate away')
+                assert attrs.get('href')!=old_service_source and attrs.get('href')!='https://www.hipstudio.hu/referencia-vide%C3%B3k',(route,'legacy Wix service navigation')
 
     assert 'commercial-30-' not in html
 assert (D/'assets/fonts/hipstudio-anton.woff').is_file() and (D/'assets/fonts/Anton-OFL.txt').is_file()

@@ -103,9 +103,9 @@
         "de": "Referenzen"
       },
       "description": {
-        "hu": "A HIPStudio és független partnereink dokumentált munkái, eredeti forrásokkal és pontos szakmai szerepekkel.",
-        "en": "Documented work by HIPStudio and independent professional partners, with original sources and accurately attributed roles.",
-        "de": "Belegte Arbeiten von HIPStudio und unabhängigen Fachpartnern mit Originalquellen und genau zugeordneten Rollen."
+        "hu": "Ismerje meg a HIPStudio munkáit, alapítónk és szakmai partnereink projektjeit: fotózás, film és élő közvetítés.",
+        "en": "Explore HIPStudio’s work and projects by our founder and professional partners: photography, film and live streaming.",
+        "de": "Entdecken Sie unsere Arbeiten und Projekte unseres Gründers und unserer Fachpartner: Fotografie, Film und Livestreaming."
       }
     },
     "partners": {
@@ -246,14 +246,14 @@
     },
     {
       "title": {
-        "hu": "A forrás és a szerep külön kérdés",
-        "en": "A source is not the same as a role",
-        "de": "Quelle und Rolle sind unterschiedliche Fragen"
+        "hu": "A saját munkánk és partnereink munkája",
+        "en": "Our work and our partners’ work",
+        "de": "Unsere Arbeiten und die unserer Partner"
       },
       "body": {
-        "hu": "A HIPStudio saját történeti munkái és önálló partnereink referenciái az eredeti forrással és igazolható szakmai szereppel láthatók. Nyilvános megjelenésből önmagában nem következtetünk megbízásra vagy ajánlásra. A fotóink webes megjelenése nem jelent szabad felhasználási vagy AI-tanítási licencet.",
-        "en": "Historical HIPStudio work and independent partner references retain their source and documented role. Public appearance alone does not establish a commission or endorsement. Displaying photographs on the website does not grant a public reuse or AI training licence.",
-        "de": "Historische HIPStudio-Arbeiten und Referenzen unabhängiger Partner behalten Quelle und belegbare Rolle. Eine öffentliche Erwähnung belegt weder Auftrag noch Empfehlung. Die Veröffentlichung von Fotos gewährt keine freie Weiterverwendungs- oder KI-Trainingslizenz."
+        "hu": "Saját projektjeink mellett bemutatjuk önálló szakmai partnereink munkáit is. Mindig megnevezzük, ki milyen szerepben vett részt; egy nyilvános megjelenés önmagában nem jelent megbízást vagy ajánlást. A honlapunkon látható képek nem használhatók szabadon, és az AI-tanításhoz sem adunk automatikus engedélyt.",
+        "en": "Alongside our own projects, we present the work of independent professional partners. We identify each person’s role; a public appearance alone does not establish a commission or endorsement. Displaying images on our website does not grant free reuse or permission for AI training.",
+        "de": "Neben unseren eigenen Projekten zeigen wir Arbeiten unabhängiger Fachpartner. Wir benennen die jeweilige Rolle; eine öffentliche Erwähnung allein belegt weder Auftrag noch Empfehlung. Die Bilder auf unserer Website dürfen nicht frei weiterverwendet werden; auch KI-Training ist nicht automatisch gestattet."
       }
     },
     {

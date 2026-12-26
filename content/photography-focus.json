@@ -1365,9 +1365,9 @@
     }
   },
   "positioning": {
-    "hu": "Egy stúdió, több önálló szakmai vállalkozás. A Hipstudió Kft. magyarországi projektek önálló szerződő partnere; a BANHALMI Photography elsősorban Bécsben működő független fotográfiai vállalkozás. Bánhalmi Norbert saját cégével, Speier Vikó önálló fotográfusként és produkciós partnerként működik közre az egyeztetett HIPStudio-projektekben. Vikó a közös budapesti stúdió üzemeltetője. A szakértelem közös munka során találkozik; az ajánlatban és a szerződésben az adott szolgáltató szerepel.",
-    "en": "One studio, separate professional businesses. Hipstudió Kft. is an independent contracting partner for Hungarian projects; BANHALMI Photography is an independent photography business focused primarily on Vienna. Norbert Bánhalmi through his own business and Vikó Speier as an independent photographer and production partner contribute to agreed HIPStudio projects. Vikó operates the shared Budapest studio. We bring expertise together when we work; the proposal and contract name the actual provider.",
-    "de": "Ein Studio, mehrere eigenständige Fachunternehmen. Hipstudió Kft. ist eigenständiger Vertragspartner für Projekte in Ungarn; BANHALMI Photography ist ein unabhängiges, vorwiegend in Wien tätiges Fotografieunternehmen. Norbert Bánhalmi wirkt über sein eigenes Unternehmen, Vikó Speier als selbstständige Fotografin und Produktionspartnerin an vereinbarten HIPStudio-Projekten mit. Vikó betreibt das gemeinsame Budapester Studio. In der Zusammenarbeit kommt die Fachkompetenz zusammen; Angebot und Vertrag nennen den jeweiligen Anbieter."
+    "hu": "Budapestről egész Magyarországon dolgozunk. Bánhalmi Norbert, a HIPStudio alapítója, saját, elsősorban bécsi vállalkozásával, a BANHALMI Photographyval is közreműködik egyeztetett projektjeinkben. Speier Vikó önálló fotográfus, produkciós partnerünk és a közös budapesti stúdió üzemeltetője. Három önálló vállalkozásként dolgozunk együtt; az Ön ajánlatában és szerződésében mindig a tényleges szolgáltatót nevezzük meg.",
+    "en": "We work from Budapest across Hungary. HIPStudio founder Norbert Bánhalmi also contributes to agreed projects through his independent, Vienna-focused business BANHALMI Photography. Vikó Speier is an independent photographer, our production partner and the operator of our shared Budapest studio. We collaborate as three independent businesses; your proposal and contract always identify the actual service provider.",
+    "de": "Von Budapest aus arbeiten wir in ganz Ungarn. HIPStudio-Gründer Norbert Bánhalmi wirkt bei vereinbarten Projekten auch mit seinem eigenständigen, vorwiegend in Wien tätigen Unternehmen BANHALMI Photography mit. Vikó Speier ist selbstständige Fotografin, unsere Produktionspartnerin und Betreiberin des gemeinsamen Budapester Studios. Wir arbeiten als drei eigenständige Unternehmen zusammen; Angebot und Vertrag nennen stets den tatsächlichen Leistungserbringer."
   },
   "serviceGalleries": {},
   "cardCopy": {
@@ -1507,9 +1507,9 @@
     ]
   },
   "serviceTrust": {
-    "hu": "Nem a hangzatos jelzők döntenek. Nézze meg a dokumentált munkáinkat: a saját és a partnereink referenciáit eredeti szerepük szerint mutatjuk be. Az ajánlatban a felelősséget és a felhasználást is tisztázzuk.",
-    "en": "Big adjectives aren't proof. Look at the documented work: we show our own and our partners' references with their original roles. The proposal makes responsibilities and usage terms clear.",
-    "de": "Große Worte sind kein Beleg. Sehen Sie sich die dokumentierten Arbeiten an: Unsere eigenen Referenzen und die unserer Partner zeigen wir mit den ursprünglichen Rollen. Verantwortlichkeiten und Nutzung klären wir im Angebot."
+    "hu": "A képek és filmek mögött emberek, helyzetek és közös döntések vannak. Ismerje meg munkáinkat és szakmai partnereinket. Az Ön projektjében is előre tisztázzuk, ki miért felel, mit adunk át, és hogyan használhatja az elkészült anyagot.",
+    "en": "Behind every image and film are people, situations and shared decisions. Explore our work and meet our professional partners. For your project, we also agree responsibilities, deliverables and usage in advance.",
+    "de": "Hinter jedem Bild und Film stehen Menschen, Situationen und gemeinsame Entscheidungen. Lernen Sie unsere Arbeiten und Fachpartner kennen. Auch bei Ihrem Projekt klären wir vorab Verantwortung, Übergabe und Nutzung."
   },
   "streamingExperience": {
     "conference": {
@@ -1555,9 +1555,9 @@
         "de": "Unser technischer Fachpartner"
       },
       "role": {
-        "hu": "A streaming technikai megvalósításában Deák András fotográfussal működünk együtt szakmai partnerként. Nyilvános portfóliójából néhány példa:",
-        "en": "We work with photographer András Deák as a technical production partner for live streaming. A few examples from his public portfolio:",
-        "de": "Bei der technischen Umsetzung von Livestreams arbeiten wir mit dem Fotografen András Deák als Fachpartner zusammen. Einige Beispiele aus seinem öffentlichen Portfolio:"
+        "hu": "A közvetítések technikai megvalósításában Deák András fotográfus szakmai partnerünk. A képalkotás iránti érzékenységét az alábbi fotográfiai munkái is megmutatják:",
+        "en": "Photographer András Deák is our technical partner in live production. These examples of his photography show his approach to visual storytelling:",
+        "de": "Der Fotograf András Deák ist unser technischer Partner bei Liveproduktionen. Die folgenden Beispiele seiner fotografischen Arbeit zeigen seinen Blick für die Bildgestaltung:"
       },
       "projects": [
         {
@@ -1586,9 +1586,9 @@
         }
       ],
       "boundary": {
-        "hu": "Ezek saját fotográfiai portfóliópéldák, nem András igazolt élőközvetítési referenciái. Az adott közvetítés stábját és technikai kereteit az ajánlatban egyeztetjük.",
-        "en": "These are his own photography portfolio examples, not verified live-streaming references attributable to András. We agree the crew and technical scope for each broadcast in the proposal.",
-        "de": "Dies sind Beispiele aus seinem Fotoportfolio, keine belegten Liveübertragungen von András. Team und technischen Umfang der jeweiligen Übertragung stimmen wir im Angebot ab."
+        "hu": "András fotográfiai munkáiból válogattunk. Az Ön közvetítéséhez szükséges stábot és technikát a programhoz igazítva tervezzük meg.",
+        "en": "These are selections from András’s photography work. We plan the crew and equipment for your broadcast around the programme.",
+        "de": "Dies ist eine Auswahl aus András’ fotografischen Arbeiten. Team und Technik für Ihre Übertragung planen wir passend zum Programm."
       },
       "profileUrl": "https://www.deakandras.com/",
       "portfolioUrl": "https://www.deakandras.com/videos",
