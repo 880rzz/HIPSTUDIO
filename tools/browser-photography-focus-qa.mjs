@@ -107,7 +107,9 @@ try{
      const streamingCard=page.locator('#varos-hangja-miskolc-2012');
      assert.equal(await streamingCard.count(),1);
      assert.equal(await streamingCard.isVisible(),true);
-     assert.equal(await streamingCard.locator('.hs-source-links a').count(),5);
+     assert.equal(await streamingCard.locator(':scope > article > .hs-source-links > a').count(),5);
+     assert.equal(await streamingCard.locator('a[href$="#page=21"]').count(),0);
+     assert.ok(await streamingCard.locator('.hs-evidence-links .hs-source-links a').count()>=1);
      assert.equal(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').count(),1);
      assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').innerText(),/BANHALMI X HIPStudio/);
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
