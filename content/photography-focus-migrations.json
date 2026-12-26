@@ -175,7 +175,7 @@
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Individual price and appointment inquiry; real booking must be verified before activation.",
+      "intent": "Individual price and appointment inquiry; real booking must be verified before activation. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
       "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
@@ -187,8 +187,8 @@
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Personal/portfolio portrait with individually agreed makeup/hair and quote; old package price not asserted.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Personal/portfolio portrait with individually agreed makeup/hair and quote; old package price not asserted. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/grafika",
@@ -446,61 +446,61 @@
       "from": "/service-page/cv-önéletrajz-fotózás",
       "to": "/hu/portrefotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "CV/headshot portrait.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "CV/headshot portrait. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/glamour-boudoir-fotózás",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Private glamour/boudoir specialization.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Private glamour/boudoir specialization. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/mini-portfólió-társkereső-fotózás-1",
       "to": "/hu/portrefotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Personal/dating portrait scope.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Personal/dating portrait scope. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/művészi-aktfotózás",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Adult artistic portrait specialization.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Adult artistic portrait specialization. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/portfólió-és-divatfotózás",
       "to": "/hu/portrefotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "earlier_wix_inventory"
       ],
-      "intent": "Portfolio and fashion portrait scope.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Portfolio and fashion portrait scope. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/személyes-egyeztetés-a-stúdióban",
@@ -511,7 +511,7 @@
       "evidence": [
         "earlier_wix_inventory"
       ],
-      "intent": "Direct appointment/consultation; verify current flow before activation.",
+      "intent": "Direct appointment/consultation; verify current flow before activation. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
       "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
@@ -523,20 +523,20 @@
       "evidence": [
         "gsc_web_history"
       ],
-      "intent": "Direct consultation and inquiry, not automatic booking; verify current flow before activation.",
+      "intent": "Direct consultation and inquiry, not automatic booking; verify current flow before activation. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
       "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/service-page/üzleti-kreatív-portréfotózás",
       "to": "/hu/portrefotozas/",
       "kind": "http_301_candidate",
-      "relation": "equivalent",
+      "relation": "related",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
         "earlier_wix_inventory"
       ],
-      "intent": "Business and creative portrait.",
-      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+      "intent": "Business and creative portrait. Legacy Wix booking flow; the proposed related route is not an equivalent appointment/price commitment until replacement and owner approval are verified.",
+      "activationHold": "VERIFY_BOOKING_FLOW"
     },
     {
       "from": "/webdesign",

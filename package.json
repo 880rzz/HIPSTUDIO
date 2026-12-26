@@ -44,7 +44,9 @@
     "build:focus": "npm run build:platform && python3 tools/build_photography_focus.py",
     "test:focus": "python3 tools/test_photography_focus.py && node tools/test-contact-backend.cjs && node tools/test-focus-migration.mjs",
     "test:focus:browser": "node tools/browser-photography-focus-qa.mjs",
-    "test:focus:analytics": "node tools/test-hipstudio-analytics-consent.mjs"
+    "test:focus:analytics": "node tools/test-hipstudio-analytics-consent.mjs",
+    "build:focus:candidate": "python3 tools/build_focus_candidate.py",
+    "test:focus:candidate": "python3 tools/test_focus_candidate.py && node tools/test-focus-candidate-contact.mjs && node tools/test-focus-host-adapter.mjs"
   },
   "description": "HIPStudio master platform for Business, Creative and Flúgos Experiences. https://www.hipstudio.hu is the production canonical domain published from 880rzz/HIPSTUDIO through GitHub Pages. Quote submission is activated only from a verified HTTPS backend supplied through the QUOTE_FORM_ENDPOINT secret. Flúgos remains a separate specialist entry-domain layer. Privacy governance uses Hipstudió Kft. as controller and Németh Tímea as human contact. Public pricing is suppressed.",
   "devDependencies": {

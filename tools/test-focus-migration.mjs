@@ -30,6 +30,16 @@ for(const row of plan.routes){
   assert.equal(legacyRedirectResponse(new Request(res.headers.get('Location')),plan,review),null,'redirect chain or loop');
  }
 }
+const bookingRows=plan.routes.filter(r=>r.from.startsWith('/service-page/')||r.from.startsWith('/fotozas-arak-idopontfoglalas'));
+assert.equal(bookingRows.length,10,'All 8 service booking paths, pricing hub and historical booking package path');
+for(const row of bookingRows){
+ assert.equal(row.activationHold,'VERIFY_BOOKING_FLOW');assert.equal(row.relation,'related');
+ for(const host of ['https://www.hipstudio.hu','https://hipstudio.hu']){
+  assert.equal(legacyRedirectResponse(new Request(host+row.from+q),plan,{activationApproved:true,bookingVerified:false}),null);
+  assert.equal(legacyRedirectResponse(new Request(host+row.from+q),plan,{activationApproved:true,bookingVerified:true}).status,301);
+ }
+}
+for(const legacy of ['/catering','/webdesign','/gyerekiatora'])assert.equal(plan.routes.find(r=>r.from===legacy).relation,'related');
 assert.equal(plan.routes.filter(r=>r.kind==='identity').length,1);
 assert.equal(plan.routes.find(r=>r.kind==='identity').from,'/hu/');
 assert.equal(legacyRedirectResponse(new Request(origin+'/unknown-not-mapped'),plan,review),null);
