@@ -49,6 +49,14 @@ for record in REFERENCE_PREVIEWS.values():
     if hashlib.sha256(src.read_bytes()).hexdigest()!=record['sha256']:raise SystemExit('Reference preview hash mismatch')
     dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
 
+STREAM_PARTNER_PHOTOS=json.loads((R/'content/focus-streaming-partner.json').read_text(encoding='utf-8'))['records']
+for record in STREAM_PARTNER_PHOTOS:
+    if record['credit']!='Deák András' or record['metadataRemoved'] is not True:raise SystemExit('Streaming source or privacy boundary mismatch')
+    for variant in record['variants']:
+        src=R/'assets/focus-streaming-partner'/variant['file'];dest=D/'assets/focus-streaming-partner'/variant['file']
+        if hashlib.sha256(src.read_bytes()).hexdigest()!=variant['sha256']:raise SystemExit('Streaming partner photo hash mismatch')
+        dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
+
 NEEDS=C['homeNeeds']
 PARTNER_LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text(encoding='utf-8'))
 logo_dest=D/'assets/focus-partner-logos'
@@ -133,8 +141,23 @@ def category_photo(record_id,lang,hero=False):
 def reference_preview(lang):
     record=REFERENCE_PREVIEWS['stream']
     return f'<figure class="hs-reference-preview" data-reference-preview="{e(record["id"])}"><a href="{e(record["videoUrl"])}" rel="noopener noreferrer"><img src="/assets/focus-reference-previews/{e(record["file"])}" width="{record["width"]}" height="{record["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><span>{e(record["label"][lang])} →</span></a><figcaption>{e(record["credit"])}</figcaption></figure>'
+
+def stream_partner_photo(record,lang,hero=False):
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    v=record['variants'][1];src='/assets/focus-streaming-partner/'+v['file']
+    srcset=', '.join('/assets/focus-streaming-partner/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
+    credit=L('Deák András szakmai referenciaanyaga','Reference material supplied by András Deák','Von András Deák bereitgestelltes Referenzmaterial')
+    loading='fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
+    cls='hs-category-photo hs-hero-visual' if hero else 'hs-category-photo'
+    return f'<figure class="{cls}" data-stream-partner-photo="{e(record["id"])}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}><figcaption>{e(credit)}</figcaption></figure>'
+def stream_partner_feature(lang):
+    L=lambda hu,en,de:t(lang,hu,en,de);event=STREAM_PARTNER_PHOTOS[1];info=event['event']
+    title=event['title'][lang]
+    text=L('2026. június 13-án a Pestszentimrei Sportkastélyban rendezték meg a nemzetközi versenyt. A szakmai partnerünk által átadott képen a helyszíni képi vezérlőállás és az esemény látható.','The international competition took place on 13 June 2026 at the Pestszentimre Sports Castle. The photograph supplied by our technical partner shows the on-site control desk and the event.','Der internationale Wettbewerb fand am 13. Juni 2026 im Pestszentimrei Sportkastély statt. Das von unserem Fachpartner bereitgestellte Foto zeigt die Bildregie vor Ort und die Veranstaltung.')
+    boundary=L('Partneri közvetítéstechnikai referencia; nem közvetlen HIPStudio-megbízásként tüntetjük fel.','A technical partner reference, not presented as a directly commissioned HIPStudio project.','Technische Partnerreferenz; nicht als direkt an HIPStudio vergebener Auftrag dargestellt.')
+    return section(f'<div class="hs-split" data-stream-partner-project="broadcast-event"><div><p class="hs-eyebrow">{L("Szakmai partnerünk referenciája","Technical partner reference","Referenz unseres Fachpartners")}</p><h2>{e(title)}</h2><p>{e(text)}</p><p>{e(boundary)}</p><p>{ext(info["officialSource"],L("A WRRC hivatalos eseményoldala","Official WRRC event listing","Offizieller Veranstaltungseintrag der WRRC"))}</p></div>{stream_partner_photo(event,lang)}</div>','soft',id='stream-partner-project')
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
-    visual=category_photo(HERO_PHOTOS[key],lang,True) if key in HERO_PHOTOS else graphics(key if key in GROUPS else 'portfolio',lang,True) if key in GROUPS or key=='references' else ''
+    visual=stream_partner_photo(STREAM_PARTNER_PHOTOS[0],lang,True) if key=='stream' else category_photo(HERO_PHOTOS[key],lang,True) if key in HERO_PHOTOS else graphics(key if key in GROUPS else 'portfolio',lang,True) if key in GROUPS or key=='references' else ''
     clazz='hs-hero hs-hero--compact' if compact else 'hs-hero';layout='hs-hero-layout' if visual else 'hs-wrap'
     action=CTA(lang,service) if key not in ('contact','legal','trust','privacy') else (a('mailto:info@hipstudio.hu',t(lang,'Írjon nekünk','Email us','Schreiben Sie uns'),'hs-button hs-button--solid') if key=='contact' else '')
     problem_html=f'<p class="hs-hero-problem"><strong>{e(problem)}</strong></p>' if problem else ''
@@ -178,7 +201,7 @@ def portfolio_gallery(key,lang):
         if key=='stream':
             note=L('A Város Hangja 2012-es miskolci énekverseny dokumentált közvetítési referenciánk. A díjátadó eredeti videóelőképe és a források a projektet mutatják be, nem közvetítéstechnikai fotót.','The 2012 Város Hangja singing competition in Miskolc is a documented streaming reference. The original award ceremony preview and sources show the project, not the live streaming setup.','Der Gesangswettbewerb Város Hangja 2012 in Miskolc ist eine dokumentierte Streaming-Referenz. Das Originalvorschaubild der Preisverleihung und die Quellen zeigen das Projekt, nicht die Streaming-Technik.')
             link=a(h('references',lang)+'#'+STREAM_REFERENCE['id'],L('Város Hangja – Miskolc, 2012: projekt és források →','Város Hangja – Miskolc, 2012: project and sources →','Város Hangja – Miskolc, 2012: Projekt und Quellen →'),'hs-text-link')
-            return section(f'<div class="hs-split"><div><h2>{L("Egy közvetítés, amelynek története van","A broadcast with a story","Eine Übertragung mit Geschichte")}</h2><p>{e(note)}</p>{link}</div>{reference_preview(lang)}</div>','compact',id='portfolio')+streaming_experience(lang)
+            return stream_partner_feature(lang)+section(f'<div class="hs-split"><div><h2>{L("Egy közvetítés, amelynek története van","A broadcast with a story","Eine Übertragung mit Geschichte")}</h2><p>{e(note)}</p>{link}</div>{reference_preview(lang)}</div>','compact',id='portfolio')+streaming_experience(lang)
         return ''
     figures=[]
     for record in records:
@@ -230,7 +253,7 @@ def private(lang):
     return out
 def references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
-    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("A HIPStudio nyilvános galériáiból válogatott, forrásjelölt fotók a szolgáltatásoknál tekinthetők meg; az igazolt fotóskreditet feltüntetjük.","Selected source-attributed photographs from earlier public HIPStudio galleries are on the service pages; verified individual credits are shown.","Ausgewählte Fotos aus früheren öffentlichen HIPStudio-Galerien mit Quellenangabe finden Sie auf den Leistungsseiten; belegte individuelle Credits werden genannt.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-portfólió →","Event photography portfolio →","Eventfotografie-Portfolio →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}{a(h("stream",lang)+"#portfolio",L("Élő közvetítés: projekt →","Live streaming: project →","Livestream: Projekt →"),"hs-text-link")}</div>',id='wix-photo-galleries')
+    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("A HIPStudio nyilvános galériáiból válogatott, forrásjelölt fotók a szolgáltatásoknál tekinthetők meg; az igazolt fotóskreditet feltüntetjük.","Selected source-attributed photographs from earlier public HIPStudio galleries are on the service pages; verified individual credits are shown.","Ausgewählte Fotos aus früheren öffentlichen HIPStudio-Galerien mit Quellenangabe finden Sie auf den Leistungsseiten; belegte individuelle Credits werden genannt.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-portfólió →","Event photography portfolio →","Eventfotografie-Portfolio →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}{a(h("stream",lang)+"#stream-partner-project",L("Élő közvetítés: projekt →","Live streaming: project →","Livestream: Projekt →"),"hs-text-link")}</div>',id='wix-photo-galleries')
     rows=[]
     for i,x in sorted(enumerate(C['references']),key=lambda pair:-pair[1]['year']):
         if x.get('id')==STREAM_REFERENCE['id']:
@@ -336,7 +359,7 @@ def graph(key,lang):
         nodes.append({'@type':'CreativeWork','@id':ref_id,'url':ref_id,'name':ref['title'],'inLanguage':lang,'temporalCoverage':str(ref['year']),'description':' '.join(ref[k][lang] for k in ('role','recognition','context','boundary')),'creditText':ref['role'][lang],'about':{'@type':'Thing','name':ref['title'],'description':ref['eventType'][lang]},'contentLocation':{'@type':'Place','name':ref['location']['name'],'address':{'@type':'PostalAddress','addressLocality':ref['location']['name'],'addressCountry':ref['location']['country']}},'mentions':{'@id':oid},'citation':[{'@id':source['url']} for source in ref['sources']]})
         page.setdefault('mentions',[]).append({'@id':ref_id})
     graphic=key if key in GROUPS or key=='home' else 'portfolio' if key=='references' else None
-    if key in HERO_PHOTOS:graphic=None
+    if key in HERO_PHOTOS or key=='stream':graphic=None
     if graphic:
         asset=BASE+'/assets/focus-graphics/'+graphic+'.svg'
         nodes.append({'@type':'ImageObject','@id':asset+'#image','contentUrl':asset,'width':800,'height':800,'caption':t(lang,'Eredeti grafikai illusztráció, nem referenciafotó','Original graphic illustration, not a portfolio photograph','Eigene grafische Illustration, kein Referenzfoto'),'inLanguage':lang,'representativeOfPage':True})
@@ -356,6 +379,15 @@ def graph(key,lang):
         record=REFERENCE_PREVIEWS['stream'];asset=BASE+'/assets/focus-reference-previews/'+record['file']
         nodes.append({'@type':'ImageObject','@id':asset+'#image','contentUrl':asset,'width':record['width'],'height':record['height'],'caption':record['label'][lang],'inLanguage':lang,'creditText':record['credit'],'subjectOf':{'@type':'CreativeWork','url':record['videoUrl']}})
         page['image']=[{'@id':asset+'#image'}]
+        event=STREAM_PARTNER_PHOTOS[1]['event'];event_id=event['officialSource']+'#event'
+        nodes.append({'@type':'Event','@id':event_id,'name':STREAM_PARTNER_PHOTOS[1]['title'][lang],'startDate':event['date'],'location':{'@type':'Place','name':event['place'],'address':{'@type':'PostalAddress','addressLocality':event['city'],'addressCountry':event['country']}},'url':event['officialSource']})
+        for i,photo in enumerate(STREAM_PARTNER_PHOTOS):
+            v=photo['variants'][1];photo_url=BASE+'/assets/focus-streaming-partner/'+v['file'];image_id=photo_url+'#image'
+            node={'@type':'ImageObject','@id':image_id,'contentUrl':photo_url,'width':v['width'],'height':v['height'],'caption':photo['alt'][lang],'inLanguage':lang,'creditText':t(lang,'Deák András szakmai referenciaanyaga','Reference material supplied by András Deák','Von András Deák bereitgestelltes Referenzmaterial'),'about':{'@id':STREAM_EXPERIENCE['partner']['profileUrl']+'#person'}}
+            if i==1:node['about']=[{'@id':STREAM_EXPERIENCE['partner']['profileUrl']+'#person'},{'@id':event_id}]
+            nodes.append(node);page['image'].append({'@id':image_id})
+            if i==0:page['primaryImageOfPage']={'@id':image_id}
+
     return {'@context':'https://schema.org','@graph':nodes}
 def render(key,lang,body):
     can=absolute(key,lang);name=title(key,lang)+' | HIPStudio';description=desc(key,lang)
@@ -409,7 +441,7 @@ for p in D.rglob('index.html'):
     p.write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(name)} | HIPStudio</title><link rel="canonical" href="{e(BASE+(url if target else route))}"><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main id="main">'+section(f'<a class="hs-brand" href="{h("home",lang)}">HIP<span>Studio</span></a><h1>{e(name)}</h1><p>{e(explanation)}</p>{a(url,labels(target,lang)+" →" if target and target!="home" else L("Megoldásaink →","Explore our solutions →","Unsere Lösungen →"),"hs-button")}{a(h("contact",lang),labels("contact",lang),"hs-text-link")}')+'</main></body></html>',encoding='utf-8')
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed focus graphics and individually permitted, verified Wix-gallery variants; never ship legacy galleries wholesale.
-allowed={'photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-graphics','focus-portfolio','focus-partner-logos','focus-reference-previews'}
+allowed={'photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-graphics','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -462,6 +494,10 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
         for project in partner['projects']:
             file.write(f'  - {project["name"]}: {partner["name"]} · {project["credit"][lang]}\n')
     file.write('\n## Original video preview\nVáros Hangja award ceremony: '+REFERENCE_PREVIEWS['stream']['videoUrl']+'; original video preview, not a photograph of a streaming setup.\n')
+with (D/'llms.txt').open('a',encoding='utf-8') as file:
+    file.write('\n## Technical partner supplied streaming references\n')
+    for lang in LANGS:
+        file.write(STREAM_PARTNER_PHOTOS[0]['title'][lang]+' — Deák András; '+STREAM_PARTNER_PHOTOS[1]['title'][lang]+' — '+STREAM_PARTNER_PHOTOS[1]['event']['date']+', '+STREAM_PARTNER_PHOTOS[1]['event']['place']+'; '+STREAM_PARTNER_PHOTOS[1]['event']['officialSource']+'; '+absolute('stream',lang)+'#stream-partner-project. Partner reference material, not proof of a direct HIPStudio commission.\n')
 (D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 
