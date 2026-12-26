@@ -23,15 +23,17 @@ def e(x):return escape(str(x),quote=True)
 def source(item,lang):return P['source']+P['sourceRoutes'][lang]+'#'+item['id']
 def label(item,lang):return KINDS[item['kind']][L[lang]]
 def link(url,title):return f'<a href="{e(url)}" rel="noopener noreferrer">{e(title)} <span aria-hidden="true">↗</span></a>'
-def row(item,lang):
+def row(item,lang,exclude_urls=()):
     name,meta,pub=item['fields'][lang]
-    links=''.join(link(URLS[i],text) for i,text in item['sources'][lang])
+    summary=item.get('summary',{}).get(lang,'')
+    summary_html=(f'<p><strong>{t(lang,"Az eredeti referencia leírása:","Original reference description:","Beschreibung der Originalreferenz:")}</strong> {e(summary)}</p>' if summary else '')
+    links=''.join(link(URLS[i],text) for i,text in item['sources'][lang] if URLS[i] not in exclude_urls)
     origin=link(source(item,lang),t(lang,'Eredeti referencia, képek és részletes leírás','Original reference, images and full details','Originalreferenz, Bilder und ausführliche Beschreibung'))
-    return f'<article class="hs-partner-card" id="partner-{e(item["id"])}"><p class="hs-partner-role">{e(label(item,lang))}</p><h3>{e(name)}</h3><p>{e(meta)}</p><p>{e(pub)}</p><p>{origin}</p><details class="hs-evidence-links"><summary>{t(lang,"További eredeti források","Additional original sources","Weitere Originalquellen")}</summary><div class="hs-source-links">{links}</div></details></article>'
-def extra_sources(i,lang):
+    return f'<article class="hs-partner-card" id="partner-{e(item["id"])}"><p class="hs-partner-role">{e(label(item,lang))}</p><h3>{e(name)}</h3><p>{e(meta)}</p><p>{e(pub)}</p>{summary_html}<p>{origin}</p><details class="hs-evidence-links"><summary>{t(lang,"További eredeti források","Additional original sources","Weitere Originalquellen")}</summary><div class="hs-source-links">{links}</div></details></article>'
+def extra_sources(i,lang,exclude_urls=()):
     records=BY_HIP.get(i,[])
     if not records:return ''
-    return f'<details class="hs-evidence-links"><summary>{t(lang,"Kapcsolódó archív bejegyzések","Related archive entries","Verwandte Archiveinträge")} ({len(records)})</summary>'+''.join(row(x,lang) for x in records)+'</details>'
+    return f'<details class="hs-evidence-links"><summary>{t(lang,"Kapcsolódó archív bejegyzések","Related archive entries","Verwandte Archiveinträge")} ({len(records)})</summary>'+''.join(row(x,lang,exclude_urls) for x in records)+'</details>'
 def render_partner(lang):
     groups=defaultdict(list)
     for x in ITEMS:
@@ -47,7 +49,7 @@ def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id):
     for x in ITEMS:
         if 'existingHipIndex' in x:continue
         name,meta,pub=x['fields'][lang]
-        item={'@type':'CreativeWork','@id':source(x,lang),'name':name,'url':source(x,lang),'isBasedOn':source(x,lang),'creditText':meta,'citation':[URLS[i] for i,_ in x['sources'][lang]],'description':label(x,lang)}
+        item={'@type':'CreativeWork','@id':source(x,lang),'name':name,'url':source(x,lang),'isBasedOn':source(x,lang),'creditText':meta,'citation':[URLS[i] for i,_ in x['sources'][lang]],'description':label(x,lang)+' · '+x.get('summary',{}).get(lang,'')}
         if x['kind'] in ('norbert','norbert_appearance'):item['about']={'@id':norbert_id}
         elif x['kind'] in ('viko','viko_appearance'):item['about']={'@id':viko_id}
         elif x['kind']=='joint':item['about']=[{'@id':norbert_id},{'@id':viko_id}]
