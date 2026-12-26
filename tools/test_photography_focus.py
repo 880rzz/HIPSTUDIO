@@ -41,6 +41,24 @@ for i in pics:
         assert sha256(src.read_bytes()).hexdigest()==sha256(dst.read_bytes()).hexdigest()==v['sha256']
         allowed_portfolio['/assets/focus-portfolio/'+v['file']]=(i,v)
 assert {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in pics for v in i['variants']}
+STREAM_PHOTOS=json.loads((R/'content/focus-streaming-partner.json').read_text())['records']
+assert [r['id'] for r in STREAM_PHOTOS]==['broadcast-control','broadcast-event']
+partner_photo_by_path={}
+for record in STREAM_PHOTOS:
+    assert record['metadataRemoved'] is True and record['credit']=='Deák András'
+    assert record['originalSize']==[5712,4284] and len(record['originalSha256'])==64
+    assert 'dropbox.com' not in json.dumps(record).lower()
+    for v in record['variants']:
+        src=R/'assets/focus-streaming-partner'/v['file'];dest=D/'assets/focus-streaming-partner'/v['file'];b=src.read_bytes()
+        assert sha256(b).hexdigest()==sha256(dest.read_bytes()).hexdigest()==v['sha256']
+        # RIFF chunks: strip EXIF/XMP metadata rather than publishing original capture metadata.
+        pos=12
+        while pos+8<=len(b):
+            tag=b[pos:pos+4];size=int.from_bytes(b[pos+4:pos+8],'little');assert tag not in (b'EXIF',b'XMP ')
+            pos+=8+size+(size&1)
+        partner_photo_by_path['/assets/focus-streaming-partner/'+v['file']]=(record,v)
+assert {p.name for p in (D/'assets/focus-streaming-partner').iterdir()}=={v['file'] for r in STREAM_PHOTOS for v in r['variants']}
+
 
 # White artwork canvas is intentional, including SVGs that are embedded in non-white sections.
 from xml.etree import ElementTree as ET
@@ -161,11 +179,19 @@ for route in F['primaryRoutes']:
                 continue
             if source=='/assets/focus-reference-previews/varos-hangja-award.jpg':
                 record=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']; assert key=='stream' and a['alt']==record['alt'][lang] and int(a['width'])==record['width'] and int(a['height'])==record['height']; assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==record['sha256'];continue
+            if source in partner_photo_by_path:
+                record,v=partner_photo_by_path[source]
+                assert key=='stream' and a['alt']==record['alt'][lang]
+                assert int(a['width'])==v['width'] and int(a['height'])==v['height']
+                assert a['srcset']==', '.join('/assets/focus-streaming-partner/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
+                assert a.get('fetchpriority')=='high' if record['id']=='broadcast-control' else a.get('loading')=='lazy'
+                continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
             assert (route in C['routes'][i['service']].values() or is_home and i['id'] in home_photos) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
+    assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else [])
     expected=PORT['categories'].get(key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
@@ -188,6 +214,15 @@ for route in F['primaryRoutes']:
     if key=='stream':
         assert 'data-portfolio-gallery=' not in html and 'data-reference-preview="varos-hangja-award"' in html
         assert len([n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-reference-previews/' in n.get('contentUrl','')])==1
+        images=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-streaming-partner/' in n.get('contentUrl','')]
+        assert len(images)==2 and all(not any(k in n for k in ('creator','copyrightHolder','license','provider')) for n in images)
+        assert [x['caption'] for x in images]==[r['alt'][lang] for r in STREAM_PHOTOS]
+        event=STREAM_PHOTOS[1]['event'];event_node=next(n for n in graph if n.get('@id')==event['officialSource']+'#event')
+        assert event_node['startDate']=='2026-06-13' and event_node['location']['name']=='Pestszentimrei Sportkastély' and 'organizer' not in event_node and 'provider' not in event_node
+        assert 'id="stream-partner-project"' in html and event['officialSource'] in html
+        assert 'dropbox.com/scl/fo/' not in ''.join(n['contentUrl'] for n in images)
+        page_node=next(n for n in graph if n.get('@type')=='WebPage');assert page_node['primaryImageOfPage']=={'@id':images[0]['@id']}
+
         assert C['routes']['references'][lang]+'#'+STREAM['id'] in html
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
         assert html.count('id="'+CONF['id']+'"')==1 and html.count('id="'+PARTNER['id']+'"')==1

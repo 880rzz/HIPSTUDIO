@@ -71,6 +71,11 @@ for item in photos['images']:
 preview=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']
 assert hashlib.sha256((D/'assets/focus-reference-previews'/preview['file']).read_bytes()).hexdigest()==preview['sha256']
 assert hashlib.sha256((D/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()==hashlib.sha256((R/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()
+stream_photos=json.loads((R/'content/focus-streaming-partner.json').read_text())['records']
+assert len(stream_photos)==2
+for record in stream_photos:
+    for variant in record['variants']:
+        assert hashlib.sha256((D/'assets/focus-streaming-partner'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
 # Gate refuses production credentials/flags and foreign origins BEFORE any build.
 for settings in ({'QUOTE_FORM_ENDPOINT':'https://example.invalid/mock'}, {'PRODUCTION_CUTOVER_APPROVED':'1'}, {'BUILD_MODE':'production'}, {'PLATFORM_URL':'https://example.invalid'}):
     env={**os.environ,'BUILD_MODE':'candidate','PLATFORM_URL':ORIGIN,**settings}

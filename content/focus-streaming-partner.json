@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "broadcast-control",
+      "sourceFilename": "IMG_2435.HEIC",
+      "originalSha256": "344c39c2dc9b6e188b7c0bfce0d98c79d6d7fc66d5a3d9cb82e32cccc17632be",
+      "originalSize": [
+        5712,
+        4284
+      ],
+      "source": "Technical partner Deák András supplied images for HIPStudio website preparation, separate from the explicitly nonpublic demonstrations. No public shared-folder URL or private data published.",
+      "credit": "Deák András",
+      "creditRole": "supplied technical portfolio photograph; individual photographer not independently verified",
+      "publicationScope": "Website reference images outside the nonpublic folder, supplied for website preparation; owner requested use; no public reuse licence and no direct HIPStudio commissioning claim",
+      "metadataRemoved": true,
+      "alt": {
+        "hu": "Képi keverőpult, vezérlők és monitorok",
+        "en": "Video switcher, control surfaces and monitors",
+        "de": "Bildmischer, Steuerpulte und Monitore"
+      },
+      "title": {
+        "hu": "Közvetítéstechnika és képi vezérlés",
+        "en": "Broadcast technology and visual control",
+        "de": "Übertragungstechnik und Bildregie"
+      },
+      "variants": [
+        {
+          "file": "broadcast-control-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "dcef2d23e1a0cedc1be0e8eb8c092ce8b3210acac0f77d382225e7f54e3742fb"
+        },
+        {
+          "file": "broadcast-control-960.webp",
+          "width": 960,
+          "height": 720,
+          "sha256": "1aa852e62e6bf165418af7604f19ecc35f38f28635b88da1c11dd97727246a62"
+        },
+        {
+          "file": "broadcast-control-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "sha256": "a9d9f4025b25f6ddab32d67cd060e3e90cda813e3676bfb24c1e0674314be871"
+        }
+      ]
+    },
+    {
+      "id": "broadcast-event",
+      "sourceFilename": "IMG_6524.HEIC",
+      "originalSha256": "24e13ba3a41a39cdc2e9e7d1f6cd17a5ecb0d72c74ca55129c28377eb47b6415",
+      "originalSize": [
+        5712,
+        4284
+      ],
+      "source": "Technical partner Deák András supplied images for HIPStudio website preparation, separate from the explicitly nonpublic demonstrations. No public shared-folder URL or private data published.",
+      "credit": "Deák András",
+      "creditRole": "supplied technical portfolio photograph; individual photographer not independently verified",
+      "publicationScope": "Website reference images outside the nonpublic folder, supplied for website preparation; owner requested use; no public reuse licence and no direct HIPStudio commissioning claim",
+      "metadataRemoved": true,
+      "alt": {
+        "hu": "Élő képi vezérlőállás a budapesti akrobatikus rock and roll versenyen",
+        "en": "Live production control desk at the acrobatic rock and roll competition in Budapest",
+        "de": "Live-Bildregie beim Akrobatik-Rock’n’Roll-Wettbewerb in Budapest"
+      },
+      "title": {
+        "hu": "Akrobatikus rock and roll világbajnokság, Európa-bajnokság és világkupa, Budapest",
+        "en": "Acrobatic rock and roll World Championship, European Championship and World Cup, Budapest",
+        "de": "Akrobatik-Rock’n’Roll-Weltmeisterschaft, Europameisterschaft und Weltcup, Budapest"
+      },
+      "variants": [
+        {
+          "file": "broadcast-event-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "8264bb39e6ba4692f5dcd59b8e8e4b101f02271b8dd29a814756a680d90ffd68"
+        },
+        {
+          "file": "broadcast-event-960.webp",
+          "width": 960,
+          "height": 720,
+          "sha256": "1dd5a85cb7646b63f27fb229754051fd275825c5d29b9bdb96b1585871250134"
+        },
+        {
+          "file": "broadcast-event-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "sha256": "b42eaede1c0aa430b55793b624a391999a1fa5d4d92e7d58762b898ead59f84f"
+        }
+      ],
+      "event": {
+        "date": "2026-06-13",
+        "place": "Pestszentimrei Sportkastély",
+        "city": "Budapest",
+        "country": "HU",
+        "officialSource": "https://wrrc.dance/competitions/calendar/calendar-details/?id=3471",
+        "sourceBasis": "Visible event signage, original image date and official WRRC competition listing match. Photo documents the technical partner-supplied reference, not a confirmed HIPStudio client or exclusive production role."
+      }
+    }
+  ]
+}
