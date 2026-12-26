@@ -80,6 +80,7 @@ try{
      assert.equal(await streamingCard.isVisible(),true);
      assert.equal(await streamingCard.locator('.hs-source-links a').count(),6);
      assert.equal(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').count(),1);
+     assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').innerText(),/BANHALMI X HIPStudio/);
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
      assert.equal(await streamingCard.locator('img,video,audio,iframe').count(),0);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);

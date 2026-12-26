@@ -62,6 +62,7 @@ assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-edito
 assert STREAM['mediaUse']=='Public document, article and outbound video links only; no copied or embedded images, video or music.'
 AWARD_VIDEO='https://www.youtube.com/watch?v=fnQivsllXbA'
 assert sum(source['url']==AWARD_VIDEO for source in STREAM['sources'])==1
+assert all('BANHALMI X HIPStudio' in value for source in STREAM['sources'] if source['url']==AWARD_VIDEO for value in source['label'].values())
 assert len([source for source in STREAM['sources'] if source['kind']=='organizer-archive'])==2
 assert all('New Kids on the Block' in value and '2012' in value and ('Zsuzsa Varga' in value or 'Varga Zsuzsa' in value) for value in STREAM['recognition'].values())
 WIX=json.loads((R/'content/focus-wix-references.json').read_text())['records']
