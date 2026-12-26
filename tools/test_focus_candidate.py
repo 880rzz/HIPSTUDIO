@@ -70,7 +70,7 @@ for item in photos['images']:
         assert hashlib.sha256((D/'assets/focus-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
 preview=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']
 assert hashlib.sha256((D/'assets/focus-reference-previews'/preview['file']).read_bytes()).hexdigest()==preview['sha256']
-assert hashlib.sha256((D/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()==hashlib.sha256((R/'assets/focus-graphics/home.svg').read_bytes()).hexdigest()
+assert not (D/'assets/focus-graphics').exists() and F['photoOnlyEditorial'] is True
 stream_photos=json.loads((R/'content/focus-streaming-partner.json').read_text())['records']
 assert len(stream_photos)==2
 for record in stream_photos:
