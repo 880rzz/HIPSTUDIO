@@ -1,0 +1,80 @@
+name: HIPStudio temporary custom-domain transition
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/hipstudio-domain-transition.yml'
+      - 'tools/prepare_focus_domain_transition.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hipstudio-domain-transition.yml'
+      - 'tools/prepare_focus_domain_transition.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hipstudio-pages-deploy
+  cancel-in-progress: false
+jobs:
+  build:
+    outputs:
+      allowed: ${{ steps.domain.outputs.allowed }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Build and verify exact root-path review source
+        env:
+          BUILD_MODE: review
+          PLATFORM_URL: https://www.hipstudio.hu
+        run: npm run build:focus && npm run test:focus
+      - name: Prepare temporary noindex root-path artifact
+        run: python3 tools/prepare_focus_domain_transition.py
+      - name: Match owner-configured custom domain exactly before temporary deployment
+        id: domain
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" -o /tmp/hipstudio-pages-transition.json
+          python3 - <<'PY'
+          import json,os
+          cname=(json.load(open('/tmp/hipstudio-pages-transition.json')).get('cname') or '').strip()
+          assert cname=='www.hipstudio.hu', 'Transition will not deploy to another domain.'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('allowed=true\n')
+          PY
+      - uses: actions/configure-pages@v5
+        if: steps.domain.outputs.allowed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.domain.outputs.allowed == 'true'
+        with:
+          path: dist-focus-domain-transition
+  deploy:
+    if: needs.build.outputs.allowed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

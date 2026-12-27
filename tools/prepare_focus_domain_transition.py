@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Root-path, noindex transition artifact for the owner-attached HIPStudio domain.
+This is NOT a production activation. No live form, analytics, indexing, or
+server-side rewrite is enabled. Keep the prior reviewed source and fallbacks.
+"""
+from pathlib import Path
+from html import escape
+from urllib.parse import unquote
+import json,re,shutil
+
+R=Path(__file__).resolve().parents[1]
+SRC=R/'dist-platform'; DST=R/'dist-focus-domain-transition'
+ORIGIN='https://www.hipstudio.hu'
+M=json.loads((SRC/'platform-build.json').read_text())
+F=M['photographyFocus']
+assert M['mode']==F['mode']=='review' and M['base']==ORIGIN
+assert len(F['primaryRoutes'])==45 and all(not F[k] for k in ('publicationApproved','contactEndpointConfigured','analyticsConfigured'))
+assert (SRC/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
+assert '<loc>' not in (SRC/'sitemap.xml').read_text()
+if DST.exists():shutil.rmtree(DST)
+shutil.copytree(SRC,DST)
+# The contact form is inoperative in review. Do not expose a false submission
+# promise on a temporarily public root host; leave direct contact links.
+notices={
+ 'hu':('A weboldal átállítás alatt áll.','Átmenetileg e-mailben vagy telefonon érhet el minket:','Kapcsolat'),
+ 'en':('The website is being migrated.','For now, please contact us by email or phone:','Contact'),
+ 'de':('Die Website wird umgestellt.','Vorübergehend erreichen Sie uns per E-Mail oder Telefon:','Kontakt')}
+primary=set(F['primaryRoutes'])
+for route in primary:
+ p=DST/route.strip('/')/'index.html';lang=route.split('/')[1];s=p.read_text()
+ assert 'content="noindex,nofollow"' in s and f'href="{ORIGIN}{route}"' in s
+ assert '/HIPSTUDIO/' not in s and 'data-hs-mode="review"' in s
+ banner=escape(notices[lang][0])
+ s,n=re.subn(r'<div class="hs-review">.*?</div>',f'<div class="hs-review">{banner}</div>',s,count=1)
+ assert n==1,route
+ if 'data-hs-contact' in s:
+  assert 'data-mode="review" data-endpoint=""' in s and 'type="submit" disabled' in s
+  link=f'<div class="hs-legal-item"><p>{escape(notices[lang][1])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a> · <a href="tel:+36302215506">+36 30 221 5506</a></p></div>'
+  s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',link,s,count=1,flags=re.S)
+  assert n==1 and 'data-hs-contact' not in s
+ p.write_text(s)
+# Preserve only the evidence-based migration table. Static pages are explicitly
+# not HTTP 301s; only equivalent targets may use an immediate client redirect.
+plan=json.loads((R/'content/photography-focus-migrations.json').read_text())
+assert len(plan['routes'])==38
+count=0
+for row in plan['routes']:
+ old=unquote(row['from']);target=row['to']
+ assert old.startswith('/') and target in primary and '..' not in old
+ if old=='/' or old.rstrip('/')+'/' in primary:continue
+ p=DST/old.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True)
+ refresh=f'<meta http-equiv="refresh" content="0;url={escape(target)}">' if row['relation']=='equivalent' else ''
+ p.write_text(f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="{ORIGIN}{escape(target)}">{refresh}<link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A HIPStudio weboldala átállítás alatt áll. A jelenlegi információ itt található:</p><a class="hs-button hs-button--solid" href="{escape(target)}">Tovább a kapcsolódó oldalra</a><p><a href="/hu/kapcsolat/">Kapcsolat</a> · <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></main></body></html>')
+ count+=1
+(DST/'index.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.hipstudio.hu/hu/"><meta http-equiv="refresh" content="0;url=/hu/"><title>HIPStudio</title></head><body><a href="/hu/">HIPStudio</a></body></html>')
+(DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
+(DST/'.nojekyll').write_text('')
+assert not (DST/'CNAME').exists()
+(DST/'domain-transition.json').write_text(json.dumps({'status':'TEMPORARY_REVIEW_ONLY_NOINDEX','origin':ORIGIN,'primaryRoutes':45,'legacyStaticNotices':count,'http301Activated':False,'publicationApproved':False,'indexingApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False},indent=2)+'\n')
+for p in DST.rglob('*.html'):
+ s=p.read_text()
+ assert 'content="noindex,nofollow"' in s and '/HIPSTUDIO/' not in s and 'data-hs-contact' not in s,p
+ assert not re.search(r'<form\b',s,re.I),p
+print('Custom-domain transition artifact: 45 primary routes,',count,'explicit legacy notices, no index or forms.')
