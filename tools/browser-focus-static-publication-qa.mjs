@@ -38,6 +38,39 @@ try{
       }
     }
   }
+  // Inspect the actual open dialog at each language and device size.
+  for(const lang of ['hu','en','de']){
+    for(const width of [320,390,768,1024,1440,1920,2560,3840]){
+      await page.setViewportSize({width,height:900});
+      await page.goto(origin+cfg.routes.home[lang],{waitUntil:'domcontentloaded'});
+      const toggle=page.locator('[data-hs-menu-open]');
+      await toggle.click();
+      const menu=page.locator('#hs-menu');
+      assert.equal(await menu.evaluate(n=>n.open),true);
+      assert.equal(await menu.locator('[data-menu-destination]').count(),12);
+      assert.equal(await menu.locator('.hs-need-menu').count(),3);
+      assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
+      const geometry=await menu.evaluate(n=>({
+        overflow:n.scrollWidth>n.clientWidth+1,
+        linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
+        distinct:getComputedStyle(n.querySelector('.hs-menu-secondary')).backgroundColor!==getComputedStyle(n.querySelector('.hs-need-menu')).backgroundColor,
+        focus:document.activeElement?.matches('[data-hs-menu-close]')
+      }));
+      assert.deepEqual(geometry,{overflow:false,linkOverflow:false,distinct:true,focus:true},lang+'/'+width);
+      if(width===390||width===1440){
+        const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+        if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+      }
+      await page.keyboard.press('Escape');
+      assert.equal(await menu.evaluate(n=>n.open),false);
+      assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(origin+cfg.routes.home[lang]);
+    await page.locator('[data-hs-menu-open]').click();
+    await page.locator('#hs-menu [data-menu-destination="references"]').click();
+    assert.equal(new URL(page.url()).pathname,cfg.routes.references[lang]);
+  }
   await page.setViewportSize({width:390,height:844});
   await page.goto(origin+cfg.routes.home.hu);
   await page.locator('[data-hs-menu-open]').click();assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
