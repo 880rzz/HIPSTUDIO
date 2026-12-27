@@ -35,6 +35,21 @@ try{
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        const footer=page.locator('.hs-footer');
+        await checkWordmark(footer);
+        assert.equal(await footer.locator('.hs-footer-main nav').count(),2);
+        assert.equal(await footer.locator('.hs-footer-main nav').first().locator('a').count(),6);
+        assert.equal(await footer.locator('.hs-footer-main nav').last().locator('a').count(),4);
+        assert.equal(await footer.locator('.hs-footer-legal nav a').count(),3);
+        assert.equal(await footer.locator('.hs-footer-contact a[href="mailto:info@hipstudio.hu"]').count(),1);
+        assert.equal(await footer.locator('.hs-footer-contact a[href="tel:+36302215506"]').count(),1);
+        const shell=await page.evaluate(()=>{
+          const head=document.querySelector('.hs-header .hs-wrap'), f=document.querySelector('.hs-footer');
+          const links=[...f.querySelectorAll('a')], rect=head.getBoundingClientRect();
+          return {header:rect.left>0&&rect.right<innerWidth,footer:getComputedStyle(f).backgroundColor,targets:links.every(a=>a.getBoundingClientRect().height>=43.5),contained:links.every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})};
+        });
+        assert.deepEqual(shell,{header:true,footer:'rgb(255, 255, 255)',targets:true,contained:true},JSON.stringify({path,width,shell}));
+
         if(key==='about'&&(width===390||width===1440)){
           const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
           if(axe.violations.length)failures.push({path,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});

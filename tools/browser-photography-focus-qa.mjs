@@ -71,7 +71,7 @@ try{
    assert.equal(palette.header,'rgb(255, 255, 255)');
    assert.equal(palette.hero,'rgb(255, 255, 255)');
    assert.equal(palette.ink,'rgb(38, 40, 42)');
-   assert.equal(palette.footer,'rgb(43, 45, 47)');
+   assert.equal(palette.footer,'rgb(255, 255, 255)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
    assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
