@@ -37,8 +37,9 @@ assert F['supplementalPortfolioCount']==31
 gallery_ids=F['serviceGalleryIds']
 for k,ids in gallery_ids.items():
     expected_extra={r['id'] for r in partner_by_id.values() if r['service']==k}
-    assert len(ids)==len(set(ids)) and set(ids)==set(PORT['categories'][k])|expected_extra
-    assert [i for i in ids if i in by_id]==PORT['categories'][k]
+    hero=C['serviceHeroMedia'].get(k,{}).get('id')
+    assert len(ids)==len(set(ids)) and set(ids)==(set(PORT['categories'][k])|expected_extra)-{hero}
+    assert [i for i in ids if i in by_id]==[i for i in PORT['categories'][k] if i!=hero]
     if expected_extra:assert ids[0] in by_id and ids[1] in partner_by_id and any(i in partner_by_id for i in ids[:15]) and any(i in by_id for i in ids[:15])
 partner_paths={}
 for i in partner_by_id.values():
@@ -107,7 +108,7 @@ assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['s
 assert F['homeServiceMedia']==C['homeServiceMedia'] and F['serviceHeroMedia']==C['serviceHeroMedia']
 # Art direction contract: exact visually reviewed source selections, each service has a dedicated image.
 assert C['homeServiceMedia']=={k:{'kind':'pop-art-illustration','id':k} for k in F['serviceGroups']}
-assert C['serviceHeroMedia']=={'portrait':{'kind':'photo','id':'portrait-12'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'podcast-still','id':'bge-business-episode6'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
+assert C['serviceHeroMedia']=={'portrait':{'kind':'photo','id':'portfolio-23'},'brand':{'kind':'photo','id':'portfolio-41'},'event':{'kind':'photo','id':'commercial-40'},'production':{'kind':'photo','id':'commercial-24'},'podcast':{'kind':'podcast-still','id':'bge-business-episode6'},'stream':{'kind':'partner-photo','id':'broadcast-event'}}
 for key,v in C['serviceHeroMedia'].items():
     if v['kind']=='photo':assert by_id[v['id']]['service']==key
 assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
@@ -280,7 +281,7 @@ for route in F['primaryRoutes']:
                 assert (key=='stream' or is_home and record['id']=='broadcast-control') and a['alt']==record['alt'][lang]
                 assert int(a['width'])==v['width'] and int(a['height'])==v['height']
                 assert a['srcset']==', '.join('/assets/focus-streaming-partner/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
-                assert a.get('fetchpriority')=='high' if key=='stream' and record['id']=='broadcast-control' else a.get('loading')=='lazy'
+                assert a.get('fetchpriority')=='high' if key=='stream' and record['id']==C['serviceHeroMedia']['stream']['id'] else a.get('loading')=='lazy'
                 continue
             if source.startswith('/assets/focus-reference-archive/'):
                 assert route in C['routes']['references'].values() and source in PUBLISHABLE
@@ -307,11 +308,11 @@ for route in F['primaryRoutes']:
             assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
-    assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else [])
+    assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([C['serviceHeroMedia']['stream']['id'],*[r['id'] for r in STREAM_PHOTOS if r['id']!=C['serviceHeroMedia']['stream']['id']]] if key=='stream' else [])
     expected=gallery_ids.get(gallery_key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and any(d in n.get('contentUrl','') for d in ('/assets/focus-portfolio/','/assets/focus-partner-portfolio/'))]
-    expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected
+    expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected_visuals+expected
     assert len(portfolio_nodes)==len(expected_nodes)
     for n,id in zip(portfolio_nodes,expected_nodes):
         i=(by_id|partner_by_id)[id];v=i['variants'][1]
@@ -344,7 +345,7 @@ for route in F['primaryRoutes']:
         assert event_node['startDate']=='2026-06-13' and event_node['location']['name']=='Pestszentimrei Sportkastély' and 'organizer' not in event_node and 'provider' not in event_node
         assert 'id="stream-partner-project"' in html and event['officialSource'] in html
         assert 'dropbox.com/scl/fo/' not in ''.join(n['contentUrl'] for n in images)
-        page_node=next(n for n in graph if n.get('@type')=='WebPage');assert page_node['primaryImageOfPage']=={'@id':images[0]['@id']}
+        page_node=next(n for n in graph if n.get('@type')=='WebPage');assert page_node['primaryImageOfPage']=={'@id':images[next(i for i,r in enumerate(STREAM_PHOTOS) if r['id']==C['serviceHeroMedia']['stream']['id'])]['@id']}
 
         assert 'href="#service-reference-reference-entry-4103943ff2278fe6e571"' in html
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
@@ -427,14 +428,16 @@ for route in F['primaryRoutes']:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href.startswith(('#','mailto:','tel:')) or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
+            assert href==C['routes']['references'][lang] or href.startswith(('#','mailto:','tel:')) or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
         assert 'id="request"' in body and 'mailto:info@hipstudio.hu' in body and 'tel:+36302215506' in body
 
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','evidence','process','request'))
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','process','request'))
+        assert html.count('href="'+C['routes']['references'][lang]+'"')>=2 and 'hs-service-contact-info' not in html
+        assert 'id="evidence"' in html
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
             from html import escape

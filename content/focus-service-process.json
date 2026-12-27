@@ -7,9 +7,9 @@
         "de": "Ziel und Erscheinungsbild"
       },
       "text": {
-        "hu": "Egyeztetjük a képek felhasználását, a létszámot, a hátteret és az öltözéket.",
-        "en": "We agree the intended use, number of people, background and wardrobe.",
-        "de": "Wir stimmen Bildnutzung, Personenzahl, Hintergrund und Kleidung ab."
+        "hu": "Először átbeszéljük, mire szeretné használni a képeket, hányan érkeznek, milyen háttérben és ruhában érzi magát otthonosan.",
+        "en": "First we discuss how you want to use your images, how many people are coming, and which setting and clothes feel comfortable to you.",
+        "de": "Zunächst besprechen wir, wofür Sie die Bilder brauchen, wie viele Personen kommen und in welcher Umgebung und Kleidung Sie sich wohlfühlen."
       }
     },
     {
@@ -19,9 +19,9 @@
         "de": "Das Shooting"
       },
       "text": {
-        "hu": "A stúdióban vagy az egyeztetett helyszínen segítünk a testtartásban és a természetes arckifejezésben.",
-        "en": "In the studio or agreed location, we guide posture and natural expressions.",
-        "de": "Im Studio oder am vereinbarten Ort helfen wir bei Haltung und natürlichem Ausdruck."
+        "hu": "A stúdióban vagy a megbeszélt helyszínen végig segítünk a testtartásban és abban, hogy természetes legyen az arckifejezése.",
+        "en": "At the studio or agreed location, we guide your posture and help you find a natural expression throughout the session.",
+        "de": "Im Studio oder am vereinbarten Ort unterstützen wir Sie während des Shootings bei der Körperhaltung und einem natürlichen Ausdruck."
       }
     },
     {
@@ -31,9 +31,9 @@
         "de": "Auswahl und Übergabe"
       },
       "text": {
-        "hu": "A kiválasztást, a kézi retust, formátumokat és a felhasználást a megállapodás szerint kezeljük.",
-        "en": "Selection, manual retouching, formats and usage follow the agreement.",
-        "de": "Auswahl, manuelle Retusche, Formate und Nutzung folgen der Vereinbarung."
+        "hu": "A kiválasztást, a kézi retust, az átadás formátumát és a felhasználást úgy alakítjuk, ahogyan előre megbeszéltük.",
+        "en": "Selection, manual retouching, delivery formats and usage follow what we agreed beforehand.",
+        "de": "Auswahl, manuelle Retusche, Übergabeformate und Nutzung richten sich nach unserer vorherigen Vereinbarung."
       }
     }
   ],
@@ -45,9 +45,9 @@
         "de": "Bildsprache"
       },
       "text": {
-        "hu": "A célközönségből, a felületekből és a márka történetéből indulunk ki.",
-        "en": "We start with the audience, intended channels and brand story.",
-        "de": "Wir beginnen mit Zielgruppe, Kanälen und Markengeschichte."
+        "hu": "Szeretnénk megérteni, kinek szól a márkája, milyen történetet szeretne elmondani, és hol jelennek majd meg a képek.",
+        "en": "We want to understand who your brand speaks to, the story you want to tell and where the images will appear.",
+        "de": "Wir möchten verstehen, an wen sich Ihre Marke richtet, welche Geschichte Sie erzählen möchten und wo die Bilder eingesetzt werden."
       }
     },
     {
@@ -57,9 +57,9 @@
         "de": "Eine abgestimmte Produktion"
       },
       "text": {
-        "hu": "A helyszínt, szereplőket, stábigényt és tartalmi változatokat a feladathoz tervezzük.",
-        "en": "We plan location, people, crew and content variations around the assignment.",
-        "de": "Location, Mitwirkende, Team und Inhaltsvarianten planen wir passend zum Auftrag."
+        "hu": "A feladathoz választjuk ki a helyszínt, a szereplőket és a szükséges stábot; együtt beszéljük meg a tartalmi változatokat.",
+        "en": "We choose the location, people and crew to suit the assignment and discuss content variations together.",
+        "de": "Wir wählen Location, Mitwirkende und das nötige Team passend zum Auftrag und besprechen gemeinsam die Inhaltsvarianten."
       }
     },
     {
@@ -69,9 +69,9 @@
         "de": "Einsatzfähiges Material"
       },
       "text": {
-        "hu": "A jóváhagyott formátumokat, utómunkát és felhasználási terjedelmet előre rögzítjük.",
-        "en": "We agree formats, post-production and usage scope in advance.",
-        "de": "Formate, Nachbearbeitung und Nutzungsumfang vereinbaren wir vorab."
+        "hu": "Már az elején egyeztetjük a formátumokat, az utómunkát és azt is, milyen körben szeretné használni az elkészült anyagot.",
+        "en": "From the outset we agree formats, post-production and how you want to use the finished material.",
+        "de": "Schon zu Beginn klären wir Formate, Nachbearbeitung und den vorgesehenen Nutzungsumfang."
       }
     }
   ],
@@ -83,9 +83,9 @@
         "de": "Programm und Prioritäten"
       },
       "text": {
-        "hu": "Egyeztetjük a helyszínt, időrendet, fontos pillanatokat és a diszkréciós elvárásokat.",
-        "en": "We agree the location, schedule, important moments and discretion requirements.",
-        "de": "Wir stimmen Ort, Ablauf, wichtige Momente und Vertraulichkeit ab."
+        "hu": "Kérjük, meséljen a programról, a helyszínről és az Önnek fontos pillanatokról. A diszkréciós elvárásokat is átbeszéljük.",
+        "en": "Please tell us about the programme, location and moments that matter to you. We also discuss discretion requirements.",
+        "de": "Erzählen Sie uns bitte vom Programm, dem Veranstaltungsort und den Ihnen wichtigen Momenten. Auch die Anforderungen an die Diskretion besprechen wir."
       }
     },
     {
@@ -95,9 +95,9 @@
         "de": "Vor Ort"
       },
       "text": {
-        "hu": "Az egyeztetett eseményszakaszokat dokumentáljuk, az aktuális csapatot a feladathoz igazítjuk.",
-        "en": "We document the agreed parts of the event and match the team to the assignment.",
-        "de": "Wir dokumentieren die vereinbarten Veranstaltungsteile und passen das Team an den Auftrag an."
+        "hu": "A megbeszélt programrészeket dokumentáljuk. A csapat létszámát és feladatait ahhoz igazítjuk, ami az eseményen történik.",
+        "en": "We document the agreed parts of the programme and match team size and responsibilities to what is happening at the event.",
+        "de": "Wir dokumentieren die vereinbarten Programmpunkte und passen Teamgröße und Aufgaben dem Geschehen an."
       }
     },
     {
@@ -107,9 +107,9 @@
         "de": "Material und Nutzung"
       },
       "text": {
-        "hu": "Az átadási ütemet, képek körét és kommunikációs felhasználását az ajánlatban tisztázzuk.",
-        "en": "Delivery timing, image scope and communication usage are clarified in the proposal.",
-        "de": "Lieferzeit, Bildumfang und Kommunikationsnutzung klären wir im Angebot."
+        "hu": "Az ajánlatban előre tisztázzuk, mikor, milyen képeket és milyen kommunikációs felhasználásra szeretne megkapni.",
+        "en": "We clarify in the proposal when you need the images, which images you need and how you intend to use them for communication.",
+        "de": "Im Angebot klären wir vorab, wann und welche Bilder Sie für welche Kommunikationszwecke benötigen."
       }
     }
   ],
@@ -121,9 +121,9 @@
         "de": "Briefing und Verantwortung"
       },
       "text": {
-        "hu": "Ön elmondja, mit szeretne elérni; tisztázzuk a költségkeretet és a szerződő felet.",
-        "en": "You tell us what you want to achieve; we clarify budget and contracting responsibility.",
-        "de": "Sie erläutern Ihr Ziel; wir klären Budget und Vertragspartner."
+        "hu": "Az Ön elképzeléséből indulunk ki. Átbeszéljük az elérhető költségkeretet és tisztázzuk, ki lesz a szerződő fél.",
+        "en": "We start with your idea, discuss the available budget and clarify who the contracting party will be.",
+        "de": "Wir beginnen mit Ihrer Idee, besprechen das verfügbare Budget und klären den Vertragspartner."
       }
     },
     {
@@ -133,9 +133,9 @@
         "de": "Organisation und Freigabe"
       },
       "text": {
-        "hu": "A megbeszélt stáb, helyszín, szereplők és technika egy produkciós tervbe kerülnek.",
-        "en": "The agreed crew, location, people and equipment become one production plan.",
-        "de": "Das vereinbarte Team, die Location, Mitwirkenden und Technik kommen in einen Produktionsplan."
+        "hu": "Egy közös tervben foglaljuk össze, milyen helyszínre, szereplőkre, stábtagokra és technikára lesz szükség.",
+        "en": "We put the required location, participants, crew and equipment into one shared plan.",
+        "de": "Wir fassen in einem gemeinsamen Plan zusammen, welche Location, Mitwirkenden, Teammitglieder und Technik wir brauchen."
       }
     },
     {
@@ -145,9 +145,9 @@
         "de": "Umsetzung und Übergabe"
       },
       "text": {
-        "hu": "A jóváhagyott tartalmak elkészítését, utómunkáját és átadását az egyeztetett keretben szervezzük.",
-        "en": "We coordinate the agreed production, post-production and delivery of approved content.",
-        "de": "Produktion, Nachbearbeitung und Übergabe der freigegebenen Inhalte koordinieren wir im vereinbarten Rahmen."
+        "hu": "A jóváhagyott anyagok elkészítését, utómunkáját és átadását az Önnel megbeszélt keretben szervezzük.",
+        "en": "We coordinate production, post-production and delivery of the approved content within the framework agreed with you.",
+        "de": "Produktion, Nachbearbeitung und Übergabe der freigegebenen Inhalte organisieren wir im mit Ihnen vereinbarten Rahmen."
       }
     }
   ],
@@ -159,9 +159,9 @@
         "de": "Format und redaktionelles Ziel"
       },
       "text": {
-        "hu": "Egyeztetjük a témát, vendégeket, epizódhosszt, helyszínt és a tervezett felületeket.",
-        "en": "We agree the topic, guests, episode length, location and intended channels.",
-        "de": "Wir stimmen Thema, Gäste, Episodenlänge, Ort und Zielkanäle ab."
+        "hu": "Beszéljük át, mi a téma, kiket hívna meg, milyen hosszú műsort képzel el, hol készülne és hol szeretné megosztani.",
+        "en": "Let’s discuss your topic, guests, expected episode length, recording location and where you would like to share it.",
+        "de": "Besprechen wir Thema, Gäste, gewünschte Folgenlänge, Aufnahmeort und die Kanäle, auf denen Sie die Folgen teilen möchten."
       }
     },
     {
@@ -171,9 +171,9 @@
         "de": "Aufzeichnung"
       },
       "text": {
-        "hu": "A hang- és képi igényekhez egyeztetjük a stábot, technikát és felvételi körülményeket.",
-        "en": "We agree crew, equipment and recording conditions to suit audio and visual needs.",
-        "de": "Team, Technik und Aufnahmebedingungen stimmen wir auf die Ton- und Bildanforderungen ab."
+        "hu": "A kép- és hangigények alapján választjuk meg a stábot, a technikát és a felvétel körülményeit.",
+        "en": "We choose the crew, equipment and recording conditions to suit your visual and audio needs.",
+        "de": "Je nach Bild- und Tonanforderungen wählen wir Team, Technik und Aufnahmebedingungen."
       }
     },
     {
@@ -183,9 +183,9 @@
         "de": "Nachbearbeitung und Episoden"
       },
       "text": {
-        "hu": "A vágás, hangutómunka, formátumok és külön kért részletek az ajánlatban szerepelnek.",
-        "en": "Editing, audio post-production, formats and separately requested extras are specified in the proposal.",
-        "de": "Schnitt, Tonnachbearbeitung, Formate und gesondert gewünschte Extras stehen im Angebot."
+        "hu": "A vágást, a hangutómunkát, az átadás formátumát és az esetleg külön kért részleteket az ajánlatban egyeztetjük.",
+        "en": "We agree editing, audio post-production, delivery formats and any separately requested extras in the proposal.",
+        "de": "Schnitt, Tonnachbearbeitung, Übergabeformate und gegebenenfalls gesondert gewünschte Extras vereinbaren wir im Angebot."
       }
     }
   ],
@@ -197,9 +197,9 @@
         "de": "Sendeziel und Plattform"
       },
       "text": {
-        "hu": "A program vagy termékbemutató célját, a közönséget és az elérhető platformokat egyeztetjük.",
-        "en": "We agree the programme or product demonstration goal, audience and available platforms.",
-        "de": "Wir stimmen Ziel der Veranstaltung oder Produktpräsentation, Publikum und verfügbare Plattformen ab."
+        "hu": "Először azt szeretnénk tudni, mi a program vagy termékbemutató célja, kik nézik majd és mely platformok elérhetők.",
+        "en": "First we want to know the aim of the programme or product demonstration, who will watch and which platforms are available.",
+        "de": "Zunächst möchten wir wissen, welches Ziel die Veranstaltung oder Produktpräsentation hat, wer zusieht und welche Plattformen verfügbar sind."
       }
     },
     {
@@ -209,9 +209,9 @@
         "de": "Technische Vorbereitung"
       },
       "text": {
-        "hu": "Ellenőrizzük a helyszíni feltételeket, hangot, internetet, hozzáférést és az adásmenetet.",
-        "en": "We check venue conditions, sound, internet, permissions and the running order.",
-        "de": "Wir prüfen Location, Ton, Internet, Zugänge und Ablauf."
+        "hu": "Mielőtt élőbe kapcsolunk, ellenőrizzük a helyszínt, a hangot, az internetet, a hozzáféréseket és az adás menetét.",
+        "en": "Before going live, we check the venue, sound, internet, permissions and running order.",
+        "de": "Bevor wir live gehen, prüfen wir Location, Ton, Internet, Zugänge und Ablauf."
       }
     },
     {
@@ -221,9 +221,9 @@
         "de": "Live-Produktion und weitere Nutzung"
       },
       "text": {
-        "hu": "Az egyeztetett produkciót a platform feltételeihez igazítjuk; felvétel és továbbadás külön megállapodás.",
-        "en": "Production follows the agreed platform conditions; recording and onward use are agreed separately.",
-        "de": "Die Produktion richtet sich nach den vereinbarten Plattformbedingungen; Aufzeichnung und Weitergabe werden gesondert vereinbart."
+        "hu": "A produkciót a megbeszéltek és a platform feltételei szerint végezzük. A rögzítésről és a későbbi felhasználásról külön állapodunk meg.",
+        "en": "We carry out production as agreed, in line with platform conditions. Recording and subsequent use are agreed separately.",
+        "de": "Die Produktion erfolgt wie vereinbart und entsprechend den Plattformbedingungen. Aufzeichnung und spätere Nutzung vereinbaren wir gesondert."
       }
     }
   ]

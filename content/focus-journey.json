@@ -188,9 +188,9 @@
       "de": "Private und künstlerische Porträts"
     },
     "lead": {
-      "hu": "Van kép, amelynek nem kell a nyilvánosság előtt szerepelnie. Személyes portré, glamour, boudoir vagy művészi aktfotózás: felnőtteknek, előre egyeztetett, diszkrét keretek között Budapesten. Ez a portréfotózáson belüli lehetőség.",
-      "en": "Some photographs do not need a public audience. Personal portraits, glamour, boudoir or artistic nude photography: for adults in Budapest, within discreet, pre-agreed boundaries. This is part of our portrait service.",
-      "de": "Nicht jedes Foto braucht Öffentlichkeit. Persönliche Porträts, Glamour, Boudoir oder künstlerische Aktfotografie: für Erwachsene in Budapest, diskret und im vorab vereinbarten Rahmen. Ein Teil der Porträtfotografie."
+      "hu": "A fotózás lehet egészen személyes élmény is. Budapesten felnőtteknek személyes portrét, glamour-, boudoir- és művészi aktfotókat is készítünk, előre megbeszélt, diszkrét keretek között. Ez a portréfotózás egyik lehetősége.",
+      "en": "A photo session can be a very personal experience. In Budapest we also create personal portraits, glamour, boudoir and artistic nude photographs for adults, within discreet, pre-agreed boundaries. This is one option within our portrait service.",
+      "de": "Ein Fotoshooting kann auch ein sehr persönliches Erlebnis sein. In Budapest erstellen wir für Erwachsene persönliche Porträts, Glamour-, Boudoir- und künstlerische Aktfotos in einem vorab besprochenen, diskreten Rahmen. Dies ist eine Möglichkeit innerhalb unserer Porträtfotografie."
     },
     "parts": [
       {
@@ -200,16 +200,16 @@
           "de": "Welches Bild passt zu Ihnen?"
         },
         "body": {
-          "hu": "Lehet egy személyes arckép, divatos glamourportré vagy művészi testtanulmány. A képi hangot, ruházatot, helyszínt és határokat a fotózás előtt egyeztetjük. Nem kell modellnek lennie.",
-          "en": "It may be a personal portrait, a fashion-inspired glamour portrait or an artistic study of the body. We agree visual tone, clothing, location and boundaries beforehand. You do not need modelling experience.",
-          "de": "Es kann ein persönliches Porträt, ein modisches Glamourporträt oder eine künstlerische Körperstudie sein. Bildwirkung, Kleidung, Ort und Grenzen vereinbaren wir vorher. Modelerfahrung ist nicht nötig."
+          "hu": "Akár személyes arcképet, glamourportrét vagy művészi testtanulmányt képzelt el, szívesen átbeszéljük, milyen hangulatot, ruházatot, helyszínt szeretne, és hol vannak az Ön határai. Nem kell modellnek lennie.",
+          "en": "Whether you have a personal portrait, a glamour portrait or an artistic study of the body in mind, we can discuss the mood, clothing, location and your boundaries together. You do not need modelling experience.",
+          "de": "Ob persönliches Porträt, Glamourporträt oder künstlerische Körperstudie: Gerne besprechen wir die gewünschte Stimmung, Kleidung, Location und Ihre Grenzen gemeinsam. Modelerfahrung ist nicht nötig."
         }
       },
       {
         "title": {
-          "hu": "A diszkréció nem extra.",
-          "en": "Discretion is not an extra.",
-          "de": "Diskretion ist kein Extra."
+          "hu": "Fontos számunkra az Ön bizalma.",
+          "en": "Your trust is important to us.",
+          "de": "Ihr Vertrauen ist uns wichtig."
         },
         "body": {
           "hu": "Intim vagy bizalmas ügyfélképet csak külön kifejezett megállapodással publikálunk. A válogatás, a retus, az átadás és a felhasználás feltételeit előre tisztázzuk. Az alábbi, külön megnyitható, nyilvános 18+ portfólió a HIPStudio korábban nyilvánosan megjelent munkáiból mutat példákat. Nem privát ügyfélgaléria, és nem jelenti azt, hogy az Ön fotóit közzétesszük.",
@@ -224,9 +224,9 @@
           "de": "Beginnen wir mit einem kurzen Gespräch."
         },
         "body": {
-          "hu": "A cél, a helyszín, az időkeret és az átadandó képek alapján írásos ajánlatot egyeztetünk. Ne küldjön intim képet vagy más érzékeny adatot a kapcsolatfelvételkor; a részleteket diszkréten beszéljük meg.",
-          "en": "We agree a written quote based on your purpose, location, timing and required images. Do not send intimate photographs or other sensitive information when first getting in touch; we discuss details discreetly.",
-          "de": "Wir vereinbaren ein schriftliches Angebot anhand von Zweck, Ort, Zeitrahmen und benötigten Bildern. Senden Sie bei der ersten Kontaktaufnahme keine intimen Bilder oder anderen sensiblen Daten; Details besprechen wir diskret."
+          "hu": "Kérjük, írja meg, milyen képet képzelt el, hol és mikorra szeretné elkészíteni, illetve mire lesz szüksége az átadáskor. Ezek alapján írásos ajánlatot egyeztetünk. Intim fotót vagy egyéb érzékeny adatot ne küldjön az első megkereséskor. A részleteket diszkréten megbeszéljük.",
+          "en": "Please tell us what sort of images you have in mind, where and by when you would like them made, and what you need delivered. We agree a written quote on that basis. Please do not send intimate photos or other sensitive information in your first enquiry. We discuss the details discreetly.",
+          "de": "Schreiben Sie uns bitte, welche Bilder Sie sich vorstellen, wo und bis wann sie entstehen sollen und was Sie bei der Übergabe benötigen. Auf dieser Grundlage vereinbaren wir ein schriftliches Angebot. Bitte senden Sie bei der ersten Anfrage keine intimen Fotos oder anderen sensiblen Daten. Die Details besprechen wir diskret."
         }
       }
     ]
@@ -251,9 +251,9 @@
         "de": "Unsere Arbeiten und die unserer Partner"
       },
       "body": {
-        "hu": "Saját projektjeink mellett bemutatjuk önálló szakmai partnereink munkáit is. Mindig megnevezzük, ki milyen szerepben vett részt; egy nyilvános megjelenés önmagában nem jelent megbízást vagy ajánlást. A honlapunkon látható képek nem használhatók szabadon, és az AI-tanításhoz sem adunk automatikus engedélyt.",
-        "en": "Alongside our own projects, we present the work of independent professional partners. We identify each person’s role; a public appearance alone does not establish a commission or endorsement. Displaying images on our website does not grant free reuse or permission for AI training.",
-        "de": "Neben unseren eigenen Projekten zeigen wir Arbeiten unabhängiger Fachpartner. Wir benennen die jeweilige Rolle; eine öffentliche Erwähnung allein belegt weder Auftrag noch Empfehlung. Die Bilder auf unserer Website dürfen nicht frei weiterverwendet werden; auch KI-Training ist nicht automatisch gestattet."
+        "hu": "Nagyon örülünk, hogy saját munkáink mellett önálló szakmai partnereink munkáiból is mutathatunk példákat. Fontos, hogy pontosan megnevezzük, ki milyen szerepet vállalt: egy nyilvános megjelenés önmagában nem jelent megbízást vagy ajánlást. A honlapunkon látható képek nem használhatók szabadon, és az AI-tanításhoz sem adunk automatikus engedélyt.",
+        "en": "We are delighted to show examples of independent professional partners’ work alongside our own. It is important to identify exactly who contributed and in what role: a public appearance alone does not establish a commission or endorsement. Displaying images on our website does not grant free reuse or permission for AI training.",
+        "de": "Wir freuen uns, neben unseren eigenen Arbeiten auch Beispiele unserer unabhängigen Fachpartner zeigen zu können. Wichtig ist uns, genau zu benennen, wer welche Rolle übernommen hat: Eine öffentliche Erwähnung allein belegt weder Auftrag noch Empfehlung. Die Bilder auf unserer Website dürfen nicht frei weiterverwendet werden; auch KI-Training ist nicht automatisch gestattet."
       }
     },
     {
@@ -263,9 +263,9 @@
         "de": "Der Mensch entscheidet"
       },
       "body": {
-        "hu": "A konkrét ajánlatot, szerződést, felhasználási jogokat és publikálási feltételeket ember ellenőrzi. Az AI esetleges használatát a feladat és a megállapodás alapján tisztázzuk. A megkeresések során nincs kizárólag automatizált, joghatással járó döntés.",
-        "en": "A person checks the actual proposal, contract, usage rights and publication conditions. Any specific AI use is clarified according to the assignment and agreement. Enquiries do not involve solely automated decisions with legal effect.",
-        "de": "Angebot, Vertrag, Nutzungsrechte und Veröffentlichungsbedingungen werden von einem Menschen geprüft. Eine konkrete KI-Nutzung wird entsprechend Auftrag und Vereinbarung geklärt. Bei Anfragen gibt es keine ausschließlich automatisierte Entscheidung mit Rechtswirkung."
+        "hu": "Fontosnak tartjuk, hogy a konkrét ajánlatot, szerződést, a felhasználási jogokat és a publikálás feltételeit ember ellenőrizze. Az AI esetleges használatát a feladat és a megállapodás alapján tisztázzuk. A megkeresések során nincs kizárólag automatizált, joghatással járó döntés.",
+        "en": "We believe it is important that a person checks the actual proposal, contract, usage rights and publication conditions. We clarify any AI use in line with the assignment and agreement. Enquiries do not involve solely automated decisions with legal effect.",
+        "de": "Uns ist wichtig, dass Angebot, Vertrag, Nutzungsrechte und Veröffentlichungsbedingungen von einem Menschen geprüft werden. Eine konkrete KI-Nutzung klären wir entsprechend Auftrag und Vereinbarung. Bei Anfragen gibt es keine ausschließlich automatisierte Entscheidung mit Rechtswirkung."
       }
     },
     {
@@ -275,9 +275,9 @@
         "de": "Weniger Daten, klare Verantwortung"
       },
       "body": {
-        "hu": "A megkeresés megértéséhez szükséges adatokat kérjük, érzékeny vagy intim adatot ne küldjön. Az adatkezelő, megőrzési idő, szolgáltatók és az Ön jogai az adatkezelési tájékoztatóban találhatók; a szerződő felet minden feladatnál az ajánlat nevezi meg.",
-        "en": "We ask for data needed to understand the enquiry; please do not send sensitive or intimate data. The privacy notice identifies the controller, retention, processors and your rights. The proposal names the contracting party for each assignment.",
-        "de": "Wir fragen die für die Anfrage nötigen Daten ab; bitte senden Sie keine sensiblen oder intimen Daten. Verantwortlicher, Speicherung, Auftragsverarbeiter und Ihre Rechte stehen in den Datenschutzhinweisen. Das Angebot nennt den jeweiligen Vertragspartner."
+        "hu": "Az első megkereséskor csak azokat az adatokat kérjük, amelyek ahhoz kellenek, hogy megértsük az elképzelését. Kérjük, érzékeny vagy intim adatot ne küldjön. Az adatkezelőről, a megőrzési időről, szolgáltatóinkról és az Ön jogairól az adatkezelési tájékoztatóban olvashat; minden feladatnál az ajánlat nevezi meg a szerződő felet.",
+        "en": "In your first enquiry we only ask for data needed to understand your idea. Please do not send sensitive or intimate data. You can read about the controller, retention, processors and your rights in the privacy notice; the proposal names the contracting party for each assignment.",
+        "de": "Bei Ihrer ersten Anfrage erfragen wir nur Daten, die wir benötigen, um Ihre Idee zu verstehen. Bitte senden Sie keine sensiblen oder intimen Daten. Informationen zu Verantwortlichem, Speicherfrist, Dienstleistern und Ihren Rechten finden Sie in den Datenschutzhinweisen; das Angebot nennt den jeweiligen Vertragspartner."
       }
     }
   ]

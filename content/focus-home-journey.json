@@ -14,14 +14,14 @@
       "de": "HIPStudio · Budapest · seit 2006"
     },
     "heading": {
-      "hu": "Fotó, film és hang. Az Ön története.",
-      "en": "Photography, film and sound. Your story.",
-      "de": "Foto, Film und Ton. Ihre Geschichte."
+      "hu": "Amit szeretne megmutatni, abban segítünk.",
+      "en": "We help you show what matters to you.",
+      "de": "Wir helfen Ihnen, das zu zeigen, was Ihnen wichtig ist."
     },
     "lead": {
-      "hu": "Egy vezetőnek, egy művésznek vagy egy egész csapatnak másra van szüksége. Abból indulunk ki, amit Ön meg szeretne mutatni.",
-      "en": "A company leader, an artist and a whole team need different things. We start with what you want to show.",
-      "de": "Eine Führungskraft, ein Künstler oder ein ganzes Team braucht jeweils etwas anderes. Wir beginnen mit dem, was Sie zeigen möchten."
+      "hu": "Szerintünk a fotózás, a film és a hangfelvétel is többről szól, mint a technika. Egy ember, egy vállalkozás vagy egy rendezvény mögött mindig van egy történet. Szívesen segítünk megtalálni, hogyan lehet azt a legjobban elmesélni.",
+      "en": "For us, photography, film and sound are about more than the equipment. Behind every person, business or event there is a story. We would love to help you find the right way to tell yours.",
+      "de": "Für uns geht es bei Foto, Film und Ton um mehr als die Technik. Hinter jedem Menschen, jedem Unternehmen und jeder Veranstaltung steckt eine Geschichte. Gerne helfen wir Ihnen, den richtigen Weg zu finden, sie zu erzählen."
     },
     "action": {
       "hu": "Miben segíthetünk?",
@@ -30,14 +30,14 @@
     }
   },
   "goalsHeading": {
-    "hu": "Mit szeretne elérni?",
-    "en": "What would you like to achieve?",
-    "de": "Was möchten Sie erreichen?"
+    "hu": "Miben tudunk Önnek segíteni?",
+    "en": "How can we help you?",
+    "de": "Wobei können wir Ihnen helfen?"
   },
   "goalsLead": {
-    "hu": "Válassza azt, ami most foglalkoztatja. A részleteket a következő oldalon találja.",
-    "en": "Choose what matters to you now. The details are on the next page.",
-    "de": "Wählen Sie, was Sie gerade beschäftigt. Die Details finden Sie auf der nächsten Seite."
+    "hu": "Más-más feladattal keresnek meg bennünket. Válassza ki azt, amelyik legközelebb áll ahhoz, amit elképzelt.",
+    "en": "People come to us with very different ideas. Choose the one that best describes what you have in mind.",
+    "de": "Menschen kommen mit ganz unterschiedlichen Ideen zu uns. Wählen Sie aus, was Ihrer Vorstellung am nächsten kommt."
   },
   "goals": {
     "portrait": {
@@ -47,9 +47,9 @@
         "de": "Zeigen, wer ich bin"
       },
       "description": {
-        "hu": "Portré önéletrajzhoz, vezetőként, művészként vagy személyes célra.",
-        "en": "A portrait for your CV, as a leader, artist or for personal use.",
-        "de": "Ein Porträt für die Bewerbung, als Führungskraft, für Kunstschaffende oder privat."
+        "hu": "Egy természetes arcképhez, üzleti bemutatkozáshoz vagy művészi portréhoz másképp közelítünk.",
+        "en": "We take a different approach to a natural portrait, a business introduction or an artistic portrait.",
+        "de": "Ein natürliches Porträt, ein beruflicher Auftritt und ein künstlerisches Porträt brauchen unterschiedliche Ansätze."
       },
       "path": "M7 43 Q7 35 17 31 L20 28 Q13 23 14 15 Q15 6 24 6 Q33 6 34 15 Q35 23 28 28 L31 31 Q41 35 41 43 M7 43 H41"
     },
@@ -60,9 +60,9 @@
         "de": "Meine Marke erkennbar machen"
       },
       "description": {
-        "hu": "Önálló vagy vállalati márka, alkotói arculat, termék és kampány vizuális világa.",
-        "en": "A personal or company brand, artistic identity, product or campaign imagery.",
-        "de": "Bildsprache für eine persönliche oder Unternehmensmarke, künstlerischen Auftritt, Produkt oder Kampagne."
+        "hu": "Segítünk, hogy vállalkozása, terméke vagy alkotói munkája olyan képi világot kapjon, amellyel azonosulni tud.",
+        "en": "We help you find imagery for your business, product or creative work that feels right to you.",
+        "de": "Wir helfen Ihnen, eine Bildsprache für Ihr Unternehmen, Ihr Produkt oder Ihre künstlerische Arbeit zu finden, mit der Sie sich identifizieren."
       },
       "path": "M7 37 C13 19 24 8 37 8 Q42 8 41 13 Q40 17 33 17 H15 Q8 17 8 23 Q8 30 17 31 H37 Q41 31 41 37 Q41 42 36 42 H9"
     },
@@ -73,9 +73,9 @@
         "de": "Ein wichtiges Ereignis festhalten"
       },
       "description": {
-        "hu": "Céges, kulturális és családi események fotói és filmjei.",
-        "en": "Photos and films of business, cultural and family occasions.",
-        "de": "Fotos und Filme von geschäftlichen, kulturellen und familiären Anlässen."
+        "hu": "Megőrizzük a céges, kulturális vagy családi esemény fontos és emberi pillanatait fotón és filmen.",
+        "en": "We capture the important and human moments of business, cultural and family events in photographs and film.",
+        "de": "Wir halten die wichtigen und menschlichen Momente geschäftlicher, kultureller und familiärer Veranstaltungen in Foto und Film fest."
       },
       "path": "M7 12 L14 12 L17 7 H31 L34 12 H41 Q44 12 44 16 V36 Q44 40 40 40 H8 Q4 40 4 36 V16 Q4 12 7 12 Z M24 18 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18 M35 17 H39"
     },
@@ -86,9 +86,9 @@
         "de": "Eine Idee verwirklichen"
       },
       "description": {
-        "hu": "Fotó, film és közösségi tartalom a helyszíntől a kész anyagig.",
-        "en": "Photography, film and social content from location to finished material.",
-        "de": "Foto, Film und Social-Media-Inhalte vom Schauplatz bis zum fertigen Material."
+        "hu": "Ha egy ötletből kész anyagot szeretne, szívesen segítünk a szervezéstől a fotókon és filmen át a közösségi tartalomig.",
+        "en": "If you want to turn an idea into finished material, we can help with coordination, photography, film and social content.",
+        "de": "Wenn aus Ihrer Idee fertiges Material entstehen soll, helfen wir gerne bei Organisation, Foto, Film und Social-Media-Inhalten."
       },
       "path": "M8 39 V17 H40 V39 Z M8 17 L6 11 L36 4 L39 11 Z M14 13 L19 7 M25 10 L30 5 M20 23 L31 29 L20 35 Z"
     },
@@ -99,9 +99,9 @@
         "de": "Erzählen, was wichtig ist"
       },
       "description": {
-        "hu": "Hang- vagy videópodcast a beszélgetéstől a kész epizódig.",
-        "en": "Audio or video podcast, from the conversation to the finished episode.",
-        "de": "Audio- oder Videopodcast vom Gespräch bis zur fertigen Folge."
+        "hu": "Ön a mondanivalóra figyelhet. Mi segítünk a hang- vagy videópodcast felvételében és elkészítésében.",
+        "en": "You can focus on what you have to say. We help record and produce your audio or video podcast.",
+        "de": "Sie können sich auf Ihre Inhalte konzentrieren. Wir helfen bei Aufnahme und Produktion Ihres Audio- oder Videopodcasts."
       },
       "path": "M24 7 Q17 7 17 14 V26 Q17 33 24 33 Q31 33 31 26 V14 Q31 7 24 7 Z M12 24 V26 Q12 38 24 38 Q36 38 36 26 V24 M24 38 V44 M17 44 H31"
     },
@@ -112,9 +112,9 @@
         "de": "Das Publikum live erreichen"
       },
       "description": {
-        "hu": "Konferencia, előadás vagy online értékesítési műsor közvetítése.",
-        "en": "Live broadcast of a conference, performance or online sales programme.",
-        "de": "Liveübertragung einer Konferenz, Aufführung oder Online-Verkaufssendung."
+        "hu": "Egy konferenciát, előadást vagy termékbemutatót azok is követhetnek, akik nem tudnak személyesen ott lenni.",
+        "en": "People who cannot attend in person can follow a conference, performance or live product presentation.",
+        "de": "Auch wer nicht persönlich dabei sein kann, kann eine Konferenz, Aufführung oder Produktpräsentation live verfolgen."
       },
       "path": "M5 10 H43 V34 H5 Z M16 40 H32 M24 34 V40 M13 22 Q24 10 35 22 M17 25 Q24 17 31 25 M22 29 L24 27 L26 29"
     }
@@ -126,14 +126,14 @@
   },
   "trust": {
     "heading": {
-      "hu": "Húsz év közös munka.",
-      "en": "Twenty years of working together.",
-      "de": "Zwanzig Jahre gemeinsamer Arbeit."
+      "hu": "Húsz év tapasztalata, sok közös történet.",
+      "en": "Twenty years of experience and many shared stories.",
+      "de": "Zwanzig Jahre Erfahrung und viele gemeinsame Geschichten."
     },
     "body": {
-      "hu": "Négy fotós fogott össze 2005-ben. 2006-ban elindult a HIPStudio. Ma Budapestről, magyarországi szakmai hálózatunkkal szervezzük meg a fotós, filmes és hangprodukciókat.",
-      "en": "Four photographers joined forces in 2005. HIPStudio launched in 2006. Today we organise photography, film and audio productions from Budapest with our professional network across Hungary.",
-      "de": "2005 schlossen sich vier Fotografen zusammen. 2006 startete HIPStudio. Heute organisieren wir Foto-, Film- und Tonproduktionen von Budapest aus mit unserem Fachnetzwerk in Ungarn."
+      "hu": "Négy fotósként kezdtünk együtt dolgozni 2005-ben, ebből született meg 2006-ban a HIPStudio. Azóta nagyon sokat változott a technika, de a közös munka öröme nem. Ma Budapestről, magyarországi szakmai partnereinkkel szervezzük a fotós, filmes és hangprodukciókat.",
+      "en": "Four photographers began working together in 2005, and HIPStudio grew out of that collaboration in 2006. Technology has changed enormously since then, but our enjoyment of working together has not. Today we organise photography, film and sound productions from Budapest with our professional partners across Hungary.",
+      "de": "2005 begannen vier Fotografen zusammenzuarbeiten. Daraus entstand 2006 HIPStudio. Die Technik hat sich seitdem enorm verändert, unsere Freude an gemeinsamer Arbeit nicht. Heute organisieren wir Foto-, Film- und Tonproduktionen von Budapest aus mit unseren Fachpartnern in ganz Ungarn."
     },
     "proofLink": {
       "hu": "Nézze meg, min dolgoztunk.",
@@ -148,14 +148,14 @@
   },
   "retention": {
     "heading": {
-      "hu": "Nem kell a technikát ismernie.",
-      "en": "You do not need to know the technology.",
-      "de": "Sie müssen die Technik nicht kennen."
+      "hu": "Nem kell előre minden részletet ismernie.",
+      "en": "You do not need to know every detail in advance.",
+      "de": "Sie müssen nicht jedes Detail im Voraus kennen."
     },
     "body": {
-      "hu": "Először elmondja, mi a cél. Utána közösen tisztázzuk a részleteket, a költségkeretet és a felhasználást. Mi gondoskodunk az egyeztetett produkcióról.",
-      "en": "First tell us your goal. Then we agree the details, budget and usage together. We take care of the agreed production.",
-      "de": "Zuerst erzählen Sie uns von Ihrem Ziel. Dann klären wir gemeinsam die Details, das Budget und die Nutzung. Wir kümmern uns um die vereinbarte Produktion."
+      "hu": "Meséljen arról, miért van szüksége az anyagra. Közösen átbeszéljük, hol és mire szeretné felhasználni, milyen keretben gondolkodik, és hogyan tudunk a leghatékonyabban segíteni. A megvalósításról az egyeztetett feltételek szerint gondoskodunk.",
+      "en": "Tell us why you need the material. Together we will discuss where and how you want to use it, your budget and the most practical way we can help. We take care of production within the agreed terms.",
+      "de": "Erzählen Sie uns, wofür Sie das Material benötigen. Gemeinsam besprechen wir die Nutzung, Ihr Budget und wie wir Sie am sinnvollsten unterstützen können. Die Umsetzung übernehmen wir im vereinbarten Rahmen."
     },
     "boundary": {
       "hu": "A csapat és a tényleges szerződő fél minden projektben az ajánlatban szerepel.",
@@ -165,14 +165,14 @@
   },
   "action": {
     "heading": {
-      "hu": "Kezdjük egy beszélgetéssel.",
-      "en": "Let’s start with a conversation.",
-      "de": "Beginnen wir mit einem Gespräch."
+      "hu": "Örömmel megismerjük az elképzelését.",
+      "en": "We would love to hear your idea.",
+      "de": "Wir freuen uns, Ihre Idee kennenzulernen."
     },
     "body": {
-      "hu": "Mondja el, mit szeretne, hol és mikorra. Ha még csak az ötlet van meg, az is elég.",
-      "en": "Tell us what you want, where and by when. If you only have the idea so far, that is enough.",
-      "de": "Sagen Sie uns, was Sie sich wünschen, wo und bis wann. Wenn Sie bisher nur die Idee haben, reicht das."
+      "hu": "Kérjük, írja meg, miben gondolkodik, és ha már tudja, hol és mikorra szeretné megvalósítani. Ha még csak egy ötlete van, az is nagyon jó kiindulópont.",
+      "en": "Please tell us what you have in mind and, if you know already, where and by when you would like to realise it. An idea on its own is a good starting point too.",
+      "de": "Schreiben Sie uns bitte, was Sie sich vorstellen und, sofern schon bekannt, wo und bis wann Sie es umsetzen möchten. Auch eine erste Idee ist ein sehr guter Ausgangspunkt."
     },
     "label": {
       "hu": "Kapcsolatfelvétel",
