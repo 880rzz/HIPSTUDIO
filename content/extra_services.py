@@ -2,7 +2,7 @@
 # Public company brochure, linked by the current Wix contact page, pages 17–22.
 # Historic customer names, statistics, dates and equipment counts are not reused.
 from services import add,SERVICES
-PDF='https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf'
+PDF='https://docs.wixstatic.com/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf'
 start=len(SERVICES)
 add('souvenir','emlekfotozas || souvenir-photography || erinnerungsfotografie','Emlékfotózás || Souvenir photography || Erinnerungsfotografie','event','rendezvenyfotozas-budapest','referencia-videók',
 'A rendezvény élménye kézzelfogható emlékként is továbbvihető. A fotófalnál készülő portré más feladat, mint az esemény teljes dokumentálása. || An event can leave a tangible memory. A portrait at a photo wall is a different task from documenting the entire event. || Eine Veranstaltung kann eine greifbare Erinnerung hinterlassen. Ein Porträt vor der Fotowand ist eine andere Aufgabe als die vollständige Eventdokumentation.',

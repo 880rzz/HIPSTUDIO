@@ -1,0 +1,119 @@
+name: HIPStudio approved static publication
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hipstudio-static-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    outputs:
+      allowed: ${{ steps.domain.outputs.allowed }}
+      manifest_sha: ${{ steps.manifest.outputs.sha256 }}
+      source_commit: ${{ steps.manifest.outputs.source_commit }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Build and verify exact review source with unchanged original gates
+        env:
+          BUILD_MODE: review
+          PLATFORM_URL: https://www.hipstudio.hu
+        run: npm run build:focus && npm run test:focus
+      - name: Prepare approved direct-contact static publication independently
+        run: python3 tools/prepare_focus_static_publication.py && python3 tools/test_focus_static_publication.py
+      - name: Install Chromium for static publication browser QA
+        run: npx playwright install --with-deps chromium
+      - name: Verify the static website in a browser before deployment
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist-focus-static-publication >/tmp/hip-static-browser-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/robots.txt >/dev/null && break; sleep 1; done
+          node tools/browser-focus-static-publication-qa.mjs
+      - name: Record exact immutable publication marker
+        id: manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('dist-focus-static-publication/static-publication.json')
+          m=json.loads(p.read_bytes())
+          assert m['sourceCommit']==os.environ['GITHUB_SHA'] and m['contactMode']=='email_phone'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('sha256='+hashlib.sha256(p.read_bytes()).hexdigest()+'\nsource_commit='+m['sourceCommit']+'\n')
+          PY
+      - name: Confirm exact owner-configured custom domain and static scope
+        id: domain
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" -o /tmp/hipstudio-pages-static.json
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          cname=(json.load(open('/tmp/hipstudio-pages-static.json')).get('cname') or '').strip()
+          assert cname=='www.hipstudio.hu','Static publication blocked: unexpected custom domain'
+          a=json.loads(Path('content/focus-static-publication.json').read_text())
+          assert a['ownerApprovedScope']=='indexable_gitHub_pages_email_phone_only'
+          assert a['webFormEnabled'] is False and a['analyticsEnabled'] is False and a['serverRedirectsEnabled'] is False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('allowed=true\n')
+          PY
+      - uses: actions/configure-pages@v5
+        if: steps.domain.outputs.allowed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.domain.outputs.allowed == 'true'
+        with:
+          path: dist-focus-static-publication
+  deploy:
+    if: needs.build.outputs.allowed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hipstudio-pages-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    if: needs.build.outputs.allowed == 'true'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published canonical pages, legacy treatment and discovery files exactly
+        env:
+          EXPECTED_STATIC_MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha }}
+          EXPECTED_STATIC_SOURCE_COMMIT: ${{ needs.build.outputs.source_commit }}
+        run: python3 tools/verify_focus_static_live.py

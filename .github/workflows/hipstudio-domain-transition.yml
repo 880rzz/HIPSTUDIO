@@ -11,6 +11,11 @@ on:
       - '.github/workflows/hipstudio-domain-transition.yml'
       - 'tools/prepare_focus_domain_transition.py'
   workflow_dispatch:
+    inputs:
+      restore_temporary:
+        description: Explicitly restore the temporary noindex transition (HIPSTUDIO-ROLLBACK-NOINDEX)
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -46,6 +51,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '880rzz/HIPSTUDIO'
         env:
           GH_TOKEN: ${{ github.token }}
+          RESTORE_TEMPORARY: ${{ inputs.restore_temporary }}
         run: |
           set -euo pipefail
           curl --fail-with-body --silent --show-error \
@@ -54,9 +60,14 @@ jobs:
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" -o /tmp/hipstudio-pages-transition.json
           python3 - <<'PY'
           import json,os
+          from pathlib import Path
           cname=(json.load(open('/tmp/hipstudio-pages-transition.json')).get('cname') or '').strip()
           assert cname=='www.hipstudio.hu', 'Transition will not deploy to another domain.'
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('allowed=true\n')
+          approved=Path('content/focus-static-publication.json').exists()
+          explicit_rollback=os.environ.get('RESTORE_TEMPORARY')=='HIPSTUDIO-ROLLBACK-NOINDEX'
+          allowed=not approved or explicit_rollback
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('allowed='+('true' if allowed else 'false')+'\n')
+          if not allowed:print('Temporary noindex publication skipped: the separately approved static publication owns normal deploys.')
           PY
       - uses: actions/configure-pages@v5
         if: steps.domain.outputs.allowed == 'true'

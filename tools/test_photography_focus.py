@@ -225,7 +225,11 @@ for route in F['primaryRoutes']:
     viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')
     assert viko['jobTitle']==C['studioRelationship']['role'][lang]
     if route in C['routes']['about'].values():
-        assert C['studioRelationship']['description'][lang] in html and C['studioRelationship']['historyText'][lang] in html
+        # The relationship remains machine-readable (asserted above); the public
+        # narrative is the team history, not a corporate co-location explanation.
+        main=re.search(r'<main id="main">(.*?)</main>',html,re.S)[1]
+        assert C['studioRelationship']['description'][lang] not in main and C['studioRelationship']['historyText'][lang] not in main
+        assert C['positioning'][lang] not in main
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
     hero_photos={k:v['id'] for k,v in C['serviceHeroMedia'].items() if v['kind']=='photo'}
@@ -546,6 +550,21 @@ for lang in ('hu','en','de'):
     home=(D/C['routes']['home'][lang].strip('/')/'index.html').read_text()
     refs=(D/C['routes']['references'][lang].strip('/')/'index.html').read_text()
     assert 'id="founding-team"' in about and 'id="team-references"' in refs
+    story=json.loads((R/'content/focus-about-story.json').read_text())
+    assert re.findall(r'data-story-chapter="([^"]+)"',about)==[part['id'] for part in story['sections']]
+    for part in story['sections']:
+        from html import escape
+        assert escape(part['heading'][lang],quote=True) in about and escape(part['body'][lang],quote=True) in about
+        assert part['body'][lang] in (D/'llms.txt').read_text()
+    assert 'id="story-sources"' in about and all(u in about for u in story['interview']['videos']+[story['interview']['playlist']])
+    visible_about=re.search(r'<main id="main">(.*?)</main>',about,re.S)[1]
+    assert all(x not in visible_about for x in ('Három önálló vállalkozás, közös budapesti stúdió','Three independent businesses, one Budapest studio','Drei selbstständige Unternehmen, ein Budapester Studio'))
+    partner=(D/C['routes']['partners'][lang].strip('/')/'index.html').read_text()
+    visible_partner=re.search(r'<main id="main">(.*?)</main>',partner,re.S)[1]
+    assert C['positioning'][lang] not in visible_partner and 'https://www.vikospeier.com/' not in visible_partner
+    contact=(D/C['routes']['contact'][lang].strip('/')/'index.html').read_text()
+    visible_contact=re.search(r'<main id="main">(.*?)</main>',contact,re.S)[1]
+    assert all(x not in visible_contact for x in ('Stúdióüzemeltető:','Studio operator:','Studiobetreiberin:'))
     # No public roster, biographies or profile list; the actual founder and current operators remain.
     for html in (home,about):
         assert re.findall(r'data-current-partner="([^"]+)"',html)==team['currentPartners']

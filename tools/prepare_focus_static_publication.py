@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Build a separately owner-approved indexable static site, not a live form/edge release.
+The existing review, private candidate and full backend production guards remain intact.
+"""
+from pathlib import Path
+from html import escape
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
+import hashlib, json, os, re, shutil, subprocess
+
+R=Path(__file__).resolve().parents[1]
+SRC=R/'dist-platform'; DST=R/'dist-focus-static-publication'
+ORIGIN='https://www.hipstudio.hu'
+P=R/'content/focus-static-publication.json'
+A=json.loads(P.read_text())
+assert A=={"version":"hipstudio-static-publication-v1","approvalDate":"2026-12-27","ownerApprovedScope":"indexable_gitHub_pages_email_phone_only","canonicalOrigin":ORIGIN,"contactMode":"email_phone","webFormEnabled":False,"analyticsEnabled":False,"serverRedirectsEnabled":False,"equivalentLegacyMode":"immediate_html_meta_refresh","relatedLegacyMode":"noindex_manual_relevant_link","fullBackendAndEdgeRelease":"separate_gate_remains_closed"},'Missing or different owner-approved static publication scope.'
+for key in ('QUOTE_FORM_ENDPOINT','HIP_CONTACT_ENDPOINT','HIP_CONTACT_BACKEND','HIP_CONTACT_SIGNING_KEY','HIP_CONTACT_ENABLED','PRODUCTION_CUTOVER_APPROVED','PLATFORM_PUBLICATION_APPROVED','HIPSTUDIO_LEGACY_REDIRECT_ENABLED'):
+    assert not os.environ.get(key), 'Static publication refuses live backend or edge configuration.'
+M=json.loads((SRC/'platform-build.json').read_text());F=M['photographyFocus']
+assert M['mode']==F['mode']=='review' and M['base']==ORIGIN
+assert len(F['primaryRoutes'])==45 and all(not F[k] for k in ('publicationApproved','contactEndpointConfigured','analyticsConfigured'))
+assert (SRC/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n' and '<loc>' not in (SRC/'sitemap.xml').read_text()
+assert not (SRC/'CNAME').exists() and not (SRC/'.nojekyll').exists()
+if os.environ.get('GITHUB_ACTIONS')=='true':
+    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
+    assert re.fullmatch(r'[0-9a-f]{40}',revision) and revision==os.environ.get('GITHUB_SHA')
+else:
+    revision='LOCAL-UNPUBLISHED'
+if DST.exists():shutil.rmtree(DST)
+shutil.copytree(SRC,DST)
+primary=set(F['primaryRoutes'])
+journey=json.loads((R/'content/focus-journey.json').read_text())
+langs=('hu','en','de')
+# Exact localized replacements apply to visible content and machine extract.
+trust_title={
+    'hu':'Hogyan működik a weboldal?',
+    'en':'How the website works',
+    'de':'So funktioniert die Website'}
+trust_body={
+    'hu':'A GitHub Pages-en elérhető honlap nem használ online kapcsolatfelvételi űrlapot, analitikát vagy beágyazott külső videókat. E-mailben vagy telefonon érhet el minket. Külső hivatkozásra kattintva az adott oldal adatkezelése érvényes. Online űrlap vagy opcionális analitika csak külön ellenőrzés és megfelelő adatvédelmi feltételek mellett aktiválható.',
+    'en':'The website hosted on GitHub Pages has no online enquiry form, analytics or embedded third-party video. You can contact us by email or telephone. External links are governed by the destination website’s privacy practices. An online form or optional analytics will only be enabled after separate verification and appropriate privacy safeguards.',
+    'de':'Die auf GitHub Pages gehostete Website enthält kein Online-Kontaktformular, keine Analyse und keine eingebetteten externen Videos. Sie erreichen uns per E-Mail oder telefonisch. Bei externen Links gelten die Datenschutzbestimmungen der jeweiligen Website. Ein Online-Formular oder optionale Analyse wird erst nach gesonderter Prüfung und angemessenen Datenschutzmaßnahmen aktiviert.'}
+trust_desc={
+    'hu':'Hogyan kezeljük a forrásokat, képek jogait és az adatokat? Emberi ellenőrzés, diszkréció, AI-használat és a honlap működése.',
+    'en':'How we handle sources, image rights and data: human review, discretion, AI use and how this website works.',
+    'de':'Umgang mit Quellen, Bildrechten und Daten: menschliche Kontrolle, Diskretion, KI-Nutzung und Funktionsweise dieser Website.'}
+replacements={}
+for l in langs:
+    replacements[journey['trust'][0]['title'][l]]=trust_title[l]
+    replacements[journey['trust'][0]['body'][l]]=trust_body[l]
+    replacements[journey['metadata']['trust']['description'][l]]=trust_desc[l]
+replacements.update({
+ 'A kapcsolatfelvétel során kezelt személyes adatok és az előnézet működése.':'A kapcsolatfelvétel során kezelt személyes adatok és a honlap működése.',
+ 'The personal data used for contact and how this preview works.':'The personal data used for contact and how this website works.',
+ 'Personenbezogene Daten bei Kontaktaufnahme und Funktionsweise dieser Vorschau.':'Personenbezogene Daten bei Kontaktaufnahme und Funktionsweise dieser Website.',
+ 'Az előnézeti űrlap nem továbbít adatot.':'A weboldalon nincs online kapcsolatfelvételi űrlap; e-mailben vagy telefonon érhet el minket.',
+ 'The preview form does not transmit data.':'The website has no online contact form; contact us by email or telephone.',
+ 'Das Vorschauformular übermittelt keine Daten.':'Die Website enthält kein Online-Kontaktformular; Sie erreichen uns per E-Mail oder telefonisch.',
+ 'A felülvizsgálati oldalt GitHub Pages szolgálja ki. A Google Workspace/Gmail a közvetlen levelezést kezeli; a tervezett űrlap-backend és opcionális Google Analytics csak ellenőrzött éles konfiguráció után aktiválható. Analitika az Ön külön hozzájárulásához kötött, az előnézetben nem fut. Az adatfeldolgozói szerződéseket és adattovábbítási mechanizmusokat élesítés előtt ellenőrizzük.':'A honlap statikus tárhelyszolgáltatója a GitHub Pages. A megkeresés az Ön levelezőprogramján vagy telefonján keresztül történik; a honlap nem küld űrlapadatot és nem futtat Google Analytics szolgáltatást. A közvetlen levelezésnél a levelezőszolgáltató adatkezelése is releváns. A tárhelyszolgáltató a weboldal kiszolgálásához és biztonságához kapcsolódó technikai adatokat kezelhet. A további adatfeldolgozói és adattovábbítási információkról az adatkezelőnél érdeklődhet; új űrlap vagy elemzési szolgáltatás csak külön ellenőrzés után aktiválható.',
+ 'GitHub Pages hosts the review site. Google Workspace/Gmail handles direct email; the proposed form backend and optional Google Analytics require a verified production configuration before activation. Analytics requires separate consent and does not run in preview. Processor agreements and any transfer mechanisms must be checked before activation.':'GitHub Pages provides the static hosting. Enquiries use your email application or telephone; this website does not transmit form data or run Google Analytics. The privacy practices of the email provider are also relevant to direct correspondence. The hosting provider may process technical data for website delivery and security. For further information on processors and transfers, please contact the controller. An online form or analytics service will only be activated after separate verification.',
+ 'GitHub Pages hostet die Vorschau. Google Workspace/Gmail verarbeitet direkte E-Mails; das geplante Formular-Backend und optionale Google Analytics werden erst nach Prüfung der Produktivkonfiguration aktiviert. Analyse erfordert eine gesonderte Einwilligung und ist in der Vorschau deaktiviert. Verarbeitungsverträge und Übermittlungsmechanismen werden vor Aktivierung geprüft.':'GitHub Pages stellt das statische Hosting bereit. Anfragen erfolgen über Ihr E-Mail-Programm oder telefonisch; die Website übermittelt keine Formulardaten und verwendet kein Google Analytics. Bei direkter Korrespondenz gelten auch die Datenschutzpraktiken des E-Mail-Anbieters. Der Hostinganbieter kann technische Daten zur Bereitstellung und Sicherheit der Website verarbeiten. Weitere Informationen zu Auftragsverarbeitern und Übermittlungen erhalten Sie beim Verantwortlichen. Ein Online-Formular oder Analyse-Dienst wird erst nach gesonderter Prüfung aktiviert.'
+})
+def replace_plain(s):
+    for old,new in replacements.items():s=s.replace(old,new)
+    return s
+def replace_html(s):
+    for old,new in replacements.items():
+        s=s.replace(escape(old,quote=True),escape(new,quote=True))
+        if escape(old,quote=True)!=old:s=s.replace(old,new)
+    return s
+def update_json(x):
+    if isinstance(x,str):return replace_plain(x)
+    if isinstance(x,list):return [update_json(v) for v in x]
+    if isinstance(x,dict):return {k:update_json(v) for k,v in x.items()}
+    return x
+def write_json(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+notices={
+ 'hu':'Kérjük, írjon e-mailt vagy hívjon bennünket. Mondja el, milyen feladaton gondolkodik, hol és mikorra.',
+ 'en':'Please email or call us. Tell us about the assignment, where and when you need it.',
+ 'de':'Bitte kontaktieren Sie uns per E-Mail oder telefonisch. Teilen Sie uns mit, worum es geht, wo und wann.'}
+private=set(json.loads((R/'content/photography-focus.json').read_text())['routes']['private'].values())
+for route in primary:
+    p=DST/route.strip('/')/'index.html';lang=route.split('/')[1];s=p.read_text()
+    assert s.count('content="noindex,nofollow"')==1 and f'href="{ORIGIN}{route}"' in s
+    assert '/HIPSTUDIO/' not in s and 'data-hs-mode="review"' in s
+    s=s.replace('content="noindex,nofollow"','content="index,follow,max-image-preview:large"',1)
+    if route in private:
+        s=s.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="index,follow,max-image-preview:large"><meta name="rating" content="adult">',1)
+    s=s.replace('data-hs-mode="review"','data-hs-mode="static-publication"')
+    s,n=re.subn(r'<div class="hs-review">.*?</div>','',s,count=1);assert n==1,route
+    s,n=re.subn(r'<script defer src="/assets/hipstudio-analytics.js"></script>','',s,count=1);assert n==1,route
+    s,n=re.subn(r'<button type="button" class="hs-analytics-open" data-hs-analytics-open hidden>.*?</button>','',s,count=1);assert n==1,route
+    s,n=re.subn(r'<div class="hs-consent" data-hs-analytics-consent hidden.*?</div></div>','',s,count=1,flags=re.S);assert n==1,route
+    if 'data-hs-contact' in s:
+        assert 'data-mode="review" data-endpoint=""' in s and 'type="submit" disabled' in s
+        link=f'<div class="hs-legal-item"><p>{escape(notices[lang])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a> · <a href="tel:+36302215506">+36 30 221 5506</a></p></div>'
+        s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',link,s,count=1,flags=re.S);assert n==1 and 'data-hs-contact' not in s
+    s=replace_html(s)
+    assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
+    assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
+    p.write_text(s)
+# The static release never serves the analytics runtime. Review artifacts keep it.
+(DST/'assets/hipstudio-analytics.js').unlink()
+# Remove dormant form submission logic as well, preserving only menu and archive UI.
+runtime=DST/'assets/photography-focus.js'
+js=runtime.read_text();marker="  const form=document.querySelector('[data-hs-contact]');"
+assert js.count(marker)==1 and js.rstrip().endswith('})();')
+js=js.split(marker,1)[0].replace('HIPStudio photography review shell. No external runtime requests in review.','HIPStudio static publication: local menu and reference archive only.')+'})();\n'
+assert 'fetch(' not in js and 'FormData' not in js and 'data-hs-contact' not in js
+runtime.write_text(js)
+
+# Existing unindexed preview-only retired paths remain notices, not false redirects.
+plan=json.loads((R/'content/photography-focus-migrations.json').read_text());assert len(plan['routes'])==38
+counts={'equivalent':0,'related':0,'identity':0};published_rows=[]
+def landing(target,kind,root=False):
+    target=escape(target);addr=ORIGIN+target
+    if kind=='meta-refresh':
+        return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">HIPStudio</a></p></main></body></html>'
+    return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/">Kapcsolat</a> · <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></main></body></html>'
+for row in plan['routes']:
+    old=unquote(row['from']);target=row['to'];relation=row['relation']
+    assert old.startswith('/') and target in primary and '..' not in old and relation in counts
+    counts[relation]+=1
+    if relation=='identity':
+        assert old.rstrip('/')+'/'==target;mode='canonical_identity'
+    else:
+        assert old.rstrip('/')+'/' not in primary
+        p=DST/old.strip('/')/'index.html' if old!='/' else DST/'index.html';p.parent.mkdir(parents=True,exist_ok=True)
+        mode='meta_refresh_0_permanent_signal' if relation=='equivalent' else 'noindex_manual_relevant_link'
+        p.write_text(landing(target,'meta-refresh' if relation=='equivalent' else 'notice'))
+    published_rows.append({'from':row['from'],'to':target,'relation':relation,'status':mode,'serverHttp301':False})
+assert counts=={'equivalent':16,'related':21,'identity':1}
+(DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
+(DST/'.nojekyll').write_text('')
+(DST/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
+# Every sitemap loc is a real localized canonical human page; never add notices.
+NS='http://www.sitemaps.org/schemas/sitemap/0.9';XHTML='http://www.w3.org/1999/xhtml';IMAGE='http://www.google.com/schemas/sitemap-image/1.1'
+ET.register_namespace('',NS);ET.register_namespace('xhtml',XHTML);ET.register_namespace('image',IMAGE)
+root=ET.Element('{'+NS+'}urlset')
+class ImagePaths(HTMLParser):
+    def __init__(self):super().__init__();self.images=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='img' and a.get('src','').startswith('/assets/') and re.search(r'\.(?:webp|jpe?g|png)$',a['src'],re.I):self.images.append(a['src'])
+route_indexes={l:json.loads((DST/f'routes-{l}.json').read_text()) for l in langs}
+by_key={l:{r['key']:r['canonical'] for r in route_indexes[l]['routes']} for l in langs}
+for l in langs:
+    for r in route_indexes[l]['routes']:
+        canonical=r['canonical'];path=urlsplit(canonical).path
+        assert path in primary and canonical==ORIGIN+path
+        el=ET.SubElement(root,'{'+NS+'}url');ET.SubElement(el,'{'+NS+'}loc').text=canonical
+        for alt in langs:ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':alt,'href':by_key[alt][r['key']]})
+        ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':'x-default','href':by_key['hu'][r['key']]})
+        ip=ImagePaths();ip.feed((DST/path.strip('/')/'index.html').read_text())
+        for image in dict.fromkeys(ip.images):
+            assert (DST/image.lstrip('/')).is_file()
+            node=ET.SubElement(el,'{'+IMAGE+'}image');ET.SubElement(node,'{'+IMAGE+'}loc').text=ORIGIN+image
+ET.ElementTree(root).write(DST/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+# Align public discovery documents and state with the actual static-only scope.
+for l in langs:
+    p=DST/f'routes-{l}.json';v=update_json(route_indexes[l]);v['status']='public_indexable_static';write_json(p,v)
+for name in ('entity.json','entity-hu.json','entity-en.json','entity-de.json'):
+    p=DST/name;write_json(p,update_json(json.loads(p.read_text())))
+llms=DST/'llms.txt';s=replace_plain(llms.read_text());assert '# HIPStudio creative production agency — review only, not for indexing' in s
+s=s.replace('# HIPStudio creative production agency — review only, not for indexing','# HIPStudio creative production agency — public website')
+llms.write_text(s)
+ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.' in s
+ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
+write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301','canonicalOrigin':ORIGIN,'counts':counts,'routes':published_rows,'futureFullEdgeRedirects':'not activated; separate gate remains closed'})
+M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
+M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False
+for legacy in M['photographyFocusLegacy']:
+    legacy['status']='public_noindex_legacy_notice_not_server_redirect'
+write_json(DST/'platform-build.json',M)
+# Exact-live parity manifest: canonical routes, intended legacy paths, legal machine
+# surfaces and core assets. Public paths only, no hidden configuration or source data.
+files={route:route.strip('/')+'/index.html' for route in sorted(primary)}
+files['/']='index.html'
+for row in published_rows:
+    old=unquote(row['from'])
+    if old=='/' or row['relation']=='identity':continue
+    files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
+for name in ('robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
+    files['/'+name]=name
+digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
+write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':'email_phone','contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
+assert not (DST/'CNAME').exists()
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 16 equivalent immediate HTML redirects including root, 21 related notices, no active form/analytics or HTTP 301.')

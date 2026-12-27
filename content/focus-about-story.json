@@ -1,0 +1,213 @@
+{
+  "version": "2026-12-27-team-history-v1",
+  "headline": {
+    "hu": "A történetünk nem egy stúdióban kezdődött.",
+    "en": "Our story did not begin in a studio.",
+    "de": "Unsere Geschichte begann nicht in einem Studio."
+  },
+  "lead": {
+    "hu": "Több mint húsz év alatt megtanultuk, hogy a jó kép csak a kezdet. A fontosabb kérdés, hogy a kép, a film vagy a hang mit közvetít, és kihez jut el. Ez a HIPStudio közös története.",
+    "en": "Over more than twenty years, we learned that a good image is only the beginning. What matters is what the picture, film or sound communicates and whom it reaches. This is the story of HIPStudio.",
+    "de": "In mehr als zwanzig Jahren haben wir gelernt, dass ein gutes Bild erst der Anfang ist. Entscheidend ist, was Bild, Film oder Ton vermitteln und wen sie erreichen. Das ist die gemeinsame Geschichte von HIPStudio."
+  },
+  "sections": [
+    {
+      "id": "beginnings",
+      "heading": {
+        "hu": "Négy fotós, egy közös elképzelés.",
+        "en": "Four photographers, one shared idea.",
+        "de": "Vier Fotografen, eine gemeinsame Idee."
+      },
+      "body": {
+        "hu": "2005-ben négy fotós kezdett együtt dolgozni. Akkoriban más ritmusban működött a fotózás: egy esti rendezvény után másnap reggel már ott kellett lenniük a képeknek az interneten. Még a névjegykártyáinkat is úgy terveztük, hogy egy buli után a mosást is kibírják. A kreativitás nálunk már ekkor a gyakorlati megoldásokkal találkozott. 2006. február 27-én ebből az együttműködésből született meg a HIPStudio márka.",
+        "en": "In 2005, four photographers began working together. Photography followed a different rhythm then: the photographs from an evening event had to be online by the following morning. We even designed our business cards to survive the wash after a night out. From the outset, creativity met practical solutions. On 27 February 2006, this collaboration became the HIPStudio brand.",
+        "de": "2005 begannen vier Fotografen zusammenzuarbeiten. Fotografieren hatte damals einen anderen Rhythmus: Die Bilder einer Abendveranstaltung sollten am nächsten Morgen bereits online sein. Selbst unsere Visitenkarten gestalteten wir so, dass sie nach einer Partynacht die Wäsche überstehen konnten. Von Anfang an traf Kreativität auf praktische Lösungen. Am 27. Februar 2006 entstand aus dieser Zusammenarbeit die Marke HIPStudio."
+      },
+      "sources": [
+        "zarido-1",
+        "flugos-team",
+        "company-history"
+      ]
+    },
+    {
+      "id": "nightlife",
+      "heading": {
+        "hu": "Egy éjszaka alatt, az első képtől a kész filmig.",
+        "en": "From the first photograph to a finished film, overnight.",
+        "de": "Über Nacht, vom ersten Foto bis zum fertigen Film."
+      },
+      "body": {
+        "hu": "Az éjszakai klubok és az autós rendezvények világából egyre több feladat érkezett. A Hungaroring programjai, a Roxy Rádió, a Rise FM és a Coke Club munkái megtanítottak bennünket gyorsan, összehangoltan dolgozni olyan pillanatokban, amelyeket nem lehet újrarendezni. A Coke Club rendezvényeiről például másnap reggelre a rövid film is elkészült. Ekkor formálódott az a munkamódszer, amelyben a fotó, a film és a digitális kommunikáció nem különálló feladatok.",
+        "en": "More assignments came from nightlife and motoring events. Hungaroring programmes, Roxy Radio, Rise FM and Coke Club taught us how to work quickly and in sync when a moment cannot be recreated. At Coke Club events, for instance, the short film was ready by the next morning. This was the beginning of a way of working in which photography, film and digital communication belong together.",
+        "de": "Immer mehr Aufgaben kamen aus dem Nachtleben und von Motorsportveranstaltungen. Programme am Hungaroring, Roxy Radio, Rise FM und der Coke Club lehrten uns, schnell und abgestimmt zu arbeiten, wenn sich ein Moment nicht wiederholen lässt. Bei Veranstaltungen im Coke Club war beispielsweise bereits am nächsten Morgen ein Kurzfilm fertig. So entstand eine Arbeitsweise, in der Fotografie, Film und digitale Kommunikation zusammengehören."
+      },
+      "sources": [
+        "zarido-1",
+        "founder-archive"
+      ]
+    },
+    {
+      "id": "community",
+      "heading": {
+        "hu": "Amikor a tartalom közösséget teremt.",
+        "en": "When content brings people together.",
+        "de": "Wenn Inhalte Gemeinschaft schaffen."
+      },
+      "body": {
+        "hu": "2009-ben új irányt vettünk: megszületett a később Flúgos Futamként ismert jótékonysági rendezvénysorozat. Az autók, a játékos kihívások és a közös élmények mögött valódi cél állt: segítséget nyújtani a gyermekeknek. A támogatott ügyek között szerepelt a fóti gyermekváros, a Magyar Gyermekmentő Alapítvány, a miskolci Ronald Ház és a Heim Pál Gyermekkórház. Ebből azt tanultuk meg, hogy a jó kommunikáció nem egyszerűen közönséget gyűjt; képes egy ügy mellé embereket állítani.",
+        "en": "In 2009, we took a new direction: the charity event series that later became known as Flúgos Futam was born. Behind the cars, playful challenges and shared experience was a real purpose: helping children. Projects supported over the years included the children’s home in Fót, the Hungarian Child Rescue Foundation, Ronald House in Miskolc and the Heim Pál Children’s Hospital. We learned that good communication does more than attract an audience; it can bring people together behind a cause.",
+        "de": "2009 schlugen wir einen neuen Weg ein: Die später als Flúgos Futam bekannte Benefizveranstaltungsreihe entstand. Hinter den Autos, spielerischen Aufgaben und gemeinsamen Erlebnissen stand ein echtes Ziel: Kindern zu helfen. Zu den im Laufe der Jahre unterstützten Einrichtungen zählten das Kinderheim in Fót, die ungarische Kinderrettungsstiftung, das Ronald-Haus in Miskolc und das Heim-Pál-Kinderkrankenhaus. Wir lernten, dass gute Kommunikation nicht nur Publikum gewinnt, sondern Menschen für eine Sache zusammenbringen kann."
+      },
+      "sources": [
+        "zarido-1",
+        "flugos-team",
+        "flugos-reference"
+      ]
+    },
+    {
+      "id": "broadcast",
+      "heading": {
+        "hu": "Nemcsak rögzítettük, hanem közvetítettük is.",
+        "en": "We did more than record: we went live.",
+        "de": "Wir zeichneten nicht nur auf, wir übertrugen live."
+      },
+      "body": {
+        "hu": "2012-ben a miskolci A Város Hangja énekes tehetségkutató új terepet nyitott. A Varga Zsuzsa vezette projekthez kapcsolódó szervezési és szponzorációs feladatok, a videózás és az élő internetes közvetítés már messze túlmutattak egy szokványos rendezvényfotózáson. A HIPStudio a versenyhez kapcsolódó videóklip elkészítésében is közreműködött. Az évek során fotós és filmes munkáink egymásra épültek, a reklámfilmektől és zenei klipektől a konferenciákig és vállalati rendezvényekig.",
+        "en": "In 2012, the singing competition A Város Hangja in Miskolc opened up a new field. The project led by Zsuzsa Varga involved organisation, sponsorship, video and live internet broadcasting, far beyond conventional event photography. HIPStudio also contributed to a video clip connected with the competition. Over the years, our photographic and film work built on each other, from commercials and music videos to conferences and corporate events.",
+        "de": "2012 eröffnete der Gesangswettbewerb A Város Hangja in Miskolc ein neues Feld. Das von Zsuzsa Varga geleitete Projekt umfasste Organisation, Sponsoring, Videoarbeit und Liveübertragung im Internet – weit mehr als herkömmliche Eventfotografie. HIPStudio wirkte auch an einem Videoclip zum Wettbewerb mit. Im Laufe der Jahre bauten Foto- und Filmarbeiten aufeinander auf, von Werbefilmen und Musikvideos bis zu Konferenzen und Unternehmensveranstaltungen."
+      },
+      "sources": [
+        "zarido-1",
+        "minap",
+        "varos-reference"
+      ]
+    },
+    {
+      "id": "art",
+      "heading": {
+        "hu": "Az alkotói látásmód a munkánk része.",
+        "en": "An artistic perspective is part of our work.",
+        "de": "Die künstlerische Sichtweise gehört zu unserer Arbeit."
+      },
+      "body": {
+        "hu": "A reklám és a rendezvénydokumentáció mellett teret adtunk a művészi portrénak, a személyes történeteknek és a különböző alkotói megközelítéseknek. Az alapítói alkotói pálya önálló kiállításai és könyvei, majd a fotográfiai technológiához és oktatáshoz kapcsolódó szakmai tapasztalat is gazdagította ezt a szemléletet. Nem gondoljuk, hogy egy jó kép mindig a leglátványosabb. Azt keressük, ami az adott emberhez, márkához vagy történethez valóban illik.",
+        "en": "Alongside advertising and event documentation, we made room for artistic portraiture, personal stories and different creative approaches. Independent exhibitions and books from the founding artist’s own practice, as well as professional experience in photographic technology and education, enriched that outlook. We do not think a good photograph is always the most spectacular one. We look for what genuinely fits the person, brand or story.",
+        "de": "Neben Werbung und Veranstaltungsdokumentation ließen wir Raum für künstlerische Porträts, persönliche Geschichten und unterschiedliche kreative Ansätze. Eigenständige Ausstellungen und Bücher aus dem künstlerischen Schaffen des Gründers sowie Erfahrungen mit Fototechnologie und Ausbildung bereicherten diesen Blick. Wir glauben nicht, dass ein gutes Bild immer das spektakulärste ist. Wir suchen, was wirklich zum Menschen, zur Marke oder zur Geschichte passt."
+      },
+      "sources": [
+        "zarido-2",
+        "zarido-3",
+        "founder-archive"
+      ]
+    },
+    {
+      "id": "creative-production",
+      "heading": {
+        "hu": "A stúdióból kommunikációs műhely.",
+        "en": "From a studio to a communications workshop.",
+        "de": "Vom Studio zur Kommunikationswerkstatt."
+      },
+      "body": {
+        "hu": "2018-tól egyre tudatosabban a vállalati tartalomgyártás felé fordultunk. A megrendelőinknek már nemcsak egy felvételre volt szükségük, hanem arra is, hogy az anyagok egységesen és a megfelelő felületekre készüljenek. A kazanyi WorldSkills 2019 eseményéről megjelent szakmai magazin a HIPStudio Kft.-t is megjelölte a fotók forrásaként. A digitális tartalomhoz azóta újabb eszközök társultak: podcast, többkamerás közvetítés és komplex kreatív produkciók szervezése. Minden projektnek más a célja, ezért a feladathoz állítjuk össze az éppen szükséges csapatot.",
+        "en": "From 2018, we increasingly focused on corporate content production. Clients needed not just individual images but coherent material made for the right channels. A professional magazine covering the 2019 WorldSkills event in Kazan named HIPStudio Kft. as one of its photographic sources. Our digital work has since expanded into podcasts, multi-camera broadcasting and coordinated creative productions. Every project has a different purpose, so we bring together the people needed for each assignment.",
+        "de": "Ab 2018 wandten wir uns verstärkt der Produktion von Unternehmensinhalten zu. Auftraggeber brauchten nicht nur einzelne Aufnahmen, sondern einheitliches Material für die richtigen Kanäle. Eine Fachzeitschrift über die WorldSkills 2019 in Kasan nannte HIPStudio Kft. als eine ihrer Fotoquellen. Seitdem kamen Podcast, Mehrkameraübertragungen und die Organisation umfangreicher kreativer Produktionen hinzu. Jedes Projekt hat ein anderes Ziel; deshalb stellen wir das passende Team für die jeweilige Aufgabe zusammen."
+      },
+      "sources": [
+        "worldskills",
+        "founder-archive",
+        "company-production"
+      ]
+    },
+    {
+      "id": "today",
+      "heading": {
+        "hu": "Húsz év után is ugyanaz a kíváncsiság.",
+        "en": "The same curiosity, twenty years later.",
+        "de": "Nach zwanzig Jahren dieselbe Neugier."
+      },
+      "body": {
+        "hu": "Ma önálló szakmai partnereinkkel dolgozunk együtt. Nem mindenki ugyanazon a területen alkot, és éppen ez az erősségünk. Egy portré, egy reklámfilm vagy egy élő közvetítés mögött is ugyanazt a kérdést tesszük fel: mi a cél, kinek szól, és mi az a megoldás, amelyet az Ön közönsége megért és megjegyez? A HIPStudio-nál ebből indul a munka.",
+        "en": "Today, we work with independent professional partners. We do not all specialise in the same field, and that is our strength. Behind a portrait, a commercial or a live broadcast, we ask the same questions: what is the purpose, who is the audience, and what will they understand and remember? This is where work at HIPStudio begins.",
+        "de": "Heute arbeiten wir mit selbstständigen Fachpartnern zusammen. Wir arbeiten nicht alle im selben Bereich, und genau darin liegt unsere Stärke. Ob Porträt, Werbefilm oder Liveübertragung: Wir fragen nach dem Ziel, der Zielgruppe und einer Lösung, die Ihr Publikum versteht und in Erinnerung behält. Damit beginnt die Arbeit bei HIPStudio."
+      },
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "zarido-1",
+      "url": "https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/",
+      "year": 2021,
+      "label": "Záridő Magazin · A művész az üzlet mögött – I. rész"
+    },
+    {
+      "id": "zarido-2",
+      "url": "https://web.archive.org/web/20210723223130/https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/",
+      "year": 2021,
+      "label": "Záridő Magazin · A művész az üzlet mögött – II. rész"
+    },
+    {
+      "id": "zarido-3",
+      "url": "https://web.archive.org/web/20210723223124/https://zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet/",
+      "year": 2021,
+      "label": "Záridő Magazin · A művész az üzlet mögött – III. rész"
+    },
+    {
+      "id": "flugos-team",
+      "url": "https://flugos.wixsite.com/ff01/kikvagyunk",
+      "label": "Flúgos Futam · Kik vagyunk"
+    },
+    {
+      "id": "founder-archive",
+      "url": "https://www.banhalmi.art/20ev/",
+      "label": "BANHALMI ART · 20 év"
+    },
+    {
+      "id": "minap",
+      "url": "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10",
+      "year": 2012,
+      "label": "Miskolci Napló · A Város Hangja"
+    },
+    {
+      "id": "worldskills",
+      "url": "https://mkik.hu/download/160/ue7-ws-2019-szeptember#page=2",
+      "year": 2019,
+      "label": "MKIK · WorldSkills Kazany 2019, Üzleti 7"
+    },
+    {
+      "id": "flugos-reference",
+      "anchor": "reference-entry-0f5188403d890d765b10",
+      "label": "Flúgos Futam · 2010"
+    },
+    {
+      "id": "varos-reference",
+      "anchor": "reference-entry-4103943ff2278fe6e571",
+      "label": "A Város Hangja · 2012"
+    },
+    {
+      "id": "company-history",
+      "url": "https://docs.wixstatic.com/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=1",
+      "label": "HIPStudio · korabeli cégbemutató"
+    },
+    {
+      "id": "company-production",
+      "url": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=5",
+      "label": "HIPStudio · korabeli produkciós bemutató"
+    }
+  ],
+  "interview": {
+    "year": 2021,
+    "publisher": "Záridő Magazin",
+    "playlist": "https://www.youtube.com/playlist?list=PL4q2_fsXje_kz4YSsPDbQTzKU_Ilg2yDF",
+    "videos": [
+      "https://www.youtube.com/watch?v=GALpXRLvtnA",
+      "https://www.youtube.com/watch?v=580wRS3ISho",
+      "https://www.youtube.com/watch?v=Frrr1aZ1XGQ"
+    ]
+  },
+  "sourceIntro": {
+    "hu": "A kezdetek és az alkotói szemlélet hátteréről a Záridő Magazin 2021-es, háromrészes életútinterjúja is mesél. A csapat történetét a korabeli projektforrásokkal együtt mutatjuk be.",
+    "en": "The three-part 2021 career interview by Záridő Magazin tells the story behind our beginnings and creative outlook. We present the team’s history alongside contemporary project sources.",
+    "de": "Das dreiteilige Lebensweg-Interview des Záridő Magazin aus dem Jahr 2021 erzählt von den Anfängen und der kreativen Sichtweise. Die Geschichte des Teams stellen wir zusammen mit zeitgenössischen Projektquellen dar."
+  }
+}

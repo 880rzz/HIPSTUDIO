@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Verify the complete static publication contract; never activate full backend or edge."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import unquote,urlsplit
+from xml.etree import ElementTree as ET
+import hashlib,json,re
+R=Path(__file__).resolve().parents[1];D=R/'dist-focus-static-publication';S=R/'dist-platform';ORIGIN='https://www.hipstudio.hu'
+approval=json.loads((R/'content/focus-static-publication.json').read_text())
+m=json.loads((D/'platform-build.json').read_text());source=json.loads((S/'platform-build.json').read_text())
+f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRoutes'])
+assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
+assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
+assert f['publicationScope']=='static_email_phone_only' and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
+assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone'
+assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
+assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
+assert (D/'robots.txt').read_text()=='User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n'
+assert not any('noindex' not in p.read_text() for p in (S/r.strip('/')/'index.html' for r in primary))
+class Parser(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.tags=[]
+    def handle_starttag(self,k,a):self.tags.append((k,dict(a)))
+    def values(self,tag,key):return [a.get(key) for k,a in self.tags if k==tag and key in a]
+def parse(html):
+    p=Parser();p.feed(html);return p
+catalog=json.loads((R/'content/photography-focus.json').read_text())
+private=set(catalog['routes']['private'].values())
+trust=set(catalog['routes']['trust'].values());privacy=set(m['privacy']['routes'].values())
+review_fragments=('HIPStudio előnézet · nem publikált oldal','HIPStudio review · not published','HIPStudio-Vorschau · nicht veröffentlicht','A weboldal átállítás alatt áll','The website is being migrated','Die Website wird umgestellt','előnézet korlátai','limits of this preview','Grenzen dieser Vorschau','Ami ténylegesen történik az előnézetben','What actually happens in this preview','Was in dieser Vorschau tatsächlich passiert','Az előnézeti űrlap nem továbbít adatot','The preview form does not transmit data','Das Vorschauformular übermittelt keine Daten','A felülvizsgálati oldalt GitHub Pages szolgálja ki','GitHub Pages hosts the review site','GitHub Pages hostet die Vorschau')
+local_images={}
+def photos(p):return sorted(a['src'] for tag,a in p.tags if tag=='img' and 'src' in a)
+for route in primary:
+    p=D/route.strip('/')/'index.html';html=p.read_text();old=(S/route.strip('/')/'index.html').read_text();parser=parse(html);old_parser=parse(old)
+    assert not any(x in html for x in review_fragments),(route,'review wording')
+    assert all(x not in html for x in ('data-hs-mode="review"','/HIPSTUDIO/','data-hs-contact','data-hs-analytics','hipstudio-analytics.js'))
+    tags=parser.tags
+    robots=[a['content'] for k,a in tags if k=='meta' and a.get('name')=='robots']
+    assert robots==['index,follow,max-image-preview:large']
+    assert [a['href'] for k,a in tags if k=='link' and a.get('rel')=='canonical']==[ORIGIN+route]
+    assert len([a for k,a in tags if k=='h1'])==1
+    assert not any(k in ('form','iframe') for k,a in tags)
+    assert parser.values('script','src')==['/assets/photography-focus.js']
+    rating=[a.get('content') for k,a in tags if k=='meta' and a.get('name')=='rating']
+    assert rating==(['adult'] if route in private else [])
+    hs=[(a.get('hreflang'),a.get('href')) for k,a in tags if k=='link' and a.get('rel')=='alternate']
+    assert hs==[(a.get('hreflang'),a.get('href')) for k,a in old_parser.tags if k=='link' and a.get('rel')=='alternate']
+    assert set(dict(hs))=={'hu','en','de','x-default'}
+    assert all(urlsplit(url).netloc=='www.hipstudio.hu' and urlsplit(url).path in primary for _,url in hs)
+    schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
+    web=next(x for x in schema if x.get('@type')=='WebPage')
+    meta={a.get('name') or a.get('property'):a.get('content') for k,a in tags if k=='meta'}
+    assert web['url']==ORIGIN+route and web['description']==meta['description']==meta['og:description']==meta['twitter:description']
+    assert photos(parser)==photos(old_parser),(route,'photographic evidence changed by publishing')
+    local_images[route]={ORIGIN+a['src'] for k,a in tags if k=='img' and a.get('src','').startswith('/assets/') and re.search(r'\.(?:webp|jpe?g|png)$',a['src'],re.I)}
+    for k,a in tags:
+        if k not in ('a','img','script','link'):continue
+        v=a.get('href') or a.get('src')
+        if not v:continue
+        u=urlsplit(v)
+        if u.scheme in ('mailto','tel') or (u.netloc and u.netloc!='www.hipstudio.hu') or not u.path:continue
+        path=unquote(u.path)
+        if not path.startswith('/'):continue
+        file=(D/path.lstrip('/'))
+        assert file.is_file() or (file/'index.html').is_file(),(route,v)
+    if route in trust|privacy:
+        assert 'no online' in html or 'nincs online' in html or 'nem használ online' in html or 'kein Online-Kontaktformular' in html,route
+# Sitemaps include exactly the human canonical pages, plus safe photo discovery.
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml','i':'http://www.google.com/schemas/sitemap-image/1.1'}
+root=ET.parse(D/'sitemap.xml').getroot()
+urls=root.findall('s:url',ns);locs=[r.findtext('s:loc',namespaces=ns) for r in urls]
+assert len(locs)==45 and len(set(locs))==45 and set(locs)=={ORIGIN+r for r in primary}
+for u,loc in zip(urls,locs):
+    links={l.attrib['hreflang']:l.attrib['href'] for l in u.findall('x:link',ns)}
+    assert set(links)=={'hu','en','de','x-default'} and all(v in locs for v in links.values())
+    assert {i.findtext('i:loc',namespaces=ns) for i in u.findall('i:image',ns)}==local_images[urlsplit(loc).path]
+# Only reviewed, equivalent former pages get a permanent HTML signal. No false 301.
+plan=json.loads((D/'migration-plan.json').read_text());srcplan=json.loads((R/'content/photography-focus-migrations.json').read_text())
+assert len(plan['routes'])==len(srcplan['routes'])==38
+assert plan['counts']=={'equivalent':16,'related':21,'identity':1}
+assert plan['status']=='PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301'
+indexable_redirects=set()
+for r,old in zip(plan['routes'],srcplan['routes']):
+    assert (r['from'],r['to'],r['relation'])==(old['from'],old['to'],old['relation']) and r['serverHttp301'] is False
+    path=unquote(r['from']);relation=r['relation']
+    if relation=='identity':continue
+    fpath=D/path.strip('/')/'index.html' if path!='/' else D/'index.html'
+    html=fpath.read_text();p=parse(html)
+    refresh=[a.get('content') for k,a in p.tags if k=='meta' and a.get('http-equiv')=='refresh']
+    if relation=='equivalent':
+        assert refresh==['0;url='+r['to']] and f'href="{ORIGIN+r["to"]}"' in html
+        assert 'content="index,follow"' in html;indexable_redirects.add(fpath)
+    else:
+        assert not refresh and 'noindex,follow' in html and f'href="{r["to"]}"' in html
+        assert not any(a.get('rel')=='canonical' for k,a in p.tags if k=='link'),r
+# All other old preview paths and 404 remain noindex and cannot activate a form.
+primary_files={D/r.strip('/')/'index.html' for r in primary}
+for p in D.rglob('*.html'):
+    txt=p.read_text();assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',txt,re.I),p
+    if p not in primary_files|indexable_redirects:assert 'noindex' in txt,p
+assert 'noindex' in (D/'404.html').read_text()
+llms=(D/'llms.txt').read_text();assert llms.startswith('# HIPStudio creative production agency — public website') and not any(x in llms for x in review_fragments)
+assert (D/'ai.txt').read_text().startswith('HIPStudio public static website')
+for l in ('hu','en','de'):
+    r=json.loads((D/f'routes-{l}.json').read_text());assert r['status']=='public_indexable_static' and len(r['routes'])==15
+public_m=json.loads((D/'static-publication.json').read_text())
+assert public_m['primaryRoutes']==45 and public_m['contactMode']=='email_phone' and not any(public_m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
+assert public_m['fullBackendAndEdgeRelease']=='separate_gate_remains_closed'
+for path,hash0 in public_m['sha256'].items():
+    fpath=D/path.lstrip('/')
+    if fpath.is_dir():fpath=fpath/'index.html'
+    assert fpath.is_file() and hashlib.sha256(fpath.read_bytes()).hexdigest()==hash0,path
+assert len(public_m['sha256'])==105
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 16 equivalent instant HTML redirects, 21 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 105 exact-file hashes.')
