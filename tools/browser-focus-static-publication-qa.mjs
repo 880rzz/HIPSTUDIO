@@ -21,7 +21,7 @@ try{
       await page.setViewportSize({width,height:900});
       // Full page geometry across language/device classes. Large desktop checks
       // include the new long-form about and direct-contact layout on each language.
-      for(const key of (width===390||width===1440?targets:['home','about','contact'])){
+      for(const key of (width===390||width===1440?targets:['home','about','contact',...cfg.serviceGroups])){
         const path=cfg.routes[key][lang];
         const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
@@ -29,6 +29,20 @@ try{
         if(key==='about'&&(width===390||width===1440)){
           const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
           if(axe.violations.length)failures.push({path,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+        }
+        if(cfg.serviceGroups.includes(key)){
+          const layout=await page.locator('[data-service-decision]').evaluateAll(folds=>{
+            const order=folds.map(n=>[n.dataset.serviceDecision,n.open]);
+            const expanded=[];
+            for(const fold of folds){
+              fold.open=true;
+              expanded.push({type:fold.dataset.serviceDecision,overflow:document.documentElement.scrollWidth>innerWidth+1,visible:fold.querySelector('.hs-service-decision-body').getBoundingClientRect().height>0});
+              fold.open=false;
+            }
+            return {order,expanded};
+          });
+          assert.deepEqual(layout.order,[['fit',false],['scope',false],['process',false],['evidence',false],['questions',false]]);
+          assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
         }
         if(key==='contact'){
           assert.ok(await page.locator('a[href="mailto:info@hipstudio.hu"]').count());

@@ -428,14 +428,16 @@ for route in F['primaryRoutes']:
             from html import escape
             assert 'data-buyer-decision="'+key+'"' in html
             if key in C['serviceGroups']:
-                assert html.count('<details>')==5,(route,key)
+                assert html.count('<details>')==5,(route,key) # five unchanged FAQ pairs
+                assert re.findall(r'data-service-decision="([^"]+)"',html)==['fit','scope','process','evidence','questions'],route
+                assert not re.search(r'<details[^>]+data-service-decision=[^>]+\bopen\b',html),route
             if key in C['serviceGalleries']:
                 assert 'class="hs-gallery"' in html
             for field in ('problem','approach','audience','outcome','next') + (('decision',) if key in C['serviceGroups'] else ()):
                 assert escape(decision[field][lang],quote=True) in html,(route,field)
             if key in C['serviceGroups']:
                 assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
-                assert html.index('data-buyer-decision=') < html.index('id="evidence"') < html.index('class="hs-faq"') < html.index('class="hs-scenario-grid"'),route
+                assert html.index('data-buyer-decision=') < html.index('class="hs-scenario-grid"') < html.index('id="process"') < html.index('id="evidence"') < html.index('class="hs-faq"') < html.index('id="request"'),route
             assert 'mailto:info@hipstudio.hu' in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.

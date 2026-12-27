@@ -38,6 +38,27 @@
     });
     toggle?.addEventListener('click',()=>setContactOpen(false));
   }
+  // Reveal the correct service decision when using an old or direct anchor.
+  // Only service decisions are affected; the explicit 18+ disclosure stays closed.
+  const decisions=document.querySelector('.hs-service-decisions');
+  if(decisions){
+    const revealDecision=()=>{
+      let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+      if(!id)return;
+      const target=document.getElementById(id);
+      if(!target||!decisions.contains(target))return;
+      const fold=target.closest('[data-service-decision]');
+      if(!fold)return;
+      fold.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    };
+    addEventListener('hashchange',revealDecision);
+    decisions.closest('main')?.addEventListener('click',event=>{
+      const a=event.target.closest('a[href^="#"]');
+      if(a&&a.hash===location.hash)revealDecision();
+    });
+    revealDecision();
+  }
   // Year groups and deep links remain available without a search UI.
   const archive=document.querySelector('#public-reference-catalog');
   if (archive) {
