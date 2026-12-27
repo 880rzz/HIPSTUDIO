@@ -45,6 +45,7 @@ try{
      const artSizes=await page.locator('main .hs-pop-art').evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return [r.width,r.height]}));assert.equal(artSizes.length,7);assert.ok(artSizes.every(([w,h])=>w>55&&h>44));
      assert.equal(await page.locator('[data-home-line-art="hero"] img').evaluate(i=>i.complete&&i.naturalWidth===640&&i.naturalHeight===420),true);
      assert.equal(await page.locator('[data-home-line-art="hero"] img').getAttribute('alt'),'');
+     const background=await page.locator('[data-home-line-art=hero]').evaluate(n=>({position:getComputedStyle(n).position,opacity:Number(getComputedStyle(n).opacity),pointer:getComputedStyle(n).pointerEvents}));assert.equal(background.position,'absolute');assert.ok(background.opacity>0&&background.opacity<.35);assert.equal(background.pointer,'none');
      assert.equal(await page.locator('main [data-service]').count(),6);
    }else{assert.equal(await page.locator('[data-home-line-art]').count(),0);assert.deepEqual(await page.locator('[data-service-pop-art]').evaluateAll(ns=>ns.map(n=>n.dataset.servicePopArt)),key?[key]:[]);}
    assert.ok(geometry.categoryImages.every(i=>{const record=portfolioById.get(i.id);return record&&record.alt[lang]===i.alt&&record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file)}));
@@ -107,8 +108,21 @@ try{
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
      assert.equal(await nav.locator('a').count(),5);
+     const folds=page.locator('[data-service-decision]');
+     assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['process',false],['evidence',false],['questions',false]]);
+     // Every decision is independently keyboard-operable and its expanded content fits.
+     for(const fold of await folds.all()){
+       const summary=fold.locator(':scope > summary');
+       await summary.focus();await page.keyboard.press('Enter');
+       assert.equal(await fold.evaluate(n=>n.open),true);
+       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+       await summary.focus();await page.keyboard.press('Enter');
+       assert.equal(await fold.evaluate(n=>n.open),false);
+     }
      await nav.locator('a[href="#questions"]').click();
      assert.equal(new URL(page.url()).hash,'#questions');
+     await page.locator('[data-service-decision=questions][open]').waitFor({state:'visible'});
+     assert.equal(await page.locator('#questions').isVisible(),true);
      const more=page.locator('.hs-more-portfolio');
      if((galleryIds[key]||[]).length>0){
        const expected=Math.min(15,galleryIds[key].length);
