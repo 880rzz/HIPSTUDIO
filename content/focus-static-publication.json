@@ -1,0 +1,13 @@
+{
+  "version": "hipstudio-static-publication-v1",
+  "approvalDate": "2026-12-27",
+  "ownerApprovedScope": "indexable_gitHub_pages_email_phone_only",
+  "canonicalOrigin": "https://www.hipstudio.hu",
+  "contactMode": "email_phone",
+  "webFormEnabled": false,
+  "analyticsEnabled": false,
+  "serverRedirectsEnabled": false,
+  "equivalentLegacyMode": "immediate_html_meta_refresh",
+  "relatedLegacyMode": "noindex_manual_relevant_link",
+  "fullBackendAndEdgeRelease": "separate_gate_remains_closed"
+}
