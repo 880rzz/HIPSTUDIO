@@ -392,13 +392,36 @@ for lang in ('hu','en','de'):
         assert 'id="partner-'+x['id']+'"' in text
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
-    itemlist=next(x for x in g if x.get('@type')=='ItemList')
+    itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==282
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
+# Team identities, credits, and deduplication: legal founder unchanged; no inferred employment/commission.
+team=json.loads((R/'content/focus-team.json').read_text())
+assert len(team['people'])==len({p['id'] for p in team['people']})==10 and team['videoPartner']['id'] not in {p['id'] for p in team['people']}
+assert len(team['works'])==len({w['id'] for w in team['works']})==9
+for lang in ('hu','en','de'):
+    about=(D/C['routes']['about'][lang].strip('/')/'index.html').read_text()
+    home=(D/C['routes']['home'][lang].strip('/')/'index.html').read_text()
+    refs=(D/C['routes']['references'][lang].strip('/')/'index.html').read_text()
+    assert 'id="founding-team"' in about and 'id="team-references"' in refs
+    assert all(p['name'] in home and p['facebook'] in about and p['bio'][lang] in about for p in team['people']+[team['videoPartner']])
+    g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',about,re.S)[1])['@graph']
+    assert next(n for n in g if n.get('name')=='HIPStudio')['founder']=={'@id':'https://www.banhalmi.art/#about'}
+    assert len({n['@id'] for n in g if n.get('@type')=='Person'})==11
+    assert not any('employee' in n or 'worksFor' in n for n in g)
+    gg=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',refs,re.S)[1])['@graph']
+    for w in team['works']:
+        assert refs.count('id="team-work-'+w['id']+'"')==1
+        n=next(n for n in gg if n.get('@id','').endswith('#team-work-'+w['id']))
+        assert n['description']==w['desc'][lang] and n['citation']==[u for _,u in w['links']] and 'provider' not in n
+        assert all(u in refs for _,u in w['links'])
+    for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
+    assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
+print('Team and attribution PASS: 10 founding team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
 print('Partner reference PASS: 293 source records x 3 languages, 11 exact overlaps retained within historical projects, separated legal entities, shared work location, no implied transferred commission.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,

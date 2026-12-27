@@ -41,6 +41,8 @@ try{
    const podcastImages=await page.locator('[data-podcast-still] img').evaluateAll(imgs=>imgs.map(i=>({url:i.currentSrc,alt:i.alt})));
    assert.equal(podcastImages.length,key==='podcast'||isHome?1:0);
    assert.ok(podcastImages.every(i=>i.alt===c.podcastEvidence.still.alt[lang]&&c.podcastEvidence.still.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-podcast-still/'+v.file)));
+   const softLinks=await page.locator('main a.hs-text-link:is([href^="/"],[href^="#"]),main .hs-need-links a[href^="/"]').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({h:n.getBoundingClientRect().height,b:getComputedStyle(n).borderTopWidth})));
+   assert.ok(softLinks.every(x=>x.h>=43&&x.b==='1px'),`Quiet internal link outlines and touch targets: ${route} @ ${width}`);
    const logoCount=await page.locator('[data-partner-logo]').count();
    assert.equal(logoCount,Object.values(c.routes.partners).includes(route)?logos.length:0);
    const portfolioInvalid=JSON.stringify(geometry.photoImages.map(i=>i.id))!==JSON.stringify(expected)||geometry.photoImages.some(i=>{const record=portfolioById.get(i.id);return !record||i.alt!==record.alt[lang]||!record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file);});
