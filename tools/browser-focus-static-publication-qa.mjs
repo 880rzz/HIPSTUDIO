@@ -43,10 +43,28 @@ try{
     for(const width of [320,390,768,1024,1440,1920,2560,3840]){
       await page.setViewportSize({width,height:900});
       await page.goto(origin+cfg.routes.home[lang],{waitUntil:'domcontentloaded'});
+      const dock=page.locator('[data-hs-direct-contact]');
+      const direct=dock.locator('.hs-direct-trigger');
+      assert.ok(await direct.isVisible());
+      await direct.click();
+      const panel=dock.locator('.hs-direct-panel');
+      assert.ok(await panel.isVisible());
+      assert.equal(await panel.locator('[href="mailto:info@hipstudio.hu"]').count(),1);
+      assert.equal(await panel.locator('[href="tel:+36302215506"]').count(),1);
+      assert.equal(await panel.locator('a').count(),3);
+      assert.ok(await panel.evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&n.scrollWidth<=n.clientWidth+1;}));
+      if(width===390||width===1440){
+        const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+        if(axe.violations.length)failures.push({contactDock:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+      }
+      await page.keyboard.press('Escape');
+      assert.equal(await direct.getAttribute('aria-expanded'),'false');
+      assert.ok(await direct.evaluate(n=>document.activeElement===n));
       const toggle=page.locator('[data-hs-menu-open]');
       await toggle.click();
       const menu=page.locator('#hs-menu');
       assert.equal(await menu.evaluate(n=>n.open),true);
+      assert.equal(await direct.isVisible(),false);
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
       assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
@@ -66,6 +84,10 @@ try{
       assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
     }
     await page.setViewportSize({width:390,height:844});
+    await page.goto(origin+cfg.routes.home[lang]);
+    await page.locator('.hs-direct-trigger').click();
+    await page.locator('.hs-direct-panel a').last().click();
+    assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('[data-hs-menu-open]').click();
     await page.locator('#hs-menu [data-menu-destination="references"]').click();
