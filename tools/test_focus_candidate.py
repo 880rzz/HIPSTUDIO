@@ -61,8 +61,8 @@ for lang in ('hu','en','de'):
     assert all(r['canonical'].startswith(ORIGIN+'/') for r in index['routes'])
 for path in D.rglob('*.html'):
     assert 'content="noindex,nofollow"' in path.read_text(), path
-photos=json.loads((R/'content/focus-portfolio.json').read_text())
-assert len(photos['images'])==34
+photos=json.loads((R/'content/focus-full-portfolio.json').read_text())
+assert len(photos['images'])==176 and photos['publishedOriginals']==176 and photos['sourceRecords']==194 and photos['uniqueOriginals']==177
 assert {i['id'] for i in photos['images']}==set(F['curatedPortfolioIds'])
 assert 'commercial-35' in photos['categories']['event']
 for item in photos['images']:

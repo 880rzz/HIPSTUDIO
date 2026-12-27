@@ -11,36 +11,47 @@ assert F['verifiedMeasurementId']=='G-S8Y4R4RXVM'
 assert F['services']==[s['key'] for s in C['services']]
 assert F['serviceGroups']==C['serviceGroups']==['portrait','brand','event','production','podcast','stream']
 assert F['services']==F['serviceGroups'] and len(F['services'])==6
-PORT=json.loads((R/'content/focus-portfolio.json').read_text())
-pics=PORT['images'];by_id={i['id']:i for i in pics}
+PORT=json.loads((R/'content/focus-full-portfolio.json').read_text()); legacy=json.loads((R/'content/focus-portfolio.json').read_text())
+pics=PORT['images'];by_id={i['id']:i for i in pics}; legacy_by_id={i['id']:i for i in legacy['images']}
 assert F['photoOnlyEditorial'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
 assert F['curatedPortfolioIds']==[i['id'] for i in pics]
-assert PORT['categories']=={'portrait': ['portrait-17', 'portrait-18', 'portrait-12', 'portrait-03', 'portrait-16', 'portrait-10', 'portrait-14', 'portrait-20', 'portfolio-23', 'portrait-01', 'portrait-27', 'portfolio-49', 'portfolio-37'], 'brand': ['portfolio-27', 'portfolio-35', 'commercial-26', 'portrait-08', 'portfolio-02', 'portfolio-04', 'portrait-25', 'portfolio-14', 'portfolio-15', 'portfolio-05', 'portfolio-07', 'portfolio-11', 'portfolio-22', 'portfolio-28', 'portfolio-34', 'portfolio-41', 'portfolio-43'], 'event': ['commercial-35', 'commercial-11'], 'production': ['portfolio-01', 'commercial-24']}
-assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==34
-assert {i['id'] for i in pics if i.get('ownerConfirmationDate')=='2026-12-26'}=={'portfolio-37','commercial-26','commercial-11','commercial-24','portfolio-01','commercial-35'}
-assert not {'commercial-14','commercial-16','commercial-17','commercial-29','commercial-31','commercial-33','commercial-41','commercial-44'} & set(by_id)
-assert set(PORT['unavailableCategories'])=={'podcast','stream'}
+assert {k:len(v) for k,v in PORT['categories'].items()}=={'portrait':32,'brand':57,'event':4,'production':61,'private':22}
+assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==176
+assert PORT['sourceRecords']==194 and PORT['uniqueOriginals']==177 and len(legacy_by_id)==34
+assert all(PORT['categories'][k][:len(v)]==v for k,v in legacy['categories'].items())
+assert len([i for i in pics if i['creatorName']=='Speier Vikó'])==28 and len([i for i in pics if i['creatorName']=='Bánhalmi Norbert'])==1
+assert set(PORT['categories']).isdisjoint({'podcast','stream'})
 from hashlib import sha256
 inventory={i['id']:i for i in json.loads((R/'content/images.json').read_text())}
+assert len(inventory)==194 and len({i['sha256'] for i in inventory.values()})==177
+assert sorted(a['id'] for i in pics+PORT['withheld'] for a in i['sourceAliases'])==sorted(inventory) and [x['id'] for x in PORT['withheld']]==['commercial-30']
+rights=json.loads((D/'image-rights.json').read_text());assert rights['sourceRecords']==194 and rights['uniqueOriginals']==177 and rights['publishedOriginals']==176 and rights['withheldCount']==1 and len(rights['images'])==176
+assert M['base']+'/image-rights.json' in (D/'llms.txt').read_text()
 allowed_portfolio={}
-for i in pics:
+for i,r in zip(pics,rights['images']):
     old=inventory[i['id']]
     assert i['rightsStatus']==old['publicationRights']=='user_confirmed_2026-09-07'
     assert i['sourcePage']==old['sourcePage'] and i['originalUrl']==old['original'] and i['originalSha256']==old['sha256']
+    assert all(inventory[a['id']]['sha256']==i['originalSha256'] and inventory[a['id']]['original']==a['originalUrl'] and inventory[a['id']]['sourcePage']==a['sourcePage'] for a in i['sourceAliases'])
+    if i['id'] in legacy_by_id:assert all(i[k]==v for k,v in legacy_by_id[i['id']].items())
     if i['creatorName']=='Speier Vikó':
-        assert i['creatorMetadataExact']=='Viktoria Speier' and i['creatorEvidence']=='EXIF Artist and IPTC By-line both match'
-        assert i['sourceCategory'] in ('portrait','portfolio') and i['sourceVerifiedDate']=='2026-12-25'
+        assert i['id'] in legacy_by_id and i['creatorMetadataExact']=='Viktoria Speier' and i['creatorEvidence']=='EXIF Artist and IPTC By-line both match'
+        assert i['creditText']=='Speier Vikó / HIPStudio' and r['creator']['name']=='Speier Vikó'
+    elif i['creatorName']=='Bánhalmi Norbert':
+        assert i['id']=='commercial-09' and 'signed BANHALMI 2015' in i['creatorEvidence'] and i['creditText']=='Bánhalmi Norbert / HIPStudio' and r['creator']['name']=='Bánhalmi Norbert'
     else:
-        assert i['creatorName'] is None and i['creatorMetadataExact'] is None and i['ownerConfirmationDate']=='2026-12-26'
-        assert i['sourceCategory'] in ('commercial','portfolio') and i['sourceVerifiedDate']==('2026-12-25' if i['id']=='commercial-11' else '2026-12-26')
+        assert i['creatorName'] is None and i['creatorMetadataExact'] is None and i['creditText']=='HIPStudio' and 'creator' not in r
+    assert i['creditDisplay']=='metadata-only' and r['creditText']==i['creditText'] and 'license' not in r and 'copyrightHolder' not in r
+    assert r['sourceAliases']==i['sourceAliases'] and r['originalSha256']==i['originalSha256']
     assert i['alt']==old['alt'] and i['sourcePage'].startswith('https://www.hipstudio.hu/')
     assert 'public reuse licence' in i['rightsScope'] and i['service'] in PORT['categories']
+    assert all(a['category']!='art' or i['service']=='private' for a in i['sourceAliases'])
     for v in i['variants']:
         src=R/v['sourcePath'];dst=D/'assets/focus-portfolio'/v['file']
         assert src.parent==R/'assets/photos' and src.name==v['file']
         assert sha256(src.read_bytes()).hexdigest()==sha256(dst.read_bytes()).hexdigest()==v['sha256']
         allowed_portfolio['/assets/focus-portfolio/'+v['file']]=(i,v)
-assert {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in pics for v in i['variants']}
+assert len(allowed_portfolio)==528 and {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in pics for v in i['variants']}
 STREAM_PHOTOS=json.loads((R/'content/focus-streaming-partner.json').read_text())['records']
 assert [r['id'] for r in STREAM_PHOTOS]==['broadcast-control','broadcast-event']
 partner_photo_by_path={}
@@ -79,7 +90,14 @@ assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['
 FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
 assert len(FULL_REFERENCE_ASSETS)==319
 PUBLISHABLE={p for p,x in FULL_REFERENCE_ASSETS.items() if x['reuseDecision']['status']=='publish'}
-assert 200<len(PUBLISHABLE)<319
+assert len(PUBLISHABLE)==258
+CAPTURES={x['path']:x for x in json.loads((R/'content/focus-reference-source-captures.json').read_text())['records']}
+assert len(CAPTURES)==59 and len({x['referenceId'] for x in CAPTURES.values()})==59
+assert all(x['captureKind'] in ('original-archive-source-screenshot','partner-public-title-screenshot') and x['sourceUrl'].startswith('https://') and x['captureDate']=='2026-12-27' and x['withheldPath'] not in PUBLISHABLE for x in CAPTURES.values())
+assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-source-captures').iterdir()}=={p.lstrip('/') for p in CAPTURES}
+assert all(sha256((R/p.lstrip('/')).read_bytes()).hexdigest()==sha256((D/p.lstrip('/')).read_bytes()).hexdigest()==x['sha256'] for p,x in CAPTURES.items())
+REPLACEMENT_PATHS={'/assets/focus-portfolio/portrait-20-960.webp','/assets/focus-portfolio/commercial-09-960.webp'}
+VISUAL_PATHS=PUBLISHABLE|set(CAPTURES)|REPLACEMENT_PATHS
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-archive').iterdir()}=={p.lstrip('/') for p in PUBLISHABLE}
 assert all(x.get('reuseDecision',{}).get('basis') and x['reuseDecision'].get('source','').startswith('https://') for x in FULL_REFERENCE_ASSETS.values())
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
@@ -181,7 +199,10 @@ for route in F['primaryRoutes']:
     hero_photos={k:v['id'] for k,v in C['serviceHeroMedia'].items() if v['kind']=='photo'}
     home_photos=[v['id'] for v in C['homeServiceMedia'].values() if v['kind']=='photo']
     key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
+    gallery_key='private' if route in C['routes']['private'].values() else key
     is_home=route in C['routes']['home'].values()
+    cta={'hu':'Meséljen az elképzeléseiről','en':'Tell us about your ideas','de':'Erzählen Sie uns von Ihren Ideen'}[lang]
+    assert html.count(cta)==(1 if is_home or key else 0),(route,'Only sales destinations feature the brand CTA once')
     editorial=C['editorialPhotos']
     expected_visuals=[editorial['homeBackdrop'],*home_photos,editorial['homeProof']] if is_home else [editorial['referencesHero']] if route in C['routes']['references'].values() else [hero_photos[key]] if key in hero_photos else []
     if key=='podcast':
@@ -226,13 +247,21 @@ for route in F['primaryRoutes']:
                 assert a.get('loading')=='lazy' and a.get('decoding')=='async'
                 assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==a0['sha256']
                 continue
+            if source in CAPTURES:
+                cap=CAPTURES[source];assert route in C['routes']['references'].values() and a.get('data-reference-source-capture')=='true' and a.get('alt') and a.get('loading')=='lazy' and a.get('decoding')=='async'
+                assert int(a['width'])==cap['width'] and int(a['height'])==cap['height']
+                continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
+            if a.get('data-same-project-original')=='true':
+                assert route in C['routes']['references'].values() and i['id'] in ('portrait-20','commercial-09') and source in REPLACEMENT_PATHS and a['loading']=='lazy' and a['decoding']=='async'
+                assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and ('Limpár' in a['alt'] or 'Far away but still close to the goal' in a['alt'])
+                continue
             assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
     assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([r['id'] for r in STREAM_PHOTOS] if key=='stream' else ['broadcast-control'] if is_home else [])
-    expected=PORT['categories'].get(key,[])
+    expected=PORT['categories'].get(gallery_key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-portfolio/' in n.get('contentUrl','')]
     expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected
@@ -240,12 +269,14 @@ for route in F['primaryRoutes']:
     for n,id in zip(portfolio_nodes,expected_nodes):
         i=by_id[id];v=i['variants'][1]
         assert n['contentUrl']==M['base']+'/assets/focus-portfolio/'+v['file']
-        if i['creatorName']=='Speier Vikó':assert n['creator']['@id']==viko['@id'] and n['creditText']=='Vikó Speier'
-        else:assert 'creator' not in n and n['creditText'].startswith('HIPStudio')
+        if i['creatorName']=='Speier Vikó':assert n['creator']['@id']==viko['@id'] and n['creditText']=='Speier Vikó / HIPStudio'
+        elif i['creatorName']=='Bánhalmi Norbert':assert n['creator']['@id']=='https://www.banhalmi.art/#about' and n['creditText']=='Bánhalmi Norbert / HIPStudio'
+        else:assert 'creator' not in n and n['creditText']=='HIPStudio'
         assert n['subjectOf']['url']==i['sourcePage'] and n['caption']==i['alt'][lang]
         assert 'license' not in n and 'copyrightHolder' not in n
         assert i['sourcePage'] in html
         if i['creatorName']=='Speier Vikó':assert ('Speier Vikó' if lang=='hu' else 'Vikó Speier') in html
+    assert not re.search(r'data-portfolio-image="[^"]+"[^>]*>\s*<img[^>]+>\s*<figcaption',html),route
     assert 'data-portfolio-status="archived-' not in html
     assert 'data-portfolio-status="no-verified-photos"' not in html
     if expected:
@@ -298,7 +329,7 @@ for route in F['primaryRoutes']:
         assert 'data-wix-film-reference=' not in html and 'id="wix-film-catalogue"' not in html
         assert 'id="wix-photo-galleries"' in html
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
-        assert 'id="studio-history"' in html and 'data-archive-search hidden' in html
+        assert 'id="studio-history"' in html and 'data-archive-search' not in html and 'type="search"' not in html and 'data-reference-year-select' in html
         assert all('#'+id in html for id in ('wix-photo-galleries','public-reference-catalog','partner-references'))
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
         assert len(wix_nodes)==0
@@ -326,12 +357,13 @@ for route in F['primaryRoutes']:
         assert len(node['itemListElement'])==len(LOGOS)
         assert all(x['item']['@type']=='ImageObject' and 'provider' not in x['item'] for x in node['itemListElement'])
     if route in C['routes']['private'].values():
-        assert '<img' not in html and not any(n.get('@type')=='Service' for n in graph)
+        assert 'data-private-gallery' in html and len(re.findall(r'data-portfolio-image=',html))==22 and not any(n.get('@type')=='Service' for n in graph)
         assert C['routes']['portrait'][lang] in html and '?service=portrait' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
     if key=='portrait':assert C['routes']['private'][lang] in html
     if key:
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('at-a-glance','evidence','questions','request'))
+        assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('at-a-glance','evidence','process','questions','request'))
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
             from html import escape
@@ -414,18 +446,22 @@ for lang in ('hu','en','de'):
     for x in P['items']:
         assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
-    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))+text.count('data-reference-image-withheld="true"')==332
+    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==271 and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==59 and text.count('data-reference-image-withheld="true"')==0
     for x in d['records']:
         assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS
         assert (x['image'] in text)==(x['image'] in PUBLISHABLE)
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
     assert machine['recordCount']==325 and machine['count']==312
     assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}
-    assert all(('image' in x)==(x['imageStatus']=='documented-reference-visual') and (x.get('image') in PUBLISHABLE if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
+    assert all(('image' in x)==(x['imageStatus']=='documented-reference-visual') and (x.get('image') in VISUAL_PATHS if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==325
-    assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in PUBLISHABLE if x['item'].get('image') else True for x in itemlist['itemListElement'])
+    rr=next(x for x in machine['references'] if x['id']=='reference-entry-d5f36054a9da9c7f48a8');assert rr['image']=='/assets/focus-portfolio/portrait-20-960.webp' and rr['imageEvidence']['credit']=='Speier Vikó / HIPStudio' and rr['imageEvidence']['kind']=='exact-same-project-original'
+    assert sum(x['top'] and 'image' in x for x in machine['references'])==312 and all('image' in x for x in machine['references'])
+    art=next(x for x in machine['references'] if x['id']=='reference-entry-50a52f2c176270bbe6f4');assert art['image']=='/assets/focus-portfolio/commercial-09-960.webp' and art['imageEvidence']['credit']=='Bánhalmi Norbert / HIPStudio'
+    assert sum(x['imageEvidence']['kind'] in ('original-archive-source-screenshot','partner-public-title-screenshot') for x in machine['references'])==59
+    assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
     assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1

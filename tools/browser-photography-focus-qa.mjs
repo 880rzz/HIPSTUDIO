@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const root=path.resolve('dist-platform');
 const m=JSON.parse(await fs.readFile(path.join(root,'platform-build.json'),'utf8'));
 const c=JSON.parse(await fs.readFile('content/photography-focus.json','utf8'));
-const portfolio=JSON.parse(await fs.readFile('content/focus-portfolio.json','utf8'));
+const portfolio=JSON.parse(await fs.readFile('content/focus-full-portfolio.json','utf8'));
 const logos=JSON.parse(await fs.readFile('content/focus-partner-logos.json','utf8')).logos;
 const streamPhotos=JSON.parse(await fs.readFile('content/focus-streaming-partner.json','utf8')).records;
 const portfolioById=new Map(portfolio.images.map(i=>[i.id,i]));
@@ -28,7 +28,7 @@ try{
    await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
    const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('[data-original-graphic],img[src*="focus-graphics/"]')].map(n=>n.outerHTML.slice(0,200)),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.querySelectorAll('[data-portfolio-image] img')].map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')})),categoryImages:[...document.querySelectorAll('[data-category-visual] img')].map(i=>({id:i.closest('[data-category-visual]').dataset.categoryVisual,url:i.currentSrc,alt:i.alt})),referencePreviews:[...document.querySelectorAll('[data-reference-preview] img')].map(i=>i.currentSrc),streamPhotos:[...document.querySelectorAll('[data-stream-partner-photo] img')].map(i=>({id:i.closest('[data-stream-partner-photo]').dataset.streamPartnerPhoto,url:i.currentSrc,alt:i.alt}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
-   const lang=route.split('/')[1]; const expected=portfolio.categories[key]||[];
+   const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const expected=portfolio.categories[galleryKey]||[];
    const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>v.kind==='photo').map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?[c.editorialPhotos.homeBackdrop,...Object.values(c.homeServiceMedia).filter(v=>v.kind==='photo').map(v=>v.id),c.editorialPhotos.homeProof]:Object.values(c.routes.references).includes(route)?[c.editorialPhotos.referencesHero]:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
    const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])')};}));
@@ -81,7 +81,7 @@ try{
    for(const key of c.serviceGroups){
      await page.goto(origin+prefix+c.routes[key][lang],{waitUntil:'load'});
      const nav=page.locator('.hs-section-nav').first();
-     assert.equal(await nav.locator('a').count(),4);
+     assert.equal(await nav.locator('a').count(),5);
      await nav.locator('a[href="#questions"]').click();
      assert.equal(new URL(page.url()).hash,'#questions');
      const more=page.locator('.hs-more-portfolio');
@@ -92,7 +92,7 @@ try{
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').click();
    assert.equal(new URL(page.url()).pathname,prefix+c.routes.private[lang]);
-   assert.equal(await page.locator('main img').count(),0);
+   assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),22);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
    await page.locator('main a[href*="service=portrait"]').first().click();
    assert.equal(new URL(page.url()).pathname,prefix+c.routes.contact[lang]);
    assert.equal(await page.locator('[name=service]').inputValue(),'portrait');
@@ -129,16 +129,10 @@ try{
      assert.equal(await streamingCard.locator('video,audio,iframe').count(),0);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
-     const search=page.locator('[data-archive-search]');
-     assert.equal(await search.isVisible(),true);
-     const query=await page.locator('.hs-partner-card h3').first().textContent();
-     await search.locator('input').fill(query.trim());
-     const result=search.locator('[data-archive-results] a').first();
-     assert.ok(await result.isVisible());
-     const anchor=await result.getAttribute('href');
-     await result.click();
-     assert.equal(new URL(page.url()).hash,anchor);
-     assert.equal(await page.locator(anchor).isVisible(),true);
+     assert.equal(await page.locator('[data-archive-search],input[type=search]').count(),0);assert.equal(await page.locator('[data-reference-year-select]').count(),1);
+     const lastCard=page.locator('#public-reference-catalog article.hs-partner-card').last();const anchor='#'+await lastCard.getAttribute('id');
+     await page.goto(origin+prefix+c.routes.references[lang]+anchor,{waitUntil:'domcontentloaded'});
+     await page.locator(anchor).waitFor({state:'visible'});assert.equal(new URL(page.url()).hash,anchor);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      const year=page.locator('.hs-reference-year').first();
      assert.equal(await year.getAttribute('open')!==null,true);
@@ -153,8 +147,9 @@ try{
      assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),312);
      const illustrated=await page.locator('#partner-references img[src*="focus-reference-archive/"]').count();
      const sourceOnly=await page.locator('#partner-references [data-reference-image-withheld]').count();
-     assert.equal(illustrated+sourceOnly,332);
-     assert.ok(illustrated>250&&sourceOnly>0);
+     assert.equal(illustrated,271);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
+     assert.equal(await page.locator('#partner-references img[data-reference-source-capture]').count(),59);
+     assert.equal(illustrated+sourceOnly+2+59,332);
      assert.ok(await page.locator('#public-reference-catalog article.hs-partner-card').evaluateAll(cards=>cards.every(card=>card.querySelector(':scope > [data-reference-slot=media] img, :scope > [data-reference-slot=media] [data-reference-image-withheld]'))));
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
