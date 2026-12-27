@@ -136,6 +136,7 @@ for logo in PARTNER_LOGOS['logos']:
     if hashlib.sha256(logo_src.read_bytes()).hexdigest()!=logo['assetSha256']:raise SystemExit('Partner logo source mismatch '+logo['id'])
     shutil.copyfile(logo_src,logo_dest/logo_src.name)
 GROUPS=C['serviceGroups']
+SERVICE_REFERENCES={'portrait':['reference-entry-d5f36054a9da9c7f48a8','reference-entry-12bea09569e166441bec'],'brand':['reference-entry-8b43d3efa9096a1a7fd5','team-work-toth-bmw-530d'],'event':['flickr-public-72177720337623409','flickr-public-72177720337673039'],'production':['reference-film-5dO3g7lculM','reference-film-nuH93Lys9vo'],'podcast':['team-work-gamos-milc-club'],'stream':['reference-entry-4103943ff2278fe6e571','team-work-deak-broadcast-event']}
 CHILDREN=C['serviceChildren']
 PUBLIC=('home',*GROUPS,'private','references','partners','about','contact','trust','legal','privacy')
 ROUTES['privacy']=PRIVACY
@@ -163,6 +164,8 @@ def t(lang,hu,en,de):return {'hu':hu,'en':en,'de':de}[lang]
 def h(key,lang):return ROUTES[key][lang]
 def absolute(key,lang):return BASE+h(key,lang)
 def ext(url,label):return f'<a href="{e(url)}" rel="noopener noreferrer">{e(label)} <span aria-hidden="true">→</span></a>'
+def source_link(url,label):
+    return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer" class="hs-text-link">{e(label)} <span aria-hidden="true">↗</span></a>'
 def a(url,label,cls=''):return f'<a{f" class={chr(34)}{e(cls)}{chr(34)}" if cls else ""} href="{e(url)}">{e(label)}</a>'
 def labels(key,lang):
     if key in SERVICES:return SERVICES[key]['name'][lang]
@@ -170,9 +173,6 @@ def labels(key,lang):
     return t(lang,*vals[key])
 def title(key,lang):return J['metadata'][key]['title'][lang]
 def desc(key,lang):return J['metadata'][key]['description'][lang]
-def CTA(lang,service=''):
-    q=h('contact',lang)+('?service='+service if service else '')
-    return a(q,t(lang,'Meséljen az elképzeléseiről','Tell us about your ideas','Erzählen Sie uns von Ihren Ideen'),'hs-button hs-button--solid')
 def language_nav(key,lang,paths=None):
     if paths is None:paths=ROUTES[key]
     return '<nav class="hs-langs" aria-label="'+e(t(lang,'Nyelvválasztás','Languages','Sprachen'))+'">'+''.join(f'<a href="{e(paths[x])}" lang="{x}" hreflang="{x}"'+(' aria-current="page"' if lang==x else '')+'>'+x.upper()+'</a>' for x in LANGS)+'</nav>'
@@ -207,7 +207,7 @@ def category_photo(record_id,lang,hero=False):
     return f'<figure class="{cls}" data-category-visual="{e(record_id)}" data-orientation="{orientation}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" {loading}>{caption}</figure>'
 def reference_preview(lang):
     record=REFERENCE_PREVIEWS['stream']
-    return f'<figure class="hs-reference-preview" data-reference-preview="{e(record["id"])}"><a href="{e(record["videoUrl"])}" rel="noopener noreferrer"><img src="/assets/focus-reference-previews/{e(record["file"])}" width="{record["width"]}" height="{record["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><span>{e(record["label"][lang])} →</span></a><figcaption>{e(record["credit"])}</figcaption></figure>'
+    return f'<figure class="hs-reference-preview" data-reference-preview="{e(record["id"])}"><a href="{e(record["videoUrl"])}" rel="noopener noreferrer" target="_blank"><img src="/assets/focus-reference-previews/{e(record["file"])}" width="{record["width"]}" height="{record["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"><span>{e(record["label"][lang])} →</span></a><figcaption>{e(record["credit"])}</figcaption></figure>'
 
 def stream_partner_photo(record,lang,hero=False):
     L=lambda hu,en,de:t(lang,hu,en,de)
@@ -222,7 +222,7 @@ def stream_partner_feature(lang):
     title=event['title'][lang]
     text=L('2026. június 13-án a Pestszentimrei Sportkastélyban rendezték meg a nemzetközi versenyt. A szakmai partnerünk által átadott képen a helyszíni képi vezérlőállás és az esemény látható.','The international competition took place on 13 June 2026 at the Pestszentimre Sports Castle. The photograph supplied by our technical partner shows the on-site control desk and the event.','Der internationale Wettbewerb fand am 13. Juni 2026 im Pestszentimrei Sportkastély statt. Das von unserem Fachpartner bereitgestellte Foto zeigt die Bildregie vor Ort und die Veranstaltung.')
     boundary=L('A technikai megvalósítás világába szakmai partnerünk önálló referenciáján keresztül nyerhet betekintést.','Take a closer look at live production through our technical partner’s independent reference.','Diese eigenständige Referenz unseres Fachpartners gibt Einblick in die technische Umsetzung.')
-    return section(f'<div class="hs-split" data-stream-partner-project="broadcast-event"><div><p class="hs-eyebrow">{L("Szakmai partnerünk referenciája","Technical partner reference","Referenz unseres Fachpartners")}</p><h2>{e(title)}</h2><p>{e(text)}</p><p>{e(boundary)}</p><p>{ext(info["officialSource"],L("A WRRC hivatalos eseményoldala","Official WRRC event listing","Offizieller Veranstaltungseintrag der WRRC"))}</p></div>{stream_partner_photo(event,lang)}</div>','soft',id='stream-partner-project')
+    return section(f'<div class="hs-split" data-stream-partner-project="broadcast-event"><div><p class="hs-eyebrow">{L("Szakmai partnerünk referenciája","Technical partner reference","Referenz unseres Fachpartners")}</p><h2>{e(title)}</h2><p>{e(text)}</p><p>{e(boundary)}</p><p>{source_link(info["officialSource"],L("A WRRC hivatalos eseményoldala","Official WRRC event listing","Offizieller Veranstaltungseintrag der WRRC"))}</p></div>{stream_partner_photo(event,lang)}</div>','soft',id='stream-partner-project')
 def podcast_still(lang,hero=False):
     p=PODCAST_STILL;v=p['variants'][1];src='/assets/focus-podcast-still/'+v['file']
     srcset=', '.join('/assets/focus-podcast-still/'+x['file']+' '+str(x['width'])+'w' for x in p['variants'])
@@ -237,11 +237,12 @@ def service_visual(media,lang,hero=False):
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
     visual=service_visual(HERO_MEDIA[key],lang,True) if key in HERO_MEDIA else category_photo(EDITORIAL['referencesHero'],lang,True) if key=='references' else ''
     clazz='hs-hero hs-hero--compact' if compact else 'hs-hero';layout='hs-hero-layout' if visual else 'hs-wrap'
-    action=(a(h('contact',lang)+'?service='+service,t(lang,'Ajánlatkérés','Request a quote','Angebot anfragen'),'hs-button hs-button--solid') if key in GROUPS else a('mailto:info@hipstudio.hu',t(lang,'Írjon nekünk','Email us','Schreiben Sie uns'),'hs-button hs-button--solid') if key=='contact' else '')
+    action=(a('#request',t(lang,'Ajánlatkérés','Request a quote','Angebot anfragen'),'hs-button hs-button--solid') if key in GROUPS else a('mailto:info@hipstudio.hu',t(lang,'Írjon nekünk','Email us','Schreiben Sie uns'),'hs-button hs-button--solid') if key=='contact' else '')
     problem_html=f'<p class="hs-hero-problem"><strong>{e(problem)}</strong></p>' if problem else ''
-    links=a(h('references',lang),labels('references',lang)+' →','hs-text-link') if key in GROUPS else ''
+    links=a('#evidence',labels('references',lang)+' →','hs-text-link') if key in GROUPS else ''
     actions=f'<div class="hs-actions">{action}{links}</div>' if action or links else ''
-    return f'<section class="{clazz}"><div class="{layout}"><div class="hs-hero-copy"><p class="hs-eyebrow">{e(eyebrow)}</p><h1>{e(heading)}</h1>{problem_html}<p>{e(lead)}</p>{actions}</div>{visual}</div></section>'
+    stage=' id="service-start" data-service-stage="attention"' if key in GROUPS or key=='private' else ''
+    return f'<section class="{clazz}"{stage}><div class="{layout}"><div class="hs-hero-copy"><p class="hs-eyebrow">{e(eyebrow)}</p><h1>{e(heading)}</h1>{problem_html}<p>{e(lead)}</p>{actions}</div>{visual}</div></section>'
 def section(inside,kind='',id=None):
     return '<section class="hs-section'+(' hs-section--'+kind if kind else '')+'"'+(f' id="{e(id)}"' if id else '')+'><div class="hs-wrap">'+inside+'</div></section>'
 def current_partners(lang,compact=False):
@@ -306,7 +307,7 @@ def portfolio_gallery(key,lang):
     if not records:
         if key=='stream':
             note=L('2012-ben a miskolci Város Hangja énekversenyt közvetítettük. A helyszín korlátain túl is eljutott a program a közönséghez. A projekt szakmai díjátadójáról készült filmünk is megtekinthető.','In 2012 we broadcast the Város Hangja singing competition in Miskolc, bringing the programme to an audience beyond the venue. You can also see our film of the project’s awards ceremony.','2012 übertrugen wir den Gesangswettbewerb Város Hangja in Miskolc und erreichten damit auch das Publikum außerhalb des Veranstaltungsortes. Sehen Sie auch unseren Film von der Preisverleihung des Projekts.')
-            link=a(h('references',lang)+'#'+STREAM_REFERENCE['id'],L('Város Hangja – Miskolc, 2012: a történet →','Város Hangja – Miskolc, 2012: the story →','Város Hangja – Miskolc, 2012: die Geschichte →'),'hs-text-link')
+            link=a('#service-reference-reference-entry-4103943ff2278fe6e571',L('Város Hangja – Miskolc, 2012: részletek','Város Hangja – Miskolc, 2012: details','Város Hangja – Miskolc, 2012: Details'),'hs-text-link')
             return stream_partner_feature(lang)+section(f'<div class="hs-split"><div><h2>{L("Egy közvetítés, amelynek története van","A broadcast with a story","Eine Übertragung mit Geschichte")}</h2><p>{e(note)}</p>{link}</div>{reference_preview(lang)}</div>','compact',id='portfolio')+streaming_experience(lang)
         return ''
     figures=[]
@@ -328,15 +329,21 @@ def portfolio_gallery(key,lang):
         more=f'<details class="hs-more-portfolio"><summary>{e(L("Tovább","More images","Weitere Bilder"))} ({len(figures)-15})</summary><div class="hs-gallery" data-portfolio-gallery="{e(key)}">{"".join(figures[15:])}</div></details>'
     return section(f'<h2>{e(title)}</h2><p>{e(intro)}</p><div class="hs-gallery" data-portfolio-gallery="{e(key)}">{first}</div>{more}','compact',id='portfolio')
 
+def service_stage(stage,inside):
+    return f'<div data-service-stage="{stage}">{inside}</div>'
+def service_contact(lang,heading,detail,private_note=''):
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    contacts=f'<div class="hs-actions hs-service-contact-actions">{a("mailto:info@hipstudio.hu",L("Írjon e-mailt","Email us","Schreiben Sie uns"),"hs-button hs-button--solid")}{a("tel:+36302215506",L("Hívjon minket","Call us","Rufen Sie uns an"),"hs-button")}</div><p class="hs-service-contact-info">info@hipstudio.hu · +36 30 221 5506<br>{e(C["operator"]["studio"])}</p>'
+    return service_stage('action',section(f'<div class="hs-split"><div><h2>{e(heading)}</h2></div><div><p>{e(detail)}</p><p>{L("Írja meg a feladat célját, helyszínét, tervezett időpontját és az átadandó anyagokat. A részleteket közösen pontosítjuk.","Tell us the assignment’s purpose, location, planned timing and deliverables. We will clarify the details together.","Nennen Sie uns Ziel, Ort, geplanten Termin und gewünschte Ergebnisse. Die Details klären wir gemeinsam.")}</p>{private_note}{contacts}</div></div>','dark',id='request'))
 def service(key,lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     s=SERVICES[key];d=DECISIONS[key];preset=SERVICE_PRESET[key]
     out=hero(key,lang,L('Budapest · Magyarország','Budapest · Hungary','Budapest · Ungarn'),s['name'][lang],d['approach'][lang],service=preset,compact=True,problem=d['problem'][lang])
-    items=[('at-a-glance',L('Kinek és mire?','Who and what?','Für wen und wofür?')),('evidence',L('Referenciák','References','Referenzen')),('process',L('A folyamat','Process','Ablauf')),('questions',L('Gyakori kérdések','FAQ','Fragen')),('request',L('Ajánlatkérés','Request a quote','Angebot anfragen'))]
+    items=[('service-start',L('A cél','The goal','Das Ziel')),('at-a-glance',L('A megoldás','The solution','Die Lösung')),('evidence',L('Referenciák','References','Referenzen')),('process',L('A folyamat és kérdések','Process and questions','Ablauf und Fragen')),('request',L('Ajánlatkérés','Request a quote','Angebot anfragen'))]
     out+=section(section_nav(lang,items),'compact')
     # Same editorial sequence as BANHALMI Photography: concise approach, five
     # decision disclosures, real portfolio, then a direct next step.
-    out+=section(f'<div class="hs-service-approach"><div><h2>{L("Ahogyan dolgozunk","How we work","Wie wir arbeiten")}</h2><p>{e(d["decision"][lang])}</p></div>{pop_art(key,False)}</div>','soft')
+    approach=section(f'<div class="hs-service-approach"><div><h2>{L("Ahogyan dolgozunk","How we work","Wie wir arbeiten")}</h2><p>{e(d["decision"][lang])}</p></div>{pop_art(key,False)}</div>','soft')
     fit=decision_section(key,lang)
     scope=''
     if key=='brand':
@@ -344,19 +351,39 @@ def service(key,lang):
     if key=='production':
         scope+=section(f'<p class="hs-portfolio-note">{L("A jó produkcióhoz a megfelelő helyszín és szakemberek is kellenek. A külső részfeladatokat az Önnel egyeztetett produkciós keretben szervezzük; önálló ingatlanfotózást, 3D- vagy catering-szolgáltatást nem kínálunk.","A good production needs the right location and people. We coordinate external tasks within your agreed production scope; stand-alone property photography, 3D and catering are not offered.","Zu einer guten Produktion gehören der richtige Ort und die richtigen Fachleute. Externe Teilaufgaben koordinieren wir im vereinbarten Produktionsrahmen; eigenständige Immobilienfotografie, 3D und Catering bieten wir nicht an.")}</p>','compact')
     if key=='portrait':
-        out+=section(f'<p>{L("Személyes portré, glamour, boudoir vagy művészi aktfotózás felnőtteknek, diszkrét keretek között.","Personal portraits, glamour, boudoir or artistic nudes for adults, within discreet boundaries.","Persönliche Porträts, Glamour, Boudoir oder künstlerische Aktfotografie für Erwachsene im diskreten Rahmen.")}</p>{a(h("private",lang),labels("private",lang)+" →","hs-text-link")}','compact')
-    proof=section(f'<div class="hs-split"><div><h2>{L("A munkáink beszéljenek helyettünk.","Let the work speak for itself.","Lassen wir die Arbeiten für sich sprechen.")}</h2><p>{e(C["serviceTrust"][lang])}</p></div><div class="hs-service-proof-art"><div class="hs-actions">{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}{a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</div></div></div>','compact',id='evidence')
-    selected={'portrait':['reference-entry-d5f36054a9da9c7f48a8','reference-entry-12bea09569e166441bec'],'brand':['reference-entry-8b43d3efa9096a1a7fd5','team-work-toth-bmw-530d'],'event':['flickr-public-72177720337623409','flickr-public-72177720337673039'],'production':['reference-film-5dO3g7lculM','reference-film-nuH93Lys9vo'],'podcast':['team-work-gamos-milc-club'],'stream':['reference-entry-4103943ff2278fe6e571','team-work-deak-broadcast-event']}
+        private_data=J['private']
+        privacy_text=L("Intim vagy bizalmas ügyfélképet csak külön kifejezett megállapodással publikálunk. A válogatás, a retus, az átadás és a felhasználás feltételeit előre tisztázzuk.","We publish intimate or confidential client images only by separate explicit agreement. Selection, retouching, delivery and usage are agreed beforehand.","Intime oder vertrauliche Kundenbilder veröffentlichen wir nur nach gesonderter ausdrücklicher Vereinbarung. Auswahl, Retusche, Übergabe und Nutzung klären wir vorab.")
+        scope+=section(f'<h2>{e(private_data["heading"][lang])}</h2><p>{e(private_data["lead"][lang])}</p><h3>{e(private_data["parts"][0]["title"][lang])}</h3><p>{e(private_data["parts"][0]["body"][lang])}</p><h3>{e(private_data["parts"][1]["title"][lang])}</h3><p>{e(privacy_text)}</p>','compact',id='private-portrait')
+    proof=section(f'<h2>{L("A munkáink beszéljenek helyettünk.","Let the work speak for itself.","Lassen wir die Arbeiten für sich sprechen.")}</h2><p>{e(C["serviceTrust"][lang])}</p><p>{L("A példák bemutatják a HIPStudio korábbi munkáit és önálló szakmai partnereink tapasztalatát. A konkrét projekt felelőseit az ajánlatban nevezzük meg. A felhasználást és a bizalmas anyagok kezelését előre egyeztetjük.","The examples show earlier HIPStudio work and the experience of our independent professional partners. Your proposal names the people responsible for the specific project. We agree usage and handling of confidential material beforehand.","Die Beispiele zeigen frühere Arbeiten von HIPStudio und die Erfahrung selbstständiger Fachpartner. Die Verantwortlichen für Ihr Projekt stehen im Angebot. Nutzung und Umgang mit vertraulichem Material klären wir vorab.")}</p>','compact',id='evidence')
     archive={r['id']:r for r in FULL_REFERENCE_DOCS[lang]['records']}
-    examples=''.join(f'<li>{a(h("references",lang)+"#"+rid,archive[rid]["title"]+" →","hs-text-link")}<small>{e(archive[rid]["label"])}</small></li>' for rid in selected[key])
+    def evidence_example(rid):
+        r=archive[rid]
+        # The locally displayed role, title and date are the evidence. External
+        # publisher links are optional verification only (not another service).
+        # Exact project or publisher URL, not a participant biography or profile.
+        src={
+            'reference-entry-d5f36054a9da9c7f48a8':'https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/',
+            'reference-entry-12bea09569e166441bec':'https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf#page=8',
+            'reference-entry-8b43d3efa9096a1a7fd5':'https://www.linkedin.com/posts/nora-laduver-0b384a252_tud%C3%A1sh%C3%ADd-p%C3%A1lyav%C3%A1laszt%C3%A1si-tudashid-activity-7420771927390269440-i3Lb',
+            'team-work-toth-bmw-530d':'https://piacesprofit.hu/cikkek/tarsadalom/megy-az-uzlet.html',
+            'flickr-public-72177720337623409':'https://www.flickr.com/photos/vipach/albums/72177720337623409/',
+            'flickr-public-72177720337673039':'https://www.flickr.com/photos/vipach/albums/72177720337673039/',
+            'reference-film-5dO3g7lculM':'https://www.youtube.com/watch?v=5dO3g7lculM',
+            'reference-film-nuH93Lys9vo':'https://www.youtube.com/watch?v=nuH93Lys9vo',
+            'team-work-gamos-milc-club':'https://gamosvideo.com/?mtheme_portfolio=milc-club-podcast',
+            'reference-entry-4103943ff2278fe6e571':'https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja',
+            'team-work-deak-broadcast-event':'https://wrrc.dance/competitions/calendar/calendar-details/?id=3471',
+        }[rid]
+        assert src in r['links'] or src==r['original'],(rid,lang,src)
+        source=source_link(src,L("Eredeti forrás","Original source","Originalquelle")) if src else ''
+        return f'<li id="service-reference-{e(rid)}"><h3>{e(r["title"])}</h3><p>{e(r["year"])} · {e(r["label"])}</p>{source}</li>'
+    examples=''.join(evidence_example(rid) for rid in SERVICE_REFERENCES[key])
     proof+=section(f'<h2>{L("Kapcsolódó munkáink","Related work","Passende Referenzen")}</h2><ul class="hs-service-evidence" data-service-evidence="{key}">{examples}</ul>','compact')
     media=portfolio_gallery(key,lang)
     if key=='podcast':
         p=PODCAST_EVIDENCE
-        media+=section(f'<div class="hs-split" id="{e(p["id"])}"><div><p class="hs-eyebrow">2023–2024</p><h2>{e(p["name"])}</h2></div><div><p>{e(p["description"][lang])}</p>{ext(p["source"],L("A BGE hivatalos podcastoldala","Official BGE podcast page","Offizielle BGE-Podcastseite"))}<p>{ext(TEAM["videoPartner"]["bgeSource"],"Gamos Videography · BGE Business Podcast")}</p>{a(h("references",lang)+"#team-work-gamos-milc-club","MILC Club Podcast","hs-text-link")}</div></div>','soft')
+        media+=section(f'<div class="hs-split" id="{e(p["id"])}"><div><p class="hs-eyebrow">2023–2024</p><h2>{e(p["name"])}</h2></div><div><p>{e(p["description"][lang])}</p>{source_link(p["source"],L("A BGE hivatalos podcastoldala","Official BGE podcast page","Offizielle BGE-Podcastseite"))}<p>{source_link(TEAM["videoPartner"]["bgeSource"],"Gamos Videography · BGE Business Podcast")}</p>{a("#service-reference-team-work-gamos-milc-club","MILC Club Podcast","hs-text-link")}</div></div>','soft')
 
-    if key in ('event','production'):
-        proof+=section(f'<div class="hs-actions">{a(h("references",lang),L("Dokumentált projektek →","Documented projects →","Dokumentierte Projekte →"),"hs-text-link")}</div>','compact')
     steps=''.join(f'<article><p class="hs-index" aria-hidden="true">0{i+1}</p><h3>{e(step["name"][lang])}</h3><p>{e(step["text"][lang])}</p></article>' for i,step in enumerate(SERVICE_PROCESS[key]))
     process=section(f'<h2>{L("Így dolgozunk együtt","How we work together","So arbeiten wir zusammen")}</h2><div class="hs-process hs-production-steps">{steps}</div>','soft',id='process')
     faqs=[]
@@ -377,23 +404,25 @@ def service(key,lang):
         'podcast':(L('Kinek szól a podcastkészítés?','Who is podcast production for?','Für wen ist Podcastproduktion sinnvoll?'),L('Milyen műsorformátumokban gondolkodhat?','What programme formats can you consider?','Welche Sendungsformate kommen infrage?'),L('Hogyan jutunk el az ötlettől a kész adásig?','How do we go from idea to finished episode?','Wie kommen wir von der Idee zur fertigen Folge?')),
         'stream':(L('Mikor érdemes élőben közvetíteni?','When is a live broadcast worthwhile?','Wann ist eine Liveübertragung sinnvoll?'),L('Rendezvényközvetítés vagy élő termékbemutató?','Event broadcast or live product presentation?','Veranstaltungsübertragung oder Live-Produktpräsentation?'),L('Hogyan készülünk fel az élő adásra?','How do we prepare for a live broadcast?','Wie bereiten wir die Livesendung vor?')),
     }[key]
-    folds=[
-        fold('fit',decision_titles[0],fit),
-        fold('scope',decision_titles[1],scope),
-        fold('process',decision_titles[2],process),
-        fold('evidence',L('Milyen tapasztalat áll a munka mögött?','What experience informs our work?','Welche Erfahrung steht hinter unserer Arbeit?'),proof),
-        fold('questions',L('Átadás, felhasználás és gyakori kérdések','Delivery, usage and frequently asked questions','Übergabe, Nutzung und häufige Fragen'),questions),
-    ]
-    out+=f'<section class="hs-service-decisions" aria-label="{e(L("A szolgáltatás részletei","Service details","Leistungsdetails"))}"><div class="hs-wrap">{"".join(folds)}</div></section>'
-    out+=media
-    out+=section(f'<div class="hs-split"><div><h2>{e(d["next"][lang])}</h2></div><div><p>{L("A jó munka tiszta feltételekkel indul. Egyedi írásos ajánlatban egyeztetjük az időpontot, helyszínt, átadást, felhasználást és azt, ki miért felel.","Good work starts with clear terms. Our written proposal agrees timing, location, deliverables, usage and exactly who is responsible for what.","Gute Arbeit beginnt mit klaren Bedingungen. Im individuellen schriftlichen Angebot vereinbaren wir Termin, Ort, Lieferumfang, Nutzung und wer wofür verantwortlich ist.")}</p>{CTA(lang,preset)}</div></div>','dark',id='request')
+    def disclosures(folds):
+        return f'<section class="hs-service-decisions" aria-label="{e(L("A szolgáltatás részletei","Service details","Leistungsdetails"))}"><div class="hs-wrap">{"".join(folds)}</div></section>'
+    out+=service_stage('understanding',approach+disclosures([fold('fit',decision_titles[0],fit),fold('scope',decision_titles[1],scope)]))
+    out+=service_stage('trust',disclosures([fold('evidence',L('Milyen tapasztalat áll a munka mögött?','What experience informs our work?','Welche Erfahrung steht hinter unserer Arbeit?'),proof)])+media)
+    out+=service_stage('retention',disclosures([fold('process',decision_titles[2],process),fold('questions',L('Átadás, felhasználás és gyakori kérdések','Delivery, usage and frequently asked questions','Übergabe, Nutzung und häufige Fragen'),questions)]))
+    contact_detail=L("A jó munka tiszta feltételekkel indul. Egyedi írásos ajánlatban egyeztetjük az időpontot, helyszínt, átadást, felhasználást és azt, ki miért felel.","Good work starts with clear terms. Our written proposal agrees timing, location, deliverables, usage and exactly who is responsible for what.","Gute Arbeit beginnt mit klaren Bedingungen. Im individuellen schriftlichen Angebot vereinbaren wir Termin, Ort, Lieferumfang, Nutzung und wer wofür verantwortlich ist.")
+    note=f'<p>{e(J["private"]["parts"][2]["body"][lang])}</p>' if key=='portrait' else ''
+    out+=service_contact(lang,d["next"][lang],contact_detail,note)
     return out
 def private(lang):
     L=lambda hu,en,de:t(lang,hu,en,de); d=J['private']
     out=hero('private',lang,L('Budapest · Portréfotózás','Budapest · Portrait photography','Budapest · Porträtfotografie'),d['heading'][lang],d['lead'][lang],service='portrait',compact=True)
-    out+=section(f'<p>{a(h("portrait",lang),labels("portrait",lang)+" →","hs-text-link")} · {a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</p>','compact')
-    out+=section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in d['parts'])+a(h('contact',lang)+'?service=portrait',L('Időpont egyeztetése','Arrange a session','Termin vereinbaren'),'hs-button hs-button--solid'),'soft')
-    out+=section(f'<details class="hs-private-gallery" data-private-gallery><summary>{L("Művészi és személyes portfólió megtekintése (18+)","View the artistic and personal portfolio (18+)","Künstlerisches und persönliches Portfolio ansehen (18+)")}</summary>{portfolio_gallery("private",lang)}</details>','compact',id='artistic-portfolio')
+    def part(i):
+        rec=d['parts'][i]
+        return section(f'<h2>{e(rec["title"][lang])}</h2><p>{e(rec["body"][lang])}</p>','soft')
+    out+=service_stage('understanding',part(0))
+    out+=service_stage('trust',part(1)+section(f'<details class="hs-private-gallery" data-private-gallery><summary>{L("Művészi és személyes portfólió megtekintése (18+)","View the artistic and personal portfolio (18+)","Künstlerisches und persönliches Portfolio ansehen (18+)")}</summary>{portfolio_gallery("private",lang)}</details>','compact',id='artistic-portfolio'))
+    out+=service_stage('retention',part(2))
+    out+=service_contact(lang,L("Időpont egyeztetése","Arrange a session","Termin vereinbaren"),L("Diszkréten, közvetlenül felveheti velünk a kapcsolatot.","Get in touch with us directly and discreetly.","Nehmen Sie diskret und direkt Kontakt mit uns auf."))
     return out
 def team_references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
@@ -406,7 +435,7 @@ def team_references(lang):
     return section(f'<h2>{L("Csapatunk válogatott szakmai munkái","Selected work by our team","Ausgewählte Arbeiten unseres Teams")}</h2><p>{e(TEAM["boundary"][lang])}</p><div class="hs-team-grid">{"".join(rows)}</div><div class="hs-team-related">{cross}</div>{a(h("about",lang)+"#founding-team",L("Rólunk","About us","Über uns"),"hs-text-link")}','soft',id='team-references')
 def references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
-    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("Képeinkből a szolgáltatások oldalain talál válogatást. Nézze meg, hogyan dolgozunk portrékon, márkák vizuális megjelenésén és rendezvényeken.","Explore our work on the service pages, from portraits and visual branding to events.","Entdecken Sie auf unseren Leistungsseiten eine Auswahl unserer Arbeiten: von Porträts und visueller Markenkommunikation bis hin zu Veranstaltungen.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-portfólió →","Event photography portfolio →","Eventfotografie-Portfolio →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}{a(h("stream",lang)+"#stream-partner-project",L("Élő közvetítés: projekt →","Live streaming: project →","Livestream: Projekt →"),"hs-text-link")}</div>',id='wix-photo-galleries')
+    gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("Képeinkből a szolgáltatások oldalain talál válogatást. Nézze meg, hogyan dolgozunk portrékon, márkák vizuális megjelenésén és rendezvényeken.","Explore our work on the service pages, from portraits and visual branding to events.","Entdecken Sie auf unseren Leistungsseiten eine Auswahl unserer Arbeiten: von Porträts und visueller Markenkommunikation bis hin zu Veranstaltungen.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-portfólió →","Event photography portfolio →","Eventfotografie-Portfolio →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}{a(h("stream",lang)+"#stream-partner-project",L("Élő közvetítés: projekt →","Live streaming: project →","Livestream: Projekt →"),"hs-text-link")}{a(h("private",lang)+"#artistic-portfolio",L("Személyes és művészi portfólió (18+) →","Personal and artistic portfolio (18+) →","Persönliches und künstlerisches Portfolio (18+) →"),"hs-text-link")}</div>',id='wix-photo-galleries')
     jump=section(section_nav(lang,[('wix-photo-galleries',L('Fotók','Photos','Fotos')),('wikipedia-uses',L('Wikipédia-portrék','Wikipedia portraits','Wikipedia-Porträts')),('partner-references',L('Összes referencia','All references','Alle Referenzen'))]),'compact')
     return hero('references',lang,'HIPStudio · 2006',labels('references',lang),t(lang,"Több mint húsz év munkájából válogattunk. Ismerje meg a történeteket, amelyek a képeink és filmjeink mögött állnak, és azt is, milyen szakmai tapasztalatot hoznak a közös munkába önálló partnereink.","Explore a selection from more than twenty years of work. Meet the stories behind our images and films, and the experience our independent partners bring to our collaborations.","Entdecken Sie eine Auswahl aus über zwanzig Jahren Arbeit: die Geschichten hinter unseren Bildern und Filmen und die Erfahrung, die unsere selbstständigen Partner in gemeinsame Projekte einbringen."),compact=True)+jump+gallery_links+section(render_full_reference(lang),'soft',id='partner-references')
 
@@ -515,6 +544,8 @@ def graph(key,lang,include_historical_team=False):
         p=PODCAST_EVIDENCE;pid=url+'#'+p['id']
         nodes.append({'@type':'CreativeWork','@id':pid,'url':pid,'name':p['name'],'description':p['description'][lang],'inLanguage':lang,'temporalCoverage':p['yearRange'],'creditText':p['credit'],'citation':p['source']})
         page['mentions']=[{'@id':pid}]
+    if key in SERVICE_REFERENCES:
+        page.setdefault('mentions',[]).extend({'@id':absolute('references',lang)+'#'+rid} for rid in SERVICE_REFERENCES[key])
     if key in ('home','about','references','partners'):
         page['mentions']=[{'@id':bid},{'@id':vsid},{'@id':nid},{'@id':vid}]
     if key in ('home','about'):
@@ -686,7 +717,7 @@ for path in (D/'assets').iterdir():
         else:path.unlink()
 M['pages']=[row for row in M['pages'] if row['path'] in primary]
 M['photographyFocusLegacy']=legacy_routes
-M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'homeServiceMedia':HOME_MEDIA,'serviceHeroMedia':HERO_MEDIA,'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'photoOnlyEditorial':False,'photoOnlyServiceEditorial':False,'serviceHeroPhotosRemainOriginal':True,'referenceGraphicsNeverEvidence':True,'serviceEvidenceVisualStyle':'original-decorative-pop-art','homeVisualStyle':'original-pop-art-illustration','homeDecisionStages':HOME_JOURNEY['steps'],'editorialPhotos':EDITORIAL,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; recorded owner permission, verified photographer metadata where available; no unverified attribution','originalPortfolioRecords':194,'uniquePortfolioOriginals':177,'publishedPortfolioOriginals':176,'supplementalPortfolioCount':len(PARTNER_RECORDS),'serviceGalleryIds':{k:[r['id'] for r in rs] for k,rs in PORTFOLIO_BY_SERVICE.items()}}
+M['photographyFocus']={'version':C['version'],'mode':'review','primaryRoutes':sorted(primary),'services':list(SERVICES),'serviceGroups':GROUPS,'clientNeeds':[{'id':n['id'],'services':n['services']} for n in NEEDS],'homeServiceMedia':HOME_MEDIA,'serviceHeroMedia':HERO_MEDIA,'historicalPartnerLogos':len(PARTNER_LOGOS['logos']),'publicationApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False,'verifiedMeasurementId':'G-S8Y4R4RXVM','analyticsActivation':'production host + explicit consent required','legacyRoutesRetained':True,'legacyRoutesOfferNoRetiredServices':True,'photoOnlyEditorial':False,'photoOnlyServiceEditorial':False,'serviceHeroPhotosRemainOriginal':True,'referenceGraphicsNeverEvidence':True,'serviceEvidenceVisualStyle':'original-decorative-pop-art','homeVisualStyle':'original-pop-art-illustration','homeDecisionStages':HOME_JOURNEY['steps'],'serviceDecisionStages':HOME_JOURNEY['steps'],'serviceBodyNavigation':'in_page_anchors_direct_contact_optional_external_sources','editorialPhotos':EDITORIAL,'curatedPortfolioIds':[i['id'] for i in PORTFOLIO['images']],'curatedPortfolioSource':'public HIPStudio Wix gallery; recorded owner permission, verified photographer metadata where available; no unverified attribution','originalPortfolioRecords':194,'uniquePortfolioOriginals':177,'publishedPortfolioOriginals':176,'supplementalPortfolioCount':len(PARTNER_RECORDS),'serviceGalleryIds':{k:[r['id'] for r in rs] for k,rs in PORTFOLIO_BY_SERVICE.items()}}
 (D/'platform-build.json').write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding='utf-8')
 migrations=json.loads((R/'content/photography-focus-migrations.json').read_text(encoding='utf-8'))
 assert migrations['status']=='REVIEW_NOT_ACTIVE' and all(row['to'] in primary for row in migrations['routes'])

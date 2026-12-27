@@ -421,7 +421,8 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 :root{--hs-ink:#26282a;--hs-black:#202224;--hs-graphite:#303234;--hs-paper:#fff;--hs-soft:#f5f6f6;--hs-muted:#505356;--hs-gold:#695127;--hs-gold-light:#dec9a5;--hs-line:#dfe0e0}
 .hs-header,.hs-menu{background:#fff;color:var(--hs-ink)}
 .hs-header .hs-brand,.hs-header .hs-brand span,.hs-menu .hs-brand,.hs-menu .hs-brand span{color:var(--hs-ink)}
-.hs-header .hs-brand .hs-wordmark-hip,.hs-menu .hs-brand .hs-wordmark-hip{color:var(--hs-gold)}
+:root{--hs-gold-wordmark:#aa905b}
+.hs-header .hs-brand .hs-wordmark-hip,.hs-menu .hs-brand .hs-wordmark-hip{color:var(--hs-gold-wordmark)}
 .hs-header .hs-brand-lockup small,.hs-menu .hs-brand-lockup small{color:#695127}
 .hs-focus .hs-hero,.hs-focus .hs-section--soft,.hs-focus .hs-goal-hero,.hs-focus .hs-goal-trust{background:#fff;color:var(--hs-ink)}
 .hs-focus .hs-section--soft,.hs-focus .hs-goal-trust{background:#f5f6f6}
@@ -557,17 +558,17 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-home-hero-art img{width:100%;height:auto;object-fit:contain}
 @media(max-width:600px){.hs-focus .hs-home-hero-art{width:min(105%,520px);inset:50% -18% auto auto;max-width:none;opacity:.13;mask-image:linear-gradient(90deg,transparent,#000 38%)}}
 @media(forced-colors:active){.hs-focus .hs-home-hero-art{display:none}}
-.hs-focus main:has(> .hs-service-decisions){--hs-service-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--hs-service-font);font-size:1.0625rem;line-height:1.55}
-.hs-focus main:has(> .hs-service-decisions) :is(h1,h2,h3){font-family:var(--hs-service-font);font-weight:700;letter-spacing:normal;line-height:1.46;word-break:normal;overflow-wrap:normal;hyphens:none}
-.hs-focus main:has(> .hs-service-decisions) h1{font-size:clamp(1.4rem,2.1vw,2rem);font-weight:720;max-width:min(100%,65ch)}
-.hs-focus main:has(> .hs-service-decisions) h2{font-size:1rem}
-.hs-focus main:has(> .hs-service-decisions) h3{font-size:.9375rem}
-.hs-focus main:has(> .hs-service-decisions) :is(h1,h2,h3)::before{content:"";display:block;width:1.55rem;max-width:100%;height:1px;margin:0 0 .36em;background:#a48632}
-.hs-focus main:has(> .hs-service-decisions) .hs-hero-copy p:not(.hs-eyebrow){font-size:1.0625rem;line-height:1.55;max-width:62ch}
-.hs-focus main:has(> .hs-service-decisions) .hs-hero-copy .hs-hero-problem{font-weight:700}
+.hs-focus main:has(.hs-service-decisions){--hs-service-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--hs-service-font);font-size:1.0625rem;line-height:1.55}
+.hs-focus main:has(.hs-service-decisions) :is(h1,h2,h3){font-family:var(--hs-service-font);font-weight:700;letter-spacing:normal;line-height:1.46;word-break:normal;overflow-wrap:normal;hyphens:none}
+.hs-focus main:has(.hs-service-decisions) h1{font-size:clamp(1.4rem,2.1vw,2rem);font-weight:720;max-width:min(100%,65ch)}
+.hs-focus main:has(.hs-service-decisions) h2{font-size:1rem}
+.hs-focus main:has(.hs-service-decisions) h3{font-size:.9375rem}
+.hs-focus main:has(.hs-service-decisions) :is(h1,h2,h3)::before{content:"";display:block;width:1.55rem;max-width:100%;height:1px;margin:0 0 .36em;background:#a48632}
+.hs-focus main:has(.hs-service-decisions) .hs-hero-copy p:not(.hs-eyebrow){font-size:1.0625rem;line-height:1.55;max-width:62ch}
+.hs-focus main:has(.hs-service-decisions) .hs-hero-copy .hs-hero-problem{font-weight:700}
 .hs-focus .hs-section:has(> .hs-wrap > .hs-service-approach){padding-block:clamp(27px,4.2vw,58px)}
 .hs-focus .hs-service-approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,142px);align-items:center;gap:clamp(16px,4vw,48px)}
-.hs-focus main:has(> .hs-service-decisions) .hs-service-approach h2{font-size:clamp(1.34rem,1.58vw,1.95rem);line-height:1.2}
+.hs-focus main:has(.hs-service-decisions) .hs-service-approach h2{font-size:clamp(1.34rem,1.58vw,1.95rem);line-height:1.2}
 .hs-focus .hs-service-approach p{margin:0;max-width:62ch}
 .hs-focus .hs-service-approach .hs-pop-art{width:100%;max-width:142px}
 .hs-focus .hs-service-decisions{padding-block:clamp(17px,2.4vw,36px);background:#fff}
@@ -590,3 +591,8 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-service-decision-body [id]{scroll-margin-block-start:90px}
 @media(max-width:600px){.hs-focus .hs-service-approach{grid-template-columns:minmax(0,1fr) minmax(0,88px);gap:12px}.hs-focus .hs-service-decision>summary{font-size:1rem}}
 @media(forced-colors:active){.hs-focus .hs-service-decision>summary::after{forced-color-adjust:none;color:ButtonText}}
+
+.hs-focus [data-service-stage="trust"] .hs-service-evidence li{border-block-end:1px solid var(--hs-line);padding:12px 0}
+.hs-focus [data-service-stage="trust"] .hs-service-evidence li :is(h3,p){margin:0}
+.hs-focus .hs-service-contact-info{font-size:.92rem;margin-top:12px;color:inherit;overflow-wrap:anywhere}
+.hs-focus .hs-service-contact-actions .hs-button{white-space:normal}

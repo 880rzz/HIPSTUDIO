@@ -20,7 +20,7 @@ try{
       const hip=mark.querySelector('.hs-wordmark-hip');
       const studio=hip.nextElementSibling;
       const normalize=color=>{const sample=document.createElement('span');sample.style.color=color;mark.appendChild(sample);const rgb=getComputedStyle(sample).color;sample.remove();return rgb;};
-      return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold)'),ink:getComputedStyle(studio).color===normalize('var(--hs-ink)')};
+      return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold-wordmark)'),ink:getComputedStyle(studio).color===normalize('var(--hs-ink)')};
     }),{text:'HIPStudio',hip:'HIP',studio:'Studio',gold:true,ink:true});
   }
   const targets=['home','about','portrait','brand','event','production','podcast','stream','references','contact','trust'];
@@ -50,8 +50,14 @@ try{
             }
             return {order,expanded};
           });
-          assert.deepEqual(layout.order,[['fit',false],['scope',false],['process',false],['evidence',false],['questions',false]]);
+          assert.deepEqual(layout.order,[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
           assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
+          assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
+          assert.ok(await page.locator('main a[href]').evaluateAll(anchors=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin))));
+          assert.equal(await page.locator('[data-hs-direct-contact] .hs-direct-panel a').last().getAttribute('href'),'#request');
+          assert.equal(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').count(),1);
+          assert.equal(await page.locator('#request a[href="tel:+36302215506"]').count(),1);
+
         }
         if(key==='contact'){
           assert.ok(await page.locator('a[href="mailto:info@hipstudio.hu"]').count());
@@ -122,6 +128,13 @@ try{
   await page.locator('[data-hs-menu-open]').click();assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
   await page.keyboard.press('Escape');
   await page.goto(origin+cfg.routes.portrait.hu);
+  await page.locator('.hs-hero-copy a[href="#request"]').click();
+  assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
+  await page.locator('.hs-direct-trigger').click();
+  await page.locator('.hs-direct-panel a').last().click();
+  assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
+  assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+
   assert.equal(await page.locator('#portfolio > .hs-wrap > .hs-gallery [data-portfolio-image]').count(),15);
   await page.locator('.hs-more-portfolio > summary').click();assert.equal(await page.locator('.hs-more-portfolio').evaluate(n=>n.open),true);
   await page.goto(origin+cfg.routes.references.hu+'#reference-entry-9a98231d01067d21d5d3');

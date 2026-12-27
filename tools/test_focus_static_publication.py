@@ -25,6 +25,7 @@ def parse(html):
     p=Parser();p.feed(html);return p
 catalog=json.loads((R/'content/photography-focus.json').read_text())
 private=set(catalog['routes']['private'].values())
+service_routes={route for key in catalog['serviceGroups'] for route in catalog['routes'][key].values()}|private
 trust=set(catalog['routes']['trust'].values());privacy=set(m['privacy']['routes'].values())
 review_fragments=('HIPStudio előnézet · nem publikált oldal','HIPStudio review · not published','HIPStudio-Vorschau · nicht veröffentlicht','A weboldal átállítás alatt áll','The website is being migrated','Die Website wird umgestellt','előnézet korlátai','limits of this preview','Grenzen dieser Vorschau','Ami ténylegesen történik az előnézetben','What actually happens in this preview','Was in dieser Vorschau tatsächlich passiert','Az előnézeti űrlap nem továbbít adatot','The preview form does not transmit data','Das Vorschauformular übermittelt keine Daten','A felülvizsgálati oldalt GitHub Pages szolgálja ki','GitHub Pages hosts the review site','GitHub Pages hostet die Vorschau')
 local_images={}
@@ -40,6 +41,18 @@ for route in primary:
     assert len([a for k,a in tags if k=='h1'])==1
     assert not any(k in ('form','iframe') for k,a in tags)
     assert parser.values('script','src')==['/assets/photography-focus.js']
+    if route in service_routes:
+        body=re.search(r'<main id="main">(.*?)</main>',html,re.S).group(1)
+        assert re.findall(r'data-service-stage="([^"]+)"',body)==['attention','understanding','trust','retention','action'],route
+        bp=parse(body);ids={attrs['id'] for _,attrs in bp.tags if 'id' in attrs}
+        for tag,attrs in bp.tags:
+            if tag!='a':continue
+            href=attrs.get('href','')
+            assert href.startswith(('#','mailto:','tel:')) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
+            if href.startswith('#'):assert href[1:] in ids,(route,href)
+        assert '#request' in parser.values('a','href') and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
+        dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S).group(0)
+        assert '#request' in parse(dock).values('a','href'),route
     rating=[a.get('content') for k,a in tags if k=='meta' and a.get('name')=='rating']
     assert rating==(['adult'] if route in private else [])
     hs=[(a.get('hreflang'),a.get('href')) for k,a in tags if k=='link' and a.get('rel')=='alternate']

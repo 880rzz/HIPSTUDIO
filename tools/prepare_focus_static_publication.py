@@ -81,7 +81,8 @@ notices={
  'de':'Bitte kontaktieren Sie uns per E-Mail oder telefonisch. Teilen Sie uns mit, worum es geht, wo und wann.'}
 routes=json.loads((R/'content/photography-focus.json').read_text())['routes']
 private=set(routes['private'].values())
-def direct_contact(lang):
+service_routes={route for key in ('portrait','brand','event','production','podcast','stream','private') for route in routes[key].values()}
+def direct_contact(lang,route):
     labels={
         'hu':('Kapcsolat','Kapcsolati menü bezárása','Írjon e-mailt','Hívjon minket','Kapcsolati adatok'),
         'en':('Contact','Close contact menu','Email us','Call us','Contact details'),
@@ -96,7 +97,7 @@ def direct_contact(lang):
       <div class="hs-direct-head"><strong>{label}</strong><button class="hs-direct-close" type="button" aria-label="{close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <a href="mailto:info@hipstudio.hu" class="hs-direct-link"><strong>{email}</strong><span>info@hipstudio.hu</span></a>
       <a href="tel:+36302215506" class="hs-direct-link"><strong>{call}</strong><span>+36 30 221 5506</span></a>
-      <a href="{escape(routes['contact'][lang])}" class="hs-direct-link"><strong>{details}</strong><span>→</span></a>
+      <a href="{escape('#request' if route in service_routes else routes['contact'][lang])}" class="hs-direct-link"><strong>{details}</strong><span>→</span></a>
     </div>
     </aside>'''
 
@@ -120,7 +121,7 @@ for route in primary:
     assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
     assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
     assert s.count('</body>')==1
-    s=s.replace('</body>',direct_contact(lang)+'</body>',1)
+    s=s.replace('</body>',direct_contact(lang,route)+'</body>',1)
     p.write_text(s)
 # The static release never serves the analytics runtime. Review artifacts keep it.
 (DST/'assets/hipstudio-analytics.js').unlink()
