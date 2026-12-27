@@ -35,8 +35,8 @@ try{
    const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const expected=galleryIds[galleryKey]||[];
    const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>v.kind==='photo').map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?[]:Object.values(c.routes.references).includes(route)?[c.editorialPhotos.referencesHero]:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
-   const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])')};}));
-   assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-i.w*i.nh/i.nw)<2),`Native photograph aspect ratio: ${route} @ ${width}`);
+   const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])'),square:!!i.closest('[data-service-stage=attention] figure.hs-hero-visual')};}));
+   assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-(i.square?i.w:i.w*i.nh/i.nw))<2),`Native photograph aspect ratio: ${route} @ ${width}`);
    if(isHome){
      assert.deepEqual(await page.locator('[data-home-stage]').evaluateAll(ns=>ns.map(n=>n.dataset.homeStage)),homeJourney.steps);
      assert.deepEqual(await page.locator('[data-home-line-art]').evaluateAll(ns=>ns.map(n=>n.dataset.homeLineArt)),['hero',...c.serviceGroups,'references']);
@@ -50,7 +50,7 @@ try{
    }else{assert.equal(await page.locator('[data-home-line-art]').count(),0);assert.deepEqual(await page.locator('[data-service-pop-art]').evaluateAll(ns=>ns.map(n=>n.dataset.servicePopArt)),key?[key]:[]);}
    assert.ok(geometry.categoryImages.every(i=>{const record=portfolioById.get(i.id);return record&&record.alt[lang]===i.alt&&record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file)}));
    assert.deepEqual(geometry.referencePreviews.map(i=>new URL(i).pathname),key==='stream'?[prefix+'/assets/focus-reference-previews/varos-hangja-award.jpg']:[]);
-   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):[]);
+   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?[c.serviceHeroMedia.stream.id,...streamPhotos.filter(r=>r.id!==c.serviceHeroMedia.stream.id).map(r=>r.id)]:[]);
    assert.ok(geometry.streamPhotos.every(i=>{const r=streamPhotos.find(r=>r.id===i.id);return r&&r.alt[lang]===i.alt&&r.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-streaming-partner/'+v.file)}));
    const podcastImages=await page.locator('[data-podcast-still] img').evaluateAll(imgs=>imgs.map(i=>({url:i.currentSrc,alt:i.alt})));
    assert.equal(podcastImages.length,key==='podcast'?1:0);
@@ -127,7 +127,7 @@ try{
      await page.locator('[data-service-decision=questions][open]').waitFor({state:'visible'});
      assert.ok(await page.locator('#questions').isVisible());
      assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
-     assert.ok(await page.locator('main a[href]').evaluateAll(anchors=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin))));
+     assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)),prefix+c.routes.references[lang]));
      await page.locator('.hs-hero-copy a[href="#request"]').click();
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);assert.equal(new URL(page.url()).hash,'#request');
      assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());

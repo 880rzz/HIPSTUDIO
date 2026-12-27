@@ -642,3 +642,50 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-service-decision>summary:hover{background-color:var(--hs-soft)}
 @media(max-width:520px){.hs-focus .hs-section-nav{gap:8px}.hs-focus .hs-section-nav a{font-size:.87rem;padding-inline:14px}.hs-focus .hs-actions{gap:10px}.hs-focus .hs-actions a.hs-text-link{min-height:var(--hs-control-height)}.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-close{background-size:44px 100%,44px 100%;background-position:center}}
 @media(forced-colors:active){.hs-focus :is(.hs-button,.hs-text-link,.hs-more-portfolio>summary,.hs-private-gallery>summary,.hs-service-decision>summary),.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-trigger,.hs-direct-close{background-image:none;color:ButtonText;border-color:ButtonText}.hs-focus .hs-button--solid{background:ButtonFace;color:ButtonText}}
+
+/* Editorial gallery and softly graduated paper surfaces, adapted from the ART
+   archive’s native-proportion collage. Only service header photos are square. */
+:root{--hs-gallery-gap:clamp(8px,1.35vw,18px);--hs-image-radius:3px}
+.hs-focus .hs-section,.hs-focus .hs-hero,.hs-focus .hs-goal-section,.hs-focus .hs-goal-retention{
+ background-image:linear-gradient(180deg,#fff 0%,#faf9f7 100%)
+}
+.hs-focus .hs-section--soft,.hs-focus .hs-goal-trust{
+ background-image:linear-gradient(145deg,#fff 0%,#f2f3f3 100%)
+}
+.hs-focus .hs-section--dark,.hs-focus .hs-goal-contact{
+ background-image:linear-gradient(140deg,#343639 0%,#242628 100%)
+}
+.hs-focus .hs-footer{background-image:linear-gradient(180deg,#fff 0%,#f8f8f7 100%)}
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual{
+ width:min(100%,520px);max-width:520px;aspect-ratio:1/1;min-height:0;
+ height:auto;max-height:none;align-self:center;justify-self:center;overflow:hidden;
+ background:#fff;border-radius:var(--hs-image-radius);margin:clamp(16px,3vw,44px) 0;
+ padding:0;border:1px solid #d5c6a9
+}
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual img{
+ width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;
+ border-radius:var(--hs-image-radius)
+}
+.hs-focus [data-category-visual="portfolio-23"] img{object-position:50% 8%!important}
+.hs-focus [data-category-visual="portfolio-41"] img,.hs-focus [data-category-visual="commercial-24"] img{object-position:50% 15%!important}
+.hs-focus [data-service-stage=attention] [data-podcast-still] img{object-position:65% 50%!important}
+.hs-focus .hs-gallery[data-portfolio-gallery]{display:block;column-count:3;column-gap:var(--hs-gallery-gap);margin-top:clamp(18px,3vw,34px);width:100%;min-width:0}
+.hs-focus .hs-gallery[data-portfolio-gallery] figure{display:block;width:100%;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 var(--hs-gallery-gap);padding:0;border:0;background:transparent;overflow:hidden;border-radius:var(--hs-image-radius)}
+.hs-focus .hs-gallery[data-portfolio-gallery] img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:auto;border-radius:var(--hs-image-radius)}
+.hs-focus .hs-more-portfolio{margin-top:var(--hs-gallery-gap)}
+/* Adjacent decision groups are one uninterrupted list. The 100-pixel blank
+   stripe came from the bottom plus top padding on two consecutive sections. */
+.hs-focus [data-service-stage=understanding]>.hs-service-decisions{padding-block-end:0}
+.hs-focus [data-service-stage=trust]>.hs-service-decisions:first-child{padding-block-start:0}
+.hs-focus [data-service-stage=trust]>.hs-service-decisions:first-child .hs-service-decision:first-child{border-block-start:0}
+.hs-focus .hs-service-decision-body>.hs-section{background-image:none}
+.hs-menu .hs-menu-group{display:flex;align-items:stretch;min-width:0}
+.hs-menu .hs-menu-link{width:100%;padding-inline:12px 30px}
+.hs-menu .hs-menu-link[aria-current]{background:#e8e2d5;box-shadow:inset 3px 0 #aa905b}
+.hs-menu .hs-menu-secondary .hs-menu-link[aria-current]{background:#454748;box-shadow:inset 3px 0 #dec9a5}
+@media(max-width:1100px){.hs-focus .hs-gallery[data-portfolio-gallery]{column-count:2}}
+@media(max-width:850px){.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual{margin:0 auto 20px;width:min(calc(100% - 2*var(--hs-gutter)),500px);max-width:500px}}
+@media(max-width:700px){.hs-focus .hs-gallery[data-portfolio-gallery]{column-count:1}}
+@media(forced-colors:active){.hs-focus :is(.hs-section,.hs-hero,.hs-footer){background-image:none}.hs-menu .hs-menu-link[aria-current]{background:Canvas;color:CanvasText;outline:2px solid Highlight;box-shadow:none}}
+
+.hs-focus .hs-more-portfolio.hs-expanded-inline>[data-portfolio-gallery]{display:none}

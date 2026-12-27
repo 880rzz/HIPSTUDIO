@@ -48,7 +48,7 @@ for route in primary:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href.startswith(('#','mailto:','tel:')) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
+            assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith(('#','mailto:','tel:')) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
         assert '#request' in parser.values('a','href') and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
         dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S).group(0)

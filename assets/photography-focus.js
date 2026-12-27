@@ -60,6 +60,22 @@
     });
     revealDecision();
   }
+  // Keep the 15-image initial selection. Opening more extends the same masonry
+  // columns, rather than starting a disconnected second image grid.
+  document.querySelectorAll('.hs-more-portfolio').forEach(details=>{
+    const first=details.previousElementSibling;
+    const second=details.querySelector('[data-portfolio-gallery]');
+    const summary=details.querySelector('summary');
+    if(!first?.matches('[data-portfolio-gallery]')||!second||!summary)return;
+    const nodes=[...second.children];const original=summary.textContent;
+    const labels={hu:'Kevesebb kép',en:'Fewer images',de:'Weniger Bilder'};
+    const sync=()=>{
+      if(details.open){first.append(...nodes);details.classList.add('hs-expanded-inline');summary.textContent=labels[document.documentElement.lang]||labels.en;}
+      else{second.append(...nodes);details.classList.remove('hs-expanded-inline');summary.textContent=original;}
+    };
+    details.addEventListener('toggle',sync);
+    sync();
+  });
   // Year groups and deep links remain available without a search UI.
   const archive=document.querySelector('#public-reference-catalog');
   if (archive) {
