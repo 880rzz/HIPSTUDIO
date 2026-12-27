@@ -156,6 +156,14 @@ for route in F['primaryRoutes']:
     lang=route.strip('/').split('/')[0]
     studio=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#budapest-studio')
     assert studio['description']==C['studioRelationship']['description'][lang]
+    assert studio['sameAs']==C['studioRelationship']['physicalPlaceAliases']
+    assert studio['additionalProperty']['value']==C['studioRelationship']['historyText'][lang]
+    profiles=C['studioRelationship']['separateBusinessProfiles']
+    assert len({p['googlePlaceId'] for p in profiles})==3 and len({p['entity'] for p in profiles})==3
+    for profile in profiles:
+        node=next(x for x in graph if x.get('@id')==profile['entity'])
+        assert node['subjectOf']['url']==profile['url'] and node['subjectOf']['identifier']['value']==profile['googlePlaceId'] and node['location']['@id']==studio['@id']
+
     assert org['description'].endswith(C['studioRelationship']['tenantDescription'][lang])
     assert {x['name'] for x in org['areaServed']}=={'Budapest','Hungary'}
     viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')

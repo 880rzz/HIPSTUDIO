@@ -384,6 +384,12 @@ def graph(key,lang):
     manager={'@type':'Person','@id':DOMAIN+'/#nemeth-timea','name':'Németh Tímea','jobTitle':t(lang,'Ügyvezető','Managing director','Geschäftsführerin'),'affiliation':{'@id':oid}}
     # The independently operated studio is rented by the two other independent entities; no shared legal identity or employment.
     studio['subjectOf']=[{'@type':'WebPage','url':'https://www.hipstudio.hu/'},{'@type':'WebPage','url':'https://www.banhalmiphotography.com/impressum/'},{'@type':'WebPage','url':'https://www.vikospeier.com/contact'}]
+    studio['sameAs']=STUDIO['physicalPlaceAliases']
+    studio['additionalProperty']={'@type':'PropertyValue','propertyID':'studioOperatorHistory','name':t(lang,'Korábbi stúdióüzemeltetők','Studio operator history','Studiobetreiber in der Vergangenheit'),'value':STUDIO['historyText'][lang]}
+    viko['sameAs'].append('https://www.vikospeier.com/#person')
+    business_by_id={oid:org,bid:banhalmi,vsid:vbusiness}
+    for profile in STUDIO['separateBusinessProfiles']:
+        business_by_id[profile['entity']]['subjectOf']={'@type':'WebPage','name':profile['name']+' Google Business Profile','url':profile['url'],'identifier':{'@type':'PropertyValue','propertyID':'Google Place ID','value':profile['googlePlaceId']}}
     nodes=[org,studio,web,page,norbert,viko,banhalmi,vbusiness,manager,{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':trail}]
     if key in SERVICES:
         s=SERVICES[key];service={'@type':'Service','@id':url+'#service','name':s['name'][lang],'description':DECISIONS[key]['approach'][lang]+' '+DECISIONS[key]['outcome'][lang],'provider':{'@id':oid},'serviceType':s['name'][lang],'audience':{'@type':'Audience','audienceType':DECISIONS[key]['audience'][lang]},'areaServed':[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}],'url':url};page['mainEntity']={'@id':service['@id']};nodes.append(service)
@@ -559,6 +565,11 @@ for lang in LANGS:
     (D/('routes-'+lang+'.json')).write_text(json.dumps(route_index,ensure_ascii=False,indent=2),encoding='utf-8')
 (D/'llms.txt').write_text('# HIPStudio creative production agency — review only, not for indexing\n\n'+desc('home','en')+'\n\n'+'\n'.join(C['heritage']['publicText'][lang] for lang in LANGS)+'\n\n'+STUDIO['description']['en']+' '+STUDIO['historyText']['en']+'\n\n'+ '\n'.join(C['positioning'][lang] for lang in LANGS)+'\n\n'+ '\n'.join(f'- {labels(k,lang)} ({lang}): {absolute(k,lang)} — {desc(k,lang)}' for lang in LANGS for k in PUBLIC)+'\n\n'+ '\n'.join(f'## {labels(k,lang)} ({lang})\n{DECISIONS[k]["problem"][lang]}\n{DECISIONS[k]["approach"][lang]}\n{DECISIONS[k]["audience"][lang]}\n{DECISIONS[k]["outcome"][lang]}\n{absolute(k,lang)}\n'+ '\n'.join(q+' '+ans for q,ans in SERVICES[k]['faq'][lang]) for k in GROUPS for lang in LANGS)+'\n',encoding='utf-8')
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
+    file.write('\n## Shared Budapest studio: operator, independent partner tenants and separate Google profiles\n')
+    for lang in LANGS:
+        file.write(STUDIO['description'][lang]+' '+STUDIO['historyText'][lang]+'\n')
+    for profile in STUDIO['separateBusinessProfiles']:
+        file.write('- '+profile['name']+': '+profile['url']+' (Google Place ID '+profile['googlePlaceId']+').\n')
     file.write('\n## Customer needs and integrated production\n')
     for lang in LANGS:
         file.write(C['brandVoice']['slogan'][lang]+'\n'+C['brandVoice']['principle'][lang]+'\n'+C['homeDecision']['headline'][lang]+'\n'+C['homeDecision']['lead'][lang]+'\n'+C['homeDecision']['market'][lang]+'\n'+C['teamStory']['body'][lang]+'\n'+C['teamStory']['source']+'\n')
