@@ -79,7 +79,27 @@ notices={
  'hu':'Kérjük, írjon e-mailt vagy hívjon bennünket. Mondja el, milyen feladaton gondolkodik, hol és mikorra.',
  'en':'Please email or call us. Tell us about the assignment, where and when you need it.',
  'de':'Bitte kontaktieren Sie uns per E-Mail oder telefonisch. Teilen Sie uns mit, worum es geht, wo und wann.'}
-private=set(json.loads((R/'content/photography-focus.json').read_text())['routes']['private'].values())
+routes=json.loads((R/'content/photography-focus.json').read_text())['routes']
+private=set(routes['private'].values())
+def direct_contact(lang):
+    labels={
+        'hu':('Kapcsolat','Kapcsolati menü bezárása','Írjon e-mailt','Hívjon minket','Kapcsolati adatok'),
+        'en':('Contact','Close contact menu','Email us','Call us','Contact details'),
+        'de':('Kontakt','Kontaktmenü schließen','Schreiben Sie uns','Rufen Sie uns an','Kontaktdaten')
+    }[lang]
+    label,close,email,call,details=map(escape,labels)
+    return f'''<aside class="hs-direct-contact" aria-label="{label}" data-hs-direct-contact hidden>
+    <button class="hs-direct-trigger" type="button" aria-expanded="false" aria-controls="hs-direct-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>{label}</span>
+    </button>
+    <div class="hs-direct-panel" id="hs-direct-panel" hidden>
+      <div class="hs-direct-head"><strong>{label}</strong><button class="hs-direct-close" type="button" aria-label="{close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <a href="mailto:info@hipstudio.hu" class="hs-direct-link"><strong>{email}</strong><span>info@hipstudio.hu</span></a>
+      <a href="tel:+36302215506" class="hs-direct-link"><strong>{call}</strong><span>+36 30 221 5506</span></a>
+      <a href="{escape(routes['contact'][lang])}" class="hs-direct-link"><strong>{details}</strong><span>→</span></a>
+    </div>
+    </aside>'''
+
 for route in primary:
     p=DST/route.strip('/')/'index.html';lang=route.split('/')[1];s=p.read_text()
     assert s.count('content="noindex,nofollow"')==1 and f'href="{ORIGIN}{route}"' in s
@@ -99,6 +119,8 @@ for route in primary:
     s=replace_html(s)
     assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
     assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
+    assert s.count('</body>')==1
+    s=s.replace('</body>',direct_contact(lang)+'</body>',1)
     p.write_text(s)
 # The static release never serves the analytics runtime. Review artifacts keep it.
 (DST/'assets/hipstudio-analytics.js').unlink()

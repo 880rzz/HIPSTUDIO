@@ -12,6 +12,32 @@
     menu.addEventListener('click', event => { if (event.target === menu) menu.close(); });
     menu.addEventListener('close', () => { toggle.setAttribute('aria-expanded','false'); toggle.focus(); });
   }
+  // Direct contact is a local disclosure only. No tracking or network requests.
+  const dock=document.querySelector('[data-hs-direct-contact]');
+  if(dock){
+    const button=dock.querySelector('.hs-direct-trigger');
+    const panel=dock.querySelector('.hs-direct-panel');
+    const close=dock.querySelector('.hs-direct-close');
+    function setContactOpen(open,restore=false){
+      panel.hidden=!open;
+      button.setAttribute('aria-expanded',String(open));
+      if(open)close.focus({preventScroll:true});
+      else if(restore)button.focus({preventScroll:true});
+    }
+    dock.hidden=false;
+    button.addEventListener('click',()=>setContactOpen(panel.hidden,true));
+    close.addEventListener('click',()=>setContactOpen(false,true));
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setContactOpen(false,true);}
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(!panel.hidden&&!dock.contains(event.target))setContactOpen(false);
+    });
+    document.addEventListener('focusin',event=>{
+      if(!panel.hidden&&!dock.contains(event.target))setContactOpen(false);
+    });
+    toggle?.addEventListener('click',()=>setContactOpen(false));
+  }
   // Year groups and deep links remain available without a search UI.
   const archive=document.querySelector('#public-reference-catalog');
   if (archive) {

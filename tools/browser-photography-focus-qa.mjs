@@ -121,6 +121,9 @@ try{
    assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),22);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
    await page.locator('main a[href*="service=portrait"]').first().click();
    assert.equal(new URL(page.url()).pathname,prefix+c.routes.contact[lang]);
+   // Click may resolve before deferred scripts initialize the review form.
+   await page.waitForLoadState('domcontentloaded');
+   assert.equal(new URL(page.url()).searchParams.get('service'),'portrait');
    assert.equal(await page.locator('[name=service]').inputValue(),'portrait');
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    const alternate=lang==='hu'?'en':'hu';
@@ -186,6 +189,8 @@ try{
    for(const service of ['portrait','brand','event','production','podcast','streaming']){await page.goto(origin+prefix+c.routes.contact[lang]+'?service='+service);assert.equal(await form.locator('[name=service]').inputValue(),service);}
    await page.goto(origin+prefix+c.routes.production[lang]);
    await page.locator('main a[href*="service=production"]').first().click();
+   await page.waitForLoadState('domcontentloaded');
+   assert.equal(new URL(page.url()).searchParams.get('service'),'production');
    assert.equal(await form.locator('[name=service]').inputValue(),'production');
    assert.equal(await form.locator('[type=submit]').isDisabled(),true);
    await form.locator('[name=name]').fill('QA only');
