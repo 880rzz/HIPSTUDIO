@@ -1,0 +1,1467 @@
+{
+  "version": "2026-12-27-owner-approved-selected-partner-service-photos",
+  "sourceCount": 31,
+  "images": [
+    {
+      "id": "bn-events-gallery-02",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-02.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "cb83f821e523d2c2f08d0172a5095175087944c7594498e937f5be7d85d64fac",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Előadó nemzetközi üzleti rendezvényen",
+        "en": "Speaker at an international business event",
+        "de": "Redner bei einer internationalen Geschäftsveranstaltung"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-02-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-02-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "21ee4bfdc892850fd8fa42a6420400fcaa2adb7f1eab4b6458b872199be7dcca"
+        },
+        {
+          "file": "bn-events-gallery-02-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-02-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "9793d8834ce5b3996e429f39030b0b6f15ff23defe0f839da66aab725a386f44"
+        },
+        {
+          "file": "bn-events-gallery-02-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-02-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "04652dae61588ca756c8c4f786782d5ea8ac83eddf01634ffb5d4f3268bf4e6b"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-02.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-events-gallery-03",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-03.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "a6497e48c8dfab09387dde4fd4daa56962450eb5c8b6d74934e27f9715cd07cc",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Üzleti partnerek beszélgetése",
+        "en": "Business networking conversation",
+        "de": "Geschäftliches Networking-Gespräch"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-03-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-03-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "05ad392b93c0cf92cb9a8ff878584666a8984364deb576bc4918c26628e234e1"
+        },
+        {
+          "file": "bn-events-gallery-03-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-03-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "2c2859d5bb47c370f012152e4863fd01236ee1d2bd01e4601c4417fe21725ea3"
+        },
+        {
+          "file": "bn-events-gallery-03-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-03-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "8acdc00cdd4f568f3dbd92287da96862fc5715660fc07c39a858a9b0caf93901"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-03.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-events-gallery-05",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-05.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "9fcd48dbe77cf49e25e404de6877335c3123e8873c8d20d5c454eec924c3fde6",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Konferenciaterem közönséggel és színpaddal",
+        "en": "Conference venue with audience and stage",
+        "de": "Konferenzraum mit Publikum und Bühne"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-05-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-05-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "bdcc5153cb45fae1297dea4de85d60fc06b5a6eff99789b9a2659885c25cadf2"
+        },
+        {
+          "file": "bn-events-gallery-05-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-05-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "aba0db38601fc366d1ac4850bca7390e6c7c4ca97958c5e71cb51cbc176e1afb"
+        },
+        {
+          "file": "bn-events-gallery-05-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-05-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "e4adc0ec8b7529bc28622535ecffd8b6f967a8c9a78bf32d92da864f3b1df7dd"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-05.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-events-gallery-07",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-07.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "c28d96f9779fbbc8645e6d60efd74118875693c8953a6488767c98e97ec16105",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "A közönség figyelmes pillanata",
+        "en": "An attentive moment in the audience",
+        "de": "Aufmerksamer Moment im Publikum"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-07-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-07-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "7c84fe3944c20bfac27e0efa873a3fb7de8c4a0d7cd486138205f9b56226e3e7"
+        },
+        {
+          "file": "bn-events-gallery-07-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-07-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "be3dc2caa2f5864fa258e305a2ddaece07baa701b02f20f538b0532721fbbb1e"
+        },
+        {
+          "file": "bn-events-gallery-07-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-07-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "81ae3f08a7ffd6440c6182942a58e2b255f8dd3c22fb3db7479ceb70102b8d42"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-07.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-events-gallery-08",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-08.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "eb0d0e264b4730f02a587d90094d448f2a35522c6f29534abbe275f16582b2d1",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Ünnepi fogadás történelmi teremben",
+        "en": "Reception in a historic hall",
+        "de": "Empfang in einem historischen Saal"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-08-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-08-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "4b334416fc2c238494cb33fc8bb318e19006e9cae6d7a0502249fce3d81748d1"
+        },
+        {
+          "file": "bn-events-gallery-08-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-08-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "1d861fe09095229d8cc539ad308fcdb7602fa54aab30dd38b32b15b82b0b0866"
+        },
+        {
+          "file": "bn-events-gallery-08-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-08-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "9700c017239da0817d1551555bad6615d29bbcaf1d63ec94ced94824c3a6aba1"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-08.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-events-gallery-14",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-14.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Kerekasztal-beszélgetés a színpadon",
+        "en": "Panel discussion on stage",
+        "de": "Podiumsgespräch auf der Bühne"
+      },
+      "variants": [
+        {
+          "file": "bn-events-gallery-14-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-14-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "f7df758e85059a7122113e48f503fdde181c3c480429d73d77d847bdaaab88d3"
+        },
+        {
+          "file": "bn-events-gallery-14-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-14-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "5c9d273962091875f438b5f686622fe7116bb8c33941d9826d1bf5bef25df7c8"
+        },
+        {
+          "file": "bn-events-gallery-14-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-events-gallery-14-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "f38a6276e3748696387b5bb33c9e00fc7fa7f7d9af94a89d6c2f578baa74b968"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/events-gallery-14.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-amcham-empowerus-group",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-group.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "79c9e9aa1a2c4ba074ec6a9175223d5cc2905ebf949239da9efdb85c8a605ef2",
+      "sourceDimensions": [
+        1440,
+        811
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Közös csapatfotó egy üzleti eseményen",
+        "en": "Group portrait at a business event",
+        "de": "Gruppenporträt bei einer Geschäftsveranstaltung"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-amcham-empowerus-group-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-amcham-empowerus-group-480.webp",
+          "width": 480,
+          "height": 270,
+          "sha256": "b00f7df310844493c998f83c68bb9c8f0c365f17d67233ec63b077ded02cb52c"
+        },
+        {
+          "file": "bn-vienna-amcham-empowerus-group-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-amcham-empowerus-group-800.webp",
+          "width": 800,
+          "height": 451,
+          "sha256": "80088ecc85aec4035d2d7340b4c061e960e1f6468ac0549b53d402f15d38ae46"
+        },
+        {
+          "file": "bn-vienna-amcham-empowerus-group-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-amcham-empowerus-group-1280.webp",
+          "width": 1280,
+          "height": 721,
+          "sha256": "d1384efd655be54d902526de871db528ff02e3981a29197a76c076c2810a8408"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-group.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-budapest-peter-bence-red-stage",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-red-stage.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "c5e589d08c9495242b0fe834e57538bc0231c74a40bdf12ea9b491ca6a024277",
+      "sourceDimensions": [
+        1440,
+        960
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Zongorista vörös színpadi fényben",
+        "en": "Pianist in red stage lighting",
+        "de": "Pianist in rotem Bühnenlicht"
+      },
+      "variants": [
+        {
+          "file": "bn-budapest-peter-bence-red-stage-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-budapest-peter-bence-red-stage-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "c7f0724a7cee2fafed53df47d831675e2eac591b8d372b06a03c9dcbe0bd7c44"
+        },
+        {
+          "file": "bn-budapest-peter-bence-red-stage-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-budapest-peter-bence-red-stage-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "d16caffac87f155704bee7c91bb41122a6d22e5d639094122061ad04cd098fd3"
+        },
+        {
+          "file": "bn-budapest-peter-bence-red-stage-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-budapest-peter-bence-red-stage-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "2e8b4e32474a49b5541206ba337d2a9e0c8fd9671ab5f0cd6b17baf1a02ac3f9"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-red-stage.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-gospel-christmas-choir",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "9ce4306b8b28ce9e891ef1b16ef1951eca8d64e97e3507afe8cdeb7ae0fa5dcd",
+      "sourceDimensions": [
+        1440,
+        1080
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Kórus és karmester színpadi fényben",
+        "en": "Choir and conductor in stage lighting",
+        "de": "Chor und Dirigent im Bühnenlicht"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-gospel-christmas-choir-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-gospel-christmas-choir-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "3183cdd2be0f57f5945702c125fb1c402641a94c5f029d59602d571f5cf5dd68"
+        },
+        {
+          "file": "bn-vienna-gospel-christmas-choir-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-gospel-christmas-choir-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "d88d750ee14ad940934c411f3d5dde888d70832cb2cf5788873763fa2d4d7ee7"
+        },
+        {
+          "file": "bn-vienna-gospel-christmas-choir-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-gospel-christmas-choir-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "sha256": "b4de67d5b54a53061bd5fc6e4b1c44b4ce74f00a593d621dcd01008dce552688"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-hungarian-dance-house-festival",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-dance-house-festival.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "4c8cebf08f2929f6b2ab6853e808f768c27b404a386c4bea96bc7811a2de254b",
+      "sourceDimensions": [
+        1440,
+        960
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Néptáncosok mozgásban a színpadon",
+        "en": "Folk dancers in motion on stage",
+        "de": "Volkstänzer in Bewegung auf der Bühne"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-hungarian-dance-house-festival-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-hungarian-dance-house-festival-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "aa4b04ee722650ee7543b382bc78deeede62d88e4256a79e28468b43cd77ec6f"
+        },
+        {
+          "file": "bn-vienna-hungarian-dance-house-festival-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-hungarian-dance-house-festival-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "5bb0c5d05bad4e3022a1f1d1bc5681a8cf5c926bf2e09bfb6cadfcd0bcc1662f"
+        },
+        {
+          "file": "bn-vienna-hungarian-dance-house-festival-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-hungarian-dance-house-festival-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "3f6617340eb64b7048e1f0f636b11e45ef81ccd50f09117ec19ee402ee7a64b7"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-dance-house-festival.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-indigo-denim-conversation",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "8d7980b1d1a07cb67f8680913532d9ae5a9ec998a10bac4b07ccdc69854767c7",
+      "sourceDimensions": [
+        1440,
+        960
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Beszélgetés egy művészeti megnyitón",
+        "en": "Conversation at an art opening",
+        "de": "Gespräch bei einer Kunsteröffnung"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-indigo-denim-conversation-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-indigo-denim-conversation-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "24e16fccd85694ff110a7464caf583d4cfd62688017e3dcd4627e1199c51f4cb"
+        },
+        {
+          "file": "bn-vienna-indigo-denim-conversation-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-indigo-denim-conversation-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "8e8a7665e1f7f493c05cdb9beb0258203c399594af669caa92662141b0e6353c"
+        },
+        {
+          "file": "bn-vienna-indigo-denim-conversation-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-indigo-denim-conversation-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "d24b6a412bdaf0a80a6dda06b30dcdaf137275ea3159118bc67eaab766cd42af"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-vipach-spontaneous-exhibition",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-vipach-spontaneous-exhibition.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "63a8ee5df5bb6aa183261ede0eb28ef02ddb5182a35fc442cc77bc65ea188a27",
+      "sourceDimensions": [
+        800,
+        451
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Fotóművészeti kiállítás megnyitója",
+        "en": "Photography exhibition opening",
+        "de": "Eröffnung einer Fotoausstellung"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-vipach-spontaneous-exhibition-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-vipach-spontaneous-exhibition-480.webp",
+          "width": 480,
+          "height": 271,
+          "sha256": "71e6fa75370f74340a2b66247583c9c2acf0ca5e2b46b1f15b0a480526638872"
+        },
+        {
+          "file": "bn-vienna-vipach-spontaneous-exhibition-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-vipach-spontaneous-exhibition-800.webp",
+          "width": 800,
+          "height": 451,
+          "sha256": "833fc37aad8352380d1b9c0494b3ad500b4faa0f176ff2e77accda75a1c4542b"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-vipach-spontaneous-exhibition.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-stephansdom-1956-memorial-interior",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "4a59daf56a4cc9acf8255bdf6896125a6e1f9c2b37335e4b653c2d8899b00f93",
+      "sourceDimensions": [
+        1440,
+        960
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Ünnepi megemlékezés székesegyházban",
+        "en": "Ceremonial commemoration in a cathedral",
+        "de": "Feierliches Gedenken in einer Kathedrale"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-stephansdom-1956-memorial-interior-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-stephansdom-1956-memorial-interior-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "c7cebd968b916f7c0083d5188c531a02b51e01988b0f71fe3c185bf2e42390e1"
+        },
+        {
+          "file": "bn-vienna-stephansdom-1956-memorial-interior-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-stephansdom-1956-memorial-interior-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "99edf1d277c085c934fd1b2b480ec3d33b885bf1f304b3045ca583daff757234"
+        },
+        {
+          "file": "bn-vienna-stephansdom-1956-memorial-interior-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-stephansdom-1956-memorial-interior-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "195e77cf0e3d605e6f3c0eec96069937de8e34830833e10e891d1b4bfddd7af3"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-budapest-honvedfutas-start",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-honvedfutas-start.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "f7739e428ae45a0d0bd21399b6f526c4bdbf8467fdd4be164e76c5fc85ec0c98",
+      "sourceDimensions": [
+        799,
+        533
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Futóverseny rajtja",
+        "en": "Start of a running event",
+        "de": "Start eines Laufevents"
+      },
+      "variants": [
+        {
+          "file": "bn-budapest-honvedfutas-start-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-budapest-honvedfutas-start-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "4d9d9d41b5fef3851f8a508c0a7ee05cd5469c00a490579750898e4c2d4971ab"
+        },
+        {
+          "file": "bn-budapest-honvedfutas-start-799.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-budapest-honvedfutas-start-799.webp",
+          "width": 799,
+          "height": 533,
+          "sha256": "66bad71d157263a917ce9891bc92d822a27e94b7b4c0f149a299b0e28ca95263"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-honvedfutas-start.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-vienna-kaiser-wiesn-brass-band",
+      "service": "event",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "99f15e7f1e4b99cbc1b461e7a3249beb83d07d24b62ded0d18d8a6207258ab0c",
+      "sourceDimensions": [
+        1440,
+        1080
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Szabadtéri zenei fellépés fúvósokkal",
+        "en": "Outdoor brass-band performance",
+        "de": "Blasmusikauftritt im Freien"
+      },
+      "variants": [
+        {
+          "file": "bn-vienna-kaiser-wiesn-brass-band-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-kaiser-wiesn-brass-band-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "092b40bfb926787ee12b910418852dc0b964ae74b5716c9e19d31df9cfd26620"
+        },
+        {
+          "file": "bn-vienna-kaiser-wiesn-brass-band-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-kaiser-wiesn-brass-band-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "5195176f57fbd6aefd5c69d1d5b80ff9112525a14b4e776c82b3eec26d87421f"
+        },
+        {
+          "file": "bn-vienna-kaiser-wiesn-brass-band-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-vienna-kaiser-wiesn-brass-band-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "sha256": "df2e7e9a455599bbfc056e3870b59598909ecaeed04e46c698c1c9b338705235"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.flickr.com/photos/vipach/55548217073/"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-02-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-02-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "37ff8b9410c03a427df6c62cc081d12c0c849b3b51fe1e542c4ad80bc54736b1",
+      "sourceDimensions": [
+        933,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Női stúdióportré bordó ruhában",
+        "en": "Studio portrait of a woman in burgundy",
+        "de": "Studioporträt einer Frau in Bordeauxrot"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-02-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-02-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "200b589cf091786a8819b9c4b2891933f4f8196dc3e139e6922c7cb18f0bf3bb"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-02-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-02-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "358bd16b3eb4733d6e9c4dfd6c55fede76322ded394a59b2ca6b5c18bdf1413d"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-02-vertical-balanced-933.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-02-vertical-balanced-933.webp",
+          "width": 933,
+          "height": 1400,
+          "sha256": "b2ebef1b8913e2226b161bfe7d16ceb8b007c01c247a09ae19fec854a59687f0"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-02-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-11-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-11-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "1c3fff1a88802754c25b93b6748294eb1a25f2e9e0ad396a566a5aaabc77d1e6",
+      "sourceDimensions": [
+        1050,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Üzleti portré sötét öltönyben",
+        "en": "Business portrait in a dark suit",
+        "de": "Geschäftsporträt im dunklen Anzug"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-11-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-11-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "3514641a440eecb0eb1019a2d9f92299eb9734f4dacbb4affa4b6b910f2bc8da"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-11-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-11-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1067,
+          "sha256": "ffb9f9f0bc866ae44f891d7c3812239cf708e19c859a28c99fc46a8188dc7c0a"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-11-vertical-balanced-1050.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-11-vertical-balanced-1050.webp",
+          "width": 1050,
+          "height": 1400,
+          "sha256": "fff46a22d5c437c2ea41cc4b6427e346535c087693ac3dc49798631cba34ad43"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-11-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-14-vertical-deep",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-14-vertical-deep.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "1f091db20f06692b35dc22f5556cb6bc286161572c5996a5551e0ea636c4101d",
+      "sourceDimensions": [
+        934,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Karakteres női portré vörös hajjal",
+        "en": "Characterful portrait with red hair",
+        "de": "Charakterstarkes Porträt mit rotem Haar"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-14-vertical-deep-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-14-vertical-deep-480.webp",
+          "width": 480,
+          "height": 719,
+          "sha256": "da8adf6806064ffe9a1e0b0a3a93bb0d54fece0cea943e3dca1eecdce1a4f4f5"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-14-vertical-deep-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-14-vertical-deep-800.webp",
+          "width": 800,
+          "height": 1199,
+          "sha256": "bf2e5ccd63dc0c83b1d9218f42a821a1486a27cde2000cc2e8430021ca5c2b5b"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-14-vertical-deep-934.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-14-vertical-deep-934.webp",
+          "width": 934,
+          "height": 1400,
+          "sha256": "b7b38ef90eb0aff86858ca21640699d1228a5a161e71f3bb71bf85d45049be3e"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-14-vertical-deep.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-29-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-29-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "78a9c46742789e65649ff32c14716de34bcbf1953567778a29adac99790e9ad7",
+      "sourceDimensions": [
+        846,
+        1128
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Szemüveges férfi portréja",
+        "en": "Portrait of a man wearing glasses",
+        "de": "Porträt eines Mannes mit Brille"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-29-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-29-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "bd59b9885c2ef47af4cbda09c78cabd070f3c7b180c1710140c0e24566dfc899"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-29-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-29-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1067,
+          "sha256": "6e3e5c5a3cded1589c9beaa129f044ebc55c43c5801a8f37b6eeaedf9bae114d"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-29-vertical-balanced-846.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-29-vertical-balanced-846.webp",
+          "width": 846,
+          "height": 1128,
+          "sha256": "e8027afc55fb6be44d410221d2713be2f38fcb60756c6da35078d21a72baf502"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-29-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-49-horizontal-deep",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-49-horizontal-deep.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "f5ad99f96e0854285fc1307d2895aaa0082119847f9630e5a92477404f471fb3",
+      "sourceDimensions": [
+        846,
+        564
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Gondolkodó férfi portréja sötét háttérrel",
+        "en": "Contemplative portrait against a dark background",
+        "de": "Nachdenkliches Porträt vor dunklem Hintergrund"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-49-horizontal-deep-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-49-horizontal-deep-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "b9099d1453b9e97fb09a3f69a94ef9e11d908a43bb95370a6415bb8039523f26"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-49-horizontal-deep-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-49-horizontal-deep-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "728f59a6c7f2a183be63eb648b1420085476548362cfb627da1ebf6461a2e758"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-49-horizontal-deep-846.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-49-horizontal-deep-846.webp",
+          "width": 846,
+          "height": 564,
+          "sha256": "a63cde7d4de2f8e7bb09d2cff748a4392542b2ea0bf4617324af51b81eb4bc4e"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-49-horizontal-deep.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-09",
+      "service": "brand",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-09.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "50e2d4ee16fa092541891f1b81ab5179fe44ad4d63cd94951ad1d3956c9d18c1",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Táncos mozdulata városi háttér előtt",
+        "en": "Dancer in motion against a city backdrop",
+        "de": "Tänzerin in Bewegung vor Stadtkulisse"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-09-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-09-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "f2f0fb10cfb990b895dbe607daded574f9d274c25e581055dd01126ebfeac433"
+        },
+        {
+          "file": "bn-brand-gallery-09-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-09-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "cd20d0b4034eee6545b42aef4e507bda31ccd1be88bf8f67b30375cd91dbe327"
+        },
+        {
+          "file": "bn-brand-gallery-09-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-09-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "3bf492ad26a1451ec90d2a44676cbc79aa1da1aefa2bfdc51f3191ef38195ff0"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-09.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-40",
+      "service": "brand",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-40.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "538fac385b50358a02917ab7e691455f8b4aba4c7fca67d3b381ddf701bd4baf",
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Két szakember városi üzleti környezetben",
+        "en": "Two professionals in an urban business setting",
+        "de": "Zwei Fachleute in städtischem Geschäftsumfeld"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-40-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-40-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "bc65f2fd5e86391167a595d2105aa185359862698a24581f58f83946feec659b"
+        },
+        {
+          "file": "bn-brand-gallery-40-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-40-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "bb6c8975416f9cd693f34b43c0233ae414a6ba2af681d2e550ff32895b42fc5f"
+        },
+        {
+          "file": "bn-brand-gallery-40-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-40-1024.webp",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "9275b8f75de389d4b5ef06ccaebd9168fab5148b0e8dd3a064cab19664b09eeb"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-40.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-46",
+      "service": "brand",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-46.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "a90e52a8fd5d02ea9f6dee7babe6bd23c14f905058c526a710f0923cf1f8dd21",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Vezetői portré modern építészeti környezetben",
+        "en": "Executive portrait in modern architecture",
+        "de": "Führungskräfteporträt in moderner Architektur"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-46-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-46-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "c9afeb96d901772e86337af9f586e7fcc55860aea570f559ddae8c9bdfa52cdb"
+        },
+        {
+          "file": "bn-brand-gallery-46-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-46-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "e9ad07e921eac2b4365ff6a0df09592fdcbab8c636907416c4b024c2d83c0119"
+        },
+        {
+          "file": "bn-brand-gallery-46-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-46-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "177dc4066420957c758272e4ca52fce922362c170b70fac2d84d952b67b8ffb6"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-46.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-47",
+      "service": "brand",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-47.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "1c977937f667e23149dfde7a99f73274ea4f453e3f1c5f82c87fda7c5512f94f",
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Zongorista atmoszférikus színpadi fényben",
+        "en": "Pianist in atmospheric stage lighting",
+        "de": "Pianist in atmosphärischem Bühnenlicht"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-47-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-47-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "5c9ecbd12c3f5e040b6e10d83c91c2bbd63fb7a8e5694b290ee11a8e14ce27ca"
+        },
+        {
+          "file": "bn-brand-gallery-47-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-47-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "1ab58ae801b49a5c593690fc7269249c700d6e5e92f0385232698464b1be6b0c"
+        },
+        {
+          "file": "bn-brand-gallery-47-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-47-1024.webp",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "afca4331e58baa2538314dcddce83f753c03d5001c9abcfd8d7f9d846d4e0bf3"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-47.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-48",
+      "service": "brand",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-48.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "b181a5009a419855824bf1f61744821b9ba2e05833620dbe6d9806a03c197bc2",
+      "sourceDimensions": [
+        1600,
+        1066
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Portré városi híd előtt",
+        "en": "Portrait in front of an urban bridge",
+        "de": "Porträt vor einer Stadtbrücke"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-48-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-48-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "755a7247c919afb5303efea4b81aa11c592fb111925052ce0ed9dfef937e3671"
+        },
+        {
+          "file": "bn-brand-gallery-48-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-48-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "793da398c6bce26dd78de32af32f775023bbf3680cc9bd69892150122ec7a3f0"
+        },
+        {
+          "file": "bn-brand-gallery-48-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-48-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "7a4acdc3625117e0d6e67d7d491723b3a89f7c208d83657666aa146e5feda4f6"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-48.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-05",
+      "service": "production",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-05.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "f85ef4e9662761378b49dab8cc81e350b4a8ddf4dc87a1e0d186aa30f006875b",
+      "sourceDimensions": [
+        846,
+        564
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Gasztronómiai életkép meleg fényben",
+        "en": "Culinary lifestyle scene in warm light",
+        "de": "Kulinarische Alltagsszene in warmem Licht"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-05-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-05-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "13b0be1947b6aa56d974eb54474da590175f6771e9371dd638cdc54fea35eb17"
+        },
+        {
+          "file": "bn-brand-gallery-05-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-05-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "9c75868088d1c522d9765f2edafd3ae4ebe0764c6ae822cd385c8f904abe3b47"
+        },
+        {
+          "file": "bn-brand-gallery-05-846.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-05-846.webp",
+          "width": 846,
+          "height": 564,
+          "sha256": "50af563c5acd4d8b8d99f0e70ee8a57921a5fb0dbde4f93c02e5d85df6be3aab"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-05.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "bn-brand-gallery-16",
+      "service": "production",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/brand/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-16.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "907895d7560376fbbcd28021e37712bc7cfdad4524b67fa5c5f0159b43160e73",
+      "sourceDimensions": [
+        1500,
+        1000
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Mozgás és ellenfény egy szabadtéri képi jelenetben",
+        "en": "Movement and backlight in an outdoor visual scene",
+        "de": "Bewegung und Gegenlicht in einer Szene im Freien"
+      },
+      "variants": [
+        {
+          "file": "bn-brand-gallery-16-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-16-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "e1d19384d2c9222bde4d4e1f74df82fb961eea9d248bfc7f716c44954327004f"
+        },
+        {
+          "file": "bn-brand-gallery-16-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-16-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "2ae93b10dc83ec21d97ec4fb9f833bb597e301c48f700208ae4a05206db23f59"
+        },
+        {
+          "file": "bn-brand-gallery-16-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-brand-gallery-16-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "474fc6a764befe16741014934bf0b41b2a1619c6159d185e27b60656d3ecd656"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/brand/gallery/brand-gallery-16.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/"
+    },
+    {
+      "id": "deak-55573902340",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/55573902340/in/album-72177720323235672",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/55573902340/in/album-72177720323235672",
+      "sourceKind": "Flickr",
+      "sourceSha256": "a93aeef732a59eaec8cd108b2a498fc06eedb9ce81f5058572ca3a27bb6855be",
+      "sourceDimensions": [
+        800,
+        600
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Divatportré modern építészetnél",
+        "en": "Fashion portrait in modern architecture",
+        "de": "Modeporträt vor moderner Architektur"
+      },
+      "variants": [
+        {
+          "file": "deak-55573902340-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55573902340-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "3d8796cdc59d432ce4336737d7e5fde2ef8f62a466260345683d412b86723f6c"
+        },
+        {
+          "file": "deak-55573902340-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55573902340-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "d261ebcf19b44fdb0113cb800d244e1f71eb4eaee596973d321972c8e72889d2"
+        }
+      ],
+      "sourceTitle": "Stripes and lines",
+      "sourceOriginalCredit": "Deák András / andrasdeak87",
+      "sourceRightsEvidence": "User confirmed photographer consent; direct source account and photo credit verified, Németh Tímea email shares this Flickr photostream. Normal medium download; no general reuse licence.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54314097179",
+      "service": "portrait",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54314097179/in/album-72177720323235672",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54314097179/in/album-72177720323235672",
+      "sourceKind": "Flickr",
+      "sourceSha256": "2412d535634697cb85b09501dad6a8c8eb252ab79046067fdf2417fd4e098be0",
+      "sourceDimensions": [
+        533,
+        799
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Fekete-fehér, ülő férfiportré stúdióban",
+        "en": "Black-and-white seated male studio portrait",
+        "de": "Schwarzweiß-Studioporträt eines sitzenden Mannes"
+      },
+      "variants": [
+        {
+          "file": "deak-54314097179-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54314097179-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "89a7b1c130f2aff23e6bc7cbaea94228b3b29030a1482484c0ae828252100343"
+        },
+        {
+          "file": "deak-54314097179-533.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54314097179-533.webp",
+          "width": 533,
+          "height": 799,
+          "sha256": "ebf02812f7ed10abc1be0cc5fbe6e52d0853f771d8d241278f9116c2c9895711"
+        }
+      ],
+      "sourceTitle": "Dobos Ricsi-1",
+      "sourceOriginalCredit": "Deák András / andrasdeak87",
+      "sourceRightsEvidence": "User confirmed photographer consent; direct source account and photo credit verified, Németh Tímea email shares this Flickr photostream. Normal medium download; no general reuse licence.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-55508376373",
+      "service": "production",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/55508376373/in/album-72177720323235672",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/55508376373/in/album-72177720323235672",
+      "sourceKind": "Flickr",
+      "sourceSha256": "6960476a17fbd93379ca831c86848eff29801b4ecaa7be735c628d27e96b1d95",
+      "sourceDimensions": [
+        600,
+        800
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Kreatív jelmezes portré kék fényben",
+        "en": "Creative costumed portrait in blue light",
+        "de": "Kreatives Kostümporträt in blauem Licht"
+      },
+      "variants": [
+        {
+          "file": "deak-55508376373-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55508376373-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "aa841b306e5698ee30ae368bd257c98b4ea7cc942454b53936c39126d66fc204"
+        },
+        {
+          "file": "deak-55508376373-600.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55508376373-600.webp",
+          "width": 600,
+          "height": 800,
+          "sha256": "a87d27109f2a72cad9ea3ce3de6cf119335b593c065eb7ecf76e7a10d425f3c3"
+        }
+      ],
+      "sourceTitle": "Cyber Geisha-5",
+      "sourceOriginalCredit": "Deák András / andrasdeak87",
+      "sourceRightsEvidence": "User confirmed photographer consent; direct source account and photo credit verified, Németh Tímea email shares this Flickr photostream. Normal medium download; no general reuse licence.",
+      "sourceCollaborators": "Public source lists makeup: Sorosi Eszter; costume: Koltai Csaba; assistants: Jani Martin, Csizmarik Attila; Inota Festival installation by Besnyő Dániel, Czingáli Zoltán, Kálmán Mátyás; music Pfitzner Áron, engineer Gara Bernát, producer Németh György, Lightform Agency. Static photo only."
+    },
+    {
+      "id": "deak-54407099776",
+      "service": "production",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54407099776/in/album-72177720323235672",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54407099776/in/album-72177720323235672",
+      "sourceKind": "Flickr",
+      "sourceSha256": "7f4a989d03930c40ccfdfb0bf6bec545db24fff6692b082be5e2f3d75bce6d23",
+      "sourceDimensions": [
+        533,
+        799
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Történeti hangulatú jelmezes portré legyezővel",
+        "en": "Period-style costumed portrait with a fan",
+        "de": "Historisch inszeniertes Kostümporträt mit Fächer"
+      },
+      "variants": [
+        {
+          "file": "deak-54407099776-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54407099776-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "67cf3d6c16165b2f6e283c139073d95ca4c23f6cb1fb8a70b52d2494edea78ad"
+        },
+        {
+          "file": "deak-54407099776-533.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54407099776-533.webp",
+          "width": 533,
+          "height": 799,
+          "sha256": "191b60a713639e8884f6b0a189add98770b2d25954058222d7ddee764e9adafc"
+        }
+      ],
+      "sourceTitle": "Sisi - Gödöllő Castle 7",
+      "sourceOriginalCredit": "Deák András / andrasdeak87",
+      "sourceRightsEvidence": "User confirmed photographer consent; direct source account and photo credit verified, Németh Tímea email shares this Flickr photostream. Normal medium download; no general reuse licence.",
+      "sourceCollaborators": "Public source credits photo András Deák, assistant Martin Jani; Gödöllő Castle."
+    }
+  ],
+  "skippedCandidates": [
+    {
+      "id": "bn-brand-gallery-31",
+      "nearDuplicate": [
+        [
+          "commercial-41",
+          0
+        ]
+      ]
+    }
+  ]
+}

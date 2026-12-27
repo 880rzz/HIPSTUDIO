@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M37 337 C86 337 84 268 130 260 C162 254 166 294 194 286 C224 278 198 220 204 171 C211 111 255 69 307 77 C349 83 371 113 368 148 C366 170 380 184 393 199 L373 211 L372 239 C371 264 347 270 319 259 C302 284 309 307 341 323 C375 340 402 328 425 295 C452 257 439 210 456 178 C477 139 537 145 554 182 C570 216 550 252 516 253 C484 254 469 219 486 199 C503 179 531 196 524 213 C520 222 509 223 502 216"
-          stroke="#252729" stroke-width="2.6"/>
-    <path d="M303 163 Q323 153 338 166 M343 188 Q333 194 323 187 M348 232 Q358 238 367 235 M256 152 C241 185 247 224 278 249" stroke="#252729" stroke-width="2.6"/>
-    <path d="M33 337 C83 337 99 351 137 351 C188 351 223 332 264 335 C311 340 345 370 389 357 C420 348 433 322 455 322 L472 322 L487 296 L505 346 L523 277 L539 322 L608 322" stroke="#92733e" stroke-width="2.6"/>
-    <path d="M412 115 C449 78 511 72 551 104 M417 124 C450 109 486 112 507 121 M103 130 L103 91 L144 91 M103 91 L117 105 M551 293 L592 293 L592 252" stroke="#92733e" stroke-width="1.6" opacity=".8"/>
-    <circle cx="37" cy="337" r="4" fill="#92733e" stroke="none"/>
-    <circle cx="608" cy="322" r="4" fill="#92733e" stroke="none"/>
-  </g>
+  <title>Original editorial pop-art illustration: a profile, a lens and a sound wave</title>
+  <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#26282a" opacity=".44"/></pattern></defs>
+  <rect x="22" y="28" width="596" height="364" rx="1" fill="#f3f4f4"/>
+  <rect x="22" y="28" width="596" height="364" fill="none" stroke="#e1e2e2" stroke-width="2"/>
+  <path d="M33 40h213v102H33Z" fill="url(#dots)" opacity=".55"/>
+  <circle cx="243" cy="196" r="142" fill="#dec9a5"/>
+  <path d="M94 350c10-42 45-66 96-81l7-21c-16-18-28-44-28-72 0-58 43-97 100-97 56 0 92 38 92 84l-1 17 26 30-22 8-2 31c-1 24-20 30-44 24l-4 24c20 8 44 31 50 53Z" fill="#26282a"/>
+  <path d="M201 161c12-44 41-65 76-65 17 0 40 6 50 15M305 177q16-10 33 0m-16 29 10-1m-15 43q18 5 29-2" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round"/>
+  <circle cx="480" cy="174" r="102" fill="#fff" stroke="#26282a" stroke-width="7"/>
+  <circle cx="480" cy="174" r="78" fill="#26282a"/>
+  <circle cx="480" cy="174" r="53" fill="#dec9a5"/>
+  <circle cx="480" cy="174" r="36" fill="#26282a"/>
+  <path d="M459 144c10-8 24-9 35-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M410 256h174v38H410Z" fill="#dec9a5"/>
+  <path d="M395 275h24l10-17 14 31 14-50 15 36h17l10-16 12 33 14-44 14 27h59" fill="none" stroke="#26282a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 110V51h59M537 51h60v59M42 310v60h59m436 0h60v-60" fill="none" stroke="#26282a" stroke-width="3.2"/>
+  <path d="M54 365h532" fill="none" stroke="#b89961" stroke-width="2"/>
 </svg>

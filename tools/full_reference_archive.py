@@ -22,7 +22,7 @@ FULL_PORTFOLIO={r['id']:r for r in json.loads((R/'content/focus-full-portfolio.j
 CAPTURES={r['withheldPath']:r for r in json.loads((R/'content/focus-reference-source-captures.json').read_text())['records']}
 assert len(CAPTURES)==59 and len(REPLACEMENTS)==2 and set(CAPTURES).isdisjoint(REPLACEMENTS)
 assert set(CAPTURES)|set(REPLACEMENTS)==set(ASSETS)-PUBLISHABLE
-assert all(r['captureKind'] in ('original-archive-source-screenshot','partner-public-title-screenshot') and r['sourceUrl'].startswith('https://') for r in CAPTURES.values())
+assert all(r['captureKind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') and r['sourceUrl'].startswith('https://') for r in CAPTURES.values())
 
 assert all(path in ASSETS and path not in PUBLISHABLE and FULL_PORTFOLIO[r['id']]['creatorName'] in ('Speier Vikó','Bánhalmi Norbert') for path,r in REPLACEMENTS.items())
 def replacement_image(path,lang):
@@ -31,8 +31,14 @@ def replacement_image(path,lang):
 
 def reference_image_allowed(path):return path in PUBLISHABLE or path in REPLACEMENTS or path in CAPTURES
 def capture_alt(r,lang):
+    if r['captureKind']=='owner-authorized-project-photo':return t(lang,'Az üres nosztalgiabusz belső tere és az ablak tükröződései, az eredeti archív fotó','Empty vintage bus interior and window reflections, original archive photograph','Innenraum des leeren Nostalgiebusses mit Fensterspiegelungen, originales Archivfoto')
+    if r['captureKind']=='original-credited-publication-photo':return t(lang,'Bánhalmi Norbert interjú közben, a SHE eredeti HIPStudio-fotója','Norbert Bánhalmi being interviewed, original HIPStudio photo published by SHE','Norbert Bánhalmi im Interview, bei SHE veröffentlichtes Originalfoto von HIPStudio')
+    if r['captureKind'] in ('original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot'):return t(lang,'Teljes asztali forrásképernyőkép: ','Full desktop source screenshot: ','Vollständiger Desktop-Quellbildschirm: ')+r['sourceTitle']
     return t(lang,'Forrásképernyőrészlet: ','Source screenshot excerpt: ','Ausschnitt der Originalquelle: ')+r['sourceTitle']
 def capture_label(r,lang):
+    if r['captureKind']=='owner-authorized-project-photo':return t(lang,'A fotós eredeti archív felvétele az eseményről.','The photographer’s original archive photograph from the event.','Originale Archivaufnahme des Fotografen von der Veranstaltung.')
+    if r['captureKind']=='original-credited-publication-photo':return t(lang,'A megjelent eredeti fotó.','The original published photograph.','Das veröffentlichte Originalfoto.')
+    if r['captureKind'] in ('original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot'):return t(lang,'Teljes asztali forrásnézet, az eredeti képpel és forrásmegjelöléssel.','Full desktop source view, with the original image and source attribution.','Vollständige Desktop-Quellansicht mit Originalbild und Quellenangabe.')
     return t(lang,'Dokumentációs képernyőrészlet, nem eseményfotó.','Documentary screenshot excerpt, not an event photograph.','Dokumentarischer Bildschirm­ausschnitt, kein Veranstaltungsfoto.')
 def capture_image(r,lang):
     return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(capture_alt(r,lang))}" data-reference-source-capture="true" loading="lazy" decoding="async">'
