@@ -358,6 +358,12 @@ for route in F['primaryRoutes']:
         assert all(x['item']['@type']=='ImageObject' and 'provider' not in x['item'] for x in node['itemListElement'])
     if route in C['routes']['private'].values():
         assert 'data-private-gallery' in html and len(re.findall(r'data-portfolio-image=',html))==22 and not any(n.get('@type')=='Service' for n in graph)
+        # A disclosure is publicly accessible, not a private or age-verified client gallery.
+        public_examples={'hu':'nyilvános 18+ portfólió','en':'public 18+ portfolio','de':'öffentliche 18+-Portfolio'}
+        no_confidential_gallery={'hu':'Nem privát ügyfélgaléria','en':'It is not a private client gallery','de':'Es ist keine private Kundengalerie'}
+        assert public_examples[lang] in html and no_confidential_gallery[lang] in html
+        assert not any(claim in html for claim in ('nem jelenítünk meg intim referenciafotókat','do not display intimate reference photographs','keine intimen Referenzfotografien'))
+
         assert C['routes']['portrait'][lang] in html and '?service=portrait' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
     if key=='portrait':assert C['routes']['private'][lang] in html
