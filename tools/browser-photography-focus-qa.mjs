@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 const root=path.resolve('dist-platform');
 const m=JSON.parse(await fs.readFile(path.join(root,'platform-build.json'),'utf8'));
 const c=JSON.parse(await fs.readFile('content/photography-focus.json','utf8'));
+const homeJourney=JSON.parse(await fs.readFile('content/focus-home-journey.json','utf8'));
 const portfolio=JSON.parse(await fs.readFile('content/focus-full-portfolio.json','utf8'));
 const logos=JSON.parse(await fs.readFile('content/focus-partner-logos.json','utf8')).logos;
 const streamPhotos=JSON.parse(await fs.readFile('content/focus-streaming-partner.json','utf8')).records;
@@ -29,17 +30,24 @@ try{
    const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('[data-original-graphic],img[src*="focus-graphics/"]')].map(n=>n.outerHTML.slice(0,200)),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.querySelectorAll('[data-portfolio-image] img')].map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')})),categoryImages:[...document.querySelectorAll('[data-category-visual] img')].map(i=>({id:i.closest('[data-category-visual]').dataset.categoryVisual,url:i.currentSrc,alt:i.alt})),referencePreviews:[...document.querySelectorAll('[data-reference-preview] img')].map(i=>i.currentSrc),streamPhotos:[...document.querySelectorAll('[data-stream-partner-photo] img')].map(i=>({id:i.closest('[data-stream-partner-photo]').dataset.streamPartnerPhoto,url:i.currentSrc,alt:i.alt}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
    const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const expected=portfolio.categories[galleryKey]||[];
-   const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>v.kind==='photo').map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?[c.editorialPhotos.homeBackdrop,...Object.values(c.homeServiceMedia).filter(v=>v.kind==='photo').map(v=>v.id),c.editorialPhotos.homeProof]:Object.values(c.routes.references).includes(route)?[c.editorialPhotos.referencesHero]:heroPhotos[key]?[heroPhotos[key]]:[];
+   const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>v.kind==='photo').map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?[]:Object.values(c.routes.references).includes(route)?[c.editorialPhotos.referencesHero]:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
    const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])')};}));
    assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-i.w*i.nh/i.nw)<2),`Native photograph aspect ratio: ${route} @ ${width}`);
-   if(isHome){assert.equal(await page.locator('.hs-cinema-backdrop [data-category-visual]').getAttribute('data-category-visual'),c.editorialPhotos.homeBackdrop);assert.equal(await page.locator('.hs-cinema-backdrop img').count(),1);assert.equal(await page.locator('.hs-cinema').evaluate(n=>getComputedStyle(n,'::after').backgroundImage),'none');}
+   if(isHome){
+     assert.deepEqual(await page.locator('[data-home-stage]').evaluateAll(ns=>ns.map(n=>n.dataset.homeStage)),homeJourney.steps);
+     assert.deepEqual(await page.locator('[data-home-line-art]').evaluateAll(ns=>ns.map(n=>n.dataset.homeLineArt)),['hero',...c.serviceGroups]);
+     assert.equal(await page.locator('main img').count(),1);
+     assert.equal(await page.locator('[data-home-line-art="hero"] img').evaluate(i=>i.complete&&i.naturalWidth===640&&i.naturalHeight===420),true);
+     assert.equal(await page.locator('[data-home-line-art="hero"] img').getAttribute('alt'),'');
+     assert.equal(await page.locator('main [data-service]').count(),6);
+   }else{assert.equal(await page.locator('[data-home-line-art]').count(),0);}
    assert.ok(geometry.categoryImages.every(i=>{const record=portfolioById.get(i.id);return record&&record.alt[lang]===i.alt&&record.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-portfolio/'+v.file)}));
    assert.deepEqual(geometry.referencePreviews.map(i=>new URL(i).pathname),key==='stream'?[prefix+'/assets/focus-reference-previews/varos-hangja-award.jpg']:[]);
-   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):isHome?['broadcast-control']:[]);
+   assert.deepEqual(geometry.streamPhotos.map(i=>i.id),key==='stream'?streamPhotos.map(r=>r.id):[]);
    assert.ok(geometry.streamPhotos.every(i=>{const r=streamPhotos.find(r=>r.id===i.id);return r&&r.alt[lang]===i.alt&&r.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-streaming-partner/'+v.file)}));
    const podcastImages=await page.locator('[data-podcast-still] img').evaluateAll(imgs=>imgs.map(i=>({url:i.currentSrc,alt:i.alt})));
-   assert.equal(podcastImages.length,key==='podcast'||isHome?1:0);
+   assert.equal(podcastImages.length,key==='podcast'?1:0);
    assert.ok(podcastImages.every(i=>i.alt===c.podcastEvidence.still.alt[lang]&&c.podcastEvidence.still.variants.some(v=>new URL(i.url).pathname===prefix+'/assets/focus-podcast-still/'+v.file)));
    const softLinks=await page.locator('main a.hs-text-link:is([href^="/"],[href^="#"]),main .hs-need-links a[href^="/"]').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({h:n.getBoundingClientRect().height,b:getComputedStyle(n).borderTopWidth})));
    assert.ok(softLinks.every(x=>x.h>=43&&x.b==='1px'),`Quiet internal link outlines and touch targets: ${route} @ ${width}`);
@@ -53,22 +61,29 @@ try{
  }
  for(const lang of ['hu','en','de']){
    await page.setViewportSize({width:390,height:844});await page.goto(origin+prefix+c.routes.home[lang],{waitUntil:'load'});
-   const palette=await page.evaluate(()=>({header:getComputedStyle(document.querySelector('.hs-header')).backgroundColor,hero:getComputedStyle(document.querySelector('.hs-cinema')).backgroundImage,ink:getComputedStyle(document.querySelector('.hs-cinema')).color,footer:getComputedStyle(document.querySelector('.hs-footer')).backgroundColor}));
+   const palette=await page.evaluate(()=>({header:getComputedStyle(document.querySelector('.hs-header')).backgroundColor,hero:getComputedStyle(document.querySelector('.hs-goal-hero')).backgroundColor,ink:getComputedStyle(document.querySelector('.hs-goal-hero')).color,footer:getComputedStyle(document.querySelector('.hs-footer')).backgroundColor}));
    assert.equal(palette.header,'rgb(255, 255, 255)');
-   assert.match(palette.hero,/rgb\(255, 255, 255\)/);
-   assert.equal(palette.ink,'rgb(22, 23, 24)');
-   assert.equal(palette.footer,'rgb(23, 24, 25)');
+   assert.equal(palette.hero,'rgb(255, 255, 255)');
+   assert.equal(palette.ink,'rgb(38, 40, 42)');
+   assert.equal(palette.footer,'rgb(43, 45, 47)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
    assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
    assert.equal(await page.locator('#services [data-service]').count(),6);
    assert.equal(await page.locator('#services [data-client-need]').count(),6);
    assert.deepEqual(await page.locator('#services [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard)),c.serviceGroups);
-   for(const [key,media] of Object.entries(c.homeServiceMedia)){const card=page.locator(`[data-service-card="${key}"]`);if(media.kind==='none'){assert.equal(await card.locator('figure,img').count(),0);}else{const attr=media.kind==='photo'?'data-category-visual':media.kind==='podcast-still'?'data-podcast-still':'data-stream-partner-photo';assert.equal(await card.locator('figure').getAttribute(attr),media.id);}assert.equal(await card.locator('[data-service]').getAttribute('data-service'),key);}
+   for(const key of c.serviceGroups){
+     const card=page.locator(`[data-service-card="${key}"]`);
+     assert.equal(await card.getAttribute('data-media-kind'),'line-drawing');
+     assert.equal(await card.locator('svg').getAttribute('data-home-line-art'),key);
+     assert.equal(await card.locator('[data-service]').getAttribute('href'),prefix+c.routes[key][lang]);
+     assert.equal(await card.locator('h3').innerText(),homeJourney.goals[key].title[lang]+' →');
+     assert.equal(await card.locator('img').count(),0);
+   }
    await page.keyboard.press('Escape');
    await page.setViewportSize({width:1440,height:900});
    const cards=await page.locator('#services [data-client-need]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.top),Math.round(r.width),Math.round(r.height)]}));
-   assert.equal(cards.length,6);assert.ok(cards.every((x,i)=>Math.abs(x[0]-cards[Math.floor(i/3)*3][0])<2&&Math.abs(x[1]-cards[0][1])<2)&&cards[3][0]>cards[0][0],'two rows of three top-aligned desktop cards with equal widths and native photo ratios');
+   assert.equal(cards.length,6);assert.ok(cards.every((x,i)=>Math.abs(x[0]-cards[Math.floor(i/2)*2][0])<2&&Math.abs(x[1]-cards[0][1])<2)&&cards[2][0]>cards[0][0],'three rows of two top-aligned desktop goal links with equal widths');
    await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
@@ -78,14 +93,20 @@ try{
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),false);
    assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
+   await page.locator('main [data-home-stage="attention"] a[href="#services"]').click();
+   assert.equal(new URL(page.url()).hash,'#services');
    for(const key of c.serviceGroups){
-     await page.goto(origin+prefix+c.routes[key][lang],{waitUntil:'load'});
+     await page.goto(origin+prefix+c.routes.home[lang],{waitUntil:'load'});
+     await page.locator(`main #services a[data-service="${key}"]`).click();
+     await page.waitForLoadState('domcontentloaded');
+     assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
      assert.equal(await nav.locator('a').count(),5);
      await nav.locator('a[href="#questions"]').click();
      assert.equal(new URL(page.url()).hash,'#questions');
      const more=page.locator('.hs-more-portfolio');
-     if((portfolio.categories[key]||[]).length>3){assert.equal(await more.count(),1);assert.equal(await more.evaluate(n=>n.open),false);await more.locator('summary').click();assert.equal(await more.evaluate(n=>n.open),true);}
+     if((portfolio.categories[key]||[]).length>0){assert.equal(await page.locator('[data-portfolio-image] img:visible').count(),Math.min(15,portfolio.categories[key].length));}
+     if((portfolio.categories[key]||[]).length>15){assert.equal(await more.count(),1);assert.equal(await more.evaluate(n=>n.open),false);await more.locator('summary').click();assert.equal(await more.evaluate(n=>n.open),true);}
      const details=page.locator('.hs-faq details');assert.equal(await details.count(),5);assert.equal(await page.locator('.hs-faq details[open]').count(),0);
      await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
@@ -108,7 +129,7 @@ try{
      assert.equal(await conference.count(),1);assert.equal(await partner.count(),1);
      assert.equal(await conference.isVisible(),true);assert.equal(await partner.isVisible(),true);
      assert.equal(await conference.locator('a[href$="#page=22"]').count(),0);
-     assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"]').count(),1);
+     assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"],a[href="https://www.deakandras.com/"]').count(),0);
      assert.equal(await partner.locator('li').count(),3);
      assert.equal(await page.locator('#historical-conference-streaming img,#deak-andras-partner img,#historical-conference-streaming video,#deak-andras-partner video').count(),0);
      await page.locator('main a[href$="#varos-hangja-miskolc-2012"]').click();

@@ -1,0 +1,183 @@
+{
+  "version": "2026-12-27-goal-first",
+  "steps": [
+    "attention",
+    "understanding",
+    "trust",
+    "retention",
+    "action"
+  ],
+  "hero": {
+    "eyebrow": {
+      "hu": "HIPStudio · Budapest · 2006 óta",
+      "en": "HIPStudio · Budapest · since 2006",
+      "de": "HIPStudio · Budapest · seit 2006"
+    },
+    "heading": {
+      "hu": "Fotó, film és hang. Az Ön története.",
+      "en": "Photography, film and sound. Your story.",
+      "de": "Foto, Film und Ton. Ihre Geschichte."
+    },
+    "lead": {
+      "hu": "Egy vezetőnek, egy művésznek vagy egy egész csapatnak másra van szüksége. Abból indulunk ki, amit Ön meg szeretne mutatni.",
+      "en": "A company leader, an artist and a whole team need different things. We start with what you want to show.",
+      "de": "Eine Führungskraft, ein Künstler oder ein ganzes Team braucht jeweils etwas anderes. Wir beginnen mit dem, was Sie zeigen möchten."
+    },
+    "action": {
+      "hu": "Miben segíthetünk?",
+      "en": "How can we help?",
+      "de": "Wie können wir helfen?"
+    }
+  },
+  "goalsHeading": {
+    "hu": "Mit szeretne elérni?",
+    "en": "What would you like to achieve?",
+    "de": "Was möchten Sie erreichen?"
+  },
+  "goalsLead": {
+    "hu": "Válassza azt, ami most foglalkoztatja. A részleteket a következő oldalon találja.",
+    "en": "Choose what matters to you now. The details are on the next page.",
+    "de": "Wählen Sie, was Sie gerade beschäftigt. Die Details finden Sie auf der nächsten Seite."
+  },
+  "goals": {
+    "portrait": {
+      "title": {
+        "hu": "Megmutatni, ki vagyok",
+        "en": "Show who I am",
+        "de": "Zeigen, wer ich bin"
+      },
+      "description": {
+        "hu": "Portré önéletrajzhoz, vezetőként, művészként vagy személyes célra.",
+        "en": "A portrait for your CV, as a leader, artist or for personal use.",
+        "de": "Ein Porträt für die Bewerbung, als Führungskraft, für Kunstschaffende oder privat."
+      },
+      "path": "M7 43 Q7 35 17 31 L20 28 Q13 23 14 15 Q15 6 24 6 Q33 6 34 15 Q35 23 28 28 L31 31 Q41 35 41 43 M7 43 H41"
+    },
+    "brand": {
+      "title": {
+        "hu": "Ismertebbé tenni a márkámat",
+        "en": "Make my brand recognisable",
+        "de": "Meine Marke erkennbar machen"
+      },
+      "description": {
+        "hu": "Önálló vagy vállalati márka, alkotói arculat, termék és kampány vizuális világa.",
+        "en": "A personal or company brand, artistic identity, product or campaign imagery.",
+        "de": "Bildsprache für eine persönliche oder Unternehmensmarke, künstlerischen Auftritt, Produkt oder Kampagne."
+      },
+      "path": "M7 37 C13 19 24 8 37 8 Q42 8 41 13 Q40 17 33 17 H15 Q8 17 8 23 Q8 30 17 31 H37 Q41 31 41 37 Q41 42 36 42 H9"
+    },
+    "event": {
+      "title": {
+        "hu": "Megőrizni egy fontos eseményt",
+        "en": "Capture an important event",
+        "de": "Ein wichtiges Ereignis festhalten"
+      },
+      "description": {
+        "hu": "Céges, kulturális és családi események fotói és filmjei.",
+        "en": "Photos and films of business, cultural and family occasions.",
+        "de": "Fotos und Filme von geschäftlichen, kulturellen und familiären Anlässen."
+      },
+      "path": "M7 12 L14 12 L17 7 H31 L34 12 H41 Q44 12 44 16 V36 Q44 40 40 40 H8 Q4 40 4 36 V16 Q4 12 7 12 Z M24 18 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18 M35 17 H39"
+    },
+    "production": {
+      "title": {
+        "hu": "Megvalósítani egy ötletet",
+        "en": "Bring an idea to life",
+        "de": "Eine Idee verwirklichen"
+      },
+      "description": {
+        "hu": "Fotó, film és közösségi tartalom a helyszíntől a kész anyagig.",
+        "en": "Photography, film and social content from location to finished material.",
+        "de": "Foto, Film und Social-Media-Inhalte vom Schauplatz bis zum fertigen Material."
+      },
+      "path": "M8 39 V17 H40 V39 Z M8 17 L6 11 L36 4 L39 11 Z M14 13 L19 7 M25 10 L30 5 M20 23 L31 29 L20 35 Z"
+    },
+    "podcast": {
+      "title": {
+        "hu": "Elmondani, ami fontos",
+        "en": "Tell a story that matters",
+        "de": "Erzählen, was wichtig ist"
+      },
+      "description": {
+        "hu": "Hang- vagy videópodcast a beszélgetéstől a kész epizódig.",
+        "en": "Audio or video podcast, from the conversation to the finished episode.",
+        "de": "Audio- oder Videopodcast vom Gespräch bis zur fertigen Folge."
+      },
+      "path": "M24 7 Q17 7 17 14 V26 Q17 33 24 33 Q31 33 31 26 V14 Q31 7 24 7 Z M12 24 V26 Q12 38 24 38 Q36 38 36 26 V24 M24 38 V44 M17 44 H31"
+    },
+    "stream": {
+      "title": {
+        "hu": "Élőben eljutni a közönséghez",
+        "en": "Reach an audience live",
+        "de": "Das Publikum live erreichen"
+      },
+      "description": {
+        "hu": "Konferencia, előadás vagy online értékesítési műsor közvetítése.",
+        "en": "Live broadcast of a conference, performance or online sales programme.",
+        "de": "Liveübertragung einer Konferenz, Aufführung oder Online-Verkaufssendung."
+      },
+      "path": "M5 10 H43 V34 H5 Z M16 40 H32 M24 34 V40 M13 22 Q24 10 35 22 M17 25 Q24 17 31 25 M22 29 L24 27 L26 29"
+    }
+  },
+  "undecided": {
+    "hu": "Még nem tudom, melyik a megfelelő megoldás.",
+    "en": "I am not sure which option is right for me.",
+    "de": "Ich weiß noch nicht, welche Lösung die richtige ist."
+  },
+  "trust": {
+    "heading": {
+      "hu": "Húsz év közös munka.",
+      "en": "Twenty years of working together.",
+      "de": "Zwanzig Jahre gemeinsamer Arbeit."
+    },
+    "body": {
+      "hu": "Négy fotós fogott össze 2005-ben. 2006-ban elindult a HIPStudio. Ma Budapestről, magyarországi szakmai hálózatunkkal szervezzük meg a fotós, filmes és hangprodukciókat.",
+      "en": "Four photographers joined forces in 2005. HIPStudio launched in 2006. Today we organise photography, film and audio productions from Budapest with our professional network across Hungary.",
+      "de": "2005 schlossen sich vier Fotografen zusammen. 2006 startete HIPStudio. Heute organisieren wir Foto-, Film- und Tonproduktionen von Budapest aus mit unserem Fachnetzwerk in Ungarn."
+    },
+    "proofLink": {
+      "hu": "Nézze meg, min dolgoztunk.",
+      "en": "See what we have worked on.",
+      "de": "Sehen Sie, woran wir gearbeitet haben."
+    },
+    "aboutLink": {
+      "hu": "Ismerje meg a csapatot.",
+      "en": "Meet the team.",
+      "de": "Lernen Sie das Team kennen."
+    }
+  },
+  "retention": {
+    "heading": {
+      "hu": "Nem kell a technikát ismernie.",
+      "en": "You do not need to know the technology.",
+      "de": "Sie müssen die Technik nicht kennen."
+    },
+    "body": {
+      "hu": "Először elmondja, mi a cél. Utána közösen tisztázzuk a részleteket, a költségkeretet és a felhasználást. Mi gondoskodunk az egyeztetett produkcióról.",
+      "en": "First tell us your goal. Then we agree the details, budget and usage together. We take care of the agreed production.",
+      "de": "Zuerst erzählen Sie uns von Ihrem Ziel. Dann klären wir gemeinsam die Details, das Budget und die Nutzung. Wir kümmern uns um die vereinbarte Produktion."
+    },
+    "boundary": {
+      "hu": "A csapat és a tényleges szerződő fél minden projektben az ajánlatban szerepel.",
+      "en": "The team and actual contracting party are identified in the proposal for each project.",
+      "de": "Das Team und der tatsächliche Vertragspartner werden bei jedem Projekt im Angebot genannt."
+    }
+  },
+  "action": {
+    "heading": {
+      "hu": "Kezdjük egy beszélgetéssel.",
+      "en": "Let’s start with a conversation.",
+      "de": "Beginnen wir mit einem Gespräch."
+    },
+    "body": {
+      "hu": "Mondja el, mit szeretne, hol és mikorra. Ha még csak az ötlet van meg, az is elég.",
+      "en": "Tell us what you want, where and by when. If you only have the idea so far, that is enough.",
+      "de": "Sagen Sie uns, was Sie sich wünschen, wo und bis wann. Wenn Sie bisher nur die Idee haben, reicht das."
+    },
+    "label": {
+      "hu": "Kapcsolatfelvétel",
+      "en": "Get in touch",
+      "de": "Kontakt aufnehmen"
+    }
+  }
+}
