@@ -35,6 +35,13 @@ try{
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        // The annotated home and service actions share the same control family.
+        const controls=await page.evaluate(()=>{
+          const selected=[...document.querySelectorAll('main .hs-button,main a.hs-text-link[href^="/"],main a.hs-text-link[href^="#"],.hs-header .hs-menu-open,[data-hs-direct-contact] .hs-direct-trigger,main .hs-more-portfolio>summary')].filter(n=>n.getBoundingClientRect().height>0);
+          return selected.map(n=>{const style=getComputedStyle(n),r=n.getBoundingClientRect();return {text:n.textContent.trim(),graphic:style.backgroundImage.includes('radial-gradient'),radius:style.borderRadius,contained:r.left>=-1&&r.right<=innerWidth+1,height:r.height};});
+        });
+        assert.ok(controls.length>=2&&controls.every(n=>n.graphic&&n.radius==='26px'&&n.contained&&n.height>=43.5),JSON.stringify({path,width,controls}));
+
         const footer=page.locator('.hs-footer');
         await checkWordmark(footer);
         assert.equal(await footer.locator('.hs-footer-main nav').count(),2);
