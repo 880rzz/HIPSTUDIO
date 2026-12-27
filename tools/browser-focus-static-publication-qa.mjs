@@ -114,7 +114,9 @@ try{
     const gallery=entrance.locator('[data-private-gallery]');
     assert.equal(await gallery.evaluate(n=>n.open),false);
     assert.equal(await gallery.locator('img:visible').count(),0);
-    assert.equal(await gallery.locator('summary').isVisible(),true);
+    const summary=gallery.locator(':scope > summary');
+    assert.equal(await summary.count(),1);
+    assert.equal(await summary.isVisible(),true);
     assert.ok(await entrance.evaluate(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.top<innerHeight;}));
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.hipstudio.hu'+cfg.routes.private.hu);
   }

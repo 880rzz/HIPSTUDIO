@@ -110,7 +110,13 @@ try{
      await nav.locator('a[href="#questions"]').click();
      assert.equal(new URL(page.url()).hash,'#questions');
      const more=page.locator('.hs-more-portfolio');
-     if((galleryIds[key]||[]).length>0){assert.equal(await page.locator('[data-portfolio-image] img:visible').count(),Math.min(15,galleryIds[key].length));}
+     if((galleryIds[key]||[]).length>0){
+       const expected=Math.min(15,galleryIds[key].length);
+       const visible=page.locator('[data-portfolio-image] img:visible');
+       // Wait for the page's expected visible gallery layout, then check exact count as before.
+       await visible.nth(expected-1).waitFor({state:'visible',timeout:10000});
+       assert.equal(await visible.count(),expected,`${lang}/${key}: initial gallery visible count`);
+     }
      if((galleryIds[key]||[]).length>15){assert.equal(await more.count(),1);assert.equal(await more.evaluate(n=>n.open),false);await more.locator('summary').click();assert.equal(await more.evaluate(n=>n.open),true);}
      const details=page.locator('.hs-faq details');assert.equal(await details.count(),5);assert.equal(await page.locator('.hs-faq details[open]').count(),0);
      await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
