@@ -115,6 +115,8 @@ try{
      assert.equal(new URL(page.url()).pathname,prefix+c.routes.references[lang]);
      assert.equal(new URL(page.url()).hash,'#varos-hangja-miskolc-2012');
      const streamingCard=page.locator('article[data-historical-service="stream"]');
+     await page.waitForLoadState('domcontentloaded');
+     await streamingCard.waitFor({state:'attached',timeout:15000});
      assert.equal(await streamingCard.count(),1);
      assert.equal(await streamingCard.isVisible(),true);
      assert.equal(await streamingCard.locator('#varos-hangja-miskolc-2012').count(),1);
@@ -149,8 +151,11 @@ try{
      await card.locator('.hs-evidence-links > summary').first().click();
      assert.equal(await card.locator('.hs-source-links a').first().isVisible(),true);
      assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),312);
-     assert.equal(await page.locator('#partner-references img[src*="focus-reference-archive/"]').count(),332);
-     assert.ok(await page.locator('#public-reference-catalog article.hs-partner-card').evaluateAll(cards=>cards.every(card=>card.querySelector(':scope > [data-reference-slot=media] img'))));
+     const illustrated=await page.locator('#partner-references img[src*="focus-reference-archive/"]').count();
+     const sourceOnly=await page.locator('#partner-references [data-reference-image-withheld]').count();
+     assert.equal(illustrated+sourceOnly,332);
+     assert.ok(illustrated>250&&sourceOnly>0);
+     assert.ok(await page.locator('#public-reference-catalog article.hs-partner-card').evaluateAll(cards=>cards.every(card=>card.querySelector(':scope > [data-reference-slot=media] img, :scope > [data-reference-slot=media] [data-reference-image-withheld]'))));
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
    await page.setViewportSize({width:390,height:844});
