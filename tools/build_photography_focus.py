@@ -606,7 +606,7 @@ for lang in LANGS:
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Unified illustrated team references / public source index\n')
     for lang in LANGS:
-        file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards with images; separately credited projects, no automatic commission claim.\n')
+        file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards; documented visual or source link, separately credited projects, no automatic commission claim.\n')
 (D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 

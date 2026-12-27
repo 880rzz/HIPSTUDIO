@@ -78,6 +78,10 @@ for m in (C['homeServiceMedia'],C['serviceHeroMedia']):
 assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
 FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
 assert len(FULL_REFERENCE_ASSETS)==319
+PUBLISHABLE={p for p,x in FULL_REFERENCE_ASSETS.items() if x['reuseDecision']['status']=='publish'}
+assert 200<len(PUBLISHABLE)<319
+assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-archive').iterdir()}=={p.lstrip('/') for p in PUBLISHABLE}
+assert all(x.get('reuseDecision',{}).get('basis') and x['reuseDecision'].get('source','').startswith('https://') for x in FULL_REFERENCE_ASSETS.values())
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
 assert len(LOGOS)==F['historicalPartnerLogos']==84 and len({x['name'] for x in LOGOS})==len(LOGOS)
 LOGO_PATHS={'/assets/focus-partner-logos/'+x['id']+'.webp':x for x in LOGOS}
@@ -217,7 +221,7 @@ for route in F['primaryRoutes']:
                 assert a.get('fetchpriority')=='high' if key=='stream' and record['id']=='broadcast-control' else a.get('loading')=='lazy'
                 continue
             if source.startswith('/assets/focus-reference-archive/'):
-                assert route in C['routes']['references'].values() and source in FULL_REFERENCE_ASSETS
+                assert route in C['routes']['references'].values() and source in PUBLISHABLE
                 a0=FULL_REFERENCE_ASSETS[source];assert a.get('alt') and int(a['width'])==a0['width'] and int(a['height'])==a0['height']
                 assert a.get('loading')=='lazy' and a.get('decoding')=='async'
                 assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==a0['sha256']
@@ -410,15 +414,19 @@ for lang in ('hu','en','de'):
     for x in P['items']:
         assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
-    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==332
+    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))+text.count('data-reference-image-withheld="true"')==332
     for x in d['records']:
-        assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS and x['image'] in text
+        assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS
+        assert (x['image'] in text)==(x['image'] in PUBLISHABLE)
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
-    assert machine['recordCount']==325 and machine['count']==312 and machine['references']==d['records']
+    assert machine['recordCount']==325 and machine['count']==312
+    assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}
+    assert all(('image' in x)==(x['imageStatus']=='documented-reference-visual') and (x.get('image') in PUBLISHABLE if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==325
-    assert all(x['item']['image']['contentUrl'].startswith(M['base']+'/assets/focus-reference-archive/') for x in itemlist['itemListElement'])
+    assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in PUBLISHABLE if x['item'].get('image') else True for x in itemlist['itemListElement'])
+    assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
@@ -459,7 +467,7 @@ for lang in ('hu','en','de'):
     for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
     assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
 print('Team and attribution PASS: 10 founding team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
-print('Partner reference PASS: 312 primary/325 total records × 3 languages, 319 verified image assets, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
+print('Partner reference PASS: 312 primary/325 total records × 3 languages, 319 audited asset records with publication gate, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.
