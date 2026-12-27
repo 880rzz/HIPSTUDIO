@@ -1,0 +1,492 @@
+{
+  "verifiedDate": "2026-12-27",
+  "title": {
+    "hu": "A HIPStudio alapító csapata",
+    "en": "The founding HIPStudio team",
+    "de": "Das HIPStudio-Gründungsteam"
+  },
+  "intro": {
+    "hu": "A HIPStudio márkát Bánhalmi Norbert indította útjára 2006-ban. Az alapító csapat szakemberei különböző években kapcsolódtak be a közös munkába, saját szakterületükkel formálva a történetünket. Ma önálló vállalkozásokban folytatják szakmai útjukat; az alapítói múlt nem jelent automatikusan jelenlegi HIPStudio-közreműködést.",
+    "en": "Norbert Bánhalmi launched the HIPStudio brand in 2006. The professionals of the founding team joined forces at different times, shaping our history through their own expertise. Today they pursue their work through independent businesses; founding-team membership does not automatically imply a current HIPStudio engagement.",
+    "de": "Norbert Bánhalmi rief die Marke HIPStudio 2006 ins Leben. Die Fachleute des Gründungsteams kamen zu unterschiedlichen Zeiten hinzu und prägten unsere Geschichte mit ihrer jeweiligen Fachkompetenz. Heute verfolgen sie ihre beruflichen Wege in eigenständigen Unternehmen; eine frühere Zugehörigkeit zum Gründungsteam bedeutet nicht automatisch eine aktuelle Zusammenarbeit mit HIPStudio."
+  },
+  "people": [
+    {
+      "id": "toth-laszlo-rudolf",
+      "name": "Tóth László Rudolf",
+      "facebook": "https://www.facebook.com/tothlaszlorudolf",
+      "role": {
+        "hu": "Fotográfus · werk és videó",
+        "en": "Photographer · behind-the-scenes and video",
+        "de": "Fotograf · Making-of und Video"
+      },
+      "bio": {
+        "hu": "A magazinok számára készült autófotói és a kreatív produkciók werkanyagai mutatják meg a szakmai látásmódját.",
+        "en": "His editorial automotive photographs and behind-the-scenes production work show his professional perspective.",
+        "de": "Seine redaktionellen Autofotografien und Making-of-Arbeiten zeigen seine professionelle Sichtweise."
+      },
+      "website": null,
+      "source": "https://piacesprofit.hu/cikkek/teszt/ford-mustang-5-0-v8-convertible-magasrol-tesz-az-eloirasokra.html"
+    },
+    {
+      "id": "deak-andras",
+      "name": "Deák András",
+      "facebook": "https://www.facebook.com/andras.deak.37",
+      "role": {
+        "hu": "Alapító fotográfus · élő produkciók technikai partnere",
+        "en": "Founding team photographer · live-production technology partner",
+        "de": "Fotograf des Gründungsteams · technischer Partner für Liveproduktionen"
+      },
+      "bio": {
+        "hu": "Rendezvény-, portré- és kreatív fotográfiával dolgozik, a közvetítésekhez pedig technikai szaktudást hoz.",
+        "en": "He works across event, portrait and creative photography and brings technical expertise to live broadcasts.",
+        "de": "Er arbeitet in der Event-, Porträt- und kreativen Fotografie und bringt technisches Know-how in Liveübertragungen ein."
+      },
+      "website": "https://www.deakandras.com/",
+      "source": "https://www.deakandras.com/videos"
+    },
+    {
+      "id": "szabo-zoltan",
+      "name": "Szabó Zoltán",
+      "facebook": "https://www.facebook.com/zeszabo",
+      "role": {
+        "hu": "Alapító videós",
+        "en": "Founding team videographer",
+        "de": "Videograf des Gründungsteams"
+      },
+      "bio": {
+        "hu": "A HIPStudio alapító csapatának videósa volt.",
+        "en": "Was a videographer in the founding HIPStudio team.",
+        "de": "War Videograf im Gründungsteam von HIPStudio."
+      },
+      "website": null,
+      "source": "https://www.facebook.com/zeszabo",
+      "roleEvidence": "Confirmed by brand founder Norbert Bánhalmi on 2026-12-27; no independently verified individual project credit yet."
+    },
+    {
+      "id": "speier-viko",
+      "name": "Speier Vikó",
+      "facebook": "https://www.facebook.com/speierviko",
+      "role": {
+        "hu": "Fotográfus · kreatív produkciós partner",
+        "en": "Photographer · creative production partner",
+        "de": "Fotografin · kreative Produktionspartnerin"
+      },
+      "bio": {
+        "hu": "A portréfotográfiát kommunikációs stratégiával kapcsolja össze, és önálló vállalkozóként üzemelteti a budapesti stúdiót.",
+        "en": "She combines portrait photography with communication strategy and operates the Budapest studio through her independent business.",
+        "de": "Sie verbindet Porträtfotografie mit Kommunikationsstrategie und betreibt das Budapester Studio als selbstständige Unternehmerin."
+      },
+      "website": "https://www.vikospeier.com/",
+      "source": "https://www.vikospeier.com/about"
+    },
+    {
+      "id": "nemeth-timea",
+      "name": "Németh Tímea",
+      "facebook": "https://www.facebook.com/nemeth.timea",
+      "role": {
+        "hu": "Ügyvezető · marketing és produkciós koordináció",
+        "en": "Managing director · marketing and production coordination",
+        "de": "Geschäftsführerin · Marketing und Produktionskoordination"
+      },
+      "bio": {
+        "hu": "1998 óta dolgozik a marketing területén, 2009-ben ügyvezetőként csatlakozott a HIPStudiohoz. A feladatok és partnerek összehangolásával foglalkozik.",
+        "en": "She has worked in marketing since 1998 and joined HIPStudio as managing director in 2009. She coordinates projects and collaborators.",
+        "de": "Sie arbeitet seit 1998 im Marketing und kam 2009 als Geschäftsführerin zu HIPStudio. Sie koordiniert Projekte und Partner."
+      },
+      "website": "https://www.hipstudio.hu/kapcsolat",
+      "source": "https://www.hipstudio.hu/_files/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=5"
+    },
+    {
+      "id": "banhalmi-norbert",
+      "name": "Bánhalmi Norbert",
+      "facebook": "https://www.facebook.com/norbert.banhalmi",
+      "role": {
+        "hu": "Márkaalapító · fotográfus, vizuális stratégia",
+        "en": "Brand founder · photographer, visual strategy",
+        "de": "Markengründer · Fotograf, visuelle Strategie"
+      },
+      "bio": {
+        "hu": "1999 óta fotográfus. 2006-ban alapította a HIPStudio márkát; ma önálló vállalkozásával is közreműködik a produkciókban.",
+        "en": "A photographer since 1999, he founded the HIPStudio brand in 2006 and now also contributes to productions through his independent business.",
+        "de": "Seit 1999 Fotograf, gründete er 2006 die Marke HIPStudio und wirkt heute auch über sein eigenständiges Unternehmen an Produktionen mit."
+      },
+      "website": "https://www.banhalmiphotography.com/",
+      "source": "https://www.hipstudio.hu/impresszum"
+    },
+    {
+      "id": "szabo-pal",
+      "name": "Szabó Pál",
+      "facebook": "https://www.facebook.com/szabopal84",
+      "role": {
+        "hu": "Az alapító csapat tagja",
+        "en": "Founding team member",
+        "de": "Mitglied des Gründungsteams"
+      },
+      "bio": {
+        "hu": "A HIPStudio alapító csapatának tagja volt.",
+        "en": "Was a member of the founding HIPStudio team.",
+        "de": "War Mitglied des HIPStudio-Gründungsteams."
+      },
+      "website": null,
+      "source": "https://www.facebook.com/szabopal84",
+      "roleEvidence": "Brand founder supplied the profile; no individual public project credit independently verified."
+    },
+    {
+      "id": "elek-anett",
+      "name": "Elek Anett",
+      "facebook": "https://www.facebook.com/elanett",
+      "role": {
+        "hu": "Alapító fotográfus",
+        "en": "Founding team photographer",
+        "de": "Fotografin des Gründungsteams"
+      },
+      "bio": {
+        "hu": "Fotográfus, aki a HIPStudio jótékonysági babafotó-kiállításának munkájában is részt vett. Későbbi önálló alkotásai a VIPACH kiállításán is szerepeltek.",
+        "en": "Photographer who took part in the HIPStudio charity baby-photography exhibition project. Her later independent work was also exhibited by VIPACH.",
+        "de": "Fotografin, die am HIPStudio-Wohltätigkeitsprojekt für Babyfotografie mitwirkte. Spätere eigenständige Arbeiten wurden auch bei VIPACH ausgestellt."
+      },
+      "website": "https://www.domestika.org/en/elanett",
+      "source": "https://polgarnoemi-oldala.hupont.hu/85/babafotokiallitas"
+    },
+    {
+      "id": "florian-peter",
+      "name": "Flórián Péter",
+      "facebook": "https://www.facebook.com/florianpeti",
+      "role": {
+        "hu": "Az alapító csapat tagja · fotó, videó és rendezvényszervezés",
+        "en": "Founding team member · photo, video and event organisation",
+        "de": "Mitglied des Gründungsteams · Foto, Video und Veranstaltungsorganisation"
+      },
+      "bio": {
+        "hu": "Fotós és videós szakmai tapasztalatot szerzett, később rendezvényszervezőként is dolgozott. 2014-ben a IX. Flúgos Futam megvalósításában vett részt.",
+        "en": "Gained experience in photography and video and later worked as an event organiser. In 2014 he helped organise the ninth Flúgos Futam.",
+        "de": "Sammelte Erfahrungen in Fotografie und Video und arbeitete später als Veranstaltungsorganisator. 2014 wirkte er an der Organisation des neunten Flúgos Futam mit."
+      },
+      "website": null,
+      "source": "https://flugos.wixsite.com/ff01/kikvagyunk"
+    },
+    {
+      "id": "horvath-adam",
+      "name": "Horváth Ádám",
+      "facebook": "https://www.facebook.com/adamhorvath333",
+      "role": {
+        "hu": "Alapító videós",
+        "en": "Founding team videographer",
+        "de": "Videograf des Gründungsteams"
+      },
+      "bio": {
+        "hu": "A HIPStudio alapító csapatának videósa volt.",
+        "en": "Was a videographer in the founding HIPStudio team.",
+        "de": "War Videograf im Gründungsteam von HIPStudio."
+      },
+      "website": null,
+      "source": "https://www.facebook.com/adamhorvath333",
+      "roleEvidence": "Role and profile confirmed by brand founder 2026-12-27; no independently verified individual project credit."
+    }
+  ],
+  "works": [
+    {
+      "id": "toth-bmw-530d",
+      "year": "2017",
+      "title": "BMW 530d xDrive · Piac&Profit",
+      "people": [
+        "toth-laszlo-rudolf"
+      ],
+      "category": "studio",
+      "desc": {
+        "hu": "Autóteszthez készített magazinfotó. A megjelent kép kreditje Tóth László Rudolf, HIPStudio.",
+        "en": "Editorial photography accompanying a car review, credited to Tóth László Rudolf, HIPStudio.",
+        "de": "Redaktionelle Fotografie zu einem Autotest, mit dem Bildnachweis Tóth László Rudolf, HIPStudio."
+      },
+      "links": [
+        [
+          "Piac&Profit",
+          "https://piacesprofit.hu/cikkek/tarsadalom/megy-az-uzlet.html"
+        ]
+      ],
+      "publicationDate": "2017-09-10"
+    },
+    {
+      "id": "toth-ford-mustang",
+      "year": "2018",
+      "title": "Ford Mustang 5.0 V8 Convertible · Piac&Profit",
+      "people": [
+        "toth-laszlo-rudolf"
+      ],
+      "category": "studio",
+      "desc": {
+        "hu": "Az autóteszt képei Tóth László Rudolf HIPStudio-fotóiként jelentek meg.",
+        "en": "The car review credits its images to Tóth László Rudolf, HIPStudio.",
+        "de": "Der Autotest nennt Tóth László Rudolf, HIPStudio, als Bildautor."
+      },
+      "links": [
+        [
+          "Piac&Profit",
+          "https://piacesprofit.hu/cikkek/teszt/ford-mustang-5-0-v8-convertible-magasrol-tesz-az-eloirasokra.html"
+        ]
+      ],
+      "publicationDate": "2018-11-25"
+    },
+    {
+      "id": "toth-ford-tourneo",
+      "year": "2018",
+      "title": "Ford Tourneo Custom · Piac&Profit",
+      "people": [
+        "toth-laszlo-rudolf"
+      ],
+      "category": "studio",
+      "desc": {
+        "hu": "A Ford kisbusz szerkesztőségi fotóanyagában a HIPStudio és Tóth László Rudolf szerepel a fotókreditben.",
+        "en": "The editorial images of the Ford van carry a HIPStudio and Tóth László Rudolf photo credit.",
+        "de": "Die redaktionellen Bilder des Ford-Transporters tragen den Fotocredit HIPStudio und Tóth László Rudolf."
+      },
+      "links": [
+        [
+          "Piac&Profit",
+          "https://piacesprofit.hu/cikkek/teszt/ford-tourneo-a-szallito.html"
+        ]
+      ],
+      "publicationDate": "2018-04-30"
+    },
+    {
+      "id": "timea-flugos-futam",
+      "year": "2014–2016",
+      "title": "Flúgos Futam",
+      "people": [
+        "nemeth-timea",
+        "banhalmi-norbert",
+        "florian-peter"
+      ],
+      "category": "team",
+      "desc": {
+        "hu": "Jótékonysági autós rendezvény, amelynek Németh Tímea szervezője, Bánhalmi Norbert alapítója és művészeti vezetője volt. Flórián Péter 2014-ben a IX. Flúgos Futam szervezésében vett részt. A sajtó dokumentálta a támogatott gyermekmentési és gyermekegészségügyi célokat.",
+        "en": "Charity motoring event organised by Tímea Németh; Norbert Bánhalmi was a founder and artistic lead. Péter Flórián helped organise the ninth event in 2014. Press coverage describes its child-health and rescue fundraising work.",
+        "de": "Wohltätige Autoveranstaltung, organisiert von Tímea Németh; Norbert Bánhalmi war Gründer und künstlerischer Leiter. Péter Flórián wirkte 2014 an der Organisation der neunten Ausgabe mit. Presseberichte dokumentieren die Unterstützung der Kinderrettung und Kindergesundheit."
+      },
+      "links": [
+        [
+          "Flúgos Futam",
+          "https://flugos.wixsite.com/ff01/kikvagyunk"
+        ],
+        [
+          "Civilnapló",
+          "https://civilnaplo.hu/hirek/18927/iden-gyorbe-megy-a-flugos-futam"
+        ],
+        [
+          "Formula.hu",
+          "https://formula.hu/egyeb-2/2016/03/17/michelisz-norbert-a-flugos-futamon"
+        ]
+      ]
+    },
+    {
+      "id": "deak-starladder-major",
+      "year": "2025",
+      "title": "StarLadder Budapest Major",
+      "people": [
+        "deak-andras"
+      ],
+      "category": "partner",
+      "desc": {
+        "hu": "Deák András önálló rendezvényfotós referenciája: a Bors a budapesti Counter-Strike 2 eseményről szóló beszámolójában a fotót név szerint neki tulajdonítja.",
+        "en": "András Deák’s independent event-photography reference: Bors credits his photograph in its report on the Counter-Strike 2 event in Budapest.",
+        "de": "Eigenständige Eventfotografie-Referenz von András Deák: Bors nennt ihn als Fotografen im Bericht über das Budapester Counter-Strike-2-Event."
+      },
+      "links": [
+        [
+          "Bors",
+          "https://borsonline.origo.hu/gaming/2025/12/counter-strike-budapesti-vilagbajnoksag"
+        ]
+      ],
+      "publicationDate": "2025-12-25"
+    },
+    {
+      "id": "deak-toth-daalarna",
+      "year": null,
+      "title": "Daalarna – Hallstatt",
+      "people": [
+        "deak-andras",
+        "toth-laszlo-rudolf"
+      ],
+      "category": "partner",
+      "desc": {
+        "hu": "Deák András fotográfusként és képutómunka-felelősként, Tóth László Rudolf Andorfer Dávid mellett a werkfotó/videó csapatban szerepel András saját projektoldalán.",
+        "en": "András’s project page credits him for photography and retouching, and Tóth László Rudolf alongside Dávid Andorfer for behind-the-scenes photo/video.",
+        "de": "Auf András’ Projektseite sind András Deák für Fotografie und Bildnachbearbeitung sowie Tóth László Rudolf neben Dávid Andorfer für Making-of-Foto/Video genannt."
+      },
+      "links": [
+        [
+          "Deák András",
+          "https://www.deakandras.com/videos"
+        ]
+      ]
+    },
+    {
+      "id": "gamos-milc-club",
+      "year": "2023–2025",
+      "title": "MILC Club Podcast",
+      "people": [
+        "szabo-gamos-attila"
+      ],
+      "category": "partner",
+      "desc": {
+        "hu": "A sorozat több adásán a videófelvétel, később a vágás kreditje is Szabó-Gamos Attiláé. Például a 2025. április 30-i koncertfotós epizód, Dékány Zsolt és Lékó Tamás vendégekkel.",
+        "en": "Several episodes credit Attila Szabó-Gamos for video recording, and later editing as well. One example is the 30 April 2025 concert photography episode featuring Zsolt Dékány and Tamás Lékó.",
+        "de": "Mehrere Folgen nennen Attila Szabó-Gamos für Videoaufnahmen, später auch für den Schnitt, darunter die Folge zur Konzertfotografie vom 30. April 2025 mit Zsolt Dékány und Tamás Lékó."
+      },
+      "links": [
+        [
+          "Gamos Videography",
+          "https://gamosvideo.com/?mtheme_portfolio=milc-club-podcast"
+        ],
+        [
+          "MILC CLUB YouTube",
+          "https://www.youtube.com/@milcclub/videos"
+        ],
+        [
+          "MILC Club S04E05",
+          "https://www.youtube.com/watch?v=OkOyeoZZ5Kg"
+        ],
+        [
+          "MILC Club S02E06",
+          "https://podcasts.apple.com/de/podcast/milc-club-podcast-s02e06-tanulni-tanulni-tanulni-hol/id1609742368?i=1000608808113"
+        ]
+      ]
+    },
+    {
+      "id": "gamos-fotosviadal-veszprem",
+      "year": "2023",
+      "title": "Fotósviadal Hétvége – Veszprém",
+      "people": [
+        "szabo-gamos-attila"
+      ],
+      "category": "partner",
+      "desc": {
+        "hu": "Attila saját portfóliójában szereplő rendezvényfilm a 2023-as veszprémi fotós hétvégéről.",
+        "en": "Event film of the 2023 photography weekend in Veszprém, listed in Attila’s own portfolio.",
+        "de": "In Attilas eigenem Portfolio aufgeführter Eventfilm zum Fotografie-Wochenende 2023 in Veszprém."
+      },
+      "links": [
+        [
+          "Gamos Videography",
+          "https://gamosvideo.com/?mtheme_portfolio=fotosviadal-hetvege-2023-veszprem"
+        ]
+      ]
+    },
+    {
+      "id": "gamos-viko-portrait",
+      "year": null,
+      "title": "Speier Vikó – Portréfotózás",
+      "people": [
+        "szabo-gamos-attila",
+        "speier-viko"
+      ],
+      "category": "partner",
+      "desc": {
+        "hu": "A Gamos Videography portfóliójában megjelent portréfotózást bemutató imázsfilm.",
+        "en": "An image film presenting Vikó Speier’s portrait photography, listed in the Gamos Videography portfolio.",
+        "de": "Im Portfolio von Gamos Videography aufgeführter Imagefilm über Vikó Speiers Porträtfotografie."
+      },
+      "links": [
+        [
+          "Gamos Videography",
+          "https://gamosvideo.com/?mtheme_portfolio=speier-viko-portrefotozas"
+        ]
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "she-interview",
+      "title": "SHE · 2017",
+      "people": [
+        "toth-laszlo-rudolf",
+        "banhalmi-norbert"
+      ],
+      "anchor": "partner-reference-entry-902311cd694ba7998a1b",
+      "desc": {
+        "hu": "Bánhalmi Norbert interjúja; nyitókép és további fotók: Tóth László Rudolf – HIPStudio.",
+        "en": "Interview with Norbert Bánhalmi; opening image and additional photographs credited to Tóth László Rudolf – HIPStudio.",
+        "de": "Interview mit Norbert Bánhalmi; Aufmacher und weitere Fotos: Tóth László Rudolf – HIPStudio."
+      }
+    },
+    {
+      "id": "viko-young-lions",
+      "title": "Young Lions Hungary · 2024",
+      "people": [
+        "speier-viko"
+      ],
+      "anchor": "partner-reference-entry-862670cda737378287d7",
+      "desc": {
+        "hu": "Speier Vikó és Czebe Adél első helye a hazai PR-kategóriában, majd a nemzetközi verseny Cannes-ban. Önálló szakmai eredmény.",
+        "en": "Vikó Speier and Adél Czebe won the Hungarian PR category and subsequently competed in Cannes. Independent professional achievement.",
+        "de": "Vikó Speier und Adél Czebe gewannen die ungarische PR-Kategorie und traten anschließend in Cannes an. Eigenständige fachliche Leistung."
+      }
+    },
+    {
+      "id": "elek-babafoto",
+      "title": "HIPStudio · Babafotó-kiállítás",
+      "people": [
+        "elek-anett",
+        "banhalmi-norbert"
+      ],
+      "anchor": "partner-reference-entry-b356ebe3f366c061cc5a",
+      "desc": {
+        "hu": "A rendező beszámolója Elek Anettet, Pál Anitát, Perényi Dorottyát és Bánhalmi Norbertet nevezi meg a jótékonysági fotóprojekt alkotóiként.",
+        "en": "The organiser’s account names Anett Elek, Anita Pál, Dorottya Perényi and Norbert Bánhalmi as photographers in the charity project.",
+        "de": "Der Bericht des Veranstalters nennt Anett Elek, Anita Pál, Dorottya Perényi und Norbert Bánhalmi als Fotografen des Wohltätigkeitsprojekts."
+      }
+    },
+    {
+      "id": "elek-vipach-2025",
+      "title": "As I Like It Austria · 2025",
+      "people": [
+        "elek-anett"
+      ],
+      "anchor": "partner-reference-entry-5fdc0e38b23e924ecf58",
+      "desc": {
+        "hu": "Elek Anett önálló művészi munkája, a VIPACH bécsi csoportkiállításán.",
+        "en": "Anett Elek’s independent artwork exhibited in the VIPACH group exhibition in Vienna.",
+        "de": "Eigenständige künstlerische Arbeit von Anett Elek in der Wiener VIPACH-Gruppenausstellung."
+      }
+    },
+    {
+      "id": "elek-st-stephen-2026",
+      "title": "Szent István jótékonysági bál · 2026",
+      "people": [
+        "elek-anett",
+        "banhalmi-norbert"
+      ],
+      "anchor": "partner-featured-st-stephens-ball",
+      "desc": {
+        "hu": "A dokumentált fotókreditben Elek Anett és Bánhalmi Norbert szerepel; a VIPACH csapat közös referenciája.",
+        "en": "The documented photo credit names Anett Elek and Norbert Bánhalmi; shared VIPACH team reference.",
+        "de": "Der dokumentierte Fotocredit nennt Anett Elek und Norbert Bánhalmi; gemeinsame Referenz des VIPACH-Teams."
+      }
+    }
+  ],
+  "boundary": {
+    "hu": "Alapító csapattagjaink korábbi és önálló szakmai munkáiból, valamint jelenlegi partnereink referenciáiból válogattunk. Az eredeti kreditek nevezik meg a tényleges szerepeket; egyik önálló munka sem automatikusan HIPStudio-megbízás.",
+    "en": "Selected past and independent professional work by our founding team, along with references from current partners. Original credits identify the actual roles; independent work is not automatically a HIPStudio commission.",
+    "de": "Ausgewählte frühere und eigenständige Arbeiten des Gründungsteams sowie Referenzen heutiger Partner. Die Originalcredits benennen die tatsächlichen Rollen; eigenständige Arbeiten sind nicht automatisch HIPStudio-Aufträge."
+  },
+  "videoPartner": {
+    "id": "szabo-gamos-attila",
+    "name": "Szabó-Gamos Attila",
+    "facebook": "https://www.facebook.com/szabogatti",
+    "role": {
+      "hu": "Videográfus · operatőr és vágó",
+      "en": "Videographer · camera operator and editor",
+      "de": "Videograf · Kamera und Schnitt"
+    },
+    "bio": {
+      "hu": "Szabadúszó videográfus, a Gamos Videography alkotója, marketingfilmek és podcastok készítője. A BGE Business podcast korai epizódjain közösen dolgoztunk; az OM SYSTEM magyarországi videográfus-nagykövete.",
+      "en": "Freelance videographer behind Gamos Videography, creating marketing films and podcasts. We collaborated on early BGE Business Podcast episodes; he is listed as an OM SYSTEM cinematography ambassador in Hungary.",
+      "de": "Freiberuflicher Videograf hinter Gamos Videography, tätig für Marketingfilme und Podcasts. Wir arbeiteten an frühen BGE Business Podcast-Folgen zusammen; er ist als OM SYSTEM Videografie-Botschafter in Ungarn gelistet."
+    },
+    "website": "https://gamosvideo.com/",
+    "source": "https://gamosvideo.com/?page_id=5857",
+    "ambassadorSource": "https://www.milcclub.com/ambassadors",
+    "bgeSource": "https://gamosvideo.com/?mtheme_portfolio=bge-business-podcast"
+  }
+}
