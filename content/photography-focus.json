@@ -1123,7 +1123,33 @@
       "hu": "Önálló vállalkozás, amely bérlőként használja a közös budapesti stúdiót.",
       "en": "Independent business using the shared Budapest studio as a tenant.",
       "de": "Eigenständiges Unternehmen, das das gemeinsame Budapester Studio als Mieter nutzt."
-    }
+    },
+    "profileEvidenceDate": "2026-12-27",
+    "physicalPlaceAliases": [
+      "https://www.vikospeier.com/#lagymanyosi-studio",
+      "https://www.hipstudio.hu/#lagymanyosi-studio",
+      "https://www.banhalmiphotography.com/#budapest-studio"
+    ],
+    "separateBusinessProfiles": [
+      {
+        "entity": "https://www.vikospeier.com/#business",
+        "name": "VIKÓ SPEIER Budapest",
+        "googlePlaceId": "ChIJi0WN-MXdQUcR6CQXFYN-u9s",
+        "url": "https://share.google/LvyGNrG7Lft7ZMMiv"
+      },
+      {
+        "entity": "https://www.banhalmiphotography.com/#organization",
+        "name": "BANHALMI Photography Budapest",
+        "googlePlaceId": "ChIJnWq6XK3dQUcRD_6uu2u-2Jw",
+        "url": "https://share.google/K8TSigrOhbLpKk9Mz"
+      },
+      {
+        "entity": "https://www.hipstudio.hu/#organization",
+        "name": "HIPStudio Budapest",
+        "googlePlaceId": "ChIJe5JNQ63dQUcRPIyjTm4OTPs",
+        "url": "https://share.google/OnlJMzZR4Q6hQ79rc"
+      }
+    ]
   },
   "serviceGroups": [
     "portrait",
