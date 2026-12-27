@@ -70,7 +70,7 @@ assert F['clientNeeds']==[{'id':n['id'],'services':n['services']} for n in C['ho
 assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['services'])==sorted(F['services'])
 assert F['homeServiceMedia']==C['homeServiceMedia'] and F['serviceHeroMedia']==C['serviceHeroMedia']
 # Art direction contract: exact visually reviewed source selections, each service has a dedicated image.
-assert C['homeServiceMedia']=={'portrait':{'kind':'photo','id':'portrait-17'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'none','id':'podcast'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
+assert C['homeServiceMedia']=={'portrait':{'kind':'photo','id':'portrait-17'},'brand':{'kind':'photo','id':'portfolio-27'},'event':{'kind':'photo','id':'commercial-35'},'production':{'kind':'photo','id':'portfolio-01'},'podcast':{'kind':'podcast-still','id':'bge-business-episode6'},'stream':{'kind':'partner-photo','id':'broadcast-control'}}
 assert C['serviceHeroMedia']=={**C['homeServiceMedia'],'portrait':{'kind':'photo','id':'portrait-12'}}
 for m in (C['homeServiceMedia'],C['serviceHeroMedia']):
     for key,v in m.items():
@@ -174,6 +174,14 @@ for route in F['primaryRoutes']:
         record=C['podcastEvidence']; assert record['source'] in html and record['description'][lang] in html
         assert any(n.get('@type')=='CreativeWork' and n.get('name')==record['name'] and n.get('citation')==record['source'] and n.get('description')==record['description'][lang] for n in graph)
     assert re.findall(r'data-category-visual="([^"]+)"',html)==expected_visuals,(route,'category visuals')
+    still=C['podcastEvidence']['still'];expected_still=key=='podcast' or is_home
+    assert re.findall(r'data-podcast-still="([^"]+)"',html)==([still['id']] if expected_still else [])
+    still_nodes=[n for n in graph if n.get('@type')=='ImageObject' and '/assets/focus-podcast-still/' in n.get('contentUrl','')]
+    assert len(still_nodes)==int(expected_still)
+    if expected_still:
+        assert still_nodes[0]['caption']==still['caption'][lang] and still_nodes[0]['subjectOf']['url']==C['podcastEvidence']['source']
+        assert not any(k in still_nodes[0] for k in ('creator','copyrightHolder','license'))
+    if key=='podcast':assert next(n for n in graph if n.get('@type')=='WebPage')['primaryImageOfPage']=={'@id':still_nodes[0]['@id']}
     for tag,a in p.tags:
         if tag=='img':
             source=a.get('src','')
@@ -184,6 +192,13 @@ for route in F['primaryRoutes']:
                 continue
             if source=='/assets/focus-reference-previews/varos-hangja-award.jpg':
                 record=json.loads((R/'content/focus-reference-previews.json').read_text())['stream']; assert (key=='stream' or is_home and record['id']=='broadcast-control') and a['alt']==record['alt'][lang] and int(a['width'])==record['width'] and int(a['height'])==record['height']; assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==record['sha256'];continue
+            if source.startswith('/assets/focus-podcast-still/'):
+                assert expected_still and a['alt']==still['alt'][lang] and still['caption'][lang] in html
+                v=still['variants'][1];assert source.endswith(v['file']) and int(a['width'])==v['width'] and int(a['height'])==v['height']
+                assert a['srcset']==', '.join('/assets/focus-podcast-still/'+x['file']+' '+str(x['width'])+'w' for x in still['variants'])
+                assert a.get('fetchpriority')=='high' if key=='podcast' else a.get('loading')=='lazy'
+                for v in still['variants']:assert sha256((D/'assets/focus-podcast-still'/v['file']).read_bytes()).hexdigest()==v['sha256']
+                continue
             if source in partner_photo_by_path:
                 record,v=partner_photo_by_path[source]
                 assert (key=='stream' or is_home and record['id']=='broadcast-control') and a['alt']==record['alt'][lang]
@@ -339,7 +354,7 @@ for lang in ('hu','en','de'):
     for key in F['serviceGroups']:assert C['routes'][key][lang] in home
     for key in ('film','broadcast','property','private','photography'):assert C['routes'][key][lang] not in home,key
     assert 'data-original-graphic=' not in home and 'focus-graphics/' not in home
-    assert 'data-service-card="podcast" data-media-kind="none"' in home
+    assert 'data-service-card="podcast" data-media-kind="podcast-still"' in home
     assert 'class="hs-cinema-picture"' not in home and 'data-original-graphic="home"' not in home
     assert home.count('data-category-visual=')==6
     assert home.count('data-stream-partner-photo=')==1

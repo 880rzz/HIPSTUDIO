@@ -76,6 +76,8 @@ assert len(stream_photos)==2
 for record in stream_photos:
     for variant in record['variants']:
         assert hashlib.sha256((D/'assets/focus-streaming-partner'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
+for variant in json.loads((R/'content/photography-focus.json').read_text())['podcastEvidence']['still']['variants']:
+    assert hashlib.sha256((D/'assets/focus-podcast-still'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
 # Gate refuses production credentials/flags and foreign origins BEFORE any build.
 for settings in ({'QUOTE_FORM_ENDPOINT':'https://example.invalid/mock'}, {'PRODUCTION_CUTOVER_APPROVED':'1'}, {'BUILD_MODE':'production'}, {'PLATFORM_URL':'https://example.invalid'}):
     env={**os.environ,'BUILD_MODE':'candidate','PLATFORM_URL':ORIGIN,**settings}
