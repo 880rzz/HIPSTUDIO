@@ -370,7 +370,7 @@ def private(lang):
     out=hero('private',lang,L('Budapest · Portréfotózás','Budapest · Portrait photography','Budapest · Porträtfotografie'),d['heading'][lang],d['lead'][lang],service='portrait',compact=True)
     out+=section(f'<p>{a(h("portrait",lang),labels("portrait",lang)+" →","hs-text-link")} · {a(h("trust",lang),labels("trust",lang)+" →","hs-text-link")}</p>','compact')
     out+=section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in d['parts'])+a(h('contact',lang)+'?service=portrait',L('Időpont egyeztetése','Arrange a session','Termin vereinbaren'),'hs-button hs-button--solid'),'soft')
-    out+=section(f'<details class="hs-private-gallery" data-private-gallery><summary>{L("Művészi és személyes portfólió megtekintése (18+)","View the artistic and personal portfolio (18+)","Künstlerisches und persönliches Portfolio ansehen (18+)")}</summary>{portfolio_gallery("private",lang)}</details>','compact')
+    out+=section(f'<details class="hs-private-gallery" data-private-gallery><summary>{L("Művészi és személyes portfólió megtekintése (18+)","View the artistic and personal portfolio (18+)","Künstlerisches und persönliches Portfolio ansehen (18+)")}</summary>{portfolio_gallery("private",lang)}</details>','compact',id='artistic-portfolio')
     return out
 def team_references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)

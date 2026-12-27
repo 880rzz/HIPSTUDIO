@@ -135,10 +135,11 @@ runtime.write_text(js)
 # Existing unindexed preview-only retired paths remain notices, not false redirects.
 plan=json.loads((R/'content/photography-focus-migrations.json').read_text());assert len(plan['routes'])==38
 counts={'equivalent':0,'related':0,'identity':0};published_rows=[]
-def landing(target,kind,root=False):
-    target=escape(target);addr=ORIGIN+target
+def landing(target,kind,fragment=None,label='HIPStudio'):
+    canonical=escape(target);addr=ORIGIN+canonical
+    target=escape(target+('#'+fragment if fragment else ''));label=escape(label)
     if kind=='meta-refresh':
-        return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">HIPStudio</a></p></main></body></html>'
+        return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">{label}</a></p></main></body></html>'
     return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/">Kapcsolat</a> · <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></main></body></html>'
 for row in plan['routes']:
     old=unquote(row['from']);target=row['to'];relation=row['relation']
@@ -150,9 +151,19 @@ for row in plan['routes']:
         assert old.rstrip('/')+'/' not in primary
         p=DST/old.strip('/')/'index.html' if old!='/' else DST/'index.html';p.parent.mkdir(parents=True,exist_ok=True)
         mode='meta_refresh_0_permanent_signal' if relation=='equivalent' else 'noindex_manual_relevant_link'
-        p.write_text(landing(target,'meta-refresh' if relation=='equivalent' else 'notice'))
-    published_rows.append({'from':row['from'],'to':target,'relation':relation,'status':mode,'serverHttp301':False})
-assert counts=={'equivalent':16,'related':21,'identity':1}
+        fragment=row.get('staticFragment');label=row.get('staticFallbackLabel','HIPStudio')
+        if fragment:
+            # One content-equivalent gallery: anchor outside closed details.
+            assert old=='/muveszi-aktfotozas-galeria' and relation=='equivalent' and fragment=='artistic-portfolio'
+            assert target in private and label=='Művészi portfólió (18+)'
+            destination=(DST/target.strip('/')/'index.html').read_text()
+            assert re.search(r'<section\b[^>]*id="artistic-portfolio"[^>]*><div class="hs-wrap"><details\b[^>]*data-private-gallery[^>]*><summary>',destination)
+            assert not re.search(r'<details\b[^>]*data-private-gallery[^>]*\bopen(?:[\s=>])',destination)
+        p.write_text(landing(target,'meta-refresh' if relation=='equivalent' else 'notice',fragment,label))
+    published={'from':row['from'],'to':target,'relation':relation,'status':mode,'serverHttp301':False}
+    if row.get('staticFragment'):published['navigationTarget']=target+'#'+row['staticFragment']
+    published_rows.append(published)
+assert counts=={'equivalent':17,'related':20,'identity':1}
 (DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
 (DST/'.nojekyll').write_text('')
 (DST/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
@@ -208,4 +219,4 @@ for name in ('robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
 write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':'email_phone','contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()
-print('Owner-approved static publication prepared: 45 indexable canonical URLs, 16 equivalent immediate HTML redirects including root, 21 related notices, no active form/analytics or HTTP 301.')
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 17 equivalent immediate HTML redirects including root, 20 related notices, no active form/analytics or HTTP 301.')

@@ -105,6 +105,19 @@ try{
   assert.equal(await page.locator('#reference-entry-9a98231d01067d21d5d3').evaluate(n=>!!n.closest('details')?.open),true);
   await page.goto(origin+'/oneletrajz-cv-fotozas-budapest/');
   await page.waitForURL(origin+cfg.routes.portrait.hu,{timeout:10000});
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(origin+'/muveszi-aktfotozas-galeria/');
+    await page.waitForURL(origin+cfg.routes.private.hu+'#artistic-portfolio',{timeout:10000});
+    const entrance=page.locator('#artistic-portfolio');
+    assert.equal(await entrance.count(),1);
+    const gallery=entrance.locator('[data-private-gallery]');
+    assert.equal(await gallery.evaluate(n=>n.open),false);
+    assert.equal(await gallery.locator('img:visible').count(),0);
+    assert.equal(await gallery.locator('summary').isVisible(),true);
+    assert.ok(await entrance.evaluate(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.top<innerHeight;}));
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.hipstudio.hu'+cfg.routes.private.hu);
+  }
   await page.goto(origin+'/catering/');
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);

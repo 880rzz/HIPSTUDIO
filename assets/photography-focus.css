@@ -543,3 +543,6 @@ body:has(.hs-direct-contact:not([hidden])) .hs-footer{padding-bottom:85px}
 body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:none}
 @media(max-width:520px){.hs-direct-contact{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.hs-direct-panel{right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);width:min(360px,calc(100vw - 24px))}}
 @media(forced-colors:active){.hs-direct-panel,.hs-direct-trigger,.hs-direct-close,.hs-direct-link{color:CanvasText;background:Canvas;border-color:ButtonText}.hs-direct-link span,.hs-direct-trigger svg{color:CanvasText}.hs-direct-contact :focus-visible{outline-color:Highlight}}
+
+/* The old artistic portfolio arrives at the closed disclosure, never inside it. */
+.hs-focus #artistic-portfolio{scroll-margin-top:96px}
