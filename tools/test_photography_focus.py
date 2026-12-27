@@ -416,11 +416,23 @@ for lang in ('hu','en','de'):
     home=(D/C['routes']['home'][lang].strip('/')/'index.html').read_text()
     refs=(D/C['routes']['references'][lang].strip('/')/'index.html').read_text()
     assert 'id="founding-team"' in about and 'id="team-references"' in refs
-    assert all(p['name'] in home and p['facebook'] in about and p['bio'][lang] in about for p in team['people']+[team['videoPartner']])
-    g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',about,re.S)[1])['@graph']
+    # No public roster, biographies or profile list; the actual founder and current operators remain.
+    for html in (home,about):
+        assert 'hs-team-names' not in html and 'hs-team-grid' not in html
+        assert all(p['facebook'] not in html and p['bio'][lang] not in html for p in team['people']+[team['videoPartner']])
+        assert f'rel="describedby" type="application/ld+json" href="/entity-{lang}.json"' in html
+        inline=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
+        assert not any(n.get('@id','').endswith('#founding-team') for n in inline)
+        assert next(n for n in inline if n.get('name')=='HIPStudio')['founder']=={'@id':'https://www.banhalmi.art/#about'}
+    g=json.loads((D/f'entity-{lang}.json').read_text())['@graph']
     assert next(n for n in g if n.get('name')=='HIPStudio')['founder']=={'@id':'https://www.banhalmi.art/#about'}
     assert len({n['@id'] for n in g if n.get('@type')=='Person'})==11
     assert not any('employee' in n or 'worksFor' in n for n in g)
+    roster=next(n for n in g if n.get('@id','').endswith('#founding-team'))
+    assert roster['description']==team['intro'][lang] and len(roster['itemListElement'])==10
+    for person in team['people']+[team['videoPartner']]:
+        n=next(n for n in g if n.get('@type')=='Person' and n.get('name')==person['name'])
+        assert person['facebook'] in n.get('sameAs',[])
     gg=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',refs,re.S)[1])['@graph']
     for w in team['works']:
         assert refs.count('id="team-work-'+w['id']+'"')==1
