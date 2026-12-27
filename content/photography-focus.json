@@ -1730,8 +1730,8 @@
       "id": "portfolio-01"
     },
     "podcast": {
-      "kind": "none",
-      "id": "podcast"
+      "kind": "podcast-still",
+      "id": "bge-business-episode6"
     },
     "stream": {
       "kind": "partner-photo",
@@ -1756,8 +1756,8 @@
       "id": "portfolio-01"
     },
     "podcast": {
-      "kind": "none",
-      "id": "podcast"
+      "kind": "podcast-still",
+      "id": "bge-business-episode6"
     },
     "stream": {
       "kind": "partner-photo",
@@ -1779,6 +1779,49 @@
       "hu": "A BGE Business podcast korai epizódjain 2023–2024-ben dolgoztunk együtt Szabó-Gamos Attilával. Közösen egyeztettük a produkciót; Attila a podcast videós utómunkáján dolgozott. Az adásokat az egyetem tette közzé.",
       "en": "In 2023–2024 we collaborated with Attila Szabó-Gamos on early episodes of BGE Business Podcast. We coordinated production together; Attila worked on video post-production. The university published the episodes.",
       "de": "2023–2024 arbeiteten wir mit Attila Szabó-Gamos an frühen Folgen des BGE Business Podcasts zusammen. Wir stimmten die Produktion gemeinsam ab; Attila arbeitete an der Videonachbearbeitung. Die Universität veröffentlichte die Folgen."
+    },
+    "still": {
+      "id": "bge-business-episode6",
+      "episode": 6,
+      "year": 2024,
+      "sourceType": "Frame preview from the delivered episode 6 video copy; institution published the episode. No private delivery link or original video published.",
+      "sourceSha256": "12da2e854c6e462a7baee4c292a3bcee5686f1532420c451576f4740f395cbb3",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "permission": "Owner confirmed website use of a released BGE episode still on 2026-12-27; no public redistribution licence asserted.",
+      "metadataRemoved": true,
+      "alt": {
+        "hu": "Mikrofon előtt beszélő vendég a BGE Business podcast hatodik adásában",
+        "en": "Guest speaking into a microphone in episode six of BGE Business Podcast",
+        "de": "Gast am Mikrofon in der sechsten Folge des BGE Business Podcasts"
+      },
+      "caption": {
+        "hu": "BGE Business Podcast · 6. adás, 2024 · állókép az adásból",
+        "en": "BGE Business Podcast · episode 6, 2024 · still from the episode",
+        "de": "BGE Business Podcast · Folge 6, 2024 · Standbild aus der Sendung"
+      },
+      "variants": [
+        {
+          "file": "bge-business-episode6-480.webp",
+          "width": 480,
+          "height": 270,
+          "sha256": "ec56c721c21d5f1e62ce7930782e4146714dfe6931922952752fb35b431e2cf4"
+        },
+        {
+          "file": "bge-business-episode6-960.webp",
+          "width": 960,
+          "height": 540,
+          "sha256": "f70d752c9cd6c7154ae0c5dbb69cc75f0390bb0297c34961281cb169f7a8ad26"
+        },
+        {
+          "file": "bge-business-episode6-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "sha256": "b2cd833ede470ef5fd8ddc5b6b441ae90954643699d68b6c7824d8822c32fa6c"
+        }
+      ]
     }
   }
 }

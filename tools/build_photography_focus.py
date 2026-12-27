@@ -24,6 +24,11 @@ DECISIONS=C['buyerDecisions']
 STREAM_REFERENCE=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
 STREAM_EXPERIENCE=C['streamingExperience']
 PODCAST_EVIDENCE=C['podcastEvidence']
+PODCAST_STILL=PODCAST_EVIDENCE['still']
+for v in PODCAST_STILL['variants']:
+    src=R/'assets/focus-podcast-still'/v['file'];dest=D/'assets/focus-podcast-still'/v['file']
+    if not PODCAST_STILL['metadataRemoved'] or hashlib.sha256(src.read_bytes()).hexdigest()!=v['sha256']:raise SystemExit('Podcast still provenance mismatch')
+    dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
 PORTFOLIO=json.loads((R/'content/focus-portfolio.json').read_text(encoding='utf-8'))
 WIX_REFERENCES=json.loads((R/'content/focus-wix-references.json').read_text(encoding='utf-8'))['records']
 PORTFOLIO_BY_SERVICE={k:[i for i in PORTFOLIO['images'] if i['service']==k] for k in ('portrait','brand','event','production')}
@@ -51,8 +56,8 @@ for mapping in (HERO_MEDIA,HOME_MEDIA):
     for key,media in mapping.items():
         if media['kind']=='photo' and PORTFOLIO_RECORDS[media['id']]['service']!=key:raise SystemExit('Photograph does not belong to its own service: '+key)
         if media['kind']=='partner-photo' and (key!='stream' or media['id']!='broadcast-control'):raise SystemExit('Technical partner photo outside streaming')
-        if media['kind']=='none' and (key!='podcast' or media['id']!='podcast'):raise SystemExit('Only the pending podcast photo may be absent')
-        if media['kind'] not in ('photo','partner-photo','none'):raise SystemExit('Non-photographic design asset forbidden')
+        if media['kind']=='podcast-still' and (key!='podcast' or media['id']!=PODCAST_STILL['id']):raise SystemExit('Podcast still outside podcast')
+        if media['kind'] not in ('photo','partner-photo','podcast-still'):raise SystemExit('Non-photographic design asset forbidden')
 REFERENCE_PREVIEWS=json.loads((R/'content/focus-reference-previews.json').read_text(encoding='utf-8'))
 for record in REFERENCE_PREVIEWS.values():
     src=R/'assets/focus-reference-previews'/record['file'];dest=D/'assets/focus-reference-previews'/record['file']
@@ -160,10 +165,16 @@ def stream_partner_feature(lang):
     text=L('2026. június 13-án a Pestszentimrei Sportkastélyban rendezték meg a nemzetközi versenyt. A szakmai partnerünk által átadott képen a helyszíni képi vezérlőállás és az esemény látható.','The international competition took place on 13 June 2026 at the Pestszentimre Sports Castle. The photograph supplied by our technical partner shows the on-site control desk and the event.','Der internationale Wettbewerb fand am 13. Juni 2026 im Pestszentimrei Sportkastély statt. Das von unserem Fachpartner bereitgestellte Foto zeigt die Bildregie vor Ort und die Veranstaltung.')
     boundary=L('A technikai megvalósítás világába szakmai partnerünk önálló referenciáján keresztül nyerhet betekintést.','Take a closer look at live production through our technical partner’s independent reference.','Diese eigenständige Referenz unseres Fachpartners gibt Einblick in die technische Umsetzung.')
     return section(f'<div class="hs-split" data-stream-partner-project="broadcast-event"><div><p class="hs-eyebrow">{L("Szakmai partnerünk referenciája","Technical partner reference","Referenz unseres Fachpartners")}</p><h2>{e(title)}</h2><p>{e(text)}</p><p>{e(boundary)}</p><p>{ext(info["officialSource"],L("A WRRC hivatalos eseményoldala","Official WRRC event listing","Offizieller Veranstaltungseintrag der WRRC"))}</p></div>{stream_partner_photo(event,lang)}</div>','soft',id='stream-partner-project')
+def podcast_still(lang,hero=False):
+    p=PODCAST_STILL;v=p['variants'][1];src='/assets/focus-podcast-still/'+v['file']
+    srcset=', '.join('/assets/focus-podcast-still/'+x['file']+' '+str(x['width'])+'w' for x in p['variants'])
+    loading='fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
+    cls='hs-category-photo hs-hero-visual' if hero else 'hs-category-photo'
+    return f'<figure class="{cls}" data-podcast-still="{e(p["id"])}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) 50vw, 540px" width="{v["width"]}" height="{v["height"]}" alt="{e(p["alt"][lang])}" {loading}><figcaption>{e(p["caption"][lang])}</figcaption></figure>'
 def service_visual(media,lang,hero=False):
     if media['kind']=='photo':return category_photo(media['id'],lang,hero)
     if media['kind']=='partner-photo':return stream_partner_photo(next(r for r in STREAM_PARTNER_PHOTOS if r['id']==media['id']),lang,hero)
-    if media['kind']=='none':return ''
+    if media['kind']=='podcast-still':return podcast_still(lang,hero)
     raise SystemExit('Unknown service visual type')
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
     visual=service_visual(HERO_MEDIA[key],lang,True) if key in HERO_MEDIA else category_photo(EDITORIAL['referencesHero'],lang,True) if key=='references' else ''
@@ -399,6 +410,11 @@ def graph(key,lang):
                 photo=next(r for r in STREAM_PARTNER_PHOTOS if r['id']==media['id']);v=photo['variants'][1];asset=BASE+'/assets/focus-streaming-partner/'+v['file'];image_id=asset+'#image'
                 nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':photo['alt'][lang],'inLanguage':lang,'creditText':t(lang,'Deák András szakmai referenciaanyaga','Reference material supplied by András Deák','Von András Deák bereitgestelltes Referenzmaterial')})
                 page.setdefault('image',[]).append({'@id':image_id})
+    if key in ('home','podcast'):
+        p=PODCAST_STILL;v=p['variants'][1];asset=BASE+'/assets/focus-podcast-still/'+v['file'];image_id=asset+'#image'
+        nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':p['caption'][lang],'description':p['alt'][lang],'inLanguage':lang,'creditText':'BGE Business Podcast','subjectOf':{'@type':'WebPage','url':PODCAST_EVIDENCE['source']},'about':{'@id':absolute('podcast',lang)+'#'+PODCAST_EVIDENCE['id']}})
+        page.setdefault('image',[]).append({'@id':image_id})
+        if key=='podcast':page['primaryImageOfPage']={'@id':image_id}
     if key=='stream':
         record=REFERENCE_PREVIEWS['stream'];asset=BASE+'/assets/focus-reference-previews/'+record['file']
         nodes.append({'@type':'ImageObject','@id':asset+'#image','contentUrl':asset,'width':record['width'],'height':record['height'],'caption':record['label'][lang],'inLanguage':lang,'creditText':record['credit'],'subjectOf':{'@type':'CreativeWork','url':record['videoUrl']}})
@@ -417,7 +433,7 @@ def render(key,lang,body):
     can=absolute(key,lang);name=title(key,lang)+' | HIPStudio';description=desc(key,lang)
     alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{e(absolute(key,l))}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{e(absolute(key,"hu"))}">'
     graphjson=json.dumps(graph(key,lang),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    ogimage=BASE+'/assets/focus-portfolio/'+PORTFOLIO_RECORDS[HERO_PHOTOS.get(key,EDITORIAL['homeBackdrop'])]['variants'][1]['file']
+    ogimage=BASE+'/assets/focus-podcast-still/'+PODCAST_STILL['variants'][1]['file'] if key=='podcast' else BASE+'/assets/focus-portfolio/'+PORTFOLIO_RECORDS[HERO_PHOTOS.get(key,EDITORIAL['homeBackdrop'])]['variants'][1]['file']
     html=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>{e(name)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{e(can)}">{alternates}<meta property="og:site_name" content="HIPStudio"><meta property="og:type" content="website"><meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(can)}"><meta property="og:image" content="{e(ogimage)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(name)}"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{e(ogimage)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/photography-focus.css"><script type="application/ld+json">{graphjson}</script><script defer src="/assets/photography-focus.js"></script><script defer src="/assets/hipstudio-analytics.js"></script></head><body class="hs-focus" data-hs-mode="review"><a href="#main" class="hs-skip">{e(t(lang,"Ugrás a tartalomhoz","Skip to content","Zum Inhalt springen"))}</a><div class="hs-review">{e(t(lang,"HIPStudio előnézet · nem publikált oldal","HIPStudio review · not published","HIPStudio-Vorschau · nicht veröffentlicht"))}</div>{header(key,lang)}<main id="main">{body}</main>{footer(lang)}</body></html>'
     p=D/h(key,lang).strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf-8')
     page={'key':'photography-'+key,'lang':lang,'path':h(key,lang),'canonical':can}
@@ -465,7 +481,7 @@ for p in D.rglob('index.html'):
     p.write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(name)} | HIPStudio</title><link rel="canonical" href="{e(BASE+(url if target else route))}"><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main id="main">'+section(f'<a class="hs-brand" href="{h("home",lang)}">HIP<span>Studio</span></a><h1>{e(name)}</h1><p>{e(explanation)}</p>{a(url,labels(target,lang)+" →" if target and target!="home" else L("Megoldásaink →","Explore our solutions →","Unsere Lösungen →"),"hs-button")}{a(h("contact",lang),labels("contact",lang),"hs-text-link")}')+'</main></body></html>',encoding='utf-8')
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
-allowed={'photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner'}
+allowed={'photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -507,7 +523,7 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Historical podcast production collaboration\n')
     for lang in LANGS:
         p=PODCAST_EVIDENCE
-        file.write(f'- {p["name"]} ({lang}, 2023–2024): {p["description"][lang]} {p["source"]} {absolute("podcast",lang)}#{p["id"]}\n')
+        file.write(f'- {p["name"]} ({lang}, 2023–2024): {p["description"][lang]} {p["source"]} {absolute("podcast",lang)}#{p["id"]} — {p["still"]["caption"][lang]}; {BASE}/assets/focus-podcast-still/{p["still"]["variants"][1]["file"]}\n')
     file.write('\n## Historical streaming evidence\n')
     for lang in LANGS:
         ref=STREAM_REFERENCE
