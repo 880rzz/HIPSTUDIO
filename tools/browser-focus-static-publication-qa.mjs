@@ -15,6 +15,14 @@ try{
     if(u.origin!==origin){externalRequests.push(u.href);return route.abort();}
     return route.continue();
   });
+  async function checkWordmark(root){
+    assert.deepEqual(await root.locator('.hs-wordmark').evaluate(mark=>{
+      const hip=mark.querySelector('.hs-wordmark-hip');
+      const studio=hip.nextElementSibling;
+      const normalize=color=>{const sample=document.createElement('span');sample.style.color=color;mark.appendChild(sample);const rgb=getComputedStyle(sample).color;sample.remove();return rgb;};
+      return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold)'),ink:getComputedStyle(studio).color===normalize('var(--hs-ink)')};
+    }),{text:'HIPStudio',hip:'HIP',studio:'Studio',gold:true,ink:true});
+  }
   const targets=['home','about','portrait','brand','event','production','podcast','stream','references','contact','trust'];
   for(const lang of ['hu','en','de']){
     for(const width of [320,390,768,1024,1440,1920,2560,3840]){
@@ -26,6 +34,7 @@ try{
         const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
+        await checkWordmark(page.locator('.hs-header'));
         if(key==='about'&&(width===390||width===1440)){
           const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
           if(axe.violations.length)failures.push({path,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
@@ -78,6 +87,7 @@ try{
       await toggle.click();
       const menu=page.locator('#hs-menu');
       assert.equal(await menu.evaluate(n=>n.open),true);
+      await checkWordmark(menu);
       assert.equal(await direct.isVisible(),false);
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);

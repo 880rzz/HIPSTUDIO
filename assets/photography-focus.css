@@ -421,6 +421,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 :root{--hs-ink:#26282a;--hs-black:#202224;--hs-graphite:#303234;--hs-paper:#fff;--hs-soft:#f5f6f6;--hs-muted:#505356;--hs-gold:#695127;--hs-gold-light:#dec9a5;--hs-line:#dfe0e0}
 .hs-header,.hs-menu{background:#fff;color:var(--hs-ink)}
 .hs-header .hs-brand,.hs-header .hs-brand span,.hs-menu .hs-brand,.hs-menu .hs-brand span{color:var(--hs-ink)}
+.hs-header .hs-brand .hs-wordmark-hip,.hs-menu .hs-brand .hs-wordmark-hip{color:var(--hs-gold)}
 .hs-header .hs-brand-lockup small,.hs-menu .hs-brand-lockup small{color:#695127}
 .hs-focus .hs-hero,.hs-focus .hs-section--soft,.hs-focus .hs-goal-hero,.hs-focus .hs-goal-trust{background:#fff;color:var(--hs-ink)}
 .hs-focus .hs-section--soft,.hs-focus .hs-goal-trust{background:#f5f6f6}
@@ -439,7 +440,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-current-partners li:not(:last-child)::after{content:" ·";color:#a58652;margin-left:10px}
 .hs-focus .hs-current-partners li{white-space:normal}
 @media(max-width:600px){.hs-focus .hs-current-partners ul{gap:4px 8px}}
-@media(forced-colors:active){.hs-header,.hs-menu,.hs-footer,.hs-focus .hs-hero,.hs-focus .hs-section--soft,.hs-focus .hs-section--dark{background:Canvas;color:CanvasText}.hs-header .hs-brand,.hs-header .hs-brand span,.hs-menu .hs-brand,.hs-menu .hs-brand span{color:CanvasText}}
+@media(forced-colors:active){.hs-header,.hs-menu,.hs-footer,.hs-focus .hs-hero,.hs-focus .hs-section--soft,.hs-focus .hs-section--dark{background:Canvas;color:CanvasText}.hs-header .hs-brand,.hs-header .hs-brand span,.hs-menu .hs-brand,.hs-menu .hs-brand span,.hs-header .hs-brand .hs-wordmark-hip,.hs-menu .hs-brand .hs-wordmark-hip{color:CanvasText}}
 
 /* Premium editorial Pop Art: limited graphite / white / pale gold, halftone print texture.
    Artwork is decorative; authentic photo portfolios and reference images remain untouched. */
