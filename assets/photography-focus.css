@@ -143,7 +143,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-section{position:relative;isolation:isolate;padding-block:clamp(52px,8vw,112px)}.hs-focus .hs-section--dark{background:linear-gradient(140deg,#2c2d2e,#101112);color:#fff}.hs-focus .hs-section--soft{background:linear-gradient(155deg,#eef0f0,#fff)}
 .hs-focus .hs-eyebrow,.hs-focus .hs-index{font-size:.77rem;letter-spacing:.13em;font-weight:600;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--hs-gold)}
 .hs-focus .hs-section--dark .hs-index,.hs-focus .hs-hero .hs-index{color:var(--hs-gold-light)}
-.hs-focus .hs-button,.hs-focus button.hs-button{font-weight:500;min-height:48px;letter-spacing:.01em;border-radius:26px;padding-inline:clamp(18px,2.4vw,30px)}.hs-focus .hs-text-link{display:inline-flex;min-height:44px;align-items:center;color:var(--hs-gold);text-decoration:none;font-weight:600}.hs-focus .hs-section--dark .hs-text-link{color:var(--hs-gold-light)}
+.hs-focus .hs-button,.hs-focus button.hs-button{font-weight:550;min-height:var(--hs-control-height);letter-spacing:.01em;border-radius:var(--hs-control-radius);padding-inline:var(--hs-control-padding);line-height:1.35;max-width:100%}.hs-focus .hs-text-link{display:inline-flex;min-height:44px;align-items:center;color:var(--hs-gold);text-decoration:none;font-weight:600}.hs-focus .hs-section--dark .hs-text-link{color:var(--hs-gold-light)}
 .hs-focus .hs-cinema{position:relative;background:linear-gradient(145deg,#fff 8%,#faf9f6 60%,#f4f2ee 100%);color:var(--hs-ink);isolation:isolate;overflow:hidden;padding-block:clamp(24px,4vw,48px) clamp(30px,5vw,60px)}
 .hs-focus .hs-cinema-inner{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 .hs-focus .hs-cinema-copy{padding-block:clamp(12px,4vw,58px);min-width:0}.hs-focus .hs-cinema-copy h1{font-size:clamp(2.4rem,5.6vw,5.8rem);line-height:1.04;font-weight:450;letter-spacing:-.06em;max-width:12ch;background:linear-gradient(115deg,#161718 38%,#77571c 100%);background-clip:text;color:transparent}
@@ -279,7 +279,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 
 /* A compact, accessible route to the detail that matters, without hiding source evidence. */
 .hs-focus .hs-section--compact{padding-block:clamp(22px,4vw,48px)}
-.hs-focus .hs-section-nav{display:flex;flex-wrap:wrap;gap:8px clamp(14px,2.4vw,28px);align-items:center;margin:0}
+.hs-focus .hs-section-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0}
 .hs-focus .hs-section-nav a{min-height:44px;display:inline-flex;align-items:center;line-height:1.35;max-width:100%;text-decoration:underline;text-underline-offset:.2em}
 .hs-focus .hs-year-nav{margin-block:12px 24px;gap:4px 14px}
 .hs-focus .hs-year-nav a{font-size:.92rem;padding:4px 5px}
@@ -329,10 +329,10 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 @media(max-width:520px){.hs-focus .hs-cinema-backdrop{width:100%;top:60%}.hs-focus .hs-cinema-backdrop img{opacity:.06}.hs-focus .hs-cinema-backdrop figcaption{visibility:hidden}.hs-focus .hs-editorial-card[data-media-kind="none"]{padding:18px 0}}
 
 /* Internal editorial navigation: quiet, one-pixel gold outlines, generous touch targets. */
-.hs-focus main a.hs-text-link:is([href^="/"],[href^="#"]),.hs-focus main .hs-need-links a[href^="/"]{display:inline-flex;align-items:center;justify-content:flex-start;max-width:100%;min-height:44px;padding:8px 14px;border:1px solid #d5c6a9;border-radius:4px;text-decoration:none;line-height:1.35;white-space:normal;overflow-wrap:normal;word-break:normal;font-weight:550;transition:background-color .15s,border-color .15s;color:#654b1b;background:rgba(255,255,255,.55)}
-.hs-focus main a.hs-text-link:is([href^="/"],[href^="#"]):is(:hover,:focus-visible),.hs-focus main .hs-need-links a[href^="/"]:is(:hover,:focus-visible){background:#f4efe4;border-color:#96733d;text-decoration:underline;text-underline-offset:.2em}
+.hs-focus main a.hs-text-link:is([href^="/"],[href^="#"]),.hs-focus main .hs-need-links a[href^="/"]{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:var(--hs-control-height);padding:10px var(--hs-control-padding);border:1px solid var(--hs-control-border);border-radius:var(--hs-control-radius);text-align:center;text-decoration:none;line-height:1.35;white-space:normal;overflow-wrap:normal;word-break:normal;font-weight:550;transition:background-color .15s,border-color .15s;color:var(--hs-gold);background-color:#fff}
+.hs-focus main a.hs-text-link:is([href^="/"],[href^="#"]):is(:hover,:focus-visible),.hs-focus main .hs-need-links a[href^="/"]:is(:hover,:focus-visible){background-color:#f5f2eb;border-color:#96733d;text-decoration:underline;text-underline-offset:.2em}
 .hs-focus .hs-section--dark a.hs-text-link:is([href^="/"],[href^="#"]){color:#f3dfb2;background:transparent;border-color:#b9a170}
-.hs-focus .hs-section--dark a.hs-text-link:is([href^="/"],[href^="#"]):is(:hover,:focus-visible){background:#373632;color:#fff}
+.hs-focus .hs-section--dark a.hs-text-link:is([href^="/"],[href^="#"]):is(:hover,:focus-visible){background-color:#373632;color:#fff}
 .hs-focus .hs-team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,3vw,34px);margin-top:clamp(22px,4vw,48px)}
 .hs-focus .hs-team-card{min-width:0;border-top:1px solid #bca77d;padding:20px 0 12px;display:flex;flex-direction:column;align-items:flex-start}
 .hs-focus .hs-team-card h3{margin:0 0 8px;line-height:1.25;font-weight:550}.hs-focus .hs-team-card .hs-eyebrow{margin:0 0 12px;letter-spacing:.04em}.hs-focus .hs-team-card .hs-actions{margin-top:auto;gap:8px;align-items:flex-start;flex-wrap:wrap}.hs-focus .hs-team-card .hs-source-links{display:flex;flex-wrap:wrap;gap:4px 16px}.hs-focus .hs-team-card p{max-width:100%}.hs-focus .hs-team-related{margin-block:24px}.hs-focus .hs-team-names{font-size:.92em;line-height:1.7}
@@ -495,7 +495,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-header .hs-menu-open{width:auto;padding-inline:13px;gap:8px;font-weight:500}
 .hs-menu .hs-menu-close{width:46px}
 .hs-menu-caption{display:inline-block}
-.hs-header .hs-menu-open:hover,.hs-menu .hs-menu-close:hover{background:#f5f2eb}
+.hs-header .hs-menu-open:hover,.hs-menu .hs-menu-close:hover{background-color:#f5f2eb}
 body:has(.hs-menu[open]){overflow:hidden}
 .hs-menu{background:#fff;overscroll-behavior:contain}
 .hs-menu .hs-menu-inner{width:min(100%,1400px);padding:clamp(20px,4vw,60px)}
@@ -559,7 +559,7 @@ body:has(.hs-direct-contact:not([hidden])) .hs-footer{padding-bottom:85px}
 .hs-direct-link{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 0;border-top:1px solid #686a6b;color:#fff;text-decoration:none}
 .hs-direct-link strong{font-size:.98rem;font-weight:600}
 .hs-direct-link span{color:#e1e2e2;font-size:.86rem}
-.hs-direct-link:hover,.hs-direct-trigger:hover,.hs-direct-close:hover{background:#414345}
+.hs-direct-link:hover,.hs-direct-trigger:hover,.hs-direct-close:hover{background-color:#414345}
 .hs-direct-contact :focus-visible{outline:2px solid #dec9a5;outline-offset:3px}
 body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:none}
 @media(max-width:520px){.hs-direct-contact{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.hs-direct-panel{right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);width:min(360px,calc(100vw - 24px))}}
@@ -617,3 +617,28 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-service-contact-actions .hs-button{white-space:normal}
 
 @media(forced-colors:active){.hs-footer,.hs-header .hs-wrap{background:Canvas;color:CanvasText;border-color:ButtonText}.hs-footer .hs-brand .hs-wordmark-hip,.hs-footer .hs-footer-heading,.hs-footer .hs-footer-heritage,.hs-footer .hs-footer-address,.hs-footer-operator{color:CanvasText}.hs-footer a:not(.hs-brand){color:LinkText}.hs-footer-legal{border-color:ButtonText}}
+
+/* HIPStudio control family: one geometry, one subtle original aperture motif,
+   dark primary and light secondary contrast roles. Plain content/source links remain plain. */
+:root{--hs-control-height:48px;--hs-control-radius:26px;--hs-control-padding:clamp(16px,2.3vw,26px);--hs-control-border:#a48a56;
+ --hs-control-ornament:radial-gradient(circle at 90% 50%,transparent 0 9px,#aa905b25 9px 10px,transparent 10px 15px,#aa905b25 15px 16px,transparent 16px 21px,#aa905b19 21px 22px,transparent 22px),linear-gradient(135deg,transparent 45%,#aa905b20 45% 47%,transparent 47% 65%,#aa905b20 65% 67%,transparent 67%);
+ --hs-control-ornament-dark:radial-gradient(circle at 90% 50%,transparent 0 9px,#dec9a531 9px 10px,transparent 10px 15px,#dec9a531 15px 16px,transparent 16px 21px,#dec9a524 21px 22px,transparent 22px),linear-gradient(135deg,transparent 45%,#dec9a52a 45% 47%,transparent 47% 65%,#dec9a52a 65% 67%,transparent 67%)}
+.hs-focus :is(.hs-button,.hs-hero .hs-button,.hs-section--dark .hs-button,.hs-section--dark a.hs-text-link:is([href^="/"],[href^="#"]),main a.hs-text-link:is([href^="/"],[href^="#"]),main .hs-need-links a[href^="/"],.hs-more-portfolio>summary,.hs-private-gallery>summary),.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-trigger,.hs-direct-close{
+ background-image:var(--hs-control-ornament);background-size:68px 100%,68px 100%;background-position:right center;background-repeat:no-repeat
+}
+.hs-focus :is(.hs-button--solid,.hs-hero .hs-button--solid),.hs-direct-trigger,.hs-direct-close,.hs-focus .hs-section--dark a.hs-text-link:is([href^="/"],[href^="#"]){background-image:var(--hs-control-ornament-dark)}
+.hs-focus .hs-section--dark .hs-button--solid,.hs-focus .hs-goal-contact .hs-button--solid{background-image:var(--hs-control-ornament)}
+.hs-focus .hs-button:not(.hs-button--solid){border-color:var(--hs-control-border);color:var(--hs-gold)}
+.hs-focus .hs-section--dark .hs-button:not(.hs-button--solid){border-color:var(--hs-gold-light);color:var(--hs-gold-light)}
+.hs-focus :is(.hs-more-portfolio,.hs-private-gallery)>summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--hs-control-height);max-width:100%;padding:10px var(--hs-control-padding);border:1px solid var(--hs-control-border);border-radius:var(--hs-control-radius);background-color:#fff;color:var(--hs-gold);font-weight:550;line-height:1.35;cursor:pointer;text-align:center;list-style:none}
+.hs-focus :is(.hs-more-portfolio,.hs-private-gallery)>summary::-webkit-details-marker{display:none}
+.hs-focus :is(.hs-more-portfolio,.hs-private-gallery)>summary::after{content:"";width:12px;height:12px;flex-shrink:0;background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat}
+.hs-focus :is(.hs-more-portfolio,.hs-private-gallery)[open]>summary::after{background-size:100% 1.5px,0 0}
+.hs-focus :is(.hs-more-portfolio,.hs-private-gallery)>summary:hover{background-color:#f5f2eb}
+.hs-focus .hs-more-portfolio{margin-top:20px}
+.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-trigger,.hs-direct-close{border-radius:var(--hs-control-radius)}
+.hs-direct-close{border:1px solid var(--hs-gold-light)}
+.hs-focus .hs-service-decision>summary{background-image:var(--hs-control-ornament);background-size:68px 100%,68px 100%;background-repeat:no-repeat;background-position:right 30px center}
+.hs-focus .hs-service-decision>summary:hover{background-color:var(--hs-soft)}
+@media(max-width:520px){.hs-focus .hs-section-nav{gap:8px}.hs-focus .hs-section-nav a{font-size:.87rem;padding-inline:14px}.hs-focus .hs-actions{gap:10px}.hs-focus .hs-actions a.hs-text-link{min-height:var(--hs-control-height)}.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-close{background-size:44px 100%,44px 100%;background-position:center}}
+@media(forced-colors:active){.hs-focus :is(.hs-button,.hs-text-link,.hs-more-portfolio>summary,.hs-private-gallery>summary,.hs-service-decision>summary),.hs-header .hs-menu-open,.hs-menu .hs-menu-close,.hs-direct-trigger,.hs-direct-close{background-image:none;color:ButtonText;border-color:ButtonText}.hs-focus .hs-button--solid{background:ButtonFace;color:ButtonText}}
