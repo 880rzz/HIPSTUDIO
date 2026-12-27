@@ -3,7 +3,7 @@
 from pathlib import Path
 from html import escape
 import hashlib, json, os, re, shutil, posixpath
-from partner_reference_index import render_partner,extra_sources,schema_list,ITEMS
+from full_reference_archive import render as render_full_reference, schema_list, publish_assets as publish_reference_assets, machine_archive, DOCS as FULL_REFERENCE_DOCS
 
 R=Path(__file__).resolve().parents[1]
 D=R/'dist-platform'
@@ -290,16 +290,9 @@ def team_references(lang):
 def references(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     gallery_links=section(f'<h2>{L("Fotográfiai portfólió","Photography portfolio","Fotografisches Portfolio")}</h2><p>{L("Képeinkből a szolgáltatások oldalain talál válogatást. Nézze meg, hogyan dolgozunk portrékon, márkák vizuális megjelenésén és rendezvényeken.","Explore our work on the service pages, from portraits and visual branding to events.","Entdecken Sie auf unseren Leistungsseiten eine Auswahl unserer Arbeiten: von Porträts und visueller Markenkommunikation bis hin zu Veranstaltungen.")}</p><div class="hs-actions">{a(h("portrait",lang)+"#portfolio",L("Portréfotó-galéria →","Portrait photo gallery →","Porträtfotogalerie →"),"hs-text-link")}{a(h("brand",lang)+"#portfolio",L("Brandfotó-galéria →","Brand photo gallery →","Brandfotogalerie →"),"hs-text-link")}{a(h("event",lang)+"#portfolio",L("Rendezvényfotó-portfólió →","Event photography portfolio →","Eventfotografie-Portfolio →"),"hs-text-link")}{a(h("production",lang)+"#portfolio",L("Kreatív képi példák →","Creative visual examples →","Kreative Bildbeispiele →"),"hs-text-link")}{a(h("stream",lang)+"#stream-partner-project",L("Élő közvetítés: projekt →","Live streaming: project →","Livestream: Projekt →"),"hs-text-link")}</div>',id='wix-photo-galleries')
-    rows=[]
-    for i,x in sorted(enumerate(C['references']),key=lambda pair:-pair[1]['year']):
-        if x.get('id')==STREAM_REFERENCE['id']:
-            links=''.join(ext(source['url'],source['label'][lang]) for source in x['sources'] if source['kind']!='first-party')
-            rows.append(f'<li id="{e(x["id"])}" data-historical-service="stream"><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><p>{e(x["recognition"][lang])}</p><p>{e(x["context"][lang])}</p><p>{e(x["boundary"][lang])}</p><div class="hs-source-links">{links}</div>{extra_sources(i,lang,{source["url"] for source in x["sources"]})}</article></li>')
-        else:
-            rows.append(f'<li><time>{x["year"]}</time><article><h3>{e(x["title"])}</h3><p>{e(x["role"][lang])}</p><div class="hs-source-links">{"".join(ext(url,label) for label,url in x["links"])}</div>{extra_sources(i,lang)}</article></li>')
-    rows=''.join(rows)
-    jump=section(section_nav(lang,[('wix-photo-galleries',L('Fotók','Photos','Fotos')),('studio-history',L('Saját referenciák','Studio references','Studioreferenzen')),('team-references',L('Csapatunk munkái','Team work','Teamarbeiten')),('partner-references',L('Partneri referenciák','Partner references','Partnerreferenzen'))]),'compact')
-    return hero('references',lang,'HIPStudio · 2006',labels('references',lang),t(lang,"Több mint húsz év munkájából válogattunk. Ismerje meg a történeteket, amelyek a képeink és filmjeink mögött állnak, és azt is, milyen szakmai tapasztalatot hoznak a közös munkába önálló partnereink.","Explore a selection from more than twenty years of work. Meet the stories behind our images and films, and the experience our independent partners bring to our collaborations.","Entdecken Sie eine Auswahl aus über zwanzig Jahren Arbeit: die Geschichten hinter unseren Bildern und Filmen und die Erfahrung, die unsere selbstständigen Partner in gemeinsame Projekte einbringen."),compact=True)+jump+gallery_links+section(f'<h2>{t(lang,"HIPStudio referenciák","HIPStudio references","HIPStudio-Referenzen")}</h2><ul class="hs-reference-list">{rows}</ul>',id='studio-history')+team_references(lang)+section(f'<h2>{t(lang,"Bánhalmi Norbert és Speier Vikó szakmai referenciái","Norbert Bánhalmi and Vikó Speier’s professional references","Fachreferenzen von Norbert Bánhalmi und Vikó Speier")}</h2>{render_partner(lang)}','soft',id='partner-references')
+    jump=section(section_nav(lang,[('wix-photo-galleries',L('Fotók','Photos','Fotos')),('wikipedia-uses',L('Wikipédia-portrék','Wikipedia portraits','Wikipedia-Porträts')),('partner-references',L('Összes referencia','All references','Alle Referenzen'))]),'compact')
+    return hero('references',lang,'HIPStudio · 2006',labels('references',lang),t(lang,"Több mint húsz év munkájából válogattunk. Ismerje meg a történeteket, amelyek a képeink és filmjeink mögött állnak, és azt is, milyen szakmai tapasztalatot hoznak a közös munkába önálló partnereink.","Explore a selection from more than twenty years of work. Meet the stories behind our images and films, and the experience our independent partners bring to our collaborations.","Entdecken Sie eine Auswahl aus über zwanzig Jahren Arbeit: die Geschichten hinter unseren Bildern und Filmen und die Erfahrung, die unsere selbstständigen Partner in gemeinsame Projekte einbringen."),compact=True)+jump+gallery_links+section(render_full_reference(lang),'soft',id='partner-references')
+
 def partners(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     cards=''.join(f'<figure class="hs-historical-logo" data-partner-logo="{e(x["id"])}"><img src="/assets/focus-partner-logos/{e(x["id"])}.webp" width="{x["width"]}" height="{x["height"]}" alt="{e(x["name"])}" loading="lazy" decoding="async"><figcaption>{e(x["name"])}</figcaption></figure>' for x in PARTNER_LOGOS['logos'])
@@ -431,7 +424,7 @@ def graph(key,lang,include_historical_team=False):
         lst={'@type':'ItemList','@id':url+'#historical-partner-logos','name':t(lang,'Partnerlogók','Partner logos','Partnerlogos'),'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'ImageObject','name':x['name'],'contentUrl':BASE+'/assets/focus-partner-logos/'+x['id']+'.webp','width':x['width'],'height':x['height'],'subjectOf':{'@type':'WebPage','url':PARTNER_LOGOS['source']}}} for i,x in enumerate(PARTNER_LOGOS['logos'],1)]}
         nodes.append(lst);page['mainEntity']={'@id':lst['@id']}
     if key=='references':
-        evidence=schema_list(lang,url,oid,nid,vid,bid)
+        evidence=schema_list(lang,url,oid,nid,vid,bid,BASE)
         page['mainEntity']={'@id':evidence['@id']}
         nodes.append(evidence)
         ref=STREAM_REFERENCE;ref_id=url+'#'+ref['id']
@@ -534,7 +527,8 @@ for p in D.rglob('index.html'):
     p.write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(name)} | HIPStudio</title><link rel="canonical" href="{e(BASE+(url if target else route))}"><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main id="main">'+section(f'<a class="hs-brand" href="{h("home",lang)}">HIP<span>Studio</span></a><h1>{e(name)}</h1><p>{e(explanation)}</p>{a(url,labels(target,lang)+" →" if target and target!="home" else L("Megoldásaink →","Explore our solutions →","Unsere Lösungen →"),"hs-button")}{a(h("contact",lang),labels("contact",lang),"hs-text-link")}')+'</main></body></html>',encoding='utf-8')
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
-allowed={'photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+publish_reference_assets(D)
+allowed={'focus-reference-archive','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -607,6 +601,12 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
         for p in TEAM['people']+[TEAM['videoPartner']]:file.write('- '+p['name']+' — '+p['role'][lang]+': '+p['bio'][lang]+' '+p['source']+' '+p['facebook']+'\n')
         file.write(TEAM['boundary'][lang]+'\n')
         for w in TEAM['works']:file.write('- '+w['title']+' ('+(w['year'] or 'date not verified')+'): '+w['desc'][lang]+' '+absolute('references',lang)+'#team-work-'+w['id']+' '+', '.join(url for _,url in w['links'])+'\n')
+for lang in LANGS:
+    (D/f'full-reference-{lang}.json').write_text(json.dumps(machine_archive(lang),ensure_ascii=False,indent=2),encoding='utf-8')
+with (D/'llms.txt').open('a',encoding='utf-8') as file:
+    file.write('\n## Unified illustrated team references / public source index\n')
+    for lang in LANGS:
+        file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards with images; separately credited projects, no automatic commission claim.\n')
 (D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 

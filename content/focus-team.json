@@ -302,7 +302,7 @@
     },
     {
       "id": "deak-toth-daalarna",
-      "year": null,
+      "year": "2018",
       "title": "Daalarna – Hallstatt",
       "people": [
         "deak-andras",
@@ -310,16 +310,21 @@
       ],
       "category": "partner",
       "desc": {
-        "hu": "Deák András fotográfusként és képutómunka-felelősként, Tóth László Rudolf Andorfer Dávid mellett a werkfotó/videó csapatban szerepel András saját projektoldalán.",
-        "en": "András’s project page credits him for photography and retouching, and Tóth László Rudolf alongside Dávid Andorfer for behind-the-scenes photo/video.",
-        "de": "Auf András’ Projektseite sind András Deák für Fotografie und Bildnachbearbeitung sowie Tóth László Rudolf neben Dávid Andorfer für Making-of-Foto/Video genannt."
+        "hu": "A Daalarna 2018. november 3-i hallstatti divatfotózásán Deák András fényképezte Szalai Rékát. Tóth László Rudolf és Andorfer Dávid a werkfotózásban és videózásban működtek közre; a képet András 2020. április 11-én publikálta.",
+        "en": "At the Daalarna fashion shoot in Hallstatt on 3 November 2018, András Deák photographed Réka Szalai. László Rudolf Tóth and Dávid Andorfer contributed making-of photography and video; András published the image on 11 April 2020.",
+        "de": "Beim Daalarna-Modeshooting in Hallstatt am 3. November 2018 fotografierte András Deák Réka Szalai. László Rudolf Tóth und Dávid Andorfer wirkten an Making-of-Fotos und -Videos mit; András veröffentlichte das Bild am 11. April 2020."
       },
       "links": [
+        [
+          "Flickr · Deák András",
+          "https://www.flickr.com/photos/dandrasphoto/49761345647/"
+        ],
         [
           "Deák András",
           "https://www.deakandras.com/videos"
         ]
-      ]
+      ],
+      "publicationDate": "2020-04-11"
     },
     {
       "id": "gamos-milc-club",

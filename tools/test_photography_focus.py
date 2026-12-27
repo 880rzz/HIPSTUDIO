@@ -76,6 +76,8 @@ for m in (C['homeServiceMedia'],C['serviceHeroMedia']):
     for key,v in m.items():
         if v['kind']=='photo':assert by_id[v['id']]['service']==key
 assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
+FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
+assert len(FULL_REFERENCE_ASSETS)==319
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
 assert len(LOGOS)==F['historicalPartnerLogos']==84 and len({x['name'] for x in LOGOS})==len(LOGOS)
 LOGO_PATHS={'/assets/focus-partner-logos/'+x['id']+'.webp':x for x in LOGOS}
@@ -214,6 +216,12 @@ for route in F['primaryRoutes']:
                 assert a['srcset']==', '.join('/assets/focus-streaming-partner/'+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
                 assert a.get('fetchpriority')=='high' if key=='stream' and record['id']=='broadcast-control' else a.get('loading')=='lazy'
                 continue
+            if source.startswith('/assets/focus-reference-archive/'):
+                assert route in C['routes']['references'].values() and source in FULL_REFERENCE_ASSETS
+                a0=FULL_REFERENCE_ASSETS[source];assert a.get('alt') and int(a['width'])==a0['width'] and int(a['height'])==a0['height']
+                assert a.get('loading')=='lazy' and a.get('decoding')=='async'
+                assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==a0['sha256']
+                continue
             assert source in allowed_portfolio,(route,source)
             i,v=allowed_portfolio[source]
             assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals) and a.get('alt')==i['alt'][lang]
@@ -270,8 +278,8 @@ for route in F['primaryRoutes']:
         assert 'id="'+CONF['id']+'"' not in html and 'id="'+PARTNER['id']+'"' not in html
     if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' not in html
 
-    assert 'href="'+C['teamStory']['source']+'"' not in html
-    assert 'href="'+STREAM['sources'][0]['url']+'"' not in html
+    if route not in C['routes']['references'].values():assert 'href="'+C['teamStory']['source']+'"' not in html
+    if route not in C['routes']['references'].values():assert 'href="'+STREAM['sources'][0]['url']+'"' not in html
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
         assert html.count('id="'+STREAM['id']+'"')==1 and html.count('data-historical-service="stream"')==1
@@ -287,7 +295,7 @@ for route in F['primaryRoutes']:
         assert 'id="wix-photo-galleries"' in html
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
         assert 'id="studio-history"' in html and 'data-archive-search hidden' in html
-        assert all('#'+id in html for id in ('wix-photo-galleries','studio-history','partner-references'))
+        assert all('#'+id in html for id in ('wix-photo-galleries','public-reference-catalog','partner-references'))
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]
         assert len(wix_nodes)==0
         assert not any(n.get('@type')=='VideoObject' for n in graph)
@@ -395,13 +403,22 @@ assert len(P['items'])==len({x['id'] for x in P['items']})==293
 assert sum('existingHipIndex' in x for x in P['items'])==11
 for lang in ('hu','en','de'):
     path=D/C['routes']['references'][lang].strip('/')/'index.html'; text=path.read_text()
-    assert len(re.findall(r'<article class="hs-partner-card" id="partner-[^"]+"',text))==293
+    d=json.loads(gzip.decompress((R/f'content/full-reference-{lang}.json.gz').read_bytes()))
+    assert d['count']==312 and len(d['records'])==325
+    assert len({x['id'] for x in d['records']})==325
+    assert sum(r['top'] for r in d['records'])==312
     for x in P['items']:
-        assert 'id="partner-'+x['id']+'"' in text
+        assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
+    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==332
+    for x in d['records']:
+        assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS and x['image'] in text
+    machine=json.loads((D/f'full-reference-{lang}.json').read_text())
+    assert machine['recordCount']==325 and machine['count']==312 and machine['references']==d['records']
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
-    assert itemlist['numberOfItems']==282
+    assert itemlist['numberOfItems']==325
+    assert all(x['item']['image']['contentUrl'].startswith(M['base']+'/assets/focus-reference-archive/') for x in itemlist['itemListElement'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
@@ -442,7 +459,7 @@ for lang in ('hu','en','de'):
     for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
     assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
 print('Team and attribution PASS: 10 founding team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
-print('Partner reference PASS: 293 source records x 3 languages, 11 exact overlaps retained within historical projects, separated legal entities, shared work location, no implied transferred commission.')
+print('Partner reference PASS: 312 primary/325 total records × 3 languages, 319 verified image assets, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.
