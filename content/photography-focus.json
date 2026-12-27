@@ -1,5 +1,5 @@
 {
-  "version": "hipstudio-brand-voice-2026-12-26",
+  "version": "hipstudio-goal-first-home-2026-12-27",
   "status": "review",
   "brand": "HIPStudio",
   "domain": "https://www.hipstudio.hu",
@@ -1360,19 +1360,19 @@
   },
   "homeDecision": {
     "headline": {
-      "hu": "A jó kommunikáció kapcsolatot épít.",
-      "en": "Good communication builds relationships.",
-      "de": "Gute Kommunikation schafft Verbindungen."
+      "hu": "Fotó, film és hang. Az Ön története.",
+      "en": "Photography, film and sound. Your story.",
+      "de": "Foto, Film und Ton. Ihre Geschichte."
     },
     "lead": {
-      "hu": "Nem a leghangosabb üzenet marad meg, hanem az, amelyik célba ér. Portré, brandfotó, rendezvény, film, podcast és élő közvetítés: a HIPStudio egy kézben tartja a digitális tartalom és a produkció megvalósítását.",
-      "en": "It is not the loudest message that stays with us, but the one that connects. Portraits, brand photography, events, film, podcasts and live streaming: HIPStudio brings digital content and production together.",
-      "de": "Nicht die lauteste Botschaft bleibt im Gedächtnis, sondern die, die ankommt. Porträts, Brandfotografie, Events, Film, Podcasts und Livestreaming: HIPStudio vereint digitale Inhalte und Produktion."
+      "hu": "Egy vezetőnek, egy művésznek vagy egy egész csapatnak másra van szüksége. Abból indulunk ki, amit Ön meg szeretne mutatni.",
+      "en": "A company leader, an artist and a whole team need different things. We start with what you want to show.",
+      "de": "Eine Führungskraft, ein Künstler oder ein ganzes Team braucht jeweils etwas anderes. Wir beginnen mit dem, was Sie zeigen möchten."
     },
     "market": {
-      "hu": "A minőségből nem alkuszunk. Több mint húsz éve együtt dolgozó szakmai magunk Budapestről, országos kapcsolati hálóval szervezi meg a feladathoz illő csapatot.",
-      "en": "We do not compromise on quality. Our core team has worked together for over twenty years, bringing the right specialists together from Budapest and across Hungary.",
-      "de": "Bei der Qualität gehen wir keine Kompromisse ein. Unser Kernteam arbeitet seit über zwanzig Jahren zusammen und stellt von Budapest aus die passenden Fachleute aus ganz Ungarn zusammen."
+      "hu": "Budapestről egész Magyarországon szervezünk fotós, filmes és hangprodukciókat a szakmai hálózatunkkal.",
+      "en": "From Budapest, we organise photography, film and audio productions across Hungary through our professional network.",
+      "de": "Von Budapest aus organisieren wir mit unserem Fachnetzwerk Foto-, Film- und Tonproduktionen in ganz Ungarn."
     },
     "decisionTitle": {
       "hu": "Egyszeri feladat vagy folyamatos jelenlét?",
@@ -1740,28 +1740,28 @@
   },
   "homeServiceMedia": {
     "portrait": {
-      "kind": "photo",
-      "id": "portrait-17"
+      "kind": "line-drawing",
+      "id": "portrait"
     },
     "brand": {
-      "kind": "photo",
-      "id": "portfolio-27"
+      "kind": "line-drawing",
+      "id": "brand"
     },
     "event": {
-      "kind": "photo",
-      "id": "commercial-35"
+      "kind": "line-drawing",
+      "id": "event"
     },
     "production": {
-      "kind": "photo",
-      "id": "portfolio-01"
+      "kind": "line-drawing",
+      "id": "production"
     },
     "podcast": {
-      "kind": "podcast-still",
-      "id": "bge-business-episode6"
+      "kind": "line-drawing",
+      "id": "podcast"
     },
     "stream": {
-      "kind": "partner-photo",
-      "id": "broadcast-control"
+      "kind": "line-drawing",
+      "id": "stream"
     }
   },
   "serviceHeroMedia": {
