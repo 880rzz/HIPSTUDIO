@@ -329,3 +329,40 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus #founding-team .hs-wrap,.hs-focus .hs-team-grid,.hs-focus .hs-team-card .hs-actions,.hs-focus .hs-team-card .hs-source-links{min-width:0;max-width:100%}
 .hs-focus #founding-team h2,.hs-focus #founding-team h3,.hs-focus #founding-team p,.hs-focus .hs-team-card a{hyphens:auto;overflow-wrap:break-word}
 .hs-focus .hs-team-card a{min-width:0;max-width:100%}
+
+/* Shared reference timeline: original source imagery and project group hierarchy, HIPStudio palette. */
+.hs-focus #partner-references .hs-wrap{max-width:var(--hs-width)}
+.hs-focus #partner-references :is(.container,.wrap,.reference-card-content,.reference-card-media,.reference-card-sources,.reference-work-list,.reference-publication-links,.reference-related-links,.portrait-source-guide){min-width:0;max-width:100%}
+.hs-focus #partner-references :is(.reference-work-list,.wiki-portrait-index ul){list-style:none;padding-inline-start:0;margin:0}
+.hs-focus #partner-references .reference-work-list>li{padding-block:clamp(16px,3vw,34px);border-bottom:1px solid var(--hs-line)}
+.hs-focus #partner-references .reference-card{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:start;gap:12px clamp(16px,3vw,36px);padding:0;border:0;min-width:0}
+.hs-focus #partner-references .reference-card-media{grid-column:1;align-self:start;grid-row:1 / span 2}
+.hs-focus #partner-references .reference-card-media figure{margin:0;max-width:100%;min-width:0}
+.hs-focus #partner-references .reference-card-media img{width:100%;height:auto;max-height:620px;object-fit:contain;object-position:center;display:block}
+.hs-focus #partner-references .reference-card-media figcaption{font-size:.8rem;color:var(--hs-muted);margin-top:8px;line-height:1.45;overflow-wrap:break-word}
+.hs-focus #partner-references .reference-card-content{grid-column:2;grid-row:1;min-width:0}
+.hs-focus #partner-references .reference-card-sources{grid-column:2;grid-row:2;min-width:0;overflow-wrap:anywhere;align-self:start}
+.hs-focus #partner-references .reference-card-title{font-size:clamp(1.12rem,2vw,1.58rem);line-height:1.32;margin:.15rem 0 .65rem;font-weight:550;letter-spacing:-.02em;overflow-wrap:break-word;hyphens:manual}
+.hs-focus #partner-references .hs-archive-origin{font-size:.88rem;color:#674c18;font-weight:600;line-height:1.45;margin:0 0 8px}
+.hs-focus #partner-references :is(.reference-image-credit,.event-reference-meta,.reference-publication-credit,.reference-image-source,.hs-archive-original){color:#4b4d50;font-size:.84rem;line-height:1.5;margin:6px 0}
+.hs-focus #partner-references .reference-card-content p{font-size:.98rem;line-height:1.58;margin:.3rem 0 .66rem;overflow-wrap:break-word}
+.hs-focus #partner-references :is(.reference-publication-links,.reference-source-disclosure)>summary{font-size:.92rem;font-weight:600;cursor:pointer;min-height:44px;padding:10px 0}
+.hs-focus #partner-references .reference-card-source-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding-block:4px 10px}
+.hs-focus #partner-references .reference-card-source-links a{min-height:0;display:inline;color:#63470f;text-decoration:underline;text-underline-offset:.2em;line-height:1.5;font-size:.9rem;max-width:100%;overflow-wrap:break-word}
+.hs-focus #partner-references :is(.reference-card-content,.reference-card-sources,.reference-related-links) a{color:#63470f;white-space:normal;overflow-wrap:break-word}
+.hs-focus #partner-references .reference-person-arrow{display:inline-block;width:.7em;height:.7em;vertical-align:baseline;margin-inline-start:.12em}
+.hs-focus #partner-references .reference-card :is(ul,ol){padding-inline-start:1.15rem;overflow-wrap:break-word;margin-block:.6rem}
+.hs-focus #partner-references .grouped-reference-project .reference-card{grid-template-columns:minmax(0,34%) minmax(0,1fr);margin-block:18px;border-top:1px solid var(--hs-line);padding-top:18px}
+.hs-focus #partner-references .wiki-portrait-index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-block:24px}
+.hs-focus #partner-references .wiki-portrait-index .reference-card{grid-template-columns:minmax(0,37%) minmax(0,1fr)}
+.hs-focus #partner-references #wikipedia-uses{margin-block:40px 56px}
+.hs-focus #partner-references :is(.reference-menu,.hs-year-nav){margin-block:16px 28px}
+.hs-focus #partner-references .reference-card [data-reference-legacy]{grid-column:1 / -1;display:block;height:0;padding:0;pointer-events:none;position:absolute}
+.hs-focus #partner-references .reference-card [id]{scroll-margin-top:96px}
+.hs-focus #partner-references .reference-card img{aspect-ratio:auto}
+.hs-focus #partner-references .reference-card-media img[data-source-text-excerpt]{max-height:none}
+.hs-focus #partner-references .public-reference-group>summary{font-weight:550;color:var(--hs-ink);padding:15px 0;min-height:54px}
+.hs-focus #partner-references .public-reference-group>summary span:first-child{font-size:1.16rem;font-weight:600;color:var(--hs-ink)}
+.hs-focus #partner-references #public-reference-catalog{scroll-margin-top:96px}
+@media(max-width:850px){.hs-focus #partner-references .wiki-portrait-index ul{grid-template-columns:1fr}.hs-focus #partner-references .reference-card{grid-template-columns:minmax(0,33%) minmax(0,1fr)}}
+@media(max-width:580px){.hs-focus #partner-references .reference-card,.hs-focus #partner-references .grouped-reference-project .reference-card,.hs-focus #partner-references .wiki-portrait-index .reference-card{grid-template-columns:minmax(0,1fr);gap:10px}.hs-focus #partner-references .reference-card-media,.hs-focus #partner-references .reference-card-content,.hs-focus #partner-references .reference-card-sources{grid-column:1;grid-row:auto}.hs-focus #partner-references .reference-card-media img{max-height:420px}.hs-focus #partner-references .reference-card-title{font-size:1.25rem}.hs-focus #partner-references .reference-card-source-links{gap:12px}}

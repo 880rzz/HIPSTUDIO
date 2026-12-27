@@ -114,16 +114,17 @@ try{
      await page.locator('main a[href$="#varos-hangja-miskolc-2012"]').click();
      assert.equal(new URL(page.url()).pathname,prefix+c.routes.references[lang]);
      assert.equal(new URL(page.url()).hash,'#varos-hangja-miskolc-2012');
-     const streamingCard=page.locator('#varos-hangja-miskolc-2012');
+     const streamingCard=page.locator('article[data-historical-service="stream"]');
      assert.equal(await streamingCard.count(),1);
      assert.equal(await streamingCard.isVisible(),true);
-     assert.equal(await streamingCard.locator(':scope > article > .hs-source-links > a').count(),5);
-     assert.equal(await streamingCard.locator('a[href$="#page=21"]').count(),0);
-     assert.ok(await streamingCard.locator('.hs-evidence-links .hs-source-links a').count()>=1);
+     assert.equal(await streamingCard.locator('#varos-hangja-miskolc-2012').count(),1);
+     assert.equal(await streamingCard.locator('a[href$="#page=21"]').count(),1);
+     assert.ok(await streamingCard.locator('.hs-evidence-links .hs-source-links a').count()>=6);
      assert.equal(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').count(),1);
-     assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').innerText(),/BANHALMI X HIPStudio/);
+     assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').textContent(),/BANHALMI X HIPStudio/);
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
-     assert.equal(await streamingCard.locator('img,video,audio,iframe').count(),0);
+     assert.equal(await streamingCard.locator('img').count(),1);
+     assert.equal(await streamingCard.locator('video,audio,iframe').count(),0);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      const search=page.locator('[data-archive-search]');
@@ -138,11 +139,18 @@ try{
      assert.equal(await page.locator(anchor).isVisible(),true);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      const year=page.locator('.hs-reference-year').first();
+     assert.equal(await year.getAttribute('open')!==null,true);
+     const secondYear=page.locator('.hs-reference-year').nth(1);
+     await secondYear.locator(':scope > summary').click();
+     assert.equal(await year.getAttribute('open'),null);
      await year.locator(':scope > summary').click();
      const card=year.locator('.hs-partner-card').first();
      assert.equal(await card.isVisible(),true);
-     await card.locator('.hs-evidence-links > summary').click();
+     await card.locator('.hs-evidence-links > summary').first().click();
      assert.equal(await card.locator('.hs-source-links a').first().isVisible(),true);
+     assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),312);
+     assert.equal(await page.locator('#partner-references img[src*="focus-reference-archive/"]').count(),332);
+     assert.ok(await page.locator('#public-reference-catalog article.hs-partner-card').evaluateAll(cards=>cards.every(card=>card.querySelector(':scope > [data-reference-slot=media] img'))));
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
    await page.setViewportSize({width:390,height:844});
@@ -161,7 +169,7 @@ try{
    assert.equal(await form.locator('[name=name]').inputValue(),'QA only');
  }
  await fs.mkdir('audit/focus-screenshots',{recursive:true});
- for(const width of [390,1440]){await page.setViewportSize({width,height:900});for(const key of ['home',...c.serviceGroups]){await page.goto(origin+prefix+c.routes[key].hu,{waitUntil:'load'});await page.screenshot({path:`audit/focus-screenshots/${key}-${width}.png`,fullPage:true});}}
+ for(const width of [390,1440]){await page.setViewportSize({width,height:900});for(const key of ['home','references',...c.serviceGroups]){await page.goto(origin+prefix+c.routes[key].hu,{waitUntil:'load'});await page.screenshot({path:`audit/focus-screenshots/${key}-${width}.png`,fullPage:true});}}
  assert.deepEqual(posts,[]);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  assert.equal((await context.cookies()).length,0);
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);

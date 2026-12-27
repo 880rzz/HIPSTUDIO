@@ -21,7 +21,7 @@
     const count=archive.querySelector('[data-archive-count]');
     const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase().trim();
     const records=[...document.querySelectorAll('article.hs-partner-card[id]')].map(card=>({
-      id:card.id,title:card.querySelector('h3')?.textContent||'',year:card.dataset.archiveYear||'',
+      id:card.id,title:card.querySelector('[data-reference-slot=title],h3,h4')?.textContent||'',year:card.dataset.archiveYear||'',
       text:normalize((card.dataset.archiveYear||'')+' '+card.textContent)
     }));
     input.addEventListener('input',()=>{
@@ -43,7 +43,10 @@
       if(!target||!target.closest('#partner-references')&&!target.closest('#studio-history'))return;
       if(target.matches('details'))target.open=true;
       for(let node=target.parentElement;node;node=node.parentElement){if(node.matches('details'))node.open=true;}
-      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+      const year=target.closest('details[name=reference-year]');
+      if(year){for(const node of document.querySelectorAll('details[name=reference-year]'))node.open=node===year;}
+      const destination=target.matches('[data-reference-legacy]')?(target.closest('article')||target):target;
+      requestAnimationFrame(()=>destination.scrollIntoView({block:'start'}));
     };
     addEventListener('hashchange',reveal);
     document.addEventListener('click',e=>{

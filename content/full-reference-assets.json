@@ -1,0 +1,3233 @@
+{
+  "sourceRevision": "0774e104f2aa70e14b7fdb4b628e5a9372006b72",
+  "assets": [
+    {
+      "path": "/assets/focus-reference-archive/56ad17f0d965-wiki-original-seidler.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-seidler.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-seidler.webp",
+      "sha256": "56ad17f0d9657abd2ae9430600d0bfe2b256da0e88d2a77233732ec92222d6fa",
+      "width": 1139,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/7afdad4cfb7e-flickr-album-72177720337623409.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720337623409.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720337623409.webp",
+      "sha256": "7afdad4cfb7e509611746bb34808541c47fc6d3542c0d10e92183cb4750afffb",
+      "width": 800,
+      "height": 600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Vikó Speier & Norbert Bánhalmi | BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/b9c4a426d801-golin-ketchum-christmas-2026.jpg",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/golin-ketchum-christmas-2026.jpg",
+      "sourcePath": "/assets/img/events/reference-covers/golin-ketchum-christmas-2026.jpg",
+      "sha256": "b9c4a426d801621eb6d79725bf8afec0c196ae3b1ba88a8e64184bea32851203",
+      "width": 1024,
+      "height": 768,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/5e90e668ca9f-rolunk-vienna-ambassador-b-norbert.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-vienna-ambassador-b-norbert.webp",
+      "sourcePath": "/assets/img/events/reference-covers/rolunk-vienna-ambassador-b-norbert.webp",
+      "sha256": "5e90e668ca9f81e7adc996249b7aa3156ce575980a1b98f69256b35c7a695b45",
+      "width": 1050,
+      "height": 592,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/349725c79e60-flickr-album-72177720337673039.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720337673039.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720337673039.webp",
+      "sha256": "349725c79e607d83db72bf0fcce6890647ec4b7fd3420820402d14539e78bba7",
+      "width": 768,
+      "height": 1024,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert | BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9ce4306b8b28-vienna-gospel-christmas-choir.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vienna-gospel-christmas-choir.webp",
+      "sourcePath": "/assets/img/references/media/vienna-gospel-christmas-choir.webp",
+      "sha256": "9ce4306b8b28ce9e891ef1b16ef1951eca8d64e97e3507afe8cdeb7ae0fa5dcd",
+      "width": 1440,
+      "height": 1080,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/4e8bb81f07d4-wiki-original-gauder.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-gauder.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-gauder.webp",
+      "sha256": "4e8bb81f07d4f461091815655d63300b51507af56d0ba1fb6cd11f651dc330aa",
+      "width": 1200,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Gauder-Mil%C3%A1n-Portre.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/33b8d5a1dc5d-owner-selected-padel-budapest-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-padel-budapest-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-padel-budapest-2026.webp",
+      "sha256": "33b8d5a1dc5dd1204bb9704689306741ce0cbf1237ca036a3685b2911e800c3a",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/2a3bd0f64a7a-culture-gallery-baka.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/culture-gallery-baka.webp",
+      "sourcePath": "/assets/img/events/reference-covers/culture-gallery-baka.webp",
+      "sha256": "2a3bd0f64a7a8f127218059db191d614b3620962d6524f46308fd5e17bd1cc21",
+      "width": 1000,
+      "height": 750,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bf09da25769c-owner-selected-military-sports-awards-budapest-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-military-sports-awards-budapest-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-military-sports-awards-budapest-2026.webp",
+      "sha256": "bf09da25769c737b3b49fd99b53e7e5a51b4abd568f4b65dd12b3cb9cacef084",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/0eca966236e7-wiki-original-deak.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-deak.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-deak.webp",
+      "sha256": "0eca966236e79e5568e42066bcc68dc6702b9187544952cabcd3e2cdb53d625b",
+      "width": 1200,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:De%C3%A1k_Ern%C5%91.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9ec1deb6ba9a-kiskegyed-belvedere-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-belvedere-cover.webp",
+      "sourcePath": "/assets/img/references/media/kiskegyed-belvedere-cover.webp",
+      "sha256": "9ec1deb6ba9a532fc9e431ad0f8ad366a6c4269116d9f6e0b3180fedfa575138",
+      "width": 840,
+      "height": 630,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3e073898d254-owner-selected-hungarian-serbian-generals-football-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-hungarian-serbian-generals-football-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-hungarian-serbian-generals-football-2026.webp",
+      "sha256": "3e073898d254aa1f8c1f5842479421fdb5d2fa19ed41e29ee8f3f1dd24fcafaf",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9d4b1cad505e-flickr-cover-55678787326.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-cover-55678787326.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-cover-55678787326.webp",
+      "sha256": "9d4b1cad505e8ffef4cd2b4cd9ffc101125cb6ed55ec302aea4e1aaf9f3453d5",
+      "width": 900,
+      "height": 675,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/6e401629e6e3-owner-selected-1956-retold-napraforgok.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-1956-retold-napraforgok.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-1956-retold-napraforgok.webp",
+      "sha256": "6e401629e6e30af2fafa66ad19ac968f388004d85b0d2d76aa3ead6783f86a3e",
+      "width": 585,
+      "height": 438,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0cabecae2196-flickr-album-72177720336968123.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720336968123.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720336968123.webp",
+      "sha256": "0cabecae2196935f5b1c96f15e495c785635cb3b762f2efff63fe895453c109e",
+      "width": 720,
+      "height": 406,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6540c62ab982-owner-selected-leopold-neu-sachlich-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-leopold-neu-sachlich-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-leopold-neu-sachlich-2026.webp",
+      "sha256": "6540c62ab9822b9f802c47f2ae427aa8b0f67f6e1040b76eefb46a27f19895c7",
+      "width": 1280,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/19292ba38db4-vipach-spontan-album-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-spontan-album-cover.webp",
+      "sourcePath": "/assets/img/references/media/vipach-spontan-album-cover.webp",
+      "sha256": "19292ba38db4f2ae63b237ade7be7fa5e95860f60a623ee9e7f568921a9bad35",
+      "width": 840,
+      "height": 473,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bdf166d31864-menopauza-szexi-publisher-front-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/menopauza-szexi-publisher-front-cover.webp",
+      "sourcePath": "/assets/img/events/reference-covers/menopauza-szexi-publisher-front-cover.webp",
+      "sha256": "bdf166d3186465f4fa78bd2eeb1679c64c156c413b25488ffc5ffaf4e7b1773e",
+      "width": 556,
+      "height": 792,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "PearlyArt – Jung Gyöngyi"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/2aaf0a0e0841-hungarian-school-centenary-source.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hungarian-school-centenary-source.webp",
+      "sourcePath": "/assets/img/events/reference-covers/hungarian-school-centenary-source.webp",
+      "sha256": "2aaf0a0e0841fd5601bb2f8760f3bf1b773f10e4c93daa838d684541077ee9cb",
+      "width": 1000,
+      "height": 750,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert / Embassy of Hungary in Vienna"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/cbf9a29dc705-flickr-cover-55643687928.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-cover-55643687928.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-cover-55643687928.webp",
+      "sha256": "cbf9a29dc705ed04e0bb09e2da472f63ac3692d1d3ffb1aeb67b0e72f29fc4c3",
+      "width": 900,
+      "height": 675,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/b9c16f81b2e7-vienna-folk-dance-meeting-20261107.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vienna-folk-dance-meeting-20261107.webp",
+      "sourcePath": "/assets/img/references/media/vienna-folk-dance-meeting-20261107.webp",
+      "sha256": "b9c16f81b2e7c869a7a3e46a8a0b4baac42661768b5c7f5a39a9615200406f8d",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/0232495eaffd-owner-selected-om-system-day-the-one-shot-announcement-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-om-system-day-the-one-shot-announcement-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-om-system-day-the-one-shot-announcement-2026.webp",
+      "sha256": "0232495eaffdabdb848862ce3f02b68c664405eb44678439d7b6272f58c1d5bf",
+      "width": 1024,
+      "height": 1280,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f65218594199-nemanja-forbes-portrait.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/nemanja-forbes-portrait.webp",
+      "sourcePath": "/assets/img/references/media/nemanja-forbes-portrait.webp",
+      "sha256": "f6521859419937152828d1e0a5b7ffd1cce51a58e8ef2701edfac2f1902818ef",
+      "width": 764,
+      "height": 501,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/96e59a5d31df-owner-selected-vienna-family-network-team-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-vienna-family-network-team-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-vienna-family-network-team-2026.webp",
+      "sha256": "96e59a5d31df1e0c7a8f2eb46f0fe6bd1a831f5db3b4a06936883141ef177773",
+      "width": 1280,
+      "height": 853,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/4a59daf56a4c-vienna-stephansdom-1956-memorial-interior.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp",
+      "sourcePath": "/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp",
+      "sha256": "4a59daf56a4cc9acf8255bdf6896125a6e1f9c2b37335e4b653c2d8899b00f93",
+      "width": 1440,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/e768388770f8-flickr-album-72177720336290536.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720336290536.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720336290536.webp",
+      "sha256": "e768388770f8e33bb09cf2c18654e03ffb319d87ba0fa2965d4a45949c5d8d2f",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8d7980b1d1a0-vienna-indigo-denim-conversation.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp",
+      "sourcePath": "/assets/img/events/gallery/vienna-indigo-denim-conversation.webp",
+      "sha256": "8d7980b1d1a07cb67f8680913532d9ae5a9ec998a10bac4b07ccdc69854767c7",
+      "width": 1440,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/0880dd70cbdd-vienna-collegium-hungaricum-remembrance-audience.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp",
+      "sourcePath": "/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp",
+      "sha256": "0880dd70cbdd7e2d68a92bd47bc8433890bb10bb217f95b95efabb6f04c862be",
+      "width": 1440,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/265b1cf21783-freiheit-ungarn-1956-source.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/freiheit-ungarn-1956-source.webp",
+      "sourcePath": "/assets/img/events/reference-covers/freiheit-ungarn-1956-source.webp",
+      "sha256": "265b1cf21783f306e01e887a4da16844f07dd1f2869f021877706e00b50f8037",
+      "width": 1000,
+      "height": 667,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/3e392e870e7f-viko-service-design-day-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-service-design-day-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-service-design-day-photo.webp",
+      "sha256": "3e392e870e7f65f4e21aa1b6222c44ffda03983e479fbbb665acee9ee0fb4609",
+      "width": 1200,
+      "height": 800,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Speier Vikó"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/227473c3fd60-wiki-original-fellegi.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-fellegi.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-fellegi.webp",
+      "sha256": "227473c3fd608fc4ae380c2e6e87c119b85daf300b9a542889f21b5a686f3a4e",
+      "width": 1067,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Norbert Bánhalmi"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Norbert Bánhalmi"
+        },
+        "creditText": "Norbert Bánhalmi",
+        "copyrightNotice": "© Norbert Bánhalmi",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Music_and_Words_presents-_%C3%81d%C3%A1m_Fellegi_%E2%80%93_Beethoven%E2%80%99s_Three_Faces.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/3a18920c768b-wiki-original-peter-bence.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-peter-bence.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-peter-bence.webp",
+      "sha256": "3a18920c768bf16af2f0ef39708a5c03b32844547732f7cf2d664f664b380446",
+      "width": 1067,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:P%C3%A9ter_Bence_%E2%80%94_MVM_Dome,_Budapest_-_10_October_2026.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/6673c0336fb1-fotoplus-om-system-pen-2026-programme-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
+      "sourcePath": "/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
+      "sha256": "6673c0336fb1621a48bc4d1ac4fb3ba8b5c21de69cba8899eda89ab0d5afff40",
+      "width": 965,
+      "height": 188,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d3431f5fc480-owner-selected-michael-lackner-empowerus-keynote-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-michael-lackner-empowerus-keynote-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-michael-lackner-empowerus-keynote-2026.webp",
+      "sha256": "d3431f5fc4805981b864b1d6dc1cf31ac590b71ce149aa446d31d8f2ce9e268b",
+      "width": 800,
+      "height": 533,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Viko Speier, Norbert Banhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/cb6cc40a3e01-flickr-album-72177720335829969.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720335829969.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720335829969.webp",
+      "sha256": "cb6cc40a3e011a0673babf461a68ee11684682cb81877cbea09323eb0454e15c",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0054d51da2d5-kiskegyed-kaiser-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-kaiser-cover.webp",
+      "sourcePath": "/assets/img/references/media/kiskegyed-kaiser-cover.webp",
+      "sha256": "0054d51da2d5e766236bf60bbcda3e0faff8cc46d3ce247a376a1a2f1dca7bd1",
+      "width": 840,
+      "height": 725,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/926a944bde2c-flickr-album-72177720335691211.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720335691211.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720335691211.webp",
+      "sha256": "926a944bde2c654b52b6c48ca198900f3c119cad29f7277463cc065c82ef2e76",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/0cfc839f9060-flickr-cover-55519731044.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-cover-55519731044.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-cover-55519731044.webp",
+      "sha256": "0cfc839f906029546cc79ddf62dc11c731fc65fb18cf015f0f130b4eb0fe2bec",
+      "width": 900,
+      "height": 600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9b4f6e68114c-owner-selected-nyar-unnep-vienna-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-nyar-unnep-vienna-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-nyar-unnep-vienna-2026.webp",
+      "sha256": "9b4f6e68114c6a040081ebd4bbc26faa817f2b4fd26fd5fd8b7edda336d7761a",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/e3dc13e795f4-balaton-tekerj-a-sereggel-cyclists.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp",
+      "sourcePath": "/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp",
+      "sha256": "e3dc13e795f44924e315b998fc8221a4fb1b03f20797eba5412af650e8ca6d37",
+      "width": 1440,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9b4302566cca-flickr-album-72177720333954919.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720333954919.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720333954919.webp",
+      "sha256": "9b4302566cca154507d285cc17b31ed3d7f073c4a68b3f4cc518e8de4dcc6537",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e81cb0032856-tarcsai-helga-jubilee-rolunk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tarcsai-helga-jubilee-rolunk.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tarcsai-helga-jubilee-rolunk.webp",
+      "sha256": "e81cb003285615c6f1d804facc95416208af5bc1275dba277937c9a6576909e6",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/75e2d87823bd-vienna-hungarian-delegation-greeting.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp",
+      "sourcePath": "/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp",
+      "sha256": "75e2d87823bda5ae1f2495710663cff030d995415827a3306c983ed6a14c3664",
+      "width": 1440,
+      "height": 960,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/3f52d9e27d8e-orf-2026-phones-article-capture.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/orf-2026-phones-article-capture.webp",
+      "sourcePath": "/assets/img/references/media/orf-2026-phones-article-capture.webp",
+      "sha256": "3f52d9e27d8eb60ede1be38be8bce003f5f0d86a97c1cf12f98573ce6ef94498",
+      "width": 1100,
+      "height": 213,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/31497d300475-fotosviadal-2026-instagram-preview.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2026-instagram-preview.webp",
+      "sourcePath": "/assets/img/references/media/fotosviadal-2026-instagram-preview.webp",
+      "sha256": "31497d300475680164319de6ac4374f2f95db7cf3051f4c2ad0c248c62dc830e",
+      "width": 1000,
+      "height": 597,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/513d8fff052e-flickr-album-72177720333252402.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720333252402.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720333252402.webp",
+      "sha256": "513d8fff052e104d4f252a2124060e58ed80fab2581aa29be9acb10ae96f2e14",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/23572db66436-viko-silvia.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-silvia.webp",
+      "sourcePath": "/assets/img/references/media/viko-silvia.webp",
+      "sha256": "23572db66436840eb358beac9eb4d6d959689f2a80275f6390230ea226c4b480",
+      "width": 800,
+      "height": 389,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cd7131cdd43e-peter-magyar-commons-reference.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
+      "sourcePath": "/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
+      "sha256": "cd7131cdd43e54f362acdabfb6d5e2733441a752dced29278e329d162a7fbb96",
+      "width": 640,
+      "height": 853,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/390911a4c210-wiki-original-magyar.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-magyar.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-magyar.webp",
+      "sha256": "390911a4c21056b2a44cb92d773d6ab3e61447888b07cb73533345cf7a1d8ccd",
+      "width": 1201,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Norbert Banhalmi"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Norbert Banhalmi"
+        },
+        "creditText": "Norbert Banhalmi",
+        "copyrightNotice": "© Norbert Banhalmi",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/67e9f57dc33e-wiki-original-azahriah.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/wiki-original-azahriah.webp",
+      "sourcePath": "/assets/img/references/media/wiki-original-azahriah.webp",
+      "sha256": "67e9f57dc33e3fa84c2aee30da1ffede347ba901e09b253250bd1e55c52b2bad",
+      "width": 1067,
+      "height": 1600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert",
+        "copyrightNotice": "© Bánhalmi Norbert",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Azahriah,_Rendszerbont%C3%B3_Nagykoncert._2026.04.10._Budapest,_Hero_square.jpg"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/29308adb9d42-youtube-JPgM6Bo9ukU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-JPgM6Bo9ukU.webp",
+      "sourcePath": "/assets/img/references/media/youtube-JPgM6Bo9ukU.webp",
+      "sha256": "29308adb9d4271b369d039471e27d1738876b7a4adbdbcc571819527764773de",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/03d1d842205b-flickr-cover-55158452595.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-cover-55158452595.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-cover-55158452595.webp",
+      "sha256": "03d1d842205b7190e7c369d4ece74973ac00ba4cf17d06f1f9263f8d7851d6ac",
+      "width": 900,
+      "height": 600,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Vikó Speier / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/41885a62459e-flickr-album-72177720332562328.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720332562328.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720332562328.webp",
+      "sha256": "41885a62459e21d9372a2e3c74008fb8e68cf13162de2353cf2de75142cd7dc4",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/4872eba3817b-flickr-album-72177720332243431.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720332243431.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720332243431.webp",
+      "sha256": "4872eba3817bf8cf3e286bd62de391cc153d5d25ea83e18f0d2f57cfffdd2c96",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d7df09a0a3d8-flickr-cover-55098179077.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-cover-55098179077.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-cover-55098179077.webp",
+      "sha256": "d7df09a0a3d8a40ffde262024bb14c08ddb70f50b19f5471a7bc3948411e4976",
+      "width": 900,
+      "height": 677,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/419acf544d79-owner-selected-banhalmi-kata-podcast-portrait-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-banhalmi-kata-podcast-portrait-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-banhalmi-kata-podcast-portrait-2026.webp",
+      "sha256": "419acf544d7900fc3606cf8f62f63645bdc26c12038b9b959e52036447f1939d",
+      "width": 853,
+      "height": 1280,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/b9f4e510a0b9-rolunk-schneider-erzsebet.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-schneider-erzsebet.webp",
+      "sourcePath": "/assets/img/events/reference-covers/rolunk-schneider-erzsebet.webp",
+      "sha256": "b9f4e510a0b958ed6f2130cb32ec1cfb8baf6a8243c76ad9e7428ae992869432",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/a1ef1f7c325c-horizont-far-away-owner-edition.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/horizont-far-away-owner-edition.webp",
+      "sourcePath": "/assets/img/references/media/horizont-far-away-owner-edition.webp",
+      "sha256": "a1ef1f7c325c223adb1ccfacf597829c672bb3f8248b071c0b1e3aca9eaca102",
+      "width": 1100,
+      "height": 1100,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/19045aa43bc4-destination-usa-vienna-source.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/destination-usa-vienna-source.webp",
+      "sourcePath": "/assets/img/events/reference-covers/destination-usa-vienna-source.webp",
+      "sha256": "19045aa43bc476a00d9591286986f2db09edafdda456f8dbae32a5eab63169d2",
+      "width": 1000,
+      "height": 667,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Vikó Speier / BANHALMI Photography · U.S. Embassy in Austria"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/9db57eecdc1c-owner-selected-aranyrozsa-svung-stage-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-aranyrozsa-svung-stage-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-aranyrozsa-svung-stage-2026.webp",
+      "sha256": "9db57eecdc1cc2acc2839c18511dd1bd104db9f6a2729bc7c97d17394665038d",
+      "width": 1280,
+      "height": 721,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/7426a815a285-vfn-instagram-thanks-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vfn-instagram-thanks-source-excerpt.webp",
+      "sourcePath": "/assets/img/references/media/vfn-instagram-thanks-source-excerpt.webp",
+      "sha256": "7426a815a2858e70a32ad396ea213de8674b76221f7c936a64329dfa5b631d62",
+      "width": 896,
+      "height": 335,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bb8336c6e6c4-mfvsz-member-profile-20261220.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/mfvsz-member-profile-20261220.webp",
+      "sourcePath": "/assets/img/references/media/mfvsz-member-profile-20261220.webp",
+      "sha256": "bb8336c6e6c47368b735cdb91ff406018f9d2895ab79502118d9a3cbe6e01975",
+      "width": 1302,
+      "height": 465,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c469aeee57ba-owner-selected-artineris-banhalmi-selection-2026.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-artineris-banhalmi-selection-2026.webp",
+      "sourcePath": "/assets/img/events/reference-covers/owner-selected-artineris-banhalmi-selection-2026.webp",
+      "sha256": "c469aeee57baa5541963b99671d67b9532419e8c9cab9b4a8fa9131a87ef9080",
+      "width": 1024,
+      "height": 1280,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6dd5c50fcd1f-viko-tudashid.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-tudashid.webp",
+      "sourcePath": "/assets/img/references/media/viko-tudashid.webp",
+      "sha256": "6dd5c50fcd1ff962f41c021413dc4807538eecf5a6b73e14af0854b5fafcb56d",
+      "width": 560,
+      "height": 840,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c99807d8195d-viko-tulipan.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-tulipan.webp",
+      "sourcePath": "/assets/img/references/media/viko-tulipan.webp",
+      "sha256": "c99807d8195dbbb8677331b11028c06e862bd7995b53cf1924a3191a1a5f15a2",
+      "width": 800,
+      "height": 533,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ac7c84c36bc0-rolunk-as-i-like-it-exhibition-montage.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp",
+      "sourcePath": "/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp",
+      "sha256": "ac7c84c36bc04f97664cc90bdefd5e4c98f8f61b36f011d59a65d558661a0a8f",
+      "width": 1100,
+      "height": 675,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8fe941424fa4-vipach-eletem-kepe-poster.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-eletem-kepe-poster.webp",
+      "sourcePath": "/assets/img/references/media/vipach-eletem-kepe-poster.webp",
+      "sha256": "8fe941424fa40062b7fe8a82775acd2cd3d16f2af8479b4ce61e4ec6d579a46c",
+      "width": 840,
+      "height": 473,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bf194c98b8a2-vipach-as-i-like-it-poster.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-as-i-like-it-poster.webp",
+      "sourcePath": "/assets/img/references/media/vipach-as-i-like-it-poster.webp",
+      "sha256": "bf194c98b8a272f124da53f795cd8c49e2adef6f711d9cdabca57e05da0b7c29",
+      "width": 840,
+      "height": 473,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/372d10a18b06-becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
+      "sha256": "372d10a18b06245c7fd46d4671a534cf31f7d9e9537f6cd8292f7463f58d219f",
+      "width": 443,
+      "height": 44,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e0ace7a19399-fenymanok-2025-original.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fenymanok-2025-original.webp",
+      "sourcePath": "/assets/img/references/media/fenymanok-2025-original.webp",
+      "sha256": "e0ace7a19399196177defa2c5cf5cec2c87e80938318cdb469f44bdcfc082173",
+      "width": 960,
+      "height": 640,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/63415da86d1c-om-system-day-2025-programme-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+      "sourcePath": "/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+      "sha256": "63415da86d1c18fe7dd3460e2ec87f02fa68a9ccbfb4fb7c793cbc0a6eacb700",
+      "width": 1140,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/516edc329c90-flickr-album-72177720333284169.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720333284169.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720333284169.webp",
+      "sha256": "516edc329c90816879422407c665dae9f7014c33beb426186e456c7199257ed2",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/89b7bca142c9-rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+      "sha256": "89b7bca142c99a2715ddda714988a69f95ab0d42f79f4d24a1e6e9c35c0863fb",
+      "width": 816,
+      "height": 89,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cd9ce220ee70-amcham-future-of-trust-2025-source.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-future-of-trust-2025-source.webp",
+      "sourcePath": "/assets/img/events/reference-covers/amcham-future-of-trust-2025-source.webp",
+      "sha256": "cd9ce220ee70a6abbe9e85ccfca90450cf2e8a90488b22242cbb7aeb6afce8dc",
+      "width": 800,
+      "height": 450,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/68f15f9c841d-orf-2025-collegium-hungaricum-commemoration-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2025-collegium-hungaricum-commemoration-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-2025-collegium-hungaricum-commemoration-headline.webp",
+      "sha256": "68f15f9c841d1edc59af050152b16d5057f69de30a5e70c8c90e527def468336",
+      "width": 492,
+      "height": 54,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ee99b3feada4-flickr-album-72177720333274853.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720333274853.webp",
+      "sourcePath": "/assets/img/events/reference-covers/flickr-album-72177720333274853.webp",
+      "sha256": "ee99b3feada4fcd570db8bbc383d47de684adb954c39823d5ffa161db50be6a2",
+      "width": 720,
+      "height": 480,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3d88db8d1a7d-vertesszolos-museum-source-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-museum-source-title.webp",
+      "sourcePath": "/assets/img/references/media/vertesszolos-museum-source-title.webp",
+      "sha256": "3d88db8d1a7d54a989f519436732405c0c31f0172566d848b35c7fefc2de82c3",
+      "width": 1140,
+      "height": 255,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8e0bc58bf460-youtube-vmYIOMfPJH8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-vmYIOMfPJH8.webp",
+      "sourcePath": "/assets/img/references/media/youtube-vmYIOMfPJH8.webp",
+      "sha256": "8e0bc58bf460109f55b6bf33620b0d45cb425afc41ba29adefa4e46a773708d5",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/62cab39f62d8-fotosviadal-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
+      "sha256": "62cab39f62d8be84bed54c41f23d2e99b34ff34c0ee220ee6f871907c5235336",
+      "width": 498,
+      "height": 136,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cf9bce9024c6-orf-bmi-mentorprogram-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
+      "sha256": "cf9bce9024c65c78ba122b1d3f98e0bbb6c6066bedb478057f3e79d85ea82567",
+      "width": 604,
+      "height": 62,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e3637b68e84e-orf-bmi-fotoklub-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
+      "sha256": "e3637b68e84edcb527645f35b331efe643dac5bd0fa2ddea67f4af7211f6a599",
+      "width": 611,
+      "height": 62,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/04bbb045dee3-kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+      "sha256": "04bbb045dee31fa23d9738d658aeda0de420b623204c6f13cb2cc1b8ac3ae58c",
+      "width": 320,
+      "height": 31,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6285996407f9-orf-2025-bmi-charity-portraits-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2025-bmi-charity-portraits-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-2025-bmi-charity-portraits-headline.webp",
+      "sha256": "6285996407f9b1b44c8b2b01b60d8777bcaca1c1987a90714565022cc3431af4",
+      "width": 560,
+      "height": 48,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d84975867010-rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
+      "sha256": "d84975867010bd591083aec9adbe5be12998dce2d88368ab3f50df57ee778f0d",
+      "width": 387,
+      "height": 48,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8e039fb89411-yt-Jv9G9URQXlI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-Jv9G9URQXlI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-Jv9G9URQXlI.webp",
+      "sha256": "8e039fb89411b7e0a9307e6b6fddda2a2fadb5fa5ae2db1c6ea507f19a929ede",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/09a820e9f0f2-youtube-cCylPUNJbzU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-cCylPUNJbzU.webp",
+      "sourcePath": "/assets/img/references/media/youtube-cCylPUNJbzU.webp",
+      "sha256": "09a820e9f0f2c0a0665a5bbd57b53c2eea6fe493b9d488da84edd1e1c346035d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e61261cd864e-yt-KAhKsLnSO_c.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-KAhKsLnSO_c.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-KAhKsLnSO_c.webp",
+      "sha256": "e61261cd864ec9f66bb633190062a63b41f4c6d1710cd9a11091e30c2d26d904",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2809f18a0211-yt-0-snau_-Rlo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-0-snau_-Rlo.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-0-snau_-Rlo.webp",
+      "sha256": "2809f18a0211e3a8885d54b8930bdd5cefe049bd70e6fc249650e4c75963c2f4",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/095afbef8935-yt-9SFMwYpgr8A.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-9SFMwYpgr8A.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-9SFMwYpgr8A.webp",
+      "sha256": "095afbef8935bb3192b5e1593e9deb8403a0d4d6f5cf7bc335f5687961a3b47a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b67e84d2aebe-yt-3jmljUgMxSk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-3jmljUgMxSk.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-3jmljUgMxSk.webp",
+      "sha256": "b67e84d2aebe467c818a971c13cf2e37e5ca6a3c55e52635dfd5e5e1b38267ea",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2515827c419a-yt-emvkvn4kKr8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-emvkvn4kKr8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-emvkvn4kKr8.webp",
+      "sha256": "2515827c419aeeb89e448aeced814b6324988a7b3f283baa55a76791917f8e58",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a5bc4a272136-vehir-2024-mindenki-maskeppen-mas-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/vehir-2024-mindenki-maskeppen-mas-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/vehir-2024-mindenki-maskeppen-mas-headline.webp",
+      "sha256": "a5bc4a27213623721fe8f94240d883d08ce47a777aca78f36c5299539885aa14",
+      "width": 560,
+      "height": 53,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b429b8803ff6-youtube-uVhiFaaxbZ8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-uVhiFaaxbZ8.webp",
+      "sourcePath": "/assets/img/references/media/youtube-uVhiFaaxbZ8.webp",
+      "sha256": "b429b8803ff691808fcbcc0023cdbfb1b5d89585166c332d6d08d0a6f4793cf9",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1d1de862747c-yt-YU2MrmE3jIg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-YU2MrmE3jIg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-YU2MrmE3jIg.webp",
+      "sha256": "1d1de862747c71bc17509892073755b9d33fe0408bbaf6dbf8b90e3c87e30baa",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f2514de792fe-youtube-zCHkRlv-ZB0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-zCHkRlv-ZB0.webp",
+      "sourcePath": "/assets/img/references/media/youtube-zCHkRlv-ZB0.webp",
+      "sha256": "f2514de792fed40fecef4fb23d378ea93c5cf976029bab3a0ea02af9bdaa6891",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6c5a56257280-youtube-nyKyRWrtn7Q.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-nyKyRWrtn7Q.webp",
+      "sourcePath": "/assets/img/references/media/youtube-nyKyRWrtn7Q.webp",
+      "sha256": "6c5a562572808a8acf5dfb5088759973300a7560ba530e072e7f35b3af787be3",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/73ea4e672b9d-youtube-ch66zZp4--w.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-ch66zZp4--w.webp",
+      "sourcePath": "/assets/img/references/media/youtube-ch66zZp4--w.webp",
+      "sha256": "73ea4e672b9d45f7a9afe677c4aa16e6d4f65e535a15bd4d45dc33353791553c",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d73fdf7dafb0-viko-article-lindsay.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-article-lindsay.webp",
+      "sourcePath": "/assets/img/references/media/viko-article-lindsay.webp",
+      "sha256": "d73fdf7dafb00797fc0bce96acbc77589ee2dcc0e9b99762d45a1758efa5f1e0",
+      "width": 560,
+      "height": 840,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0cc8d7d388c8-zentralverband-pumpkin-detail.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/zentralverband-pumpkin-detail.webp",
+      "sourcePath": "/assets/img/references/media/zentralverband-pumpkin-detail.webp",
+      "sha256": "0cc8d7d388c81f93d458c93c94531e62c90d0de12bd891d6e9214a8155191c0e",
+      "width": 840,
+      "height": 433,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/23bbfe027a5f-podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
+      "sha256": "23bbfe027a5f4e734993ee42beaa44552fb0849bddd2dead2fb8baaa7bfb4736",
+      "width": 560,
+      "height": 56,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f97656566402-kreativ-young-lions-2024-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kreativ-young-lions-2024-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/kreativ-young-lions-2024-source-excerpt.webp",
+      "sha256": "f9765656640274a05202d9e4227128da2b0ec48ff2e405f81a1f739fc6717042",
+      "width": 520,
+      "height": 81,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/437a81e8eccf-orf-2024-napraforgok-digitalisation-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2024-napraforgok-digitalisation-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-2024-napraforgok-digitalisation-headline.webp",
+      "sha256": "437a81e8eccfc25e9dd3debbaab6d10a5a9ed888f2274113b1f03cb7a2a2d8e2",
+      "width": 560,
+      "height": 51,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3158368e9853-legacy-recski.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-recski.webp",
+      "sourcePath": "/assets/img/events/reference-covers/legacy-recski.webp",
+      "sha256": "3158368e98535c4e80bf53eb00d49b0a92da58ef9c0a9cb7447110ddcba45caa",
+      "width": 840,
+      "height": 473,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/fa89b74ac13b-hell-signature40-borszeki-source-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hell-signature40-borszeki-source-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/hell-signature40-borszeki-source-screenshot.webp",
+      "sha256": "fa89b74ac13b0478b2449e1d06382ad49e1153ce06be513f1879b45344f26104",
+      "width": 749,
+      "height": 748,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/40869b732736-culture-press-zadory.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/culture-press-zadory.webp",
+      "sourcePath": "/assets/img/events/reference-covers/culture-press-zadory.webp",
+      "sha256": "40869b732736a5b58ffe9536f05a02df4a9813cdbc144721468496e49ab3b570",
+      "width": 1000,
+      "height": 667,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/453417e43462-yt-c-C5g2l_gLE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-c-C5g2l_gLE.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-c-C5g2l_gLE.webp",
+      "sha256": "453417e43462ad5af94a6bd9ebe9fea0e0bcd3031d9735eb944d4d87c40a7e00",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/12e6278feea7-yt-cGXUqKWcRFY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-cGXUqKWcRFY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-cGXUqKWcRFY.webp",
+      "sha256": "12e6278feea7f798967b4dcd99c0ec6dde0a128387da9347208179c10747ec96",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/38e0aaaab4f3-verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
+      "sha256": "38e0aaaab4f306bdbc0eef5349960ef1018c386e6b2f0939dead06ecbe36df9d",
+      "width": 711,
+      "height": 57,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6e6d73fc6dd7-raba-timea-glamour.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/raba-timea-glamour.webp",
+      "sourcePath": "/assets/img/events/reference-covers/raba-timea-glamour.webp",
+      "sha256": "6e6d73fc6dd74638e24cbad0f83830022e201554a09fbf7c7982858ab12e9669",
+      "width": 1200,
+      "height": 630,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/1b1d6d2fa9ac-raba-timea-story.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/raba-timea-story.webp",
+      "sourcePath": "/assets/img/events/reference-covers/raba-timea-story.webp",
+      "sha256": "1b1d6d2fa9ac3311d1ce8d6d02e7bc1e9982b5648ce9d76b7e0e2bfd70c245db",
+      "width": 990,
+      "height": 556,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/bb326df93b7c-bonafarm-csanyi-attila-source-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bonafarm-csanyi-attila-source-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/bonafarm-csanyi-attila-source-screenshot.webp",
+      "sha256": "bb326df93b7c649cce81d08533f9cdf2c6f474474692b3d5b546447679cbcda8",
+      "width": 693,
+      "height": 649,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/05cd164bf2d1-legacy-gramofon-zadory.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-gramofon-zadory.webp",
+      "sourcePath": "/assets/img/events/reference-covers/legacy-gramofon-zadory.webp",
+      "sha256": "05cd164bf2d18a807881cba095593702f7a17fce85427e4d8d1416f45d5562a8",
+      "width": 618,
+      "height": 840,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d07ed4347dd4-orf-korbezart-szerelem-2023-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-korbezart-szerelem-2023-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/orf-korbezart-szerelem-2023-source-excerpt.webp",
+      "sha256": "d07ed4347dd466b65b2dfb1a696f49bcb7a17818e0febdb26c7aa7fc49147a6c",
+      "width": 648,
+      "height": 62,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f54a3c0a1115-veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
+      "sha256": "f54a3c0a11151a716fe5bdb8b6cd20225ef2b841e61d2ed9baefa2b97053a2c5",
+      "width": 690,
+      "height": 67,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/726086c66f3c-collegium-hungaricum-ekf-2023.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/collegium-hungaricum-ekf-2023.webp",
+      "sourcePath": "/assets/img/references/media/collegium-hungaricum-ekf-2023.webp",
+      "sha256": "726086c66f3cd1a37ded5093ea411e59204221a09e8b60f54da9440bfb178650",
+      "width": 960,
+      "height": 640,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e4c669d3924a-viko-article-dancers.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-article-dancers.webp",
+      "sourcePath": "/assets/img/references/media/viko-article-dancers.webp",
+      "sha256": "e4c669d3924aee62127f4339a80ddd4f5319ebde18c195480129ce8211cd4cdb",
+      "width": 840,
+      "height": 560,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8d04ead1da00-origo-gonczi-rebeka-desktop-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/origo-gonczi-rebeka-desktop-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/origo-gonczi-rebeka-desktop-screenshot.webp",
+      "sha256": "8d04ead1da00bfef09c9e0e062e8b99214f2e1757fe2362c3b466a53f6a114d1",
+      "width": 675,
+      "height": 536,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e83f40f6dd30-viko-article-newjersey.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-article-newjersey.webp",
+      "sourcePath": "/assets/img/references/media/viko-article-newjersey.webp",
+      "sha256": "e83f40f6dd30afd0638c0ac956f44f0be58e2bfedea073312682b1957e4c0c6c",
+      "width": 840,
+      "height": 473,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b401d2386a21-viko-article-here.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-article-here.webp",
+      "sourcePath": "/assets/img/references/media/viko-article-here.webp",
+      "sha256": "b401d2386a212fb0623899d5a33db53c0a16c8bdd2717e0c1745bc979d536a1e",
+      "width": 840,
+      "height": 630,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ef155865cede-viko-article-hello.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-article-hello.webp",
+      "sourcePath": "/assets/img/references/media/viko-article-hello.webp",
+      "sha256": "ef155865cede545cbed9e4c4a71b6bc1084384d33d8bfc5997d2e5cf365dab7b",
+      "width": 840,
+      "height": 630,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c1be590c5b53-bitcoinbazis-2022-banhalmi-nft-article-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bitcoinbazis-2022-banhalmi-nft-article-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/bitcoinbazis-2022-banhalmi-nft-article-title.webp",
+      "sha256": "c1be590c5b53400de92c944fbe2c5f574c5f9899d1ef73ed8adbab3eade1b9dd",
+      "width": 560,
+      "height": 125,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cc0dbaec969a-youtube-Fv3J_l8Mp_I.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-Fv3J_l8Mp_I.webp",
+      "sourcePath": "/assets/img/references/media/youtube-Fv3J_l8Mp_I.webp",
+      "sha256": "cc0dbaec969abc9c4de93c08266a9b5b6d7e8b96e925e6a6337c1f45b09d41db",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f1be4efdca2e-youtube-kbYyzX6gohE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-kbYyzX6gohE.webp",
+      "sourcePath": "/assets/img/references/media/youtube-kbYyzX6gohE.webp",
+      "sha256": "f1be4efdca2e4f04c02f1ef8413e6b7d669632be25d4b51d2f190c62f3535236",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1422ca8ecff5-yt-MgOnS3eE1w0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-MgOnS3eE1w0.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-MgOnS3eE1w0.webp",
+      "sha256": "1422ca8ecff558512531251da907cb59f856f40156802bed9c746e44912b813a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ba624f56cfee-moka-podcast-115-speier-viko-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/moka-podcast-115-speier-viko-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/moka-podcast-115-speier-viko-headline.webp",
+      "sha256": "ba624f56cfee531a1e2dad911dae6442ad1e76a30f1c2b980ad1bad10fec45ce",
+      "width": 206,
+      "height": 43,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b8a579c268eb-youtube-RZQba2sYtW8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-RZQba2sYtW8.webp",
+      "sourcePath": "/assets/img/references/media/youtube-RZQba2sYtW8.webp",
+      "sha256": "b8a579c268eb217782a0ba0bdc9bdc04262298cbf5f4e0abe5b51c3f930ee316",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e3a8d7c992f3-verocei-tukor-2022-september-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verocei-tukor-2022-september-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/verocei-tukor-2022-september-headline.webp",
+      "sha256": "e3a8d7c992f3f8bfde430cbc41bc999f338e638a84f8a10582679ce506eea206",
+      "width": 579,
+      "height": 58,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/52c83b045e7a-top100ofhungary-2022-photography-listing-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/top100ofhungary-2022-photography-listing-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/top100ofhungary-2022-photography-listing-excerpt.webp",
+      "sha256": "52c83b045e7a8de1da3d2842188a29aacf0db97f6afaf3029a3385bef2c2f98d",
+      "width": 174,
+      "height": 30,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d7234375c342-fenyrajz-2022-01-new-york-spread.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fenyrajz-2022-01-new-york-spread.webp",
+      "sourcePath": "/assets/img/references/media/fenyrajz-2022-01-new-york-spread.webp",
+      "sha256": "d7234375c342dc55c99d1e62a2fabee28e168c8851d2b9a133fda8560a2e8f8b",
+      "width": 1280,
+      "height": 907,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/16dbb1c42768-tripont-rgb-desktop-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tripont-rgb-desktop-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tripont-rgb-desktop-screenshot.webp",
+      "sha256": "16dbb1c42768f86f828f6b082b247ea1a242bedbda6057f7a9f2abaee82be4af",
+      "width": 760,
+      "height": 507,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bb55d5f1565f-bridges-2021-norbert-banhalmi-sailing.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bridges-2021-norbert-banhalmi-sailing.webp",
+      "sourcePath": "/assets/img/events/reference-covers/bridges-2021-norbert-banhalmi-sailing.webp",
+      "sha256": "bb55d5f1565f1fdcf26cb775a26c9bc82053719ea88509043eda228c30f5201f",
+      "width": 1024,
+      "height": 682,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/de0d63436009-honvedelem-2021-running-warrior-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/honvedelem-2021-running-warrior-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/honvedelem-2021-running-warrior-headline.webp",
+      "sha256": "de0d63436009335fb34af2c4cbe8e99c53cc4790b6f947720a06c9670eab0304",
+      "width": 570,
+      "height": 120,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/659b38f2328b-fotosviadal-veszprem-2021-model-photography-slot-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotosviadal-veszprem-2021-model-photography-slot-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/fotosviadal-veszprem-2021-model-photography-slot-title.webp",
+      "sha256": "659b38f2328baca433a038edb6a9cd768dd83f5e21029d18638b01c92c56fddf",
+      "width": 206,
+      "height": 30,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/df1c01d8009a-art-is-business-2021-starbucks-exhibition-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
+      "sha256": "df1c01d8009ac051bb5fbd6c8b1c33f3418f5dd991d2b68e10e8afd0ca1b8b4f",
+      "width": 750,
+      "height": 80,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2a1b07c2e02b-kultura-2021-the-frame-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kultura-2021-the-frame-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/kultura-2021-the-frame-headline.webp",
+      "sha256": "2a1b07c2e02b4cdbbe402040a446b7613c2edabc0a422664a0dc0e8198c75ebe",
+      "width": 630,
+      "height": 36,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d5c91aa4b278-norbert-banhalmi-archival-portrait.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
+      "sourcePath": "/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
+      "sha256": "d5c91aa4b278983aea7696d7283a0c9c4a85524ae596f1534e15b40af8c2b75d",
+      "width": 610,
+      "height": 840,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/fda1c83131f4-veol-2021-tihany-digital-exhibition-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veol-2021-tihany-digital-exhibition-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/veol-2021-tihany-digital-exhibition-headline.webp",
+      "sha256": "fda1c83131f430bf8417b2648aab3bcb000176c11f9a832bd2da88efd43118f5",
+      "width": 570,
+      "height": 36,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/523b2d2a0e68-budapest-oranje-laser-2021.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/budapest-oranje-laser-2021.webp",
+      "sourcePath": "/assets/img/references/media/budapest-oranje-laser-2021.webp",
+      "sha256": "523b2d2a0e686321030995be8167d81fecaf52c9cc631e473ca4ce3ab9d9a0df",
+      "width": 1200,
+      "height": 800,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.banhalmi.art/#about",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/bd677eb9dfca-fotosviadal-2021-norbert-jury-video-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotosviadal-2021-norbert-jury-video-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/fotosviadal-2021-norbert-jury-video-title.webp",
+      "sha256": "bd677eb9dfca97a2a68d1e64c469fd2f37e1ef7ecb340446fbe89f4a4c939318",
+      "width": 570,
+      "height": 32,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/da5d17b9ae28-viko-tihany-styled-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-tihany-styled-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-tihany-styled-photo.webp",
+      "sha256": "da5d17b9ae28fd3be368e907f20c12bfd38d4564228d70d3b1061b54dd79b908",
+      "width": 800,
+      "height": 1200,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Speier Viktória"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/c45c3708d6aa-hivatasunk-2021-nagy-monika-source-capture.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/hivatasunk-2021-nagy-monika-source-capture.webp",
+      "sourcePath": "/assets/img/references/media/hivatasunk-2021-nagy-monika-source-capture.webp",
+      "sha256": "c45c3708d6aa3c207b32d51efad8f45dd336b5c177fae96c7be8dac4b25feb9c",
+      "width": 296,
+      "height": 409,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/9c2edb2bbf1b-wlb-limpar-2020-credit-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-limpar-2020-credit-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/wlb-limpar-2020-credit-screenshot.webp",
+      "sha256": "9c2edb2bbf1bdfa83b34b3fdb9a6302fed67571b2c07565b35d6a64e7d2c006d",
+      "width": 761,
+      "height": 530,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a27c6d53d9e4-milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
+      "sha256": "a27c6d53d9e4ce3fd2507dba9f23f8a5f056d0253478bf00751587da90cfaf06",
+      "width": 382,
+      "height": 43,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/11ff6e3c43af-yt-oIPHuW3RRTk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-oIPHuW3RRTk.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-oIPHuW3RRTk.webp",
+      "sha256": "11ff6e3c43afb1408cf31c039977ed61600e94fd32c7ff653743cbdca4075358",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6c1d9b90c30b-yt-v_ZXeTURNFc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-v_ZXeTURNFc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-v_ZXeTURNFc.webp",
+      "sha256": "6c1d9b90c30bf7f600b0499c4cce3e1df58fda2ccceadbc886d757333115e14e",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/66ac190de9a7-yt-RVE_xd3w85k.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-RVE_xd3w85k.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-RVE_xd3w85k.webp",
+      "sha256": "66ac190de9a708e24f8daf56da8fce797ba5669e81f19725a913de0eab96333c",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a49843c050c1-yt-JYCrX-lnQ0Y.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-JYCrX-lnQ0Y.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-JYCrX-lnQ0Y.webp",
+      "sha256": "a49843c050c1f8e89302076ee8fdaf4cdf59fea6c4fdf05334b77a9a1d97ccb7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/863379d2d097-yt-KctuwhkvE38.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-KctuwhkvE38.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-KctuwhkvE38.webp",
+      "sha256": "863379d2d0976757c8e29c71f7b92b78fc619f128351cf96f09bf71ccd53fc06",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f105ecb1bcf5-yt-oCM2EoJVa4E.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-oCM2EoJVa4E.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-oCM2EoJVa4E.webp",
+      "sha256": "f105ecb1bcf56cdb8bb0d7c8382717258e81959020bc4711318ab041ee92bcbb",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/424a76dee5c8-yt-sy16XGwzMQM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-sy16XGwzMQM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-sy16XGwzMQM.webp",
+      "sha256": "424a76dee5c813cdf08a80edc7631c316c2a3ea8f5bac12a9f4c30051de88d73",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/237b94a5a0a5-veol-2020-koreny-dora-rege-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veol-2020-koreny-dora-rege-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/veol-2020-koreny-dora-rege-headline.webp",
+      "sha256": "237b94a5a0a54e1a6bb7a7f6259d769149b4e11ee34f6cef4d4980a5e5c97965",
+      "width": 560,
+      "height": 65,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1726dbea7f75-viko-medvesi-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-medvesi-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-medvesi-photo.webp",
+      "sha256": "1726dbea7f75e76e2725a6b917b9731625a9a7d65987e8755528b2aaeded2f12",
+      "width": 1024,
+      "height": 683,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Speier Vikó"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/01c9345e7096-fotosviadal-2020-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
+      "sourcePath": "/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
+      "sha256": "01c9345e70964cf53562799cadb9c583cc0e3e34fc2d82f22cd80e861c7d1166",
+      "width": 407,
+      "height": 31,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2bd06a443e29-milcclub-2020-tancpartnered-olympus-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-tancpartnered-olympus-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/milcclub-2020-tancpartnered-olympus-headline.webp",
+      "sha256": "2bd06a443e295dc9bf357016eb87ffc6a09eca12331a7d69a18afb34ac92b03c",
+      "width": 560,
+      "height": 36,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/44bbf556f494-milcclub-2020-most-vagy-soha-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-most-vagy-soha-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/milcclub-2020-most-vagy-soha-headline.webp",
+      "sha256": "44bbf556f49450d1c8399dd7ebc9a9b285772e347e5851e8e4c3b57f11424672",
+      "width": 560,
+      "height": 29,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3541dc076509-viko-toth-kristof-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-toth-kristof-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-toth-kristof-source-excerpt.webp",
+      "sha256": "3541dc07650941fad62e2181ca453b23502a8c0cbb055940f5f0803eff20616a",
+      "width": 785,
+      "height": 435,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/36eade83e05d-viko-christone-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-christone-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-christone-photo.webp",
+      "sha256": "36eade83e05d56e150df4034d27524af5fb67e96e28483ac05fc2683428327da",
+      "width": 1200,
+      "height": 799,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Viko Speier"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/6c5a56257280-youtube-js9Fb8FIVNg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-js9Fb8FIVNg.webp",
+      "sourcePath": "/assets/img/references/media/youtube-js9Fb8FIVNg.webp",
+      "sha256": "6c5a562572808a8acf5dfb5088759973300a7560ba530e072e7f35b3af787be3",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cf2d66cbb5f5-youtube-sf-7EhSKizo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-sf-7EhSKizo.webp",
+      "sourcePath": "/assets/img/references/media/youtube-sf-7EhSKizo.webp",
+      "sha256": "cf2d66cbb5f53b5dd2fa5218a40c75364ad7a0fe58e702cf971e6e4cff43e2cd",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e75630d7232e-banhalmi-art-2019-meses-konyv-book-heading.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/banhalmi-art-2019-meses-konyv-book-heading.webp",
+      "sourcePath": "/assets/img/events/reference-covers/banhalmi-art-2019-meses-konyv-book-heading.webp",
+      "sha256": "e75630d7232ef65b40c14790f9809ed04e6f99bb1f8a3e73909256bb3757cedc",
+      "width": 800,
+      "height": 139,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/9723d1feccd9-fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
+      "sha256": "9723d1feccd9f31f47bed2d89f11e26b6b2d4675284d85b60d04678df224f689",
+      "width": 560,
+      "height": 42,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a2eb2c633a3d-yt-KeLVKz1jmgg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-KeLVKz1jmgg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-KeLVKz1jmgg.webp",
+      "sha256": "a2eb2c633a3dbdfe3ae125a34d33cc63043440014622379aa4017d0f49102a49",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/df980c2a4b4f-yt-tcbCjjPgV2E.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-tcbCjjPgV2E.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-tcbCjjPgV2E.webp",
+      "sha256": "df980c2a4b4ff9b8d8b58724042ef47e051b8d61dc7d45fb6814b1548d1b369d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/064ab92299fa-yt-5aL6x-ghEpI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-5aL6x-ghEpI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-5aL6x-ghEpI.webp",
+      "sha256": "064ab92299faf53dc8184e94081a4a047e17416fe7ee8e799143fc24921b5cba",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/05592f5d1ecc-yt-39eDdbkde7c.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-39eDdbkde7c.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-39eDdbkde7c.webp",
+      "sha256": "05592f5d1eccf0cd28d258954dc9788aa67c1c28aa14c88bef8594ad7bc588ab",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/510efba522a0-youtube-5ylseh-rduo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-5ylseh-rduo.webp",
+      "sourcePath": "/assets/img/references/media/youtube-5ylseh-rduo.webp",
+      "sha256": "510efba522a0a4ee99e59af210a1792082095f2d27e03fe19ae2a4fe90b02a74",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b5cf4336ddec-viko-balatoni-bormamor-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-balatoni-bormamor-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-balatoni-bormamor-photo.webp",
+      "sha256": "b5cf4336ddeca344b95dccb8a80f882c0eb2271f10dffb6ae6af67ac984b7c84",
+      "width": 1000,
+      "height": 1000,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Speier Vikó"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/33a6acc49454-szamalk-2018-hogyan-leszek-fotos-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/szamalk-2018-hogyan-leszek-fotos-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/szamalk-2018-hogyan-leszek-fotos-headline.webp",
+      "sha256": "33a6acc49454189a77ecd23729f8b47668f353c62982382d831fddba888f3267",
+      "width": 226,
+      "height": 35,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1406812e5fc9-tripont-olympus-wayback-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tripont-olympus-wayback-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tripont-olympus-wayback-source-excerpt.webp",
+      "sha256": "1406812e5fc946d2e20440856225f4609e67a97f07f9b8aa9956d30f85644e45",
+      "width": 1080,
+      "height": 160,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ab5f9182352b-youtube-ZzZj0ompifI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-ZzZj0ompifI.webp",
+      "sourcePath": "/assets/img/references/media/youtube-ZzZj0ompifI.webp",
+      "sha256": "ab5f9182352bf7bc94034072f4cfcece475dfe0b4ed5b3984e7aaf5bd3a31ad0",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b2892acb1faf-tamron-2018-new-york-lens-test-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tamron-2018-new-york-lens-test-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tamron-2018-new-york-lens-test-headline.webp",
+      "sha256": "b2892acb1faff3348a73a34050869dce8c9e9b33a5fb985b0726f87b0fa2e9f6",
+      "width": 610,
+      "height": 101,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5ac907a15270-youtube-cuPzuMSXxMc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-cuPzuMSXxMc.webp",
+      "sourcePath": "/assets/img/references/media/youtube-cuPzuMSXxMc.webp",
+      "sha256": "5ac907a1527045091177deadd30082518d4352af1c5da6739b4cb0a14830cc78",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/230ea7e33fc6-yt-A8q0vhCg9Ds.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-A8q0vhCg9Ds.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-A8q0vhCg9Ds.webp",
+      "sha256": "230ea7e33fc636cb6f748f01601d3d690a59aad7488bdd7995df067da6286837",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/65c50839ce00-banhalmi-art-2018-a-no-vilaga-original-book-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/banhalmi-art-2018-a-no-vilaga-original-book-cover.webp",
+      "sourcePath": "/assets/img/events/reference-covers/banhalmi-art-2018-a-no-vilaga-original-book-cover.webp",
+      "sha256": "65c50839ce00a2aa273f67171b2952248c9953a224d948b2b08cb0fcc35349a8",
+      "width": 1106,
+      "height": 1096,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/c33b58ac6e36-ebredes-project-book-cover.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+      "sourcePath": "/assets/img/references/media/ebredes-project-book-cover.webp",
+      "sha256": "c33b58ac6e365d9e336335a58d265c0ff1d5cecb071429c86148341762e53de5",
+      "width": 1281,
+      "height": 1800,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "BANHALMI ART"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/5c988c55b700-youtube-npJ6YeYxQ64.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
+      "sourcePath": "/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
+      "sha256": "5c988c55b700af3503be2d97aaa61bebd17e79f4e94f797c12eb3568b57dc43d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e8a87ee1eda3-yt-i8v_7xEp_go.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-i8v_7xEp_go.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-i8v_7xEp_go.webp",
+      "sha256": "e8a87ee1eda3549c01f85f46e3f3509614de3edae0eaed10f77824c32f0209b5",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8c331d883efc-youtube-beVLw0zzKNM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
+      "sourcePath": "/assets/img/references/media/youtube-beVLw0zzKNM.webp",
+      "sha256": "8c331d883efc3b53dd60ac5630e32facc4f4b84297ac1d431e3adef77c310903",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1e3fbaab49b5-youtube-XI5WavAwFOY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
+      "sourcePath": "/assets/img/references/media/youtube-XI5WavAwFOY.webp",
+      "sha256": "1e3fbaab49b593dd057265d4bc3507753114263e040d8760b7adc876a6a04519",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b89ab92cd185-youtube-rkSlrX6kEyg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
+      "sourcePath": "/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
+      "sha256": "b89ab92cd18590208db6bbd6ccba74a0e66db818ccbffb3a3e231f5ea38a29e2",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c2f86ceaad95-tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
+      "sha256": "c2f86ceaad95ba31041eff2323fc8b7fb123a8facc433c65d9e92f1b49d68ebe",
+      "width": 560,
+      "height": 64,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0d8d949c4b08-yt-KsIfME9_Euw.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-KsIfME9_Euw.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-KsIfME9_Euw.webp",
+      "sha256": "0d8d949c4b0880d92af7698bf4bb6897e941b3852b34fdccc16124d34c7385cf",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/decf091475d4-origo-gasztrofoto-2017.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/origo-gasztrofoto-2017.webp",
+      "sourcePath": "/assets/img/events/reference-covers/origo-gasztrofoto-2017.webp",
+      "sha256": "decf091475d426538ca08e82704657124de6bc17f44990757b5606afb6807bd9",
+      "width": 1200,
+      "height": 800,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8199b00dfc15-she-banhalmi-interview-desktop-screenshot.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/she-banhalmi-interview-desktop-screenshot.webp",
+      "sourcePath": "/assets/img/events/reference-covers/she-banhalmi-interview-desktop-screenshot.webp",
+      "sha256": "8199b00dfc15155a3cb5cbc69d7f0ced333c6434603952ce8e791a06b2ec3ecd",
+      "width": 747,
+      "height": 512,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1ddb66b8245b-bme-impulzus-2017-18-masthead.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bme-impulzus-2017-18-masthead.webp",
+      "sourcePath": "/assets/img/events/reference-covers/bme-impulzus-2017-18-masthead.webp",
+      "sha256": "1ddb66b8245bf923d75f5cf08576a2d5453025669f9814947b03b287e929fbb4",
+      "width": 559,
+      "height": 16,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/258b7c1ab564-banhalmi-art-2017-szosszenetek-book-heading.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/banhalmi-art-2017-szosszenetek-book-heading.webp",
+      "sourcePath": "/assets/img/events/reference-covers/banhalmi-art-2017-szosszenetek-book-heading.webp",
+      "sha256": "258b7c1ab564ea6a4a3cec001e1a3a0c52ae08d62fb69db640b1108f88c56797",
+      "width": 546,
+      "height": 106,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/fdf21f4c57b9-viko-sunrise-ride-photo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/viko-sunrise-ride-photo.webp",
+      "sourcePath": "/assets/img/events/reference-covers/viko-sunrise-ride-photo.webp",
+      "sha256": "fdf21f4c57b94991f14f3f6ec070a2708060a06884eb2b742d444e51986e5211",
+      "width": 1200,
+      "height": 800,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Viktória Speier"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/f466a5410dea-legacy-lovas.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-lovas.webp",
+      "sourcePath": "/assets/img/events/reference-covers/legacy-lovas.webp",
+      "sha256": "f466a5410dea3cf58ca62b6719341b8d7c517e6211a07cfc1ad97ed55f8e01cb",
+      "width": 560,
+      "height": 840,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/38fad93fef19-wlb-sziget-2016-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
+      "sha256": "38fad93fef19e324f4680d265fb7f74da08973541600ac2e2f1ea2666500cf4f",
+      "width": 1000,
+      "height": 165,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c51ac231ed58-youtube-dDfbT7JlDi4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-dDfbT7JlDi4.webp",
+      "sourcePath": "/assets/img/references/media/youtube-dDfbT7JlDi4.webp",
+      "sha256": "c51ac231ed58089dae6d4ae9c3ed94aef038534a480f8c1467916055fb6ec884",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/68f1bf96c492-imagazin-ipad-workflow-source.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/imagazin-ipad-workflow-source.webp",
+      "sourcePath": "/assets/img/events/reference-covers/imagazin-ipad-workflow-source.webp",
+      "sha256": "68f1bf96c4923d08d7a4efdd69423f3b31dfbc2abdb8039d1937185a72fa7a59",
+      "width": 900,
+      "height": 649,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/498e502869f4-youtube-AfK29ELPWBY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-AfK29ELPWBY.webp",
+      "sourcePath": "/assets/img/references/media/youtube-AfK29ELPWBY.webp",
+      "sha256": "498e502869f458f0a90f45229f8fa34f11f7c61715f768ea93183fb82af5f38c",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e73745eb6c26-tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
+      "sha256": "e73745eb6c2604065c4eee541d0661257dafdb61870614871ec3b0bfaca7b5e5",
+      "width": 560,
+      "height": 60,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/309278e950d5-yt-nuH93Lys9vo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
+      "sha256": "309278e950d5c3d47a066cbc6822f37f82ca052a6456e0290a23ff0f32fd2972",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c7ca58530def-youtube-vu8YhpasTxE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-vu8YhpasTxE.webp",
+      "sourcePath": "/assets/img/references/media/youtube-vu8YhpasTxE.webp",
+      "sha256": "c7ca58530def2cb0ccf4b8b2f6aff68bf5596f308d610334d753714b64712723",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/13abbeca227b-youtube-6pgM_dT-frQ.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-6pgM_dT-frQ.webp",
+      "sourcePath": "/assets/img/references/media/youtube-6pgM_dT-frQ.webp",
+      "sha256": "13abbeca227bc539f27500f94e340f6c50ef9b816ba6ed6cc40b2753eb35d7cb",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a8cf4091101c-youtube-n7qQjJlA6cc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-n7qQjJlA6cc.webp",
+      "sourcePath": "/assets/img/references/media/youtube-n7qQjJlA6cc.webp",
+      "sha256": "a8cf4091101c8f5985c7dab2c786ed39fc10a92b81da362c748600e8a57e63b4",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/18f2a8979ab4-hipstudio-varos-hangja-award-source-excerpt.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hipstudio-varos-hangja-award-source-excerpt.webp",
+      "sourcePath": "/assets/img/events/reference-covers/hipstudio-varos-hangja-award-source-excerpt.webp",
+      "sha256": "18f2a8979ab47c59f0641be8256beac1eddef41c360df20131f5a0c7a47703a4",
+      "width": 871,
+      "height": 97,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/94de8d71a936-youtube-t3O15tkMpnM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-t3O15tkMpnM.webp",
+      "sourcePath": "/assets/img/references/media/youtube-t3O15tkMpnM.webp",
+      "sha256": "94de8d71a93620afb45e622f3b113b17e1ccb01304411b1de0ff351c316b1a5f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/940cd77a00b5-yt-5dO3g7lculM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
+      "sha256": "940cd77a00b523316cf0bba33edcb7287ee4745372b8293874e089d267046451",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c40a7e7fc1ea-yt-NYlOTbqBZbI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-NYlOTbqBZbI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-NYlOTbqBZbI.webp",
+      "sha256": "c40a7e7fc1eab65b48d7865bdc327e4f4267552f10a3e77963b42596d75378ac",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/f49bb242062e-youtube-DAgT4ME0o5s.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-DAgT4ME0o5s.webp",
+      "sourcePath": "/assets/img/references/media/youtube-DAgT4ME0o5s.webp",
+      "sha256": "f49bb242062e5bc54d3c4d5a0c6c108dd1551acbbce270a4d034d75ed671f568",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/cf56196ff0ff-yt-YcKLk8Fzvwc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-YcKLk8Fzvwc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-YcKLk8Fzvwc.webp",
+      "sha256": "cf56196ff0ff909e21e46b56c47dfdfc1f8651c7079aa0eef0c9ef564fb465e8",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e9c282032838-yt-WYwg4Dy9DS8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-WYwg4Dy9DS8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-WYwg4Dy9DS8.webp",
+      "sha256": "e9c2820328381eb04dc7780a7980e7f5633765ee96a62f35f51b57cd1849a304",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/4ec2e41ec1ce-yt-ZQrHprdDgyo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ZQrHprdDgyo.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ZQrHprdDgyo.webp",
+      "sha256": "4ec2e41ec1ce157bad7034884e7f220950086a70d4d66ea0a8823c724fb8715f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6029b6c4b44b-yt-GyM0gWMO24s.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-GyM0gWMO24s.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-GyM0gWMO24s.webp",
+      "sha256": "6029b6c4b44b24f2213be190132894168c83d0216156dbce6628a6a787083d9a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/eedeb3410bec-yt-kC6Fj1Tn-CU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-kC6Fj1Tn-CU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-kC6Fj1Tn-CU.webp",
+      "sha256": "eedeb3410bec65f7bc3a1b311a11489c2a256b6bcf9888fe50595e9ce94da43a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c6e035c30d62-yt--av7Lf10uck.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt--av7Lf10uck.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt--av7Lf10uck.webp",
+      "sha256": "c6e035c30d62c9558b34d89b6495a54c470ce3c0147cce15a0d4721e94a22778",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/27310eefb9f2-yt-_p5L3a8B4KU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-_p5L3a8B4KU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-_p5L3a8B4KU.webp",
+      "sha256": "27310eefb9f25122c05b6e93f043a0524282ddc47576716a7c9b0158fd091fa4",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ec1106bfa666-yt-6TKWZEkXZr4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-6TKWZEkXZr4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-6TKWZEkXZr4.webp",
+      "sha256": "ec1106bfa666ba683fd02a3f2c6812ed1d19a6503c83c4c96126956d8179332f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/07a45bc12dbd-yt-3N1ZPKeRmvM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-3N1ZPKeRmvM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-3N1ZPKeRmvM.webp",
+      "sha256": "07a45bc12dbd4b92e432618ecfcd9e8a814cab055936fcb6c198fa584d8d666f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e6049521254d-yt-3SXKlqjlfAQ.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-3SXKlqjlfAQ.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-3SXKlqjlfAQ.webp",
+      "sha256": "e6049521254d8e2fe19a1e551756416a9d19a84843da5ebe36304a2e67697ef7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/adeb08840d41-yt-bexC4YAYK3Q.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-bexC4YAYK3Q.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-bexC4YAYK3Q.webp",
+      "sha256": "adeb08840d410d15dc76072e66ef0015f7134520dd86190ad4fa294e5fed8914",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/39801e8e0ad9-yt-GMDKsYn_sPM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-GMDKsYn_sPM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-GMDKsYn_sPM.webp",
+      "sha256": "39801e8e0ad9a9e591ba05b9ee639241ae53cb6e4aaa8e3e5f4b82bab61be3d7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/28b53863fb57-yt-UjHIxQ6NQj4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-UjHIxQ6NQj4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-UjHIxQ6NQj4.webp",
+      "sha256": "28b53863fb577a32d1adc2769ddbc7a8650e2be423eca5512057a64521d33c43",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c2874bc4661c-yt-EXZB3gz8NOI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-EXZB3gz8NOI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-EXZB3gz8NOI.webp",
+      "sha256": "c2874bc4661cfafb614ec3c5c9495772dee3d74ec23ecea1e0cad908e3173be2",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/33f944588610-yt-73bhFSppyqE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-73bhFSppyqE.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-73bhFSppyqE.webp",
+      "sha256": "33f944588610ca78fd357e8e36258e26d30d04e9d3dcbe486349aefb51efda4b",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d877ee571ac8-yt-Ia68razdvVQ.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-Ia68razdvVQ.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-Ia68razdvVQ.webp",
+      "sha256": "d877ee571ac839829fc7a7f433a59449bccec6520559db99da73871bf7f71fa5",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/68184f667bde-yt-ALFKBkMzojk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ALFKBkMzojk.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ALFKBkMzojk.webp",
+      "sha256": "68184f667bdef5e8adc443e9df625903f9c62a156e493e019f01d74953d4684d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5cc1656f45b5-yt-XwNyloc_7RQ.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-XwNyloc_7RQ.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-XwNyloc_7RQ.webp",
+      "sha256": "5cc1656f45b5e85c9375122d9b85c835d7864378be820fc1d069da1b04156685",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/40f6680e1963-youtube-drGNl34B5vs.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-drGNl34B5vs.webp",
+      "sourcePath": "/assets/img/references/media/youtube-drGNl34B5vs.webp",
+      "sha256": "40f6680e19635b815bf43f12a414f88330ba0d71248213a3b5aa334761d91fb7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/dc653b0b0e41-youtube-IAVxief7C3k.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-IAVxief7C3k.webp",
+      "sourcePath": "/assets/img/references/media/youtube-IAVxief7C3k.webp",
+      "sha256": "dc653b0b0e41f3119bb4774919fee6ac2df4618b3c121f1a055bd5e554fcef20",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c495617e2149-youtube-YjneDnVcro0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-YjneDnVcro0.webp",
+      "sourcePath": "/assets/img/references/media/youtube-YjneDnVcro0.webp",
+      "sha256": "c495617e2149294a6f419a82527d6bc6667c1bc3ca23667c9a8cf08ac400076b",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/51046f450cd6-yt-gfE5Nrh5dGg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-gfE5Nrh5dGg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-gfE5Nrh5dGg.webp",
+      "sha256": "51046f450cd614015f073ba2a539dc9a904c91a673e48074033b01e598218c72",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/76470200066b-yt-m-6ZLfC6I7U.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-m-6ZLfC6I7U.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-m-6ZLfC6I7U.webp",
+      "sha256": "76470200066b5475613c848ad09570f39d37d887d1eaf8d64709754c66e84b0f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/64c60a4c0a34-yt-8WRDTIfBnsA.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-8WRDTIfBnsA.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-8WRDTIfBnsA.webp",
+      "sha256": "64c60a4c0a34e1fc9c45b0c0b3c7e5236dc585d76b7231e3653b228f71d3ca8f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/17634d149f99-yt-qDUCH6yZHSg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-qDUCH6yZHSg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-qDUCH6yZHSg.webp",
+      "sha256": "17634d149f992d9099a48dd1bb02993f24a0e42ba757d9104f2b1ce77e76f2dc",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/ca7ec33f017b-yt-PayPcc4ywag.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-PayPcc4ywag.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-PayPcc4ywag.webp",
+      "sha256": "ca7ec33f017b0d7142847cffe7e611b882139260f4ab0ccb6ea80981d5805aab",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8c4f1ad238ea-yt-duwzvMMe72Y.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-duwzvMMe72Y.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-duwzvMMe72Y.webp",
+      "sha256": "8c4f1ad238ea5ef0f056654536f4de237aad771976bf23cdc211979316e7b180",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/52cdfedecab8-yt-hygGEBc5aUo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-hygGEBc5aUo.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-hygGEBc5aUo.webp",
+      "sha256": "52cdfedecab8bc1d1a536901964adb808364ce99a9bf00e7bf1baba407745510",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/189be9de50ad-yt-MqAKWNlJFvc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-MqAKWNlJFvc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-MqAKWNlJFvc.webp",
+      "sha256": "189be9de50ad1bd364527720b93598ef783cf61713f27d098b03c2f8b82d8bdc",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a6801bf974f5-yt-_5DWqX29V7k.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-_5DWqX29V7k.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-_5DWqX29V7k.webp",
+      "sha256": "a6801bf974f5ade38f204bc2e2f65eb0735a73172702a3d994f777cf1296f86f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/af443fc9a242-yt-EwDSp9v1gd0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-EwDSp9v1gd0.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-EwDSp9v1gd0.webp",
+      "sha256": "af443fc9a242c63b6233802ecfbc7320eee66385447ce14599ef8e75c9dbeec5",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/aa7eb2a66aba-yt-ZcuWEzz-K6Y.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ZcuWEzz-K6Y.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ZcuWEzz-K6Y.webp",
+      "sha256": "aa7eb2a66abafc14651ec6a89085bda55eee4c67a54dab5c2c54d3a717afa344",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a617be67a010-yt-WgJ-VKdfGaM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-WgJ-VKdfGaM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-WgJ-VKdfGaM.webp",
+      "sha256": "a617be67a0104ba2a2ada2414e29008e4d0889e015d1d91ec24fc3c9affed5f1",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/829aba447503-yt-_toQviL1_nc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-_toQviL1_nc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-_toQviL1_nc.webp",
+      "sha256": "829aba44750314b2cf19337cab6982ab83cca32c460b9f31e7f93cc4af9b18b4",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c360161ce4ed-yt-Uq7ltmlW2X0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-Uq7ltmlW2X0.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-Uq7ltmlW2X0.webp",
+      "sha256": "c360161ce4ed330a13743e01959f8858939960b46c9e36597d3ceb22e11e900c",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2daba38f641e-yt-j8bzioOPZtM.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-j8bzioOPZtM.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-j8bzioOPZtM.webp",
+      "sha256": "2daba38f641e777de6727d327e0dc4c802cf0245d22c3415b6ae247079ec8bd6",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a79c8a7bdc7b-yt-IjQjU0tRYR4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-IjQjU0tRYR4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-IjQjU0tRYR4.webp",
+      "sha256": "a79c8a7bdc7b9d9ca3151e31d0ae6e9c68b34f77b9e2709a25a59ab6e3ccf532",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/840f2b211a6a-yt-hYe5sJEVsdY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-hYe5sJEVsdY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-hYe5sJEVsdY.webp",
+      "sha256": "840f2b211a6a35b351e24fb3ef826676f4654b0871cb279e5958c41fa7a539ae",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c10a0dcedfb9-yt-eHz1sRXHz3o.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-eHz1sRXHz3o.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-eHz1sRXHz3o.webp",
+      "sha256": "c10a0dcedfb9de8efa90e085cfab2d5db1616c7668fd333a3f47c33619878cfb",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b8159a54d70f-yt-kZMh8UoC1sc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-kZMh8UoC1sc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-kZMh8UoC1sc.webp",
+      "sha256": "b8159a54d70f2044b0bba1a08cfa8d8e2885479872618a852813be18c4feb9e2",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c493b374fef5-youtube-dbK4i4op-n8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-dbK4i4op-n8.webp",
+      "sourcePath": "/assets/img/references/media/youtube-dbK4i4op-n8.webp",
+      "sha256": "c493b374fef57315e7f822e712dd4ace1205a55407a2283dcbdf72fea6c4f71d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5f71f9d3b255-yt-XbYEqSck8cY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-XbYEqSck8cY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-XbYEqSck8cY.webp",
+      "sha256": "5f71f9d3b255029518a63748cf3eb522817a3c18e47c5dcd2688b8b09beb303f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/14ab736804fb-yt-xybbrNusPCI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
+      "sha256": "14ab736804fb046ad54cc48ce5c3cdbe0a0584b79dffb47d567830127e8ff9f2",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/fca53e3822b4-yt-fZmnEMrEuww.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-fZmnEMrEuww.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-fZmnEMrEuww.webp",
+      "sha256": "fca53e3822b435d06627e45b3c848aca11b95fa06ec4af715a4655b23f3ffdea",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/699940222195-yt-7B9HzRXBLAk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-7B9HzRXBLAk.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-7B9HzRXBLAk.webp",
+      "sha256": "699940222195384526d30995cdbbb00b83cfb2e1ac5ffcafa1ca9a5b1fa13469",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/559ae4ae0063-yt-xCZgF8gOlyI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xCZgF8gOlyI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-xCZgF8gOlyI.webp",
+      "sha256": "559ae4ae0063fb3cdc296bfa7dac2fb02d323ef8d6de0e3f80076f5560bfe03b",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5a86e967369b-yt-JMXR0-t_XDc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-JMXR0-t_XDc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-JMXR0-t_XDc.webp",
+      "sha256": "5a86e967369bb2f088baf479703f203459c63bac765ef96fc258929c6448f93a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/4734ab0344ba-yt-RWtR7bOA9-g.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-RWtR7bOA9-g.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-RWtR7bOA9-g.webp",
+      "sha256": "4734ab0344ba77af4ecd7dc6fa65ec5ee3cd1f43f0adfdd430d02c5654195f4e",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b7927b681b8e-yt-Cb-mKUvtQeY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-Cb-mKUvtQeY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-Cb-mKUvtQeY.webp",
+      "sha256": "b7927b681b8e727e6f5cae2393f1507d7ab1d8f41715a9535187feaf4e7461e4",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b7c8d9e654d8-yt-sj7-HjzGi50.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-sj7-HjzGi50.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-sj7-HjzGi50.webp",
+      "sha256": "b7c8d9e654d8ed48c95a252109f91f2c75c677fdab233331da8f4661e8c9180a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/921bfd1a7a0f-yt-HCqSqDs-V04.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-HCqSqDs-V04.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-HCqSqDs-V04.webp",
+      "sha256": "921bfd1a7a0f1f8d8caf4e0bce6289cc5b4bbd3918491e377598a02283974ff0",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0637cc147891-yt-CSRsaYCsQhw.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-CSRsaYCsQhw.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-CSRsaYCsQhw.webp",
+      "sha256": "0637cc1478914730c628c47d40741b8804b4a99c8e296a0b15f4649e8d5490b5",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/00b730934dcb-yt-MASqsSYIcoU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-MASqsSYIcoU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-MASqsSYIcoU.webp",
+      "sha256": "00b730934dcbb5298f5709030e383e7e3df7c7246d8c0a579180623c14084e7f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/13fb29d88c11-yt-JWx9eY9vib8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-JWx9eY9vib8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-JWx9eY9vib8.webp",
+      "sha256": "13fb29d88c119f7130c7589e92c64bcbffe6910c0dd73fe64a97a6fb42e3c4a9",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1a9b3d45079f-yt-vsevPLXJPNg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-vsevPLXJPNg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-vsevPLXJPNg.webp",
+      "sha256": "1a9b3d45079f9b93e75c6242947438a6d5451fca7adf7a83017525b08a5b158e",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1338898632a4-yt-bbDNGf9XmSU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-bbDNGf9XmSU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-bbDNGf9XmSU.webp",
+      "sha256": "1338898632a406ef0bb9a336d7e645185396a73e4ccd721330aeb124c9628f94",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6e9efc5e6e67-yt-52PTZvgdS1s.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-52PTZvgdS1s.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-52PTZvgdS1s.webp",
+      "sha256": "6e9efc5e6e67a6ae1b0e98d1c670f22492563b9ea6ce5601bc8fd638cf264349",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2534a7d8fa24-n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
+      "sha256": "2534a7d8fa2499677a007bad14d0eea791de52bc4a6964a064bdbd7c7f1625d6",
+      "width": 310,
+      "height": 27,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/532f58e908a8-yt-0R48jdVF18A.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-0R48jdVF18A.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-0R48jdVF18A.webp",
+      "sha256": "532f58e908a88a7936bb827e2269e7bc1aa6a2fcad2e18612380bd8e8370fbba",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3a00ed78dc28-yt-nn0aA08aaqA.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-nn0aA08aaqA.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-nn0aA08aaqA.webp",
+      "sha256": "3a00ed78dc28f7095270b05cba485b79a1dd5f135d1568290c44f19ff2602240",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/e8d77204eae8-yt-qv2NUsOT5SY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-qv2NUsOT5SY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-qv2NUsOT5SY.webp",
+      "sha256": "e8d77204eae8b97cb29e23b9b4401e442e3a959a1aff15da10c4ac77b57b2997",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/0540510674ee-yt-VWqsL62QXNg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-VWqsL62QXNg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-VWqsL62QXNg.webp",
+      "sha256": "0540510674ee01852de3091c927d27736f41b1efc51394f21b8879f72bce4a4f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b8e4bbf439df-yt-mzJBT5SLM6U.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-mzJBT5SLM6U.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-mzJBT5SLM6U.webp",
+      "sha256": "b8e4bbf439df5362757f410d125179d24ad73e1a1298046c7f804a3adb5c9738",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/31e284a1be26-amcham-botond-pap-portrait.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-botond-pap-portrait.webp",
+      "sourcePath": "/assets/img/events/reference-covers/amcham-botond-pap-portrait.webp",
+      "sha256": "31e284a1be263228535341be4080c26a7e728fe46ffdf5fcd57c1cf6297f75bf",
+      "width": 555,
+      "height": 831,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted.",
+      "sourceImageMetadata": {
+        "creditText": "Bánhalmi Norbert"
+      }
+    },
+    {
+      "path": "/assets/focus-reference-archive/659b1603225e-vfn-banhalmi-photography-directory-label.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/vfn-banhalmi-photography-directory-label.webp",
+      "sourcePath": "/assets/img/events/reference-covers/vfn-banhalmi-photography-directory-label.webp",
+      "sha256": "659b1603225ee16ff7bd96328a26d5e327ece94c5157d234f86b4ae4c86d7247",
+      "width": 248,
+      "height": 30,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b3cab29bfdf1-pannon-fenykepeszkor-banhalmi-member-profile-label.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/pannon-fenykepeszkor-banhalmi-member-profile-label.webp",
+      "sourcePath": "/assets/img/events/reference-covers/pannon-fenykepeszkor-banhalmi-member-profile-label.webp",
+      "sha256": "b3cab29bfdf10441fddf374408d97bbb1479ee05429161c4192f491828fbd489",
+      "width": 266,
+      "height": 46,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c7479965a92b-everness-banhalmi-speaker-profile-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/everness-banhalmi-speaker-profile-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/everness-banhalmi-speaker-profile-title.webp",
+      "sha256": "c7479965a92b9a307d15e2e3a3088122bb0d681d76d98eaab4f31fe4cec083ef",
+      "width": 383,
+      "height": 49,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/72ec7981eb96-fotozasturul-banhalmi-profile-title.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotozasturul-banhalmi-profile-title.webp",
+      "sourcePath": "/assets/img/events/reference-covers/fotozasturul-banhalmi-profile-title.webp",
+      "sha256": "72ec7981eb96157a8cffcad2ff2b69a7608996eb122029faf2400f8de853bd69",
+      "width": 540,
+      "height": 30,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1bc955f2164e-hipstudio-official-founder-line.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hipstudio-official-founder-line.webp",
+      "sourcePath": "/assets/img/events/reference-covers/hipstudio-official-founder-line.webp",
+      "sha256": "1bc955f2164e8c1af197dac853b22b1db1c4f723287a51b294b98876bee074b9",
+      "width": 312,
+      "height": 30,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/9d6e2f252ccf-om-system-hungary-roster-banhalmi-label.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/om-system-hungary-roster-banhalmi-label.webp",
+      "sourcePath": "/assets/img/events/reference-covers/om-system-hungary-roster-banhalmi-label.webp",
+      "sha256": "9d6e2f252ccf344660c3dc54ddce3e8371bbebc3bc163c945fd1de6e6d1f16c3",
+      "width": 118,
+      "height": 25,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5a26c848d93f-yt-kL5Wjj1lCa8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-kL5Wjj1lCa8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-kL5Wjj1lCa8.webp",
+      "sha256": "5a26c848d93ff5e9aad3eab22e9e082076a8104fb2e1d0f604065385f7bada25",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6eb5dd107958-yt-ssIa8LFioqU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ssIa8LFioqU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ssIa8LFioqU.webp",
+      "sha256": "6eb5dd107958e7b8f6c6c4f8da097db3dc4db411cfe6ce1898765f89e39dede0",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8a7f42923011-yt-fTw8aRSr0r4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-fTw8aRSr0r4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-fTw8aRSr0r4.webp",
+      "sha256": "8a7f4292301171abd39d2f3ee8fd7027bb0d0ebf6f487d225fe3d96480823972",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/3cfacf2f8d27-yt-bv5GRK9xP5c.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-bv5GRK9xP5c.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-bv5GRK9xP5c.webp",
+      "sha256": "3cfacf2f8d273bf1d9c7c64fc119381c9d5f9be2cce00c2c1fb73183adf0faa7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/efbedd04dd00-yt-ofqtrYdQNk4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ofqtrYdQNk4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ofqtrYdQNk4.webp",
+      "sha256": "efbedd04dd00db90e492a2e4b9494bab022929d3e7a26691245c48128ea9a631",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/1b060ca70110-yt-a75AwUZ4bNw.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-a75AwUZ4bNw.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-a75AwUZ4bNw.webp",
+      "sha256": "1b060ca7011056b44ea6f59032bd18030bbc687d367ed41aca37b701af71d9b7",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/472504fc8bff-yt-PK5k_79-3aE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-PK5k_79-3aE.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-PK5k_79-3aE.webp",
+      "sha256": "472504fc8bff65ecc635696b116c79ac9fef3b629c6e251e9bb9464ef0391c96",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/54719a85e5ad-yt-OzsJgYlwWAU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-OzsJgYlwWAU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-OzsJgYlwWAU.webp",
+      "sha256": "54719a85e5ad1682120674f78c441c88da4bb23c80d49a1ab262c174edcdcac8",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/920ddaa8c325-yt-l5aUdwRizJA.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-l5aUdwRizJA.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-l5aUdwRizJA.webp",
+      "sha256": "920ddaa8c32577a49092244e14a3a3d624627d66700ce392808851eb338088db",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c6d040da23d4-yt-ujWBH9-Pvew.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-ujWBH9-Pvew.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-ujWBH9-Pvew.webp",
+      "sha256": "c6d040da23d49aa5d5f83943d8e17e9601f451d11f6aad0a5aa132a42b6420bd",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/2c862e5884dc-yt-SfaarkDQdXY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-SfaarkDQdXY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-SfaarkDQdXY.webp",
+      "sha256": "2c862e5884dc1b32bd20196f7f27faedcf9ed8daf39237e3cfe7e82812dfc2e3",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/4f78c700f0b7-yt-1xiQGpn2NyQ.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-1xiQGpn2NyQ.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-1xiQGpn2NyQ.webp",
+      "sha256": "4f78c700f0b7f6861cbd0321665b1074c4a800221d0cd00640b50db6eef044fc",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a629635bb35f-yt-gFGISk9yV_c.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-gFGISk9yV_c.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-gFGISk9yV_c.webp",
+      "sha256": "a629635bb35f4b9c359fcee65b7ecfd90ceb54c0e9ad6dc22343e21a6f8a0fce",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a83ced01b47e-yt-VBNuAZRMvws.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-VBNuAZRMvws.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-VBNuAZRMvws.webp",
+      "sha256": "a83ced01b47edf7eefbeed1442b25e3aad05ec4f98bc076b81a02f23a6c494bd",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/5648e07c5e17-yt-rEUviejY-v8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-rEUviejY-v8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-rEUviejY-v8.webp",
+      "sha256": "5648e07c5e17e35568f48ec06a31759d62bd77259839bbf8c44313bfe9989bb1",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/387fad4ab6e0-yt-n9ufxJ8Qos0.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-n9ufxJ8Qos0.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-n9ufxJ8Qos0.webp",
+      "sha256": "387fad4ab6e066f3d028f88593fe4cafd423417fa49a34cb6111f3cd43b09d06",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bd610b636eb8-yt-f-4qkJ9sjD8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-f-4qkJ9sjD8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-f-4qkJ9sjD8.webp",
+      "sha256": "bd610b636eb8c6c64e8866136824989cf2a57633cd5483ac7ad57a37d2ce9056",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/fff15a0e0cf9-yt-pw0dJw2GQkA.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-pw0dJw2GQkA.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-pw0dJw2GQkA.webp",
+      "sha256": "fff15a0e0cf9a85405c73df601a41215d6aa828a6bd4d0fc666f18942047122c",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c5275ec0431c-yt-95Yac7Chloo.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-95Yac7Chloo.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-95Yac7Chloo.webp",
+      "sha256": "c5275ec0431c2f203840e8f8fb841654b019cb514273ae204dea8074efdc5075",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a61a3d75be0b-yt-GnO9mi7Un20.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-GnO9mi7Un20.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-GnO9mi7Un20.webp",
+      "sha256": "a61a3d75be0b9fada9a427ab962a86d7867fda5e20bf4a89ac84b35c8a9bb383",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b6dcda9aea2d-yt-PMO1yJbE5DU.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-PMO1yJbE5DU.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-PMO1yJbE5DU.webp",
+      "sha256": "b6dcda9aea2d2d31909020193ec25781b1d0f534bcb6a27a71206ad5aa8bcc52",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/d6b455ea8fb7-yt-z2Tn4hZLUyg.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-z2Tn4hZLUyg.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-z2Tn4hZLUyg.webp",
+      "sha256": "d6b455ea8fb78badf6cc1f39ce2fb8d07f90b2772b588b106534243cc6f5224e",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/bda45398540e-yt-39D2Bb8U6sE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-39D2Bb8U6sE.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-39D2Bb8U6sE.webp",
+      "sha256": "bda45398540ee890a062c69dfbff8a425d3ed903d98741dce7be91646d1ecc63",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6a8f843dada5-yt-mXXGmjsnxsE.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-mXXGmjsnxsE.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-mXXGmjsnxsE.webp",
+      "sha256": "6a8f843dada5f480be3657ceda44bdf7aba1ea13c8e8aa6738b556e746ee432f",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b88c4da65e8a-yt-tjffaCV_dk4.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-tjffaCV_dk4.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-tjffaCV_dk4.webp",
+      "sha256": "b88c4da65e8ad2f0b27f80e3814e37652815eae86ee13ff8e73e0297fcbdee1a",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/02a97478123f-yt-WN1mNEE1RfY.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-WN1mNEE1RfY.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-WN1mNEE1RfY.webp",
+      "sha256": "02a97478123f1afe72da2b86e9fdc8daf471d5e61a6744717c2da6826501324b",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/6772292cccd2-yt-xhYowyDedAk.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xhYowyDedAk.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-xhYowyDedAk.webp",
+      "sha256": "6772292cccd24733ad017f0258972857b33a02ae5d0da7c685021625bff61725",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/826392fd8be4-yt-QAQ5pldg0A8.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-QAQ5pldg0A8.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-QAQ5pldg0A8.webp",
+      "sha256": "826392fd8be4a6b38a38d23b33d9563fad194218d43667b59387ed986136651b",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/a76a4a816059-yt-7R2v0p7zCBc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-7R2v0p7zCBc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-7R2v0p7zCBc.webp",
+      "sha256": "a76a4a81605922b69786ccb02ca7c4af325c15239c8f085ed58555d42af5407d",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8fb46bbbabf6-yt-zo6TbJpMcGI.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-zo6TbJpMcGI.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-zo6TbJpMcGI.webp",
+      "sha256": "8fb46bbbabf6d26bdd79ce43db978ad30b9f11f21e956efa7af395e1268416de",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/c7a14e65233d-yt-xqSY6wYrj9E.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xqSY6wYrj9E.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-xqSY6wYrj9E.webp",
+      "sha256": "c7a14e65233d677407de65ff4c57607a21c28d70f8f00fb2c322997f852ed553",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/8e1f95171933-yt-jAwxc6Ao75Q.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-jAwxc6Ao75Q.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-jAwxc6Ao75Q.webp",
+      "sha256": "8e1f951719334fa8bccada68d637904b266aea4ca8e62267c408e103839efefa",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/b2bfc388c4a0-yt-EPHtG8nVZaw.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-EPHtG8nVZaw.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-EPHtG8nVZaw.webp",
+      "sha256": "b2bfc388c4a0372c56463548a7308b556c8594436796b90ec38acb4e390bdd01",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/41e6f5acecbc-yt-NQWSxEP6VNc.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-NQWSxEP6VNc.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-NQWSxEP6VNc.webp",
+      "sha256": "41e6f5acecbc4c253d8c2733d2736356c594832ab068e4f984706165493a0a07",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/19128476448a-yt-1XIdl98m77c.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-1XIdl98m77c.webp",
+      "sourcePath": "/assets/img/references/film-archive/yt-1XIdl98m77c.webp",
+      "sha256": "19128476448a14a392fb2b45b937fb2e904d2be6fdb62766d40621527a2e2fdb",
+      "width": 480,
+      "height": 360,
+      "scope": "Original published reference illustration; no additional licence or project attribution asserted."
+    },
+    {
+      "path": "/assets/focus-reference-archive/toth-bmw-530d.webp",
+      "from": "https://www.piacesprofit.hu/media/2017/09/IMG_4162.jpg",
+      "sourcePath": null,
+      "sha256": "603e4d86cb97752646007bffee8241de659a850ec7f68b417c45b4a82662b159",
+      "width": 900,
+      "height": 600,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Tóth László Rudolf · HIPStudio",
+      "kind": "photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/toth-ford-mustang.webp",
+      "from": "https://piacesprofit.hu/media/2018/11/IMG_4253.jpg",
+      "sourcePath": null,
+      "sha256": "f517e4455c3e025242b31d4f294c377cf5006542d54e29a717b95b842b1a8230",
+      "width": 600,
+      "height": 400,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Tóth László Rudolf · HIPStudio",
+      "kind": "photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/toth-ford-tourneo.webp",
+      "from": "https://www.piacesprofit.hu/media/2018/04/ajanlo-6.jpg",
+      "sourcePath": null,
+      "sha256": "bb9477c597b91d7d32104545c04c5f327cb4a69530be806384aed5076d156388",
+      "width": 512,
+      "height": 370,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Tóth László Rudolf · HIPStudio",
+      "kind": "photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/deak-starladder-major.webp",
+      "from": "https://cdn.borsonline.hu/2026/11/265WWuFLB0kZ6_Xp1-_IdVRu7F6Gf7QsM3xiqyr8q7E/fit/1200/801/no/1/czM6Ly9jbXMtcHJvZC1ib3JzL2ltYWdlcy8yMDI1LzEyLzI1LzY5NWE0ODdlNzNjMjFkMjQ3YTYzYWI0NzBhYmE4MjYxZDVjZTMzOGE5YmVhNDQ4MGU5NGE5NzYxNWFmZTAzOGE.webp",
+      "sourcePath": null,
+      "sha256": "7ae486108f28ed41a381014e7b73c2b054d58e71d42aa3c509f61c28db76ac9e",
+      "width": 900,
+      "height": 600,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Deák András · Bors",
+      "kind": "photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/deak-toth-daalarna.webp",
+      "from": "https://www.flickr.com/photos/dandrasphoto/49761345647/",
+      "sourcePath": null,
+      "sha256": "6160b2cec1fd645a634ff4b26c433d143b0bf0f1e5b4e7e914444b2bcbf8ebd9",
+      "width": 900,
+      "height": 600,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Deák András · Flickr",
+      "kind": "photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/timea-flugos-futam.webp",
+      "from": "https://formula.hu/egyeb-2/2016/03/17/michelisz-norbert-a-flugos-futamon",
+      "sourcePath": null,
+      "sha256": "eb4026939fb3b65b546532edc2a22a9f1d76287634916e284c5dc82345ebf218",
+      "width": 603,
+      "height": 402,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Formula.hu",
+      "kind": "publication preview"
+    },
+    {
+      "path": "/assets/focus-reference-archive/gamos-milc-club.webp",
+      "from": "https://www.youtube.com/watch?v=OkOyeoZZ5Kg",
+      "sourcePath": null,
+      "sha256": "d505de8f54a07cf75f73ff9d0e7b42976d239f421fd06c0a67195946be8420c1",
+      "width": 480,
+      "height": 360,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "MILC CLUB · YouTube",
+      "kind": "video preview"
+    },
+    {
+      "path": "/assets/focus-reference-archive/gamos-fotosviadal-veszprem.webp",
+      "from": "https://www.youtube.com/watch?v=ndvMVU0f34Y",
+      "sourcePath": null,
+      "sha256": "30cd28dd17bbeecab84e8a992c53f19999c607626bc5fb4d9134d99ca245ea2d",
+      "width": 480,
+      "height": 360,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Gamos Videography · YouTube",
+      "kind": "video preview"
+    },
+    {
+      "path": "/assets/focus-reference-archive/gamos-viko-portrait.webp",
+      "from": "https://www.youtube.com/watch?v=rvqwBp5cZJs",
+      "sourcePath": null,
+      "sha256": "2347a5ea07e1bd6cc3d18a24ba34e14f3627e5ef4b785692cfc89368a079d7bd",
+      "width": 480,
+      "height": 360,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Gamos Videography · YouTube",
+      "kind": "video preview"
+    },
+    {
+      "path": "/assets/focus-reference-archive/deak-broadcast-control.webp",
+      "from": "https://www.deakandras.com/",
+      "sourcePath": null,
+      "sha256": "1aa852e62e6bf165418af7604f19ecc35f38f28635b88da1c11dd97727246a62",
+      "width": 960,
+      "height": 720,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Deák András",
+      "kind": "partner-supplied photo"
+    },
+    {
+      "path": "/assets/focus-reference-archive/deak-broadcast-event.webp",
+      "from": "https://wrrc.dance/competitions/calendar/calendar-details/?id=3471",
+      "sourcePath": null,
+      "sha256": "1dd5a85cb7646b63f27fb229754051fd275825c5d29b9bdb96b1585871250134",
+      "width": 960,
+      "height": 720,
+      "scope": "Owner-requested reference display. Source evidence and credit retained; no public reuse licence asserted.",
+      "credit": "Deák András",
+      "kind": "partner-supplied photo"
+    }
+  ]
+}
