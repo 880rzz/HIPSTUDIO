@@ -76,7 +76,7 @@ for u,loc in zip(urls,locs):
 # Only reviewed, equivalent former pages get a permanent HTML signal. No false 301.
 plan=json.loads((D/'migration-plan.json').read_text());srcplan=json.loads((R/'content/photography-focus-migrations.json').read_text())
 assert len(plan['routes'])==len(srcplan['routes'])==38
-assert plan['counts']=={'equivalent':16,'related':21,'identity':1}
+assert plan['counts']=={'equivalent':17,'related':20,'identity':1}
 assert plan['status']=='PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301'
 indexable_redirects=set()
 for r,old in zip(plan['routes'],srcplan['routes']):
@@ -87,11 +87,27 @@ for r,old in zip(plan['routes'],srcplan['routes']):
     html=fpath.read_text();p=parse(html)
     refresh=[a.get('content') for k,a in p.tags if k=='meta' and a.get('http-equiv')=='refresh']
     if relation=='equivalent':
-        assert refresh==['0;url='+r['to']] and f'href="{ORIGIN+r["to"]}"' in html
+        navigation=r['to']+('#'+old['staticFragment'] if old.get('staticFragment') else '')
+        assert refresh==['0;url='+navigation] and f'href="{ORIGIN+r["to"]}"' in html
+        if old.get('staticFragment'):
+            assert r['from']=='/muveszi-aktfotozas-galeria' and r['navigationTarget']==navigation
+            assert old['staticFallbackLabel']=='Művészi portfólió (18+)' and f'href="{navigation}"' in html and old['staticFallbackLabel'] in html
+        else:assert 'navigationTarget' not in r
         assert 'content="index,follow"' in html;indexable_redirects.add(fpath)
     else:
         assert not refresh and 'noindex,follow' in html and f'href="{r["to"]}"' in html
         assert not any(a.get('rel')=='canonical' for k,a in p.tags if k=='link'),r
+# The former gallery's entire authorized original set is retained, but its
+# deep-link entrance is outside the closed disclosure in all three languages.
+portfolio=json.loads((R/'content/focus-full-portfolio.json').read_text())
+legacy_art={r['id'] for r in portfolio['images'] if r['sourcePage'].rstrip('/')==ORIGIN+'/muveszi-aktfotozas-galeria'}
+assert legacy_art=={f'art-{i:02d}' for i in range(1,17)}
+for route in private:
+    html=(D/route.strip('/')/'index.html').read_text();p=parse(html)
+    assert len([a for k,a in p.tags if k=='section' and a.get('id')=='artistic-portfolio'])==1
+    assert len([a for k,a in p.tags if k=='details' and 'data-private-gallery' in a and 'open' not in a])==1
+    assert legacy_art<={a['data-portfolio-image'] for k,a in p.tags if k=='figure' and 'data-portfolio-image' in a}
+    assert '<meta name="rating" content="adult">' in html
 # All other old preview paths and 404 remain noindex and cannot activate a form.
 primary_files={D/r.strip('/')/'index.html' for r in primary}
 for p in D.rglob('*.html'):
@@ -110,4 +126,4 @@ for path,hash0 in public_m['sha256'].items():
     if fpath.is_dir():fpath=fpath/'index.html'
     assert fpath.is_file() and hashlib.sha256(fpath.read_bytes()).hexdigest()==hash0,path
 assert len(public_m['sha256'])==105
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 16 equivalent instant HTML redirects, 21 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 105 exact-file hashes.')
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 105 exact-file hashes.')

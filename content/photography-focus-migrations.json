@@ -278,12 +278,15 @@
       "from": "/muveszi-aktfotozas-galeria",
       "to": "/hu/privat-portre-es-muveszi-fotozas/",
       "kind": "http_301_candidate",
-      "relation": "related",
+      "relation": "equivalent",
       "status": "REVIEW_NOT_ACTIVE",
       "evidence": [
-        "gsc_web_history"
+        "gsc_web_history",
+        "focus-full-portfolio.json: art-01 through art-16, all verified original gallery records"
       ],
-      "intent": "Artistic portrait gallery intent; text-only privacy boundary, no republication of intimate photos.",
+      "intent": "The original 16 publicly published artistic portfolio photographs are preserved in the current explicitly closed 18+ disclosure; equivalent gallery intent without auto-opening or new images.",
+      "staticFragment": "artistic-portfolio",
+      "staticFallbackLabel": "Művészi portfólió (18+)",
       "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     },
     {
