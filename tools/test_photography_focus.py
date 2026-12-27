@@ -238,7 +238,7 @@ for route in F['primaryRoutes']:
     gallery_key='private' if route in C['routes']['private'].values() else key
     is_home=route in C['routes']['home'].values()
     cta={'hu':'Meséljen az elképzeléseiről','en':'Tell us about your ideas','de':'Erzählen Sie uns von Ihren Ideen'}[lang]
-    assert html.count(cta)==(1 if key else 0),(route,'Only sales destinations feature the brand CTA once')
+    assert html.count(cta)==0,(route,'The service closes with a local direct-contact action, not repeated sales copy')
     editorial=C['editorialPhotos']
     expected_visuals=[] if is_home else [editorial['referencesHero']] if route in C['routes']['references'].values() else [hero_photos[key]] if key in hero_photos else []
     if key=='podcast':
@@ -346,7 +346,7 @@ for route in F['primaryRoutes']:
         assert 'dropbox.com/scl/fo/' not in ''.join(n['contentUrl'] for n in images)
         page_node=next(n for n in graph if n.get('@type')=='WebPage');assert page_node['primaryImageOfPage']=={'@id':images[0]['@id']}
 
-        assert C['routes']['references'][lang]+'#'+STREAM['id'] in html
+        assert 'href="#service-reference-reference-entry-4103943ff2278fe6e571"' in html
         assert {'@id':M['base']+C['routes']['references'][lang]+'#'+STREAM['id']} in next(n for n in graph if n.get('@type')=='WebPage')['mentions']
         assert html.count('id="'+CONF['id']+'"')==1 and html.count('id="'+PARTNER['id']+'"')==1
         assert all(name in html for name in CONF['names']) and CONF['source']['url'] in html
@@ -366,7 +366,7 @@ for route in F['primaryRoutes']:
     if key=='production':assert 'data-portfolio-gallery=' in html and 'data-portfolio-status="archived-film-catalogue"' not in html
 
     if route not in C['routes']['references'].values():assert 'href="'+C['teamStory']['source']+'"' not in html
-    if route not in C['routes']['references'].values():assert 'href="'+STREAM['sources'][0]['url']+'"' not in html
+    if route not in C['routes']['references'].values() and key!='stream':assert 'href="'+STREAM['sources'][0]['url']+'"' not in html
     assert 'data-fallback=' not in html, 'Fallback must resolve from prefix-safe header brand href'
     if route in C['routes']['references'].values():
         assert html.count('id="'+STREAM['id']+'"')==1 and html.count('data-historical-service="stream"')==1
@@ -400,7 +400,7 @@ for route in F['primaryRoutes']:
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
-        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and '?service=production' in html
+        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'href="#request"' in html
     if route in C['routes']['contact'].values():
         assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other'}
     if route in C['routes']['partners'].values():
@@ -416,20 +416,32 @@ for route in F['primaryRoutes']:
         assert public_examples[lang] in html and no_confidential_gallery[lang] in html
         assert not any(claim in html for claim in ('nem jelenítünk meg intim referenciafotókat','do not display intimate reference photographs','keine intimen Referenzfotografien'))
 
-        assert C['routes']['portrait'][lang] in html and '?service=portrait' in html
+        assert 'data-service-stage="action"' in html and 'href="mailto:info@hipstudio.hu"' in html and 'href="tel:+36302215506"' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
-    if key=='portrait':assert C['routes']['private'][lang] in html
+    if key=='portrait':assert 'id="private-portrait"' in html and 'data-private-gallery' not in html
+    if key in C['serviceGroups'] or route in C['routes']['private'].values():
+        body=re.search(r'<main id="main">(.*?)</main>',html,re.S).group(1)
+        assert re.findall(r'data-service-stage="([^"]+)"',body)==['attention','understanding','trust','retention','action'],route
+        bp=P();bp.feed(body)
+        ids={a['id'] for _,a in bp.tags if 'id' in a}
+        for tag,attrs in bp.tags:
+            if tag!='a':continue
+            href=attrs.get('href','')
+            assert href.startswith(('#','mailto:','tel:')) or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
+            if href.startswith('#'):assert href[1:] in ids,(route,href)
+        assert 'id="request"' in body and 'mailto:info@hipstudio.hu' in body and 'tel:+36302215506' in body
+
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('at-a-glance','evidence','process','questions','request'))
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','evidence','process','request'))
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
             from html import escape
             assert 'data-buyer-decision="'+key+'"' in html
             if key in C['serviceGroups']:
                 assert html.count('<details>')==5,(route,key) # five unchanged FAQ pairs
-                assert re.findall(r'data-service-decision="([^"]+)"',html)==['fit','scope','process','evidence','questions'],route
+                assert re.findall(r'data-service-decision="([^"]+)"',html)==['fit','scope','evidence','process','questions'],route
                 assert not re.search(r'<details[^>]+data-service-decision=[^>]+\bopen\b',html),route
             if key in C['serviceGalleries']:
                 assert 'class="hs-gallery"' in html
@@ -437,7 +449,7 @@ for route in F['primaryRoutes']:
                 assert escape(decision[field][lang],quote=True) in html,(route,field)
             if key in C['serviceGroups']:
                 assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
-                assert html.index('data-buyer-decision=') < html.index('class="hs-scenario-grid"') < html.index('id="process"') < html.index('id="evidence"') < html.index('class="hs-faq"') < html.index('id="request"'),route
+                assert html.index('data-buyer-decision=') < html.index('class="hs-scenario-grid"') < html.index('id="evidence"') < html.index('id="process"') < html.index('class="hs-faq"') < html.index('id="request"'),route
             assert 'mailto:info@hipstudio.hu' in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.

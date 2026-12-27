@@ -109,7 +109,7 @@ try{
      const nav=page.locator('.hs-section-nav').first();
      assert.equal(await nav.locator('a').count(),5);
      const folds=page.locator('[data-service-decision]');
-     assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['process',false],['evidence',false],['questions',false]]);
+     assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
      // Every decision is independently keyboard-operable and its expanded content fits.
      for(const fold of await folds.all()){
        const summary=fold.locator(':scope > summary');
@@ -119,10 +119,19 @@ try{
        await summary.focus();await page.keyboard.press('Enter');
        assert.equal(await fold.evaluate(n=>n.open),false);
      }
-     await nav.locator('a[href="#questions"]').click();
-     assert.equal(new URL(page.url()).hash,'#questions');
+     await nav.locator('a[href="#process"]').click();
+     assert.equal(new URL(page.url()).hash,'#process');
+     await page.locator('[data-service-decision=process][open]').waitFor({state:'visible'});
+     assert.equal(await page.locator('#process').isVisible(),true);
+     await page.goto(origin+prefix+c.routes[key][lang]+'#questions',{waitUntil:'domcontentloaded'});
      await page.locator('[data-service-decision=questions][open]').waitFor({state:'visible'});
-     assert.equal(await page.locator('#questions').isVisible(),true);
+     assert.ok(await page.locator('#questions').isVisible());
+     assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
+     assert.ok(await page.locator('main a[href]').evaluateAll(anchors=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin))));
+     await page.locator('.hs-hero-copy a[href="#request"]').click();
+     assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);assert.equal(new URL(page.url()).hash,'#request');
+     assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+
      const more=page.locator('.hs-more-portfolio');
      if((galleryIds[key]||[]).length>0){
        const expected=Math.min(15,galleryIds[key].length);
@@ -136,14 +145,12 @@ try{
      await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
-   await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').click();
-   assert.equal(new URL(page.url()).pathname,prefix+c.routes.private[lang]);
+   assert.equal(await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').count(),0);
+   await page.goto(origin+prefix+c.routes.private[lang],{waitUntil:'load'});
    assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),22);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
-   await page.locator('main a[href*="service=portrait"]').first().click();
-   assert.equal(new URL(page.url()).pathname,prefix+c.routes.contact[lang]);
-   // Click may resolve before deferred scripts initialize the review form.
-   await page.waitForLoadState('domcontentloaded');
-   assert.equal(new URL(page.url()).searchParams.get('service'),'portrait');
+   assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+   // Explicit review contact route remains available via the global navigation.
+   await page.goto(origin+prefix+c.routes.contact[lang]+'?service=portrait',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('[name=service]').inputValue(),'portrait');
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    const alternate=lang==='hu'?'en':'hu';
@@ -160,9 +167,12 @@ try{
      assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"],a[href="https://www.deakandras.com/"]').count(),0);
      assert.equal(await partner.locator('li').count(),3);
      assert.equal(await page.locator('#historical-conference-streaming img,#deak-andras-partner img,#historical-conference-streaming video,#deak-andras-partner video').count(),0);
-     await page.locator('main a[href$="#varos-hangja-miskolc-2012"]').click();
-     assert.equal(new URL(page.url()).pathname,prefix+c.routes.references[lang]);
-     assert.equal(new URL(page.url()).hash,'#varos-hangja-miskolc-2012');
+     await page.locator('main a[href="#service-reference-reference-entry-4103943ff2278fe6e571"]').click();
+     assert.equal(new URL(page.url()).pathname,prefix+c.routes.stream[lang]);
+     assert.equal(new URL(page.url()).hash,'#service-reference-reference-entry-4103943ff2278fe6e571');
+     assert.ok(await page.locator('#service-reference-reference-entry-4103943ff2278fe6e571').isVisible());
+     // The complete archive remains available independently, not a detour.
+     await page.goto(origin+prefix+c.routes.references[lang]+'#varos-hangja-miskolc-2012',{waitUntil:'domcontentloaded'});
      const streamingCard=page.locator('article[data-historical-service="stream"]');
      await page.waitForLoadState('domcontentloaded');
      await streamingCard.waitFor({state:'attached',timeout:15000});
@@ -208,9 +218,9 @@ try{
    assert.equal(await form.locator('[name=service]').inputValue(),'streaming');
    for(const service of ['portrait','brand','event','production','podcast','streaming']){await page.goto(origin+prefix+c.routes.contact[lang]+'?service='+service);assert.equal(await form.locator('[name=service]').inputValue(),service);}
    await page.goto(origin+prefix+c.routes.production[lang]);
-   await page.locator('main a[href*="service=production"]').first().click();
-   await page.waitForLoadState('domcontentloaded');
-   assert.equal(new URL(page.url()).searchParams.get('service'),'production');
+   await page.locator('.hs-hero-copy a[href="#request"]').click();
+   assert.equal(new URL(page.url()).pathname,prefix+c.routes.production[lang]);assert.equal(new URL(page.url()).hash,'#request');
+   await page.goto(origin+prefix+c.routes.contact[lang]+'?service=production',{waitUntil:'domcontentloaded'});
    assert.equal(await form.locator('[name=service]').inputValue(),'production');
    assert.equal(await form.locator('[type=submit]').isDisabled(),true);
    await form.locator('[name=name]').fill('QA only');

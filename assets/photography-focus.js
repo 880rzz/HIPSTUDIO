@@ -27,6 +27,7 @@
     dock.hidden=false;
     button.addEventListener('click',()=>setContactOpen(panel.hidden,true));
     close.addEventListener('click',()=>setContactOpen(false,true));
+    panel.querySelector('a[href="#request"]')?.addEventListener('click',()=>setContactOpen(false));
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setContactOpen(false,true);}
     });
@@ -40,7 +41,7 @@
   }
   // Reveal the correct service decision when using an old or direct anchor.
   // Only service decisions are affected; the explicit 18+ disclosure stays closed.
-  const decisions=document.querySelector('.hs-service-decisions');
+  const decisions=document.querySelector('main:has(.hs-service-decisions)');
   if(decisions){
     const revealDecision=()=>{
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
@@ -53,7 +54,7 @@
       requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     };
     addEventListener('hashchange',revealDecision);
-    decisions.closest('main')?.addEventListener('click',event=>{
+    decisions.addEventListener('click',event=>{
       const a=event.target.closest('a[href^="#"]');
       if(a&&a.hash===location.hash)revealDecision();
     });
