@@ -5,106 +5,97 @@
       "referenceId": "flickr-public-72177720337218040",
       "withheldPath": "/assets/focus-reference-archive/33b8d5a1dc5d-owner-selected-padel-budapest-2026.webp",
       "path": "/assets/focus-reference-source-captures/flickr-public-72177720337218040.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "34cadf69cfaa2d2081e899caf499bef726f808b023d3d2862d21755f8615fd7c",
-      "capturedJpegSha256": "345d675cf102179ab711f70bdd1a30994561fadeada40b987503dbba33f9fac1",
+      "width": 1348,
+      "height": 926,
+      "sha256": "40709534aafa831e49beb8290bef08d03b65cf3eaf95509c123bde2c625e7f7c",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#flickr-public-72177720337218040",
       "sourceTitle": "A Magyar Honvédség padelversenye",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 6148
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source page names the photographer, shows the published album image and event title. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+      "capturedPngSha256": "c47ef54a0afb6712c43d639e62013a19a4219492f9269c6142bfa02698e56440",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-3958df008b76f3031975",
       "withheldPath": "/assets/focus-reference-archive/bf09da25769c-owner-selected-military-sports-awards-budapest-2026.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-3958df008b76f3031975.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "8ac6fbb796431df4da6f90249c67270510a6ebeccbc38441b4d40aec6a513e2a",
-      "capturedJpegSha256": "6213c32e2eebd59e8d16c1ef6e062e97511af1d9bfd32054ff1b99ec1886bc6a",
+      "width": 1348,
+      "height": 926,
+      "sha256": "a74bcac95b10d54a91eb2707e8456936f54bb90640184cc54ef8e9b0de6295d7",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-3958df008b76f3031975",
       "sourceTitle": "A magyar katonai sport díjátadója 2026",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 7367
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source page names the photographer, shows the published event photo and event title. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+      "capturedPngSha256": "e06cbf84e5624e5858861796f06df4c5caa7979b48342180533126c949e417ed",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-2648d36feb66e5062825",
       "withheldPath": "/assets/focus-reference-archive/3e073898d254-owner-selected-hungarian-serbian-generals-football-2026.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-2648d36feb66e5062825.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "18aa3afdae2bbf4613c7d2853d0dc2e81097c8d444b28f8ac8f1ec814525aff4",
-      "capturedJpegSha256": "0b487096b237b51a91cd980f3581af9f649188a243112e54d3a1cb829c717fbd",
+      "width": 1348,
+      "height": 926,
+      "sha256": "e9dd461cbca657aba9da4081f5d324c729a45de08a32f962fdd9657641b7daca",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-2648d36feb66e5062825",
       "sourceTitle": "19. magyar–szerb tábornoki labdarúgó-mérkőzés",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 9272
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source page names the photographer, shows the published event photo and event title. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+      "capturedPngSha256": "c7f2c55661c1140ec0430cd0d38cbe786ff8b8994a3608c81f5ffc7c7e57cc26",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-d9e8fb6c570c0ac63201",
       "withheldPath": "/assets/focus-reference-archive/6e401629e6e3-owner-selected-1956-retold-napraforgok.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-d9e8fb6c570c0ac63201.webp",
-      "width": 618,
-      "height": 109,
-      "sha256": "a31b5b1fff39f687c2ff8ac674d7162191ce56d4101018ce5f371f7c8b92b973",
-      "capturedJpegSha256": "b70db4c025717c6751981970ae47d1cbfb5d0c1fa90832352d669da9c567dc4f",
+      "width": 1348,
+      "height": 926,
+      "sha256": "bc279c20891252447cde6d9c040c6cd370c07d4244ab76ccaf084ffc5dc4b7ed",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-d9e8fb6c570c0ac63201",
       "sourceTitle": "1956 újra elmesélve a Bécsi Naplóban",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 109,
-        "width": 618,
-        "x": 602,
-        "y": 10415
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the image and the collective article credit and explicitly distinguishes the unidentified individual photograph. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert, Csire Márta, Seidler Andrea – collective article credit",
+      "capturedPngSha256": "79432d7149bf96d1a89fb2622735f85ed93672717d15b6e358c74be526e66f07",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-4264220961c60d845cdb",
       "withheldPath": "/assets/focus-reference-archive/bdf166d31864-menopauza-szexi-publisher-front-cover.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-4264220961c60d845cdb.webp",
-      "width": 618,
-      "height": 141,
-      "sha256": "c02c16fa1aa46ce4d5c2503de21c6994a6ce81b0e848975688de6ca9283e69de",
-      "capturedJpegSha256": "7e7885570cd4dfa200ab27e122057987a5c166a3d80a3bbe3bd2613112a67192",
-      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-4264220961c60d845cdb",
+      "width": 1348,
+      "height": 926,
+      "sha256": "0c166ad876b41d1e7e99eadcfe622a09931d4ebbf8666449a4cbe0c053fbed3f",
+      "sourceUrl": "https://www.banhalmi.art/hu/books/book-menopauza-szexi.html",
       "sourceTitle": "A menopauza szexi · fotókönyv",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 141,
-        "width": 618,
-        "x": 602,
-        "y": 12404
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "BANHALMI ART shows the original photograph-based book cover, both book photographers, ISBN and publisher. The same source separately identifies the cover designer; no individual cover-photographer claim asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert and Nagy Réka Hanna – book photography; PearlyArt / Jung Gyöngyi – cover design; Papaya Therapy – book author",
+      "archiveSourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-4264220961c60d845cdb",
+      "capturedPngSha256": "cdb9390c012c8814b37ee123dcb52b96288b084e83e7588536aa5b84da14cb4f",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-4bac3e33dcd702aba320",
@@ -131,64 +122,58 @@
       "referenceId": "reference-entry-8106f8c0b094c5310e9a",
       "withheldPath": "/assets/focus-reference-archive/31497d300475-fotosviadal-2026-instagram-preview.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-8106f8c0b094c5310e9a.webp",
-      "width": 618,
-      "height": 81,
-      "sha256": "eb8efce0c1e9a1569e501d020789a2e5a04be5adf9f0af3de2df4a4c04264f5c",
-      "capturedJpegSha256": "d289ea3b870d6b6d9ac9469a3c5125e9ec6f0a0911e97697346ee9bcc16d524a",
+      "width": 1348,
+      "height": 926,
+      "sha256": "4dca7bb947c8c126537576f328216cc0995996fe99b86060f2b78279217d4794",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-8106f8c0b094c5310e9a",
       "sourceTitle": "X. Budapesti Fotósviadal · zsűritagság",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 81,
-        "width": 618,
-        "x": 602,
-        "y": 29549
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full source archive shows the original static jury-introduction video preview with the source publisher. No claim of event photography, no audio/video copied. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Bevásárló és Tematikus Utcák / BUM – original publisher; individual still creator not given",
+      "capturedPngSha256": "4f2854d77c7d52d7841919b69abd69066e20d89a5dbe1b919eb88d0bb9a9a249",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-31c687f184a5c7fbfc06",
       "withheldPath": "/assets/focus-reference-archive/29308adb9d42-youtube-JPgM6Bo9ukU.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-31c687f184a5c7fbfc06.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "03f141502d1bec1790cd246977aa705978fd89a8d51d400de763d5c0ab37043d",
-      "capturedJpegSha256": "e8f563ab0cec0055271ae6322e079e2aa3a98839207ccc4b85e527e9e475d39b",
+      "width": 1348,
+      "height": 926,
+      "sha256": "95601a7d388d1df30747701adaf588cabc3a44d660ea176e94c23922356643e4",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-31c687f184a5c7fbfc06",
       "sourceTitle": "Bánhalmi Norbert az Apple Store-ban – MÓKA Podcast #309",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 32685
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows original static video preview and exact publisher MÓKA Podcast for this public interview episode #309. This documents the published appearance, not authorship of the thumbnail or a HIPStudio commission. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "MÓKA Podcast / YouTube – original publisher; individual still creator not given",
+      "capturedPngSha256": "9368a2153bc8782bef1838d9e3d868ecc3dc34aab8bbc191ba84619e6febbd08",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "featured-st-stephens-ball",
       "withheldPath": "/assets/focus-reference-archive/d7df09a0a3d8-flickr-cover-55098179077.webp",
       "path": "/assets/focus-reference-source-captures/featured-st-stephens-ball.webp",
-      "width": 618,
-      "height": 163,
-      "sha256": "9d9b8f60af45e7eaf421b0a18414ff7ca9ded8db429217390e264b1c5bec4eef",
-      "capturedJpegSha256": "e943c7e43a5ad9e07a21a4d89b17154364910067f93bd5d226e03032fdb38516",
+      "width": 1348,
+      "height": 926,
+      "sha256": "e32153221d5802593778b6dfb2ce750d2fa06df6e8307ed5afc164c7dd715d9b",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#featured-st-stephens-ball",
       "sourceTitle": "Szent István jótékonysági bál 2026",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 163,
-        "width": 618,
-        "x": 602,
-        "y": 34905
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the album cover and collective album photographers without asserting a specific individual for the photo. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Anett Elek, Norbert Bánhalmi / BANHALMI Photography – VIPACH team",
+      "capturedPngSha256": "741bb4fc945805cefb20944c1d889ca8707a1e47dfb2067a5b581ac3b9455ebc",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "featured-vfn-charity-portraits",
@@ -215,43 +200,39 @@
       "referenceId": "reference-entry-63fe6f6788a990d5d396",
       "withheldPath": "/assets/focus-reference-archive/bb8336c6e6c4-mfvsz-member-profile-20261220.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-63fe6f6788a990d5d396.webp",
-      "width": 1092,
-      "height": 108,
-      "sha256": "b80193aeb816384a653d7c07c97524827e025ab673d108fdad508eda7d6eabfc",
-      "capturedJpegSha256": "953117c400be1c72ccbc8b0cd9d23360734a208184e708d6bfdc8768787ebfd9",
+      "width": 1348,
+      "height": 926,
+      "sha256": "69de6bdad59507b24bb75129a03c92bbfead96d87e48ff1c45fcce0ddc3b7a31",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-63fe6f6788a990d5d396",
       "sourceTitle": "A Magyar Fotóművészek Világszövetségének tagja 2026 óta",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 1092,
-        "x": 127,
-        "y": 39381
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows the original official member profile including published headshot and institutional source; establishes personal membership only, not a client reference or image authorship. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Magyar Fotóművészek Világszövetsége – original official membership profile, individual photographer not stated",
+      "capturedPngSha256": "ccd1838995861bc13703f02be118215b0f181070b6132c6a7f53949d776ac595",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-c05e8e99b68e59f85f68",
       "withheldPath": "/assets/focus-reference-archive/c469aeee57ba-owner-selected-artineris-banhalmi-selection-2026.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-c05e8e99b68e59f85f68.webp",
-      "width": 618,
-      "height": 81,
-      "sha256": "706340e85700df1669d947fc72d12fb0635438b5d218d4a2637d9828bad8fee9",
-      "capturedJpegSha256": "cfcac6cccef888a242e1cf7194a66595b43e307523ea5abc32927ae1096c71f8",
+      "width": 1348,
+      "height": 926,
+      "sha256": "d2a23aa4b094a4995e639b7e7c818781981db8a71a6916055dd0a52f95127beb",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-c05e8e99b68e59f85f68",
       "sourceTitle": "Beválogatott művész · Budapest Artineris 2026",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 81,
-        "width": 618,
-        "x": 602,
-        "y": 39783
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Original owner source shows the programme selection image and credited publisher/artist name. It documents selection, not an event photograph or commissioned assignment. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Budapest Artineris – original selection programme graphic; Bánhalmi Norbert – selected artist; photograph creator not separately stated",
+      "capturedPngSha256": "f134b15d875ca01ed020c0803471d998ad6dac069b1e83990b44320e1977099a",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-5d2de92e3a828161998a",
@@ -278,43 +259,39 @@
       "referenceId": "reference-entry-6fd71d2786adb0a4d4ff",
       "withheldPath": "/assets/focus-reference-archive/8fe941424fa4-vipach-eletem-kepe-poster.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-6fd71d2786adb0a4d4ff.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "e6a109d7467bf765f47a4fb11b8e59ff7d374ae0be22157168c031c1ac0bf4f2",
-      "capturedJpegSha256": "c201f32fa6fdcb39109d9b4a637a8c1890ffd90512cb1b1eb9aadee55cc86611",
+      "width": 1348,
+      "height": 926,
+      "sha256": "63139a99956e750057964364f97a117ead8e0626ec505ff6b7d440f55fab11c6",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-6fd71d2786adb0a4d4ff",
       "sourceTitle": "Életem képe",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 1825
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full source view shows the original exhibition programme visual with embedded photograph, identifies the source organiser. Programme documentation, not event photography or a right to reuse any exhibited artwork. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "VIPACH / BMI Fotóklub – original exhibition announcement; individual photographer not stated",
+      "capturedPngSha256": "e25679b69e800dcd9d285b8e4049d4915d96f020a07d39aaf9edde9e13a44adc",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-5fdc0e38b23e924ecf58",
       "withheldPath": "/assets/focus-reference-archive/bf194c98b8a2-vipach-as-i-like-it-poster.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-5fdc0e38b23e924ecf58.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "58553dc80bb5326e10e29d2a95a90c3abf362302128ec237020a651693967f96",
-      "capturedJpegSha256": "933baa07b1699dfb9f3728b8f8e6b4d36fb8ccc1e70f942945b94d4548836d85",
+      "width": 1348,
+      "height": 926,
+      "sha256": "32397845dbc7b0d5b1c130bf792ce117d1c58d20b4255eeaa2ce5ed9c0fddc31",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-5fdc0e38b23e924ecf58",
       "sourceTitle": "As I Like It Austria",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 2265
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full source view shows the original programme poster displayed in a lightbox, with the original organiser and publication named; not event coverage and no artwork reuse permission. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "VIPACH / BMI Fotóklub – original exhibition announcement; individual photographer not stated",
+      "capturedPngSha256": "342c3cdf79bf919723bae29fe11aa4d0cb4bd6a2b9c3321a403dcffcd0ce789d",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-bf753f2db54b9c013e15",
@@ -341,799 +318,725 @@
       "referenceId": "reference-entry-9a98231d01067d21d5d3",
       "withheldPath": "/assets/focus-reference-archive/3d88db8d1a7d-vertesszolos-museum-source-title.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp",
-      "width": 618,
-      "height": 135,
-      "sha256": "f7fc6be6921d68f1fbf45ecdbe8d00fe84d35c111a8d717b68a2e974e81d8d65",
-      "capturedJpegSha256": "7ca10527ba893f4e67622b5ad50e65db45d68c0b7bb07e1217dc4c6e6f3b09c5",
-      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-9a98231d01067d21d5d3",
+      "width": 1200,
+      "height": 800,
+      "sha256": "28f1a610eff2d416a0a0f638845f47f1fe8a71988fe6c4dad9c2fe42cafa3add",
+      "sourceUrl": "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos",
       "sourceTitle": "Vértesszőlős nostalgia-bus excursion",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 135,
-        "width": 618,
-        "x": 602,
-        "y": 6522
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "owner-authorized-project-photo",
+      "basis": "Author explicitly authorized this person-free photograph of the vintage bus interior from the original 27 September 2025 outing archive for both public reference pages. The official museum programme verifies the excursion date; its 30 September public report credits Norbert’s photography. The exact Facebook frame is not asserted. This is an independently authored founder reference, not a HIPStudio commission or a public reuse licence. Web-size derivative 1200×800, private source information omitted.",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "archiveSourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-9a98231d01067d21d5d3",
+      "sourceImageUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+      "sourceImageSha256": "bd39fd4546f61bca608287eab3d1444c16be472c010f7984ad9fc700d80d407e",
+      "originalCredit": "Bánhalmi Norbert – photographer",
+      "photoDate": "2025-09-27",
+      "publicationDate": "2025-09-30",
+      "publicationSource": "https://www.facebook.com/share/p/1Cei4JkWjZ/"
     },
     {
       "referenceId": "reference-entry-f1fc7bff8e49d73aa1f7",
       "withheldPath": "/assets/focus-reference-archive/8e0bc58bf460-youtube-vmYIOMfPJH8.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-f1fc7bff8e49d73aa1f7.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "6795b3c4c1154e883e88cd68ce345487a8a34cdf936249ce4dcde18cf5088a9a",
-      "capturedJpegSha256": "e3c3593760706747537489957950a602cf6948ffd47d2245e41179382e24eafd",
+      "width": 1348,
+      "height": 926,
+      "sha256": "06c1f8cec11247f9d81d6d5be5dbb75a666518af7a4828e50c958d55b3a18863",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-f1fc7bff8e49d73aa1f7",
       "sourceTitle": "Az örökség – Egy PEN-F legendája",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 7095
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows original static video preview and exact publisher MILC CLUB for this public PEN-F video. This documents the published appearance, not authorship of the thumbnail or a HIPStudio commission. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "MILC CLUB / YouTube – original publisher; individual still creator not given",
+      "capturedPngSha256": "386e57a85a4fae48da2ebab1d8a0e456cdea0b1a491f51386d6ae0fdc434562a",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-66af23223f0d7743bd4c",
       "withheldPath": "/assets/focus-reference-archive/d73fdf7dafb0-viko-article-lindsay.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-66af23223f0d7743bd4c.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "c9cdfcf60da874323b5fc709667ed387c8df3fe953b7e49a665f0ea703aac5a9",
-      "capturedJpegSha256": "eb6e554e3e27b584ac44a5bbb7a7340e53a06141ea54eb3f467312dcab3c24d9",
+      "width": 1348,
+      "height": 926,
+      "sha256": "af895e4473c554f2b67b2cf3b129e75924fe56bb19acd09ac638003c90d1c5ad",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-66af23223f0d7743bd4c",
       "sourceTitle": "Lindsay Adler divatfotós workshopja",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 4039
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the published photograph from Vikó Speier’s original own blog article and credits her as article author/publisher. No individual photo authorship inferred where the displayed photo has no separate credit; no HIPStudio commission asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Vikó Speier / vikospeier.com – source author and publisher; individual photo creator not separately stated",
+      "capturedPngSha256": "7391f8d6ae2846043981e07696de3cad4bc3e60775713f441eae6045d510ae96",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "hell-energy-executive-portraits-2024",
       "withheldPath": "/assets/focus-reference-archive/fa89b74ac13b-hell-signature40-borszeki-source-screenshot.webp",
       "path": "/assets/focus-reference-source-captures/hell-energy-executive-portraits-2024.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "254be9c45074e7a33f127840fc731e71edd6e5ac406052138eb8b4781fb0153f",
-      "capturedJpegSha256": "9e70f5ba5cf27fa1038d0e8ed8efa6ce6320d92846c6af21547c9a9bf0e3792b",
+      "width": 1348,
+      "height": 926,
+      "sha256": "091c987d5c906594940ae41f7e61f35f478373e5786c3c86da9dbfde69007bca",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#hell-energy-executive-portraits-2024",
       "sourceTitle": "Üzleti portréfotózás a HELL ENERGY számára",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 7022
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the published award graphic and explicitly names Bánhalmi Norbert as the portrait photographer. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert – portrait; Signature 40 – publication graphic",
+      "capturedPngSha256": "167032ddd90faa792fe1decec2f9a781c81c09610eb72dea9f6bbcfa74371184",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "bonafarm-executive-portraits",
       "withheldPath": "/assets/focus-reference-archive/bb326df93b7c-bonafarm-csanyi-attila-source-screenshot.webp",
       "path": "/assets/focus-reference-source-captures/bonafarm-executive-portraits.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "842a4c36296f48e6c9fa25ed375003f9c3f633b2bb519a474a73d3b8fdda1e47",
-      "capturedJpegSha256": "b68b11002f93b2f50412fec139ffac5b56ac0e88ebda4769793ef852695c2c21",
+      "width": 1348,
+      "height": 926,
+      "sha256": "990836075043656f8774c824ae21b7a556fae6fddea3052653bb7055bf428ec4",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#bonafarm-executive-portraits",
       "sourceTitle": "A Bonafarm Zrt. vezetői portréprojektje",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 10246
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full owner archive source context shows the public corporate profile image and identifies Bonafarm as project client and Bánhalmi Norbert as photographer for the reported portrait project. This is a background-source screenshot, not a claim that the specific profile photograph is verified as his. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Bonafarm Zrt. – public corporate profile; Bánhalmi Norbert – documented commissioned portrait project, exact displayed profile photograph attribution not established",
+      "capturedPngSha256": "35fd980e35daa44d3627902dd8ecf6f5ed6992b4c2f09e258f5ee66b073dd498",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-c4a6c078fe629a15af1c",
       "withheldPath": "/assets/focus-reference-archive/05cd164bf2d1-legacy-gramofon-zadory.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-c4a6c078fe629a15af1c.webp",
-      "width": 618,
-      "height": 135,
-      "sha256": "e1a0f089f7aa4870da0ea02d7c9de01bc86a7b462de7ff57798e98cc3315f1ad",
-      "capturedJpegSha256": "366d06c7e46fa6f527dc41b2f9555fcdae17cdf359c0e4a8e80882a7769cbd1a",
+      "width": 1348,
+      "height": 926,
+      "sha256": "fcc0034643bbc8fa30b0936d40107f645c40ea87ddfc515db7400edcb9d3441a",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-c4a6c078fe629a15af1c",
       "sourceTitle": "Zádory Édua a Gramofon címlapján",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 135,
-        "width": 618,
-        "x": 602,
-        "y": 10853
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the original cover photo with photographer credit and the magazine imprint attribution. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography – Gramofon",
+      "capturedPngSha256": "15473eeb3954b6b66f7ff89be92cdfd7977c9219c851e6b945cf7b1f4cf2af44",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-8d759657c6a8794010fb",
       "withheldPath": "/assets/focus-reference-archive/e4c669d3924a-viko-article-dancers.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-8d759657c6a8794010fb.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "6d80eab9f72d4ea2c49974a5c3ca30a60a974903afdf6c45765983def9aa4197",
-      "capturedJpegSha256": "d264bff68039d852d1937fe3997da2cea62d3acc1f26cf60cac49e4eed5946da",
+      "width": 1348,
+      "height": 926,
+      "sha256": "6912f8680cb23ffafc248961431042b18b664d832c1e0ace9484ccbab8ddaaef",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-8d759657c6a8794010fb",
       "sourceTitle": "Táncosok és felhőkarcolók",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 2568
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the published photograph from Vikó Speier’s original own blog article and credits her as article author/publisher. No individual photo authorship inferred where the displayed photo has no separate credit; no HIPStudio commission asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Vikó Speier / vikospeier.com – source author and publisher; individual photo creator not separately stated",
+      "capturedPngSha256": "1c98deed99835eb37dad2dca3a0baff8a3d4b9552801d95537417192ad2fde68",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-3e7aa0a78e6cd86a1eb5",
       "withheldPath": "/assets/focus-reference-archive/8d04ead1da00-origo-gonczi-rebeka-desktop-screenshot.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-3e7aa0a78e6cd86a1eb5.webp",
-      "width": 618,
-      "height": 109,
-      "sha256": "c2d28d6898fd46010daf9f7df6c7796b1aecb5b9b6ffffa0886372d1f1be90a1",
-      "capturedJpegSha256": "0046143c86307f1f95f0e619f6e5456ae364ddc4deb05321812f2bb24b57ed7f",
+      "width": 1348,
+      "height": 926,
+      "sha256": "59f97e08734641adc93a14ccada972c322610df61e9bfe2b0c6c90cf3f2d8d44",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-3e7aa0a78e6cd86a1eb5",
       "sourceTitle": "Gönczi Rebeka · Origo-fotókredit",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 109,
-        "width": 618,
-        "x": 602,
-        "y": 3055
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the published equestrian portrait with exact original credit and distinguishes another race photographer. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert – Origo / MTI",
+      "capturedPngSha256": "40c74b293dbc103d441d6435357bc6c21ca65bc811c9e51f6dd815f151658f7b",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-1f69deb5a09fad88aa7c",
       "withheldPath": "/assets/focus-reference-archive/e83f40f6dd30-viko-article-newjersey.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-1f69deb5a09fad88aa7c.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "5dc2b915f9033e86a5a7e101061598ecca84994650e04a0883814d383053d9f4",
-      "capturedJpegSha256": "28a2172b55e8628984c102edf064519299c7e6d69e4e73574e06096c2aacf863",
+      "width": 1348,
+      "height": 926,
+      "sha256": "b204f78782cdc0dda34e8ebbd95a546183c870eac1f545e634c2bef56f513361",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-1f69deb5a09fad88aa7c",
       "sourceTitle": "Modellfotózás New Jersey-ben",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 3599
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the published photograph from Vikó Speier’s original own blog article and credits her as article author/publisher. No individual photo authorship inferred where the displayed photo has no separate credit; no HIPStudio commission asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Vikó Speier / vikospeier.com – source author and publisher; individual photo creator not separately stated",
+      "capturedPngSha256": "50758e89f1eb83e33644916b693ecf1565deaabb6417c85aa790c3b6fa9bdb58",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-021712316df3bd80cba4",
       "withheldPath": "/assets/focus-reference-archive/b401d2386a21-viko-article-here.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-021712316df3bd80cba4.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "ff82aa5f0576d83d8bd0b46254cd7c1bcd7dfe5b420ae541efeec9ad67156e30",
-      "capturedJpegSha256": "34342c15f5c0fd222e2f9a860f39e57695604b9b0ca433fe6cca1f1032c7a3bb",
+      "width": 1348,
+      "height": 926,
+      "sha256": "68922755a4a8719bdf05fe4eeec9f882ee5bc3c262753d2842a7e4183f99480e",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-021712316df3bd80cba4",
       "sourceTitle": "New York, jövünk!",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 4039
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the published photograph from Vikó Speier’s original own blog article and credits her as article author/publisher. No individual photo authorship inferred where the displayed photo has no separate credit; no HIPStudio commission asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Vikó Speier / vikospeier.com – source author and publisher; individual photo creator not separately stated",
+      "capturedPngSha256": "96b950abf971a376c378899bc0afe1cca01265af733f9eb0a1e7d30ffcc673f8",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-ab0f4e486bd2a18c3ff2",
       "withheldPath": "/assets/focus-reference-archive/ef155865cede-viko-article-hello.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-ab0f4e486bd2a18c3ff2.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "85211274393efd33cc7c5003165f0163870c2a2bd643592afb6d2183a35c7a87",
-      "capturedJpegSha256": "d5e211b6a1def516d1d85a019498d7ea1a07fad5136b8078e14b71ada0444edf",
+      "width": 1348,
+      "height": 926,
+      "sha256": "7de5a5e49fe36e6ee719f8221f2f1d0330bf4e6290400fef7fc8c225490d4d30",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-ab0f4e486bd2a18c3ff2",
       "sourceTitle": "A semmiből Amerikáig",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 1534
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the published photograph from Vikó Speier’s original own blog article and credits her as article author/publisher. No individual photo authorship inferred where the displayed photo has no separate credit; no HIPStudio commission asserted. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Vikó Speier / vikospeier.com – source author and publisher; individual photo creator not separately stated",
+      "capturedPngSha256": "50ca64e82d452c7a18095a66d7ddbbb8f5c3bf756092c86ccfe097e78476dcb8",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-a838003d6f1614391165",
       "withheldPath": "/assets/focus-reference-archive/b8a579c268eb-youtube-RZQba2sYtW8.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-a838003d6f1614391165.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "74408d8a476ebc98071772afb15f6b8956f8b97e3aeb7a2fcd748aa5d57bb984",
-      "capturedJpegSha256": "1c8c11307b83b0410bf6c6de4de306c0504cf75803eaa6a3dade5b508b8864f7",
+      "width": 1348,
+      "height": 926,
+      "sha256": "7792578931daa9144d418f341711bc5afbb8aee20ed9d2d04bba076ead619018",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-a838003d6f1614391165",
       "sourceTitle": "A profi fotós – Bánhalmi Norbert, MÓKA Podcast #106",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 4308
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows original static video preview and exact publisher MÓKA Podcast for this public interview episode #106. This documents the published appearance, not authorship of the thumbnail or a HIPStudio commission. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "MÓKA Podcast / YouTube – original publisher; individual still creator not given",
+      "capturedPngSha256": "e07f762a7a863562fe77609e319137f5d2b986a7db2d8051e181b805bac40b02",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-1c47908af599e831df87",
       "withheldPath": "/assets/focus-reference-archive/d7234375c342-fenyrajz-2022-01-new-york-spread.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-1c47908af599e831df87.webp",
-      "width": 618,
-      "height": 81,
-      "sha256": "e221e7986e28b3b977c616b4b365164b8cc968873b8b97b30318373ab4e43c0d",
-      "capturedJpegSha256": "c1ce3adff8dfc7660fbde040aca9097cf03b6ea5f46bee3bfabd175f9bdc7d5f",
+      "width": 1348,
+      "height": 926,
+      "sha256": "9014ae7697afbd11f2fa0462f4dcd6686a2ccd1ba9c561db7a8abd0808bf80cb",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-1c47908af599e831df87",
       "sourceTitle": "Az én világom: New York · Fényrajz",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 81,
-        "width": 618,
-        "x": 602,
-        "y": 5591
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows the original published illustrated article and identifies its author and publication. Documentary image, not inferred photographer credit. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Fényrajz – original publication; Bánhalmi Norbert – article author; individual photo credit not separately established",
+      "capturedPngSha256": "291143a34f0d25b733fb2d0d39505384d53b0850ff64b6e606f973dbd3e5f41d",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-da28fc5146daa7c7be04",
       "withheldPath": "/assets/focus-reference-archive/16dbb1c42768-tripont-rgb-desktop-screenshot.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-da28fc5146daa7c7be04.webp",
-      "width": 618,
-      "height": 109,
-      "sha256": "781b9a157a72e0c55250577a7291f396677915e736bb8e863e6d8a25b261aef5",
-      "capturedJpegSha256": "3931e4de83c2a821870d38874e9a7c0958993614989269d46df5ea413350f458",
+      "width": 1348,
+      "height": 926,
+      "sha256": "0f1999301cb140d11e0feeec0f091f61c202dd30546f2d5b95d5a54b86089b78",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-da28fc5146daa7c7be04",
       "sourceTitle": "RGB fotózás az új trend?",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 109,
-        "width": 618,
-        "x": 602,
-        "y": 1592
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full source archive shows the original RGB article header, outdoor portrait visual and the credited photographer/source. The article header is shown in context, not reissued as a standalone photo. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert – photographic article; Tripont Foto Video – original publisher",
+      "capturedPngSha256": "4f8cd2ab56da1538aea47766ee01c07e57e07307aaf32449badf3932c0e4fc56",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-f93e4b8800f85c1580c4",
       "withheldPath": "/assets/focus-reference-archive/c45c3708d6aa-hivatasunk-2021-nagy-monika-source-capture.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-f93e4b8800f85c1580c4.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "12e18096dfb86641a56fe801a5331204e65f5a6fd1449265e07640e07fae6c05",
-      "capturedJpegSha256": "299cda5358a2b855e28f88418846f12eb12a125c7b4f8012164a295fb39bc931",
+      "width": 1348,
+      "height": 926,
+      "sha256": "76fbeb7465de4ed9b25ac5a02dbeb5e30c63c716f29183972f96ae309566b6e0",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-f93e4b8800f85c1580c4",
       "sourceTitle": "Szerelem, szomorúság, Covid",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 6946
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the published portrait with photographer name visibly embedded in original image. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert – Hivatásunk",
+      "capturedPngSha256": "8860ca78a1ba6e98257dee6f145f50dec77ca07a082435755a7ef94eee2e814e",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-12bea09569e166441bec",
       "withheldPath": "/assets/focus-reference-archive/3541dc076509-viko-toth-kristof-source-excerpt.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-12bea09569e166441bec.webp",
-      "width": 618,
-      "height": 109,
-      "sha256": "aa35c8fe0ccfd5e08faefac19d484a3a33ad92b47b4af29d4fcf749018937b1e",
-      "capturedJpegSha256": "b7f8ad7a3e05ad96872cb79f237172a3740260258437d450a99dd47a4c83a34c",
+      "width": 1348,
+      "height": 926,
+      "sha256": "546dfbc89a5437120b9702bbf707250478d45d7b3b2b1a0f559acb9139750579",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-12bea09569e166441bec",
       "sourceTitle": "Nemzeti Filharmonikusok műsorfüzete · Tóth Kristóf portréja",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 109,
-        "width": 618,
-        "x": 602,
-        "y": 8271
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the programme portrait with original photographer credit, not a concert-coverage claim. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Speier Viktória – Nemzeti Filharmonikusok",
+      "capturedPngSha256": "b799fa773525c614b74ba492c6a22de1d6d0a90f7faa17b061c9ee398865752c",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-9307bec4e92f136f196c",
       "withheldPath": "/assets/focus-reference-archive/ab5f9182352b-youtube-ZzZj0ompifI.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-9307bec4e92f136f196c.webp",
-      "width": 618,
-      "height": 108,
-      "sha256": "6b91fab58c0f9a4e4bf755f0e14cc9c5b5d2510fc4c8695b461af10e80a3b4eb",
-      "capturedJpegSha256": "a0a180f3389f16d5619e2f1aecc9004343eb9301967fd52532883fe8cfee95bd",
+      "width": 1348,
+      "height": 926,
+      "sha256": "f77a230790500bfa6daa82b67ab03a8d7eaf558ed73599c4dc76baee68ea1234",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-9307bec4e92f136f196c",
       "sourceTitle": "„Minden, ami egy nővel megtörténhet” – interjú Bánhalmi Norberttel",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 108,
-        "width": 618,
-        "x": 602,
-        "y": 3683
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive shows original static video preview and exact publisher Mindennap Könyv for this public interview about the photography project. This documents the published appearance, not authorship of the thumbnail or a HIPStudio commission. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "Mindennap Könyv / YouTube – original publisher; individual still creator not given",
+      "capturedPngSha256": "41937ecbebce9ff2b0f8ad0a11564d064ccbcc7acf4fd77fc5b6f6229a2f4b36",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-entry-902311cd694ba7998a1b",
       "withheldPath": "/assets/focus-reference-archive/8199b00dfc15-she-banhalmi-interview-desktop-screenshot.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-902311cd694ba7998a1b.webp",
-      "width": 618,
-      "height": 81,
-      "sha256": "22d163e64f7f2e121252eb08177acfa72625971bbc5aa7df7bf357f324ade917",
-      "capturedJpegSha256": "178c2a9c3cbf9c73074798c85055ceb48dd798d621e520b91ca2c5aa8a2a5ffc",
-      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-902311cd694ba7998a1b",
+      "width": 1200,
+      "height": 800,
+      "sha256": "444677f2f0b4683d2e6c578b9f786c786a1278a76dca16a1f454c53748077b7e",
+      "sourceUrl": "https://she.life.hu/nofilter/2017/03/banhalmi-norbert-profi-fotos-interju-modell-belso-szepseg-szepnek-latni-magad",
       "sourceTitle": "A férfi, aki a külsődet nézi, de a lelkedet látja",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 81,
-        "width": 618,
-        "x": 602,
-        "y": 4338
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-credited-publication-photo",
+      "basis": "Exact photograph from the original SHE article, its visible adjacent credit explicitly names Tóth László Rudolf - HIPStudio; downloaded the 1200×800 photo using the source page image element. Owner requested original HIPStudio credited photos. Normal-size WebP derivative; no new general reuse licence asserted. Screenshot proof held privately to avoid unrelated advertisements.",
+      "creditText": "Tóth László Rudolf / HIPStudio",
+      "archiveSourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-902311cd694ba7998a1b",
+      "sourceImageUrl": "https://cdn.life.hu/2026/10/yHYGjmRSTLLzY5lIogGY_WWF5yvJqRNNcwSZCoVs4fE/fit/1200/800/no/1/czM6Ly9jbXMtcHJvZC1zaGUvaW1hZ2VzLzIwMjMvMTIvMTkvZDM2OWE2ZDY3ZWZlMjhlYWE1M2FlZmY2MjgzMzI2NzM1ZDRkNWFiODgyZjM3MmU2Yjc4MGJmMjg3OTRiMTNjMw.webp",
+      "sourceImageSha256": "6b1413227137c73e29f6471d92ec2387cf6b770f3bf6c715badfd89aca126a00",
+      "capturedPngSha256": "5447f31d0444c73fe248d59cc230827e0544d67870a175bc24acb734e03c8e29",
+      "originalCredit": "Forrás: Tóth László Rudolf - HIPStudio"
     },
     {
       "referenceId": "reference-entry-03ac7563e3bdae82bab9",
       "withheldPath": "/assets/focus-reference-archive/68f1bf96c492-imagazin-ipad-workflow-source.webp",
       "path": "/assets/focus-reference-source-captures/reference-entry-03ac7563e3bdae82bab9.webp",
-      "width": 618,
-      "height": 109,
-      "sha256": "b7d8c1ddd80a38570e5001510720767a70b1e37ed495cde97f3ccb2037db3f0b",
-      "capturedJpegSha256": "ce1694f6f1751778937a4511b65d69cf67200696c29caacc3bd324dbc979d3e9",
+      "width": 1348,
+      "height": 926,
+      "sha256": "fd10b6eba41e9fd8a6d93fc5682fceaf9e4d1c8d8343a1f97a0caa703d674056",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-03ac7563e3bdae82bab9",
       "sourceTitle": "Fotós utómunkára iPad? Lehetséges! · iMagazin",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 109,
-        "width": 618,
-        "x": 602,
-        "y": 1938
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the original publication archive photo and photographer credit. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "Bánhalmi Norbert – iMagazin",
+      "capturedPngSha256": "25784f6414a767fbca1265dafa8e36ac7979d079c3c10e15d3a76bc07fb98759",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-NYlOTbqBZbI",
       "withheldPath": "/assets/focus-reference-archive/c40a7e7fc1ea-yt-NYlOTbqBZbI.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-NYlOTbqBZbI.webp",
-      "width": 618,
-      "height": 162,
-      "sha256": "e26a4ac8e47011a5c4cb848ac5019302ad414e310ff517e2241935e0b32cdb26",
-      "capturedJpegSha256": "2f2c092449b2290250a9cb853539697de931526d363622eea73bee78b315241f",
+      "width": 1348,
+      "height": 926,
+      "sha256": "38d5e04638a6385606a4e98137b36f48b6be98ee7b2b5d3aad6fcf071319cb82",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-NYlOTbqBZbI",
       "sourceTitle": "Monster Energy Budapest Fridge Fesztivál · 2011",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 162,
-        "width": 618,
-        "x": 602,
-        "y": 2719
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Source shows the original video still preview, exact credit for that film only and original publisher. Static capture only, no audio or video copied. Actual full desktop browser view of the owner-authorized public source archive; context and credits preserved. Documentary screenshot only, not standalone photo licence or public reuse permission.",
+      "creditText": "HIPStudio – original film credit; FridgeTVofficial – publisher",
+      "capturedPngSha256": "83023df1a093c1ff0d6edc9897858f7230e19ebb5a7b994ec4f91dda8c01eebb",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-m-6ZLfC6I7U",
       "withheldPath": "/assets/focus-reference-archive/76470200066b-yt-m-6ZLfC6I7U.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-m-6ZLfC6I7U.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "1b94a0ce79fe5dcb7181c51b39348c0ba68b1d5ceb60ece312c671ca8991e7a2",
-      "capturedJpegSha256": "14934e7965dc1aaac94d2baa8cf635a84506d58299932528b4eee6d8e255f2b5",
+      "width": 1348,
+      "height": 926,
+      "sha256": "b4e1311999b61303e93f5a9c5edccefd4b5e843b5fb87a6cf507d920f930737c",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-m-6ZLfC6I7U",
       "sourceTitle": "FRIDGE TV | 2.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 15428
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. No audio or video copied. Actual full desktop browser view of the owner-authorized public source archive; documentary screenshot only, not a standalone photo licence or public reuse permission.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "969973db73c5fda9186280797949089d1a6b34d2a8df302e6a2bd6f15e9ceeca",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-8WRDTIfBnsA",
       "withheldPath": "/assets/focus-reference-archive/64c60a4c0a34-yt-8WRDTIfBnsA.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-8WRDTIfBnsA.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "3dad9c15c77a3af11855faaefc02795099462f0b4b1b55b3cd6a5691053fd833",
-      "capturedJpegSha256": "7a43b023be490e6b4b80b823acf3129a2d66e7c426e8e418996aa3ffba1e9a29",
+      "width": 1348,
+      "height": 926,
+      "sha256": "6de742fca63cf8a6a470396a55649b10fa74cc3c8e45eaf1169d9a95b8b89e5b",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-8WRDTIfBnsA",
       "sourceTitle": "FRIDGE TV | 3.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 15952
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "cf97c37b46188a1767849e9a53df45bb2510b3085d8f24b7b3480d193b4446e6",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-qDUCH6yZHSg",
       "withheldPath": "/assets/focus-reference-archive/17634d149f99-yt-qDUCH6yZHSg.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-qDUCH6yZHSg.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "9a01b471cd4fba6cbfe6db7e5f1d1bba45966f78c80292aac0adbf52d93c5fe7",
-      "capturedJpegSha256": "127538ac459987725257f1d1a1ba3655d5c1e0de3ba5dfa16a82309859e8fd82",
+      "width": 1348,
+      "height": 926,
+      "sha256": "5aaaa8d329373abd337359e4854d134ad49ac8e572117ed5c42519fd28ab9d2a",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-qDUCH6yZHSg",
       "sourceTitle": "FRIDGE TV | 4.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 16476
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "18d72a8d05bee20adc332927eab729de91948eb34be5241c0b6e1274abf88c87",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-PayPcc4ywag",
       "withheldPath": "/assets/focus-reference-archive/ca7ec33f017b-yt-PayPcc4ywag.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-PayPcc4ywag.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "806f17ad26178d9c5e210cc712d70dea8d12a3990c61246e0db2a2565dbb64fd",
-      "capturedJpegSha256": "27c18598cf9787752584398bd19c1ddf3ba14ecb1c83bb4f03ef625d71afc2be",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ce9b38e6ab8650033ca671ccc35dc4f26c878c777798960112b529750b7efcef",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-PayPcc4ywag",
       "sourceTitle": "FRIDGE TV | 5.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 17000
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "5e15cc2cc7a7fb45b10a85ff7ab649e14d6c7d760989dbd239716c278b9c4eb2",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-duwzvMMe72Y",
       "withheldPath": "/assets/focus-reference-archive/8c4f1ad238ea-yt-duwzvMMe72Y.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-duwzvMMe72Y.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "526b8e6bf343ee30d3886a754726c31d6f06a307a87683cffd05df8f4a04983a",
-      "capturedJpegSha256": "115818d512b58820a23c27fe40178b609f8b73a98774382515865022c4e46ab5",
+      "width": 1348,
+      "height": 926,
+      "sha256": "72120703d93c3658a4c7d5e5140ba64b23c494630b579d7712d7f0eff6f0040c",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-duwzvMMe72Y",
       "sourceTitle": "Fridge Tehetségkutató előzetes",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 17524
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "a7186b7c3f4b970c3844231de17a58880d676925c2614950fb5584f5a8300f59",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-hygGEBc5aUo",
       "withheldPath": "/assets/focus-reference-archive/52cdfedecab8-yt-hygGEBc5aUo.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-hygGEBc5aUo.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "fc192c123f488cd7250283a1529f9f591fc8aec811af62e55ea14ec56cced3b1",
-      "capturedJpegSha256": "5cba9380562ba0f8e9b43bb7160b589c64fb08ed0e486bb139d96b9f9f1d313c",
+      "width": 1348,
+      "height": 926,
+      "sha256": "b979add867b7ade5dd290ff85b661b9c317cf43b38553730f4e2ebdd053c9191",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-hygGEBc5aUo",
       "sourceTitle": "FRIDGE TV | 7.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 18048
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "b073e205bd278a3e14272f6710d549320552ac4977afb07bed19390c4c99c019",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-MqAKWNlJFvc",
       "withheldPath": "/assets/focus-reference-archive/189be9de50ad-yt-MqAKWNlJFvc.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-MqAKWNlJFvc.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "078011428be662eb36762a2e80b3085c32632962d19e56730958bfc2e9f4d471",
-      "capturedJpegSha256": "4d6a9e8f375213fb14f306abb6a12800c60c0e2a049e233d5db5435e5c1cffa0",
+      "width": 1348,
+      "height": 926,
+      "sha256": "31aff9770edc3d487e7e77981d16ea50412a3368f8b23697e8b66bdf52d1a4e2",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-MqAKWNlJFvc",
       "sourceTitle": "FRIDGE TV | 8.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 18572
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "0d01169e02ded2f929d6cb4d21f6c19658c8ea2109691bccc846f6d4c4a9614b",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-_5DWqX29V7k",
       "withheldPath": "/assets/focus-reference-archive/a6801bf974f5-yt-_5DWqX29V7k.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-_5DWqX29V7k.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "3ff6b7f22743697b4c889afbd9847ad05310de60499973208afd844efa6f7ef0",
-      "capturedJpegSha256": "cf319baff21d9f86b1c17709275ce6e5c19dead0826057299a57ab834161395a",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ec0627d262a4fe6e27431119f82dd17a8edaad7b8f7994162ca1c1822481c59b",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-_5DWqX29V7k",
       "sourceTitle": "FRIDGE TV | 9.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 19096
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "213db96b04d2fe525985a35cf31d123690b12e43bf7571eb336d833b5104c210",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-EwDSp9v1gd0",
       "withheldPath": "/assets/focus-reference-archive/af443fc9a242-yt-EwDSp9v1gd0.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-EwDSp9v1gd0.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "24a063e464ef96a8bd28d3526b0c337a322d35bc0db410130e90b095137054dd",
-      "capturedJpegSha256": "c7bed919313407730f733fc327855c357d1804a7a02e34e996f80631289bc4eb",
+      "width": 1348,
+      "height": 926,
+      "sha256": "230d692d7886db7cdd5b577f90cad75392d0e901a9aa1ad45b8ebddf2340d677",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-EwDSp9v1gd0",
       "sourceTitle": "FRIDGE TV | 10.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 19620
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "3a700992dea8ceec731b5044cb082cb8a88f440b046a81bad1dc82374f967973",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-ZcuWEzz-K6Y",
       "withheldPath": "/assets/focus-reference-archive/aa7eb2a66aba-yt-ZcuWEzz-K6Y.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-ZcuWEzz-K6Y.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "489b115d1a77fc60f21d915472c8bf02870605ee75f0cf15d3efb7260ac87ab5",
-      "capturedJpegSha256": "9c30254f962a0811b89661b013f0d50853549e61f7a1ad2ac1e5e8d4fa889fc4",
+      "width": 1348,
+      "height": 926,
+      "sha256": "d2c1904795ae73bd8dd1d9c982f5c927590e56b45088a54743fba986236fe3da",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-ZcuWEzz-K6Y",
       "sourceTitle": "FRIDGE TV | 11.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 20144
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "84262031e6fd366c0ab9456e78cd82287e1b81cc5a057425f4621870029d88d1",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-WgJ-VKdfGaM",
       "withheldPath": "/assets/focus-reference-archive/a617be67a010-yt-WgJ-VKdfGaM.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-WgJ-VKdfGaM.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "b0edcdee3983d65aee6d77128abe63d43e6fcac145ea568871214f8444a40b5e",
-      "capturedJpegSha256": "d0cdbb7df1e9133a6891c18421610173415ff92f441ca54532436ccf1ad725c0",
+      "width": 1348,
+      "height": 926,
+      "sha256": "30bcb642f9e5e5f584a95187485caa99ecf0cb64e2fd1de91589997c947202a7",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-WgJ-VKdfGaM",
       "sourceTitle": "FRIDGE TV | 12.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 20668
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "f1646d3a06e4a9226f3c34491a8f79c15febb6c367b409b5fe54ba181af50e61",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-_toQviL1_nc",
       "withheldPath": "/assets/focus-reference-archive/829aba447503-yt-_toQviL1_nc.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-_toQviL1_nc.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "006f904b9abacf4da6407f31daca888b5ca7168e1e87a6a985dc3d0bc86df544",
-      "capturedJpegSha256": "e7c90580cce19a53de9f5d484250926489ed638ed3e9758bb42ec0de976b2a4f",
+      "width": 1348,
+      "height": 926,
+      "sha256": "a5626b966b4525775e029c723eb30883b5906343d61bbf2126829f28476393c8",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-_toQviL1_nc",
       "sourceTitle": "FRIDGE TV | 13.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 21192
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "ebc572077dcda6111e801a4ccda9b5dd0da3b40ec85bd19ece88a9d4591351e3",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-Uq7ltmlW2X0",
       "withheldPath": "/assets/focus-reference-archive/c360161ce4ed-yt-Uq7ltmlW2X0.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-Uq7ltmlW2X0.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "b3724670617657d0d62982b74a56e67445e03cd86006f8bf40ae49072ac89551",
-      "capturedJpegSha256": "b1079830c66bcc2c30596d960c0780480f2e5e166d3ecd5fa0278b6392094920",
+      "width": 1348,
+      "height": 926,
+      "sha256": "cfe32fd0ed1e1c5abc89f543f0d2a7af01b6c8a2684eff32a07eb2fede7b2ec8",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-Uq7ltmlW2X0",
       "sourceTitle": "FRIDGE TV | 14.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 21716
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "764d22db0318f6d4341e298e8c83c73c51477c61eac9e3660630ad3d4e2a0b12",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-j8bzioOPZtM",
       "withheldPath": "/assets/focus-reference-archive/2daba38f641e-yt-j8bzioOPZtM.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-j8bzioOPZtM.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "e07b9d6abd81d3f4fde41e33af63832279abdd3d067514ca0af371c4365f1fca",
-      "capturedJpegSha256": "e1b528539877e566b96ad85856a268e54eb56a173c5bd5869ce05abc69eb6072",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ed94b3095c77b9bb9b82f6a630615c78b36513b07575f6e53dccf491a3b31cb2",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-j8bzioOPZtM",
       "sourceTitle": "FRIDGE TV | 15.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 22240
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "fecbe35871321e2bce678ca834743b6c7746c666db3739224ee1c35d3b19d6bc",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-IjQjU0tRYR4",
       "withheldPath": "/assets/focus-reference-archive/a79c8a7bdc7b-yt-IjQjU0tRYR4.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-IjQjU0tRYR4.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "8a163b12096560231ddeda590a432ad2391f3b3baa9dec077e6de37c4a8ef97b",
-      "capturedJpegSha256": "b7924708bf41d9d6cec354caa9933c43081c78afc7b197138733386ccd7e19d1",
+      "width": 1348,
+      "height": 926,
+      "sha256": "b5f3a0ca30c5e578430a99305ee0b5c8a9c27b0cdd3e744aca53d55a46855035",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-IjQjU0tRYR4",
       "sourceTitle": "FRIDGE TV | 16.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 22764
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "e18a8f5482b005e8f624ce4573732f4a89575af2ae5178b216b153d4fe09331c",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-hYe5sJEVsdY",
       "withheldPath": "/assets/focus-reference-archive/840f2b211a6a-yt-hYe5sJEVsdY.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-hYe5sJEVsdY.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "79be4207be57496e30163648ddabf3c16e17526133d2b0661c0c937e59dc5ed8",
-      "capturedJpegSha256": "ddec6a081fdb9598bd636a20c7668cd110b170f71f874cdf268fc662d4db139d",
+      "width": 1348,
+      "height": 926,
+      "sha256": "5a50f689760f3662eae7bbc7f5e2e7297dc829dd9f4c89a24c7b45260cf6e532",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-hYe5sJEVsdY",
       "sourceTitle": "FRIDGE TV | 17.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 23288
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "50812e7c7c44408748ede8dc9b9d637fcd6972b229d0637e77109d7bf256c962",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-eHz1sRXHz3o",
       "withheldPath": "/assets/focus-reference-archive/c10a0dcedfb9-yt-eHz1sRXHz3o.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-eHz1sRXHz3o.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "59826fa7e55541b7f437e98158f92c34a26414798a9b8e73fa961716594d3442",
-      "capturedJpegSha256": "06ff9ae38c21d8aa40c1ecb5ff714029dd35385c70e335c272edfe5f713019d1",
+      "width": 1348,
+      "height": 926,
+      "sha256": "82ba655b2064851ddf44be3de18761f9a6b8c136495098328e1692e05d7c7731",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-eHz1sRXHz3o",
       "sourceTitle": "FRIDGE TV | 18.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 23812
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "a759fd6801835ee51024017ccdf43c36d5019b62d41170ac43fda30c49d19857",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-kZMh8UoC1sc",
       "withheldPath": "/assets/focus-reference-archive/b8159a54d70f-yt-kZMh8UoC1sc.webp",
       "path": "/assets/focus-reference-source-captures/reference-film-kZMh8UoC1sc.webp",
-      "width": 618,
-      "height": 137,
-      "sha256": "144e466c04b367742070b95b4ade8df9824da2aa8b7f434cbc3fd571a1ff5f00",
-      "capturedJpegSha256": "729ae4e9692dcef78b63bc8d43260fb2c8239905ee4b4cc383457327b835e773",
+      "width": 1348,
+      "height": 926,
+      "sha256": "58573d60e27c10f6c2c6bc190a6d3000bf3716adc61c7144948618b07bd69cf6",
       "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-kZMh8UoC1sc",
       "sourceTitle": "XBOX 360 a Monster Energy Fridge Festival -on.",
       "captureDate": "2026-12-27",
-      "captureKind": "original-archive-source-screenshot",
-      "crop": {
-        "height": 137,
-        "width": 618,
-        "x": 602,
-        "y": 24336
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "BANHALMI Photography – reference archive excerpt"
+      "captureKind": "original-archive-full-desktop-screenshot",
+      "basis": "Full desktop source archive visibly identifies the original YouTube preview and its publisher FridgeTVofficial. Source expressly identifies another channel’s archive footage and does not claim individual authorship; no HIPStudio author or commission claim for this clip. Actual full desktop browser view of the owner-authorized public source archive; documentary static screen only, not a standalone photo licence or public reuse permission. No audio or video copied.",
+      "creditText": "FridgeTVofficial / YouTube – original publisher; individual creator not established",
+      "capturedPngSha256": "48c5bea75009108ac7f5aa7519be5eebec7a360ea28f6262b8046ddbbcdd193d",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "reference-film-tjffaCV_dk4",
@@ -1160,22 +1063,20 @@
       "referenceId": "team-work-timea-flugos-futam",
       "withheldPath": "/assets/focus-reference-archive/timea-flugos-futam.webp",
       "path": "/assets/focus-reference-source-captures/team-work-timea-flugos-futam.webp",
-      "width": 449,
-      "height": 66,
-      "sha256": "d8e286f051f47652c404b260a5486414db7bc1eb7c69e75bbf32ca5d02baa341",
-      "capturedJpegSha256": "dc2d037035a438e4d2150e1a12d97b308038ad55195cce70968cccc7cca6b297",
+      "width": 1348,
+      "height": 926,
+      "sha256": "f13f18920c28a608fb6d7ff098e11516e64fabb4406211e5fc2d8cdce48ea7b8",
       "sourceUrl": "https://flugos.wixsite.com/ff01/kikvagyunk",
       "sourceTitle": "Németh Tímea – Alapító, ügyvezető igazgató",
       "captureDate": "2026-12-27",
-      "captureKind": "partner-public-title-screenshot",
-      "crop": {
-        "height": 66,
-        "width": 449,
-        "x": 466,
-        "y": 1421
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "Flúgos Futam – source excerpt"
+      "captureKind": "partner-public-full-desktop-screenshot",
+      "basis": "Original Flúgos page shows Németh Tímea’s published portrait, name and founder/director role. The individual photographer is not stated; only the publisher is credited. Actual full desktop browser view of the public partner source; context preserved. Documentary screenshot only, not standalone photo licence or public reuse permission. No video or sound copied.",
+      "creditText": "Flúgos – original published founder profile; photographer not given",
+      "capturedPngSha256": "0f0eaef1d98e7fafd9c75429c0178b44e7abbeca21ca3805b1c2364400a49ee2",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "team-work-gamos-milc-club",
@@ -1202,43 +1103,39 @@
       "referenceId": "team-work-gamos-fotosviadal-veszprem",
       "withheldPath": "/assets/focus-reference-archive/gamos-fotosviadal-veszprem.webp",
       "path": "/assets/focus-reference-source-captures/team-work-gamos-fotosviadal-veszprem.webp",
-      "width": 702,
-      "height": 57,
-      "sha256": "729928788732e7573c5b33af428d276e5eb5efdf67c86394aa72d86db6351b44",
-      "capturedJpegSha256": "e6053e3919dd2d6fce56e88cd6f1eb3e67eb668e6c8cee06bc44691b36afff40",
+      "width": 1348,
+      "height": 926,
+      "sha256": "45b5795f18be14d8dffccfaa7bea4e06a24ac8b58ba5d300d9d8ebfeaa6c9078",
       "sourceUrl": "https://gamosvideo.com/?mtheme_portfolio=fotosviadal-hetvege-2023-veszprem",
       "sourceTitle": "Fotósviadal Hétvége 2023 – Veszprém",
       "captureDate": "2026-12-27",
-      "captureKind": "partner-public-title-screenshot",
-      "crop": {
-        "height": 57,
-        "width": 702,
-        "x": 323,
-        "y": 205
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "Gamos Videography – source excerpt"
+      "captureKind": "partner-public-full-desktop-screenshot",
+      "basis": "Original partner portfolio shows the credited video channel, title and static preview; no individual still photographer claimed. Actual full desktop browser view of the public partner source; context preserved. Documentary screenshot only, not standalone photo licence or public reuse permission. No video or sound copied.",
+      "creditText": "Gamos Videography / Szabó-Gamos Attila – published film preview",
+      "capturedPngSha256": "a7adb97f98384aca2897e1e464a36b55e16b652f972abeac66c2ff4e4f161ae8",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     },
     {
       "referenceId": "team-work-gamos-viko-portrait",
       "withheldPath": "/assets/focus-reference-archive/gamos-viko-portrait.webp",
       "path": "/assets/focus-reference-source-captures/team-work-gamos-viko-portrait.webp",
-      "width": 509,
-      "height": 57,
-      "sha256": "ab517a428c7b89ce0c4c0708f8de026af5d51ce7cc9f14855a3b56a1aadc241f",
-      "capturedJpegSha256": "e217a402ef9b2b9cf281a8bc51d992ebac07a310db8d7e98f57be6df26a6b020",
+      "width": 1348,
+      "height": 926,
+      "sha256": "61f6771b4b3e04f5c60b36f14cc08807dd488643f49e9dc838b1e3f4094192a6",
       "sourceUrl": "https://gamosvideo.com/?mtheme_portfolio=speier-viko-portrefotozas",
       "sourceTitle": "Speier Vikó – Portréfotózás",
       "captureDate": "2026-12-27",
-      "captureKind": "partner-public-title-screenshot",
-      "crop": {
-        "height": 57,
-        "width": 509,
-        "x": 419,
-        "y": 205
-      },
-      "basis": "Actual browser-rendered source title/metadata excerpt only; no protected third-party photographic image, audio, video, or public reuse licence asserted.",
-      "creditText": "Gamos Videography – source excerpt"
+      "captureKind": "partner-public-full-desktop-screenshot",
+      "basis": "Original partner portfolio shows the credited video channel, title, Speier Vikó and historical HIPStudio logo in the static preview, not a standalone portrait licence. Actual full desktop browser view of the public partner source; context preserved. Documentary screenshot only, not standalone photo licence or public reuse permission. No video or sound copied.",
+      "creditText": "Gamos Videography / Szabó-Gamos Attila – published film preview",
+      "capturedPngSha256": "50715b91a1ebfbc355968c97b7a5bb29cc2227cd734deece5708a762d597f864",
+      "viewport": {
+        "width": 1348,
+        "height": 926
+      }
     }
   ]
 }

@@ -56,7 +56,13 @@ for row in plan['routes']:
 (DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
 (DST/'.nojekyll').write_text('')
 assert not (DST/'CNAME').exists()
-(DST/'domain-transition.json').write_text(json.dumps({'status':'TEMPORARY_REVIEW_ONLY_NOINDEX','origin':ORIGIN,'primaryRoutes':45,'legacyStaticNotices':count,'http301Activated':False,'publicationApproved':False,'indexingApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False},indent=2)+'\n')
+# The transition artifact records the review-verified gallery and source-image inventory
+# so a subsequent approved gallery release can be identified on the actual root host.
+source_captures=json.loads((R/'content/focus-reference-source-captures.json').read_text())['records']
+assert len(source_captures)==59
+ref_improved=sum(x['captureKind'] not in ('original-archive-source-screenshot','partner-public-title-screenshot') for x in source_captures)
+assert F['supplementalPortfolioCount']==31 and ref_improved>=53
+(DST/'domain-transition.json').write_text(json.dumps({'supplementalPortfolioCount':F['supplementalPortfolioCount'],'referenceSourceAssetUpgrades':ref_improved,'status':'TEMPORARY_REVIEW_ONLY_NOINDEX','origin':ORIGIN,'primaryRoutes':45,'legacyStaticNotices':count,'http301Activated':False,'publicationApproved':False,'indexingApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False},indent=2)+'\n')
 for p in DST.rglob('*.html'):
  s=p.read_text()
  assert 'content="noindex,nofollow"' in s and '/HIPSTUDIO/' not in s and 'data-hs-contact' not in s,p

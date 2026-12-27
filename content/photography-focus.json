@@ -1740,27 +1740,27 @@
   },
   "homeServiceMedia": {
     "portrait": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "portrait"
     },
     "brand": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "brand"
     },
     "event": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "event"
     },
     "production": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "production"
     },
     "podcast": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "podcast"
     },
     "stream": {
-      "kind": "line-drawing",
+      "kind": "pop-art-illustration",
       "id": "stream"
     }
   },
