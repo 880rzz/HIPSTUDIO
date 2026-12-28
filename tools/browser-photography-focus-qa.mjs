@@ -19,6 +19,7 @@ const portfolio=JSON.parse(await fs.readFile('content/focus-full-portfolio.json'
 const partnerPortfolio=JSON.parse(await fs.readFile('content/focus-partner-portfolio.json','utf8'));
 const partnerIds=new Set(partnerPortfolio.images.map(i=>i.id));
 const galleryIds=m.photographyFocus.serviceGalleryIds;
+const art=JSON.parse(await fs.readFile('content/focus-art-handoff.json','utf8'));
 const logos=JSON.parse(await fs.readFile('content/focus-partner-logos.json','utf8')).logos;
 const streamPhotos=JSON.parse(await fs.readFile('content/focus-streaming-partner.json','utf8')).records;
 const portfolioById=new Map([...portfolio.images,...partnerPortfolio.images].map(i=>[i.id,i]));
@@ -168,8 +169,9 @@ try{
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});
    assert.equal(await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').count(),0);
    await page.goto(origin+prefix+c.routes.private[lang],{waitUntil:'load'});
-   assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),22);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
+   assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),5);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
    assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+   assert.equal(await page.locator('[data-art-handoff] a').getAttribute('href'),art.targets[lang]);
    // Explicit review contact route remains available via the global navigation.
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=portrait',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('[name=service]').inputValue(),'portrait');

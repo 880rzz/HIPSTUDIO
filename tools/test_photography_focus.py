@@ -14,7 +14,9 @@ assert F['services']==F['serviceGroups'] and len(F['services'])==6
 PORT=json.loads((R/'content/focus-full-portfolio.json').read_text()); legacy=json.loads((R/'content/focus-portfolio.json').read_text())
 pics=PORT['images'];by_id={i['id']:i for i in pics}; legacy_by_id={i['id']:i for i in legacy['images']}
 assert F['photoOnlyEditorial'] is False and F['photoOnlyServiceEditorial'] is False and F['serviceHeroPhotosRemainOriginal'] is True and F['referenceGraphicsNeverEvidence'] is True and F['legacyRoutesOfferNoRetiredServices'] is True
-assert F['curatedPortfolioIds']==[i['id'] for i in pics]
+ART=json.loads((R/'content/focus-art-handoff.json').read_text()); held=set(ART['withheldPortfolioIds']); active=[i for i in pics if i['id'] not in held]
+assert held=={f'art-{i:02d}' for i in range(1,17)}|{'commercial-18'} and len(active)==159
+assert F['curatedPortfolioIds']==[i['id'] for i in active] and set(F['artHandoffWithheldIds'])==held and F['artHandoffTargets']==ART['targets']
 assert {k:len(v) for k,v in PORT['categories'].items()}=={'portrait':32,'brand':57,'event':4,'production':61,'private':22}
 assert len(pics)==len(by_id)==len({i['originalSha256'] for i in pics})==176
 assert PORT['sourceRecords']==194 and PORT['uniqueOriginals']==177 and len(legacy_by_id)==34
@@ -25,7 +27,7 @@ from hashlib import sha256
 inventory={i['id']:i for i in json.loads((R/'content/images.json').read_text())}
 assert len(inventory)==194 and len({i['sha256'] for i in inventory.values()})==177
 assert sorted(a['id'] for i in pics+PORT['withheld'] for a in i['sourceAliases'])==sorted(inventory) and [x['id'] for x in PORT['withheld']]==['commercial-30']
-rights=json.loads((D/'image-rights.json').read_text());assert rights['sourceRecords']==194 and rights['uniqueOriginals']==177 and rights['publishedOriginals']==176 and rights['withheldCount']==1 and len(rights['images'])==176
+rights=json.loads((D/'image-rights.json').read_text());assert rights['sourceRecords']==194 and rights['uniqueOriginals']==177 and rights['publishedOriginals']==159 and rights['withheldCount']==18 and len(rights['images'])==159 and set(rights['artHandoffWithheldIds'])==held
 assert M['base']+'/image-rights.json' in (D/'llms.txt').read_text()
 PARTNER_PORT=json.loads((R/'content/focus-partner-portfolio.json').read_text())
 partner_by_id={i['id']:i for i in PARTNER_PORT['images']}
@@ -41,8 +43,8 @@ for k,ids in gallery_ids.items():
     if k=='production':
         assert ids==[] and set(F['productionPortfolioNotRenderedIds'])==set(PORT['categories'][k])|expected_extra and set(rights['productionPortfolioNotRenderedIds'])==set(F['productionPortfolioNotRenderedIds'])
         continue
-    assert len(ids)==len(set(ids)) and set(ids)==(set(PORT['categories'][k])|expected_extra)-{hero}
-    assert [i for i in ids if i in by_id]==[i for i in PORT['categories'][k] if i!=hero]
+    assert len(ids)==len(set(ids)) and set(ids)==(set(PORT['categories'][k])|expected_extra)-{hero}-held
+    assert [i for i in ids if i in by_id]==[i for i in PORT['categories'][k] if i!=hero and i not in held]
     if expected_extra:assert ids[0] in by_id and ids[1] in partner_by_id and any(i in partner_by_id for i in ids[:15]) and any(i in by_id for i in ids[:15])
 partner_paths={}
 for i in partner_by_id.values():
@@ -55,7 +57,7 @@ for i in partner_by_id.values():
 assert {p.name for p in (D/'assets/focus-partner-portfolio').iterdir()}=={v['file'] for i in partner_by_id.values() for v in i['variants']}
 
 allowed_portfolio={}
-for i,r in zip(pics,rights['images']):
+for i,r in zip(active,rights['images']):
     old=inventory[i['id']]
     assert i['rightsStatus']==old['publicationRights']=='user_confirmed_2026-09-07'
     assert i['sourcePage']==old['sourcePage'] and i['originalUrl']==old['original'] and i['originalSha256']==old['sha256']
@@ -78,7 +80,7 @@ for i,r in zip(pics,rights['images']):
         assert src.parent==R/'assets/photos' and src.name==v['file']
         assert sha256(src.read_bytes()).hexdigest()==sha256(dst.read_bytes()).hexdigest()==v['sha256']
         allowed_portfolio['/assets/focus-portfolio/'+v['file']]=(i,v)
-assert len(allowed_portfolio)==528 and {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in pics for v in i['variants']}
+assert len(allowed_portfolio)==477 and {p.name for p in (D/'assets/focus-portfolio').iterdir()}=={v['file'] for i in active for v in i['variants']}
 STREAM_PHOTOS=json.loads((R/'content/focus-streaming-partner.json').read_text())['records']
 assert [r['id'] for r in STREAM_PHOTOS]==['broadcast-control','broadcast-event']
 partner_photo_by_path={}
@@ -490,16 +492,20 @@ for route in F['primaryRoutes']:
         assert len(node['itemListElement'])==len(LOGOS)
         assert all(x['item']['@type']=='ImageObject' and 'provider' not in x['item'] for x in node['itemListElement'])
     if route in C['routes']['private'].values():
-        assert 'data-private-gallery' in html and len(re.findall(r'data-portfolio-image=',html))==22 and not any(n.get('@type')=='Service' for n in graph)
+        assert 'data-private-gallery' in html and len(re.findall(r'data-portfolio-image=',html))==5 and not any(n.get('@type')=='Service' for n in graph)
         # A disclosure is publicly accessible, not a private or age-verified client gallery.
         public_examples={'hu':'nyilvános 18+ portfólió','en':'public 18+ portfolio','de':'öffentliche 18+-Portfolio'}
         no_confidential_gallery={'hu':'Nem privát ügyfélgaléria','en':'It is not a private client gallery','de':'Es ist keine private Kundengalerie'}
+        assert next(x for x in graph if x.get('@type')=='WebPage')['relatedLink']==ART['targets'][lang]
+        assert ART['targets'][lang] in html and 'data-art-handoff' in html and not any('data-portfolio-image="'+id+'"' in html for id in held)
         assert public_examples[lang] in html and no_confidential_gallery[lang] in html
         assert not any(claim in html for claim in ('nem jelenítünk meg intim referenciafotókat','do not display intimate reference photographs','keine intimen Referenzfotografien'))
 
         assert 'data-service-stage="action"' in html and 'href="mailto:info@hipstudio.hu"' in html and 'href="tel:+36302215506"' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
-    if key=='portrait':assert 'id="private-portrait"' in html and 'data-private-gallery' not in html
+    if key=='portrait':
+        assert 'id="private-portrait"' in html and 'data-private-gallery' not in html and ART['targets'][lang] in html and 'data-art-handoff' in html
+        assert next(x for x in graph if x.get('@type')=='WebPage')['relatedLink']==ART['targets'][lang]
     if key in C['serviceGroups'] or route in C['routes']['private'].values():
         body=re.search(r'<main id="main">(.*?)</main>',html,re.S).group(1)
         assert re.findall(r'data-service-stage="([^"]+)"',body)==['attention','understanding','trust','retention','action'],route

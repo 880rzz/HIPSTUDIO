@@ -1,0 +1,74 @@
+{
+  "version": "2026-12-28",
+  "scope": "Owner-directed dedicated artistic nude navigation to independent BANHALMI ART Ébredés artistic project; no service, price, booking, rights or legal-entity transfer implied. Static HTML handoff only, not server HTTP 301.",
+  "targets": {
+    "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
+    "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
+    "de": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
+  },
+  "legacyRoutes": [
+    "/muveszi-aktfotozas-budapest",
+    "/muveszi-aktfotozas-galeria",
+    "/service-page/művészi-aktfotózás",
+    "/aktfotozas"
+  ],
+  "localizedAliases": {
+    "hu": "/hu/szolgaltatasok/muveszi-akt/",
+    "en": "/en/services/fine-art-nude/",
+    "de": "/de/leistungen/kuenstlerischer-akt/"
+  },
+  "retainedPrivatePortraits": [
+    "portfolio-03",
+    "portfolio-09",
+    "portfolio-26",
+    "commercial-27",
+    "commercial-34"
+  ],
+  "withheldPortfolioIds": [
+    "art-01",
+    "art-02",
+    "art-03",
+    "art-04",
+    "art-05",
+    "art-06",
+    "art-07",
+    "art-08",
+    "art-09",
+    "art-10",
+    "art-11",
+    "art-12",
+    "art-13",
+    "art-14",
+    "art-15",
+    "art-16",
+    "commercial-18"
+  ],
+  "sourceEvidence": "Existing GSC verified migration inventory plus prior tools/build.py route(), content/site_copy.py and content/services.json nude slug. Localized destination canonical hreflang verified on ART.",
+  "gscBaseline": {
+    "window": "2026-09-27 through 2026-12-25",
+    "searchType": "web",
+    "verifiedBy": "root property query",
+    "dedicatedPages": [
+      {
+        "path": "/muveszi-aktfotozas-budapest",
+        "clicks": 87,
+        "impressions": 932
+      },
+      {
+        "path": "/muveszi-aktfotozas-galeria",
+        "clicks": 22,
+        "impressions": 245
+      },
+      {
+        "path": "/service-page/művészi-aktfotózás",
+        "clicks": 4,
+        "impressions": 80
+      }
+    ],
+    "preservedMixedBookingPath": {
+      "path": "/service-page/glamour-boudoir-fotózás",
+      "clicks": 6,
+      "impressions": 169
+    }
+  }
+}
