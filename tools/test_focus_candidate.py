@@ -69,7 +69,7 @@ for item in photos['images']:
     for variant in item['variants']:
         assert hashlib.sha256((D/'assets/focus-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
 supp=json.loads((R/'content/focus-partner-portfolio.json').read_text())
-assert supp['sourceCount']==F['supplementalPortfolioCount']==31
+assert supp['sourceCount']==F['supplementalPortfolioCount']==61
 for item in supp['images']:
     for variant in item['variants']:
         assert hashlib.sha256((D/'assets/focus-partner-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']

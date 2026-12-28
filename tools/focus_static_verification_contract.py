@@ -1,7 +1,7 @@
 """Independent exact path and source-image digest contract for static Pages verification."""
 from pathlib import Path
 from urllib.parse import unquote
-import json,re
+import hashlib,json,re
 
 FIXED_FILES={
     'robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json',
@@ -31,9 +31,16 @@ def expected_static_targets(root):
     assert len(owner_paths)==len(owners) and all(path.startswith('/assets/focus-reference-owner-photos/') and path.endswith('.webp') for path in owner_paths)
     contact=read('focus-contact-profile.json')
     assert contact['path'].startswith('/assets/focus-team-portraits/') and contact['path'].endswith('.webp')
-    source_digests={**owner_paths,contact['path']:contact['sha256']}
+    partner=read('focus-partner-portfolio.json')
+    assert partner['sourceCount']==len(partner['images']) and len({r['id'] for r in partner['images']})==partner['sourceCount']
+    variants=[v for record in partner['images'] for v in record['variants']]
+    partner_paths={'/'+v['sourcePath']:v['sha256'] for v in variants}
+    assert len(partner_paths)==len(variants) and all(path.startswith('/assets/focus-partner-portfolio/') and path.endswith('.webp') for path in partner_paths)
+    production_graphics={path:hashlib.sha256((root/path.lstrip('/')).read_bytes()).hexdigest() for path in ('/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg')}
+    source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics}
+    assert len(source_digests)==len(owner_paths)+1+len(variants)+2
     paths=primary|legacy|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==106+len(owner_paths)
+    assert len(paths)==106+len(owner_paths)+len(partner_paths)+len(production_graphics)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 
