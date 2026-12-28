@@ -206,9 +206,11 @@ try{
      assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),312);
      const illustrated=await page.locator('#partner-references img[src*="focus-reference-archive/"]').count();
      const sourceOnly=await page.locator('#partner-references [data-reference-image-withheld]').count();
-     assert.equal(illustrated,271);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
-     assert.equal(await page.locator('#partner-references img[data-reference-source-capture]').count(),59);
-     assert.equal(illustrated+sourceOnly+2+59,332);
+     assert.equal(illustrated,266);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
+     assert.equal(await page.locator('#partner-references img[data-reference-source-capture]').count(),58);
+     assert.equal(await page.locator('#partner-references img[data-owner-reference-photo]').count(),6);
+     assert.equal(illustrated+sourceOnly+2+58+6,332);
+     assert.ok(await page.locator('#partner-references .reference-card-media img').evaluateAll(imgs=>imgs.length>0&&imgs.every(img=>getComputedStyle(img).borderRadius==='10px')));
      assert.ok(await page.locator('#public-reference-catalog article.hs-partner-card').evaluateAll(cards=>cards.every(card=>card.querySelector(':scope > [data-reference-slot=media] img, :scope > [data-reference-slot=media] [data-reference-image-withheld]'))));
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }

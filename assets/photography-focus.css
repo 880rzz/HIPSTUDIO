@@ -352,7 +352,7 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus #partner-references .reference-card{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:start;gap:12px clamp(16px,3vw,36px);padding:0;border:0;min-width:0}
 .hs-focus #partner-references .reference-card-media{grid-column:1;align-self:start;grid-row:1 / span 2}
 .hs-focus #partner-references .reference-card-media figure{margin:0;max-width:100%;min-width:0}
-.hs-focus #partner-references .reference-card-media img{width:100%;height:auto;max-height:620px;object-fit:contain;object-position:center;display:block}
+.hs-focus #partner-references .reference-card-media img{width:100%;height:auto;max-height:620px;object-fit:contain;object-position:center;display:block;border-radius:10px}
 .hs-focus #partner-references .reference-card-media figcaption{font-size:.8rem;color:var(--hs-muted);margin-top:8px;line-height:1.45;overflow-wrap:break-word}
 .hs-focus #partner-references .reference-card-content{grid-column:2;grid-row:1;min-width:0}
 .hs-focus #partner-references .reference-card-sources{grid-column:2;grid-row:2;min-width:0;overflow-wrap:anywhere;align-self:start}
