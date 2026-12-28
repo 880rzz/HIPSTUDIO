@@ -2389,6 +2389,230 @@
       },
       "assetKind": "owner-authorized-exact-project-image",
       "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-3e23a6e8b00597795760",
+      "withheldPath": "/assets/focus-reference-archive/cf9bce9024c6-orf-bmi-mentorprogram-2025-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-3e23a6e8b00597795760.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "cf6504bfa19ba3f0e320fa4090adece8b863cf9af470ebe1ff082b754a226bdf",
+      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3300930/",
+      "sourceImageUrl": "https://volksgruppen.orf.at/magyarok/stories/3300930/",
+      "sourceImageSha256": "e3e2c45859c41b1f22b9621300155760eb095b036f031e34bb7f945256d71a98",
+      "creatorName": null,
+      "creditText": "ORF Magyarok",
+      "originalCredit": "ORF – a szerkesztőségi illusztráció forrása; a fotográfus nincs megnevezve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of actual ORF Magyarok publication dated 11 April 2025, masthead, headline and adult programme description specifically naming Bánhalmi Norbert, Nagy Barbara and Radványi-Nagy Emese. Generic editorial illustration credited ORF, not actual programme photography.",
+      "alt": {
+        "hu": "Az ORF Magyarok eredeti mentorprogram-cikke, amely Bánhalmi Norbertet a program szakértőjeként nevezi meg",
+        "en": "Original ORF Magyarok mentoring-programme article naming Norbert Bánhalmi as a programme expert",
+        "de": "Ursprünglicher ORF-Magyarok-Artikel zum Mentoringprogramm, der Norbert Bánhalmi als Experten nennt"
+      },
+      "label": {
+        "hu": "Eredeti forrásoldal szerkesztőségi illusztrációval; nem a mentorprogram fotója.",
+        "en": "Original source page with editorial illustration; not a photograph of the mentoring programme.",
+        "de": "Ursprüngliche Quellenansicht mit redaktioneller Illustration; kein Foto des Mentoringprogramms."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-f7e3def863d415e93765",
+      "withheldPath": "/assets/focus-reference-archive/e3637b68e84e-orf-bmi-fotoklub-2025-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-f7e3def863d415e93765.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "6565e6f6439a8962292bac5ae60bbfd5cf3168f1014386f32d4ca1e943eab959",
+      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3300070/",
+      "sourceImageUrl": "https://volksgruppen.orf.at/magyarok/stories/3300070/",
+      "sourceImageSha256": "0eed04c9c8b294d9fe534c2829e49975428e62b8b3861bbb8b83683cbaf77cb5",
+      "creatorName": null,
+      "creditText": "ORF Magyarok",
+      "originalCredit": "ORF.at/Sonja Ryzienski – a bécsi városkép eredeti, látható kredite; nem HIPStudio-fotó.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of original ORF Magyarok article dated 5 April 2025, exact photo-club title, lead and first paragraph explicitly explaining adult participation. Actual generic Vienna cityscape credited ORF.at/Sonja Ryzienski; not a club event photograph. Source article itself names Bánhalmi Norbert later, not visible in this viewport.",
+      "alt": {
+        "hu": "Eredeti ORF-cikk a Bécsi Magyar Iskola fotóklubjáról, bécsi szerkesztőségi városképpel",
+        "en": "Original ORF article about the Vienna Hungarian School photo club, with editorial Vienna cityscape",
+        "de": "Ursprünglicher ORF-Artikel zum Fotoklub der Ungarischen Schule Wien mit redaktionellem Wiener Stadtbild"
+      },
+      "label": {
+        "hu": "Eredeti forrásoldal; a városkép szerkesztőségi illusztráció, nem a fotóklub eseményképe.",
+        "en": "Original source page; the cityscape is an editorial illustration, not a photo-club event photograph.",
+        "de": "Ursprüngliche Quellenansicht; das Stadtbild ist eine redaktionelle Illustration, kein Veranstaltungsfoto des Fotoklubs."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-ddecd98b9eb807a27103",
+      "withheldPath": "/assets/focus-reference-archive/3f52d9e27d8e-orf-2026-phones-article-capture.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-ddecd98b9eb807a27103.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "2b97f603d47e1805398f64da9aaed253ac0b3bb5e8bfb420961fddb34be0f16f",
+      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+      "sourceImageUrl": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+      "sourceImageSha256": "b4b4f69b159d20f080facd6d7952d3a1abffd3720cd2c0eef57cdad4ef4a83d4",
+      "creatorName": null,
+      "creditText": "ORF Magyarok",
+      "originalCredit": "APA/dpa/Britta Pedersen – a telefonokat ábrázoló szerkesztőségi fotó eredeti, látható kredite; nem HIPStudio-fotó.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of actual ORF Magyarok article section, with the original published phone photograph, visible APA/dpa/Britta Pedersen credit, and surrounding text twice naming VIPACH PhotoStudio. Article heading within this viewport is Digitális alkotás adatgyűjtés nélkül. Generic editorial phone photograph, not actual project capture or proprietary HIPStudio work.",
+      "alt": {
+        "hu": "A VIPACH PhotoStudio alkalmazás megjelenése az ORF eredeti cikkében, a szerkesztőségi telefonfotó látható kreditjével",
+        "en": "VIPACH PhotoStudio application mentioned in the original ORF article, with visible editorial phone photograph credit",
+        "de": "Die VIPACH PhotoStudio-Anwendung im ursprünglichen ORF-Artikel mit sichtbarem Bildnachweis der redaktionellen Telefonaufnahme"
+      },
+      "label": {
+        "hu": "Eredeti forrásnézet, szerkesztőségi illusztrációval és forráskredittel; nem saját projektfotó.",
+        "en": "Original source view with editorial illustration and source credit; not an original project photograph.",
+        "de": "Ursprüngliche Quellenansicht mit redaktioneller Illustration und Bildnachweis; kein eigenes Projektfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-8a71648054e1c8403326",
+      "withheldPath": "/assets/focus-reference-archive/9723d1feccd9-fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-8a71648054e1c8403326.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "f4b990d8f4a7a031102146c720d0bbaa9329374330e24a77f21dd605d3aa132f",
+      "sourceUrl": "https://fotoshow.hu/programlista/",
+      "sourceImageUrl": "https://fotoshow.hu/programlista/",
+      "sourceImageSha256": "1e968ddace782e08b24327504dc416225cef710fd43dcb5e6da9b93af91b22be",
+      "creatorName": null,
+      "creditText": "Fotoplus Fotoshow",
+      "originalCredit": "Fotoplus Fotoshow – eredeti programtáblázat; nem fotókredit.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of the Fotoplus Fotoshow programme published 11 September 2019 with official masthead and exact 21 September event announcement. It shows the 10:30 timetable entry naming Bánhalmi Norbert and his exact workshop title. This is documented programme evidence, not an event photograph; no nude or other photograph appears.",
+      "alt": {
+        "hu": "A Fotoplus Fotoshow 2019 eredeti programtáblázata Bánhalmi Norbert előadásának címével",
+        "en": "Original Fotoplus Fotoshow 2019 timetable with the title of Norbert Bánhalmi’s lecture",
+        "de": "Ursprünglicher Fotoplus-Fotoshow-Programmplan 2019 mit dem Vortragstitel von Norbert Bánhalmi"
+      },
+      "label": {
+        "hu": "Eredeti előadói program, nem helyszíni fotó.",
+        "en": "Original lecture programme, not an on-site photograph.",
+        "de": "Ursprüngliches Vortragsprogramm, kein Veranstaltungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-b356ebe3f366c061cc5a",
+      "withheldPath": "/assets/focus-reference-archive/2534a7d8fa24-n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-b356ebe3f366c061cc5a.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "88a0666417e53ff3d5c07bdd78969d71f12bdce3b05e2e1476c5bc707f07cf7d",
+      "sourceUrl": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
+      "sourceImageUrl": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
+      "sourceImageSha256": "89e3a0b7858236d7911b22fc7fe8f5a7c7afdcaacd0afbda6e9ba33c3a911ec1",
+      "creatorName": null,
+      "creditText": "news4business / HIPStudio",
+      "originalCredit": "HIPStudio – a nyilvános sajtóközlemény szerzői megjelölése; news4business a közlő. Nincs fotó.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited public desktop viewport of news4business release titled HIPStudio: Baba fotó kiállítás, dated 7 March 2010 with HIPStudio byline and teaser naming Polgár Noémi and Bánhalmi Norbert. The remaining text requires registration and was not accessed. Exact announcement of planned exhibition only, no photo and no evidence that the planned event took place.",
+      "alt": {
+        "hu": "A HIPStudio tervezett babafotó-kiállításának eredeti 2010-es nyilvános sajtóközleménye",
+        "en": "Original 2010 public HIPStudio press announcement of a planned baby-photography exhibition",
+        "de": "Ursprüngliche öffentliche HIPStudio-Pressemitteilung von 2010 zur geplanten Babyfotografie-Ausstellung"
+      },
+      "label": {
+        "hu": "Eredeti nyilvános sajtóbejelentés, nem kiállításfotó.",
+        "en": "Original public press announcement, not an exhibition photograph.",
+        "de": "Ursprüngliche öffentliche Presseankündigung, kein Ausstellungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-7787be467e16e4218cff",
+      "withheldPath": "/assets/focus-reference-archive/72ec7981eb96-fotozasturul-banhalmi-profile-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-7787be467e16e4218cff.webp",
+      "width": 1341,
+      "height": 921,
+      "sha256": "105f2ce59fd28691a5f703e29c95aa5144b9b93f0898dab2785852f3c391709f",
+      "sourceUrl": "https://www.fotozasturul.eu/profile-64-banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
+      "sourceImageUrl": "https://www.fotozasturul.eu/profile-64-banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
+      "sourceImageSha256": "63875c90ee238dd72eca12c1e767165eb267c8167df2b9447f44ecba1b432a35",
+      "creatorName": null,
+      "creditText": "Turul Fotózás",
+      "originalCredit": "Turul Fotózás – eredeti nyilvános profiloldal, nem fotókredit.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of actual Turul Fotózás public listing showing masthead and exact named Bánhalmi Norbert business profile. Generic decorative background and promotional interface, no direct telephone, private contacts or identifiable customer photo. Directory evidence only, not endorsement, award approval, client commission, or project photograph.",
+      "alt": {
+        "hu": "Bánhalmi Norbert név szerinti bejegyzése a Turul Fotózás eredeti nyilvános oldalán",
+        "en": "Norbert Bánhalmi’s named listing on the original public Turul Fotózás website",
+        "de": "Namentlicher Eintrag von Norbert Bánhalmi auf der ursprünglichen öffentlichen Turul-Fotózás-Website"
+      },
+      "label": {
+        "hu": "Eredeti nyilvános profiloldal, nem önálló díjigazolás, ajánlás vagy projektfotó.",
+        "en": "Original public profile page, not independent award verification, endorsement or project photograph.",
+        "de": "Ursprüngliche öffentliche Profilseite, kein unabhängiger Preisnachweis, keine Empfehlung und kein Projektfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-728365a8457473eec905",
+      "withheldPath": "/assets/focus-reference-archive/52c83b045e7a-top100ofhungary-2022-photography-listing-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-728365a8457473eec905.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "a2dd5377f6e696266afbaa4cc5865ed9c7b434a98b522ab1e4f48b5361c3bb6d",
+      "sourceUrl": "https://www.top100ofhungary.eu/sub-category/27/fenykepezes",
+      "sourceImageUrl": "https://www.top100ofhungary.eu/sub-category/27/fenykepezes",
+      "sourceImageSha256": "60f9b3e852ff7c4a7cb7ef644e4cc73b9683d9f136a727d8432bbf36b7d45364",
+      "creatorName": null,
+      "creditText": "TOP 100 of HUNGARY",
+      "originalCredit": "TOP 100 of HUNGARY – eredeti nyilvános fényképezési kategórialista, nem fotókredit.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of TOP 100 of HUNGARY public photography category directory showing masthead and Bánhalmi Norbert’s named business entry among other public business listings. Public business addresses and provider-generated numerical scores are visible; no direct private contact or telephone. Directory evidence only, scores unverified by HIPStudio and no independent award or endorsement claim.",
+      "alt": {
+        "hu": "Bánhalmi Norbert bejegyzése a TOP 100 of HUNGARY eredeti nyilvános fényképezési kategórialistáján",
+        "en": "Norbert Bánhalmi listing in the original TOP 100 of HUNGARY public photography category directory",
+        "de": "Eintrag von Norbert Bánhalmi im ursprünglichen öffentlichen Fotografieverzeichnis von TOP 100 of HUNGARY"
+      },
+      "label": {
+        "hu": "Eredeti nyilvános kategórialista, nem önálló díjigazolás, ajánlás vagy projektfotó.",
+        "en": "Original public category directory, not independent award verification, endorsement or project photograph.",
+        "de": "Ursprüngliches öffentliches Branchenverzeichnis, kein unabhängiger Preisnachweis, keine Empfehlung und kein Projektfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-ce514a8c4c7a079ef299",
+      "withheldPath": "/assets/focus-reference-archive/a5bc4a272136-vehir-2024-mindenki-maskeppen-mas-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-ce514a8c4c7a079ef299.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "1f634048fb9243eb89b4c011304dd69c1e1c5e026e6c6a79bc9bb920d8fe34cf",
+      "sourceUrl": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
+      "sourceImageUrl": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
+      "sourceImageSha256": "798dea936cc78f9e3ca1be09a29903d2dada53af931034875148b591ef80f0ed",
+      "creatorName": null,
+      "creditText": "BANHALMI ART",
+      "originalCredit": "BANHALMI ART – Bánhalmi Norbert saját kiállítási adatlapja, Szele Zsófia versalkotói közreműködésével; itt nincs fotó.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Complete unedited desktop viewport of the actual first-party BANHALMI ART exhibition record headed Más kép / Más, 2025, Veszprém. Named author’s first-person project description identifies Szele Zsófia’s poems and Bánhalmi Norbert’s photographs; no project photograph or identifiable person displayed. Documentary source page only, not standalone photo or artwork reuse.",
+      "alt": {
+        "hu": "Más kép / Más, Veszprém 2025 – a BANHALMI ART eredeti kiállítási adatlapja és alkotói leírása",
+        "en": "Más kép / Más, Veszprém 2025 – original BANHALMI ART exhibition record and artist description",
+        "de": "Más kép / Más, Veszprém 2025 – ursprünglicher BANHALMI-ART-Ausstellungseintrag und Künstlerbeschreibung"
+      },
+      "label": {
+        "hu": "Eredeti kiállítási adatlap, nem kiállításfotó.",
+        "en": "Original exhibition record, not an exhibition photograph.",
+        "de": "Ursprünglicher Ausstellungseintrag, kein Ausstellungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
     }
   ]
 }
