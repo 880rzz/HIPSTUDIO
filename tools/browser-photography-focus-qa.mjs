@@ -45,7 +45,15 @@ try{
    assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluate(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&n.scrollWidth<=n.clientWidth+1;}),`Complete heritage, no header overlap: ${route} @ ${width}`);
    if(key==='production'){assert.equal(await page.locator('main img').count(),1);assert.equal(await page.locator('[data-production-illustration]').count(),1);assert.equal(await page.locator('[data-depth-card]').count(),5);}
    if(key==='stream')assert.equal(await page.locator('[data-depth-card]').count(),4);
-   if(expected.length>15)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>n.querySelector('summary').getBoundingClientRect().top-n.getBoundingClientRect().top>=12),`Gallery button must not touch the line: ${route} @ ${width}`);
+   if(expected.length>15)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
+     // Private artistic portfolio is intentionally closed on initial render;
+     // measure the interactive button only after making its parent visible.
+     const parents=[];for(let p=n.parentElement;p;p=p.parentElement){if(p instanceof HTMLDetailsElement&&!p.open){parents.push(p);p.open=true;}}
+     const box=n.getBoundingClientRect(), summary=n.querySelector('summary').getBoundingClientRect();
+     const gap=box.width>0&&summary.width>0&&summary.top-box.top>=12;
+     for(const p of parents)p.open=false;
+     return gap;
+   }),`Gallery button must not touch the line: ${route} @ ${width}`);
 
    const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])'),square:!!i.closest('[data-service-stage=attention] figure.hs-hero-visual')};}));
    assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-(i.square?i.w:i.w*i.nh/i.nw))<2),`Native photograph aspect ratio: ${route} @ ${width}`);
