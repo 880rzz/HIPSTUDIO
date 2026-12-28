@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the complete static publication contract; never activate full backend or edge."""
 from pathlib import Path
+from focus_static_verification_contract import verify_static_target_contract
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 from xml.etree import ElementTree as ET
@@ -146,4 +147,10 @@ for path,hash0 in public_m['sha256'].items():
 owner_assets={x['path'] for x in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
 assert len(public_m['sha256'])==112-6+len(owner_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
+assert verify_static_target_contract(public_m['sha256'],R)==112-6+len(owner_assets)
+# The independent contract must reject missing, extra and corrupted owner-source entries.
+for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}):
+    try:verify_static_target_contract(broken,R)
+    except AssertionError:pass
+    else:raise AssertionError('Expected strict static target contract rejection')
 print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')

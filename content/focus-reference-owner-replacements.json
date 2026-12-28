@@ -1744,6 +1744,343 @@
         "name": "Norbert Banhalmi"
       },
       "visibleLicenseAttribution": true
+    },
+    {
+      "referenceId": "reference-entry-862670cda737378287d7",
+      "withheldPath": "/assets/focus-reference-archive/f97656566402-kreativ-young-lions-2024-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-862670cda737378287d7.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "c5d3c6f43a447e64794621a19cf9ad4270b8c8a0770872d72b05e6614b913887",
+      "sourceUrl": "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel",
+      "sourceImageUrl": "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel",
+      "sourceImageSha256": "ef4bdd220d8e2fda24659ee0a0564d69fdcd3edc3d584a61a508fd3cfb8011c8",
+      "creatorName": null,
+      "creditText": "Kreatív",
+      "originalCredit": "Kreatív; Hanó Zsolt – a cikk szerzője; fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original Kreatív desktop publication with its masthead, article date and exact Cannes photograph of Speier Viktória and Czebe Adél. Hanó Zsolt is the article author, not the verified photographer.",
+      "alt": {
+        "hu": "Speier Viktória és Czebe Adél a Kreatív eredeti cikkének asztali nézetében",
+        "en": "Speier Viktória and Czebe Adél in the original Kreatív desktop article",
+        "de": "Speier Viktória und Czebe Adél im ursprünglichen Kreatív-Desktopartikel"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-c1b7435341d705a52bf8",
+      "withheldPath": "/assets/focus-reference-archive/d07ed4347dd4-orf-korbezart-szerelem-2023-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-c1b7435341d705a52bf8.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "7fe1c0f0a0382db85e24ed4e33a038af3fa068fd5f90bd70e9ff065140baf34e",
+      "sourceUrl": "https://volksgruppen.orf.at/magyarok/stories/3228649/",
+      "sourceImageUrl": "https://volksgruppen.orf.at/magyarok/stories/3228649/",
+      "sourceImageSha256": "b909feea11b2424a32395af556270fe8991a8c6ab1efa9020a5699f27a473e89",
+      "creatorName": null,
+      "creditText": "ORF Magyarok",
+      "originalCredit": "Csomor Lilien | Brand Art Studio (a forrásban látható képkredit).",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Full original ORF article desktop context with adult performer photograph and printed vertical source photo credit Csomor Lilien | Brand Art Studio. No HIPStudio authorship or licence grant asserted.",
+      "alt": {
+        "hu": "Körbezárt Szerelem – az ORF eredeti képpel és fotókredittel megjelenő cikke",
+        "en": "Körbezárt Szerelem – original ORF article with photograph and credit",
+        "de": "Körbezárt Szerelem – ursprünglicher ORF-Artikel mit Foto und Bildnachweis"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-1da57520a0e64c50a0a8",
+      "withheldPath": "/assets/focus-reference-archive/fda1c83131f4-veol-2021-tihany-digital-exhibition-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-1da57520a0e64c50a0a8.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "261f269886cc2ad8063fbd970b05bd7ee33f4dea855cd393799e8eb997118162",
+      "sourceUrl": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
+      "sourceImageUrl": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
+      "sourceImageSha256": "a3334899d207da02eb3ce0674056b38e2229930703904dd16bedd32972211920",
+      "creatorName": null,
+      "creditText": "VEOL / Napló",
+      "originalCredit": "Penovác Károly/Napló (a forrásban látható képkredit).",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Full original VEOL desktop article showing the actual Tihany digital exhibition photograph and printed Penovác Károly/Napló credit; documentary only.",
+      "alt": {
+        "hu": "Tihanyi digitális kiállítás – eredeti VEOL-cikk a fotóval és fotókredittel",
+        "en": "Tihany digital exhibition – original VEOL article with its photograph and credit",
+        "de": "Digitale Ausstellung in Tihany – Originalartikel von VEOL mit Foto und Bildnachweis"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-5a2c63ce6ce53a11aed7",
+      "withheldPath": "/assets/focus-reference-archive/237b94a5a0a5-veol-2020-koreny-dora-rege-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-5a2c63ce6ce53a11aed7.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "3adbfcdbb019fd4ba6405a9523d110dc38a805116c1657ee88cb4e6fb824a51e",
+      "sourceUrl": "https://www.veol.hu/helyi-kultura/2020/10/eletre-keltette-az-orvosno-a-termeszet-szepsegeit-a-tihanyi-galeriaban",
+      "sourceImageUrl": "https://www.veol.hu/helyi-kultura/2020/10/eletre-keltette-az-orvosno-a-termeszet-szepsegeit-a-tihanyi-galeriaban",
+      "sourceImageSha256": "6411f88c32ea4acbc8f91c328141635f3c2dc29737c929dbb5bd41e359556e78",
+      "creatorName": null,
+      "creditText": "VEOL / Rege Galéria",
+      "originalCredit": "Fotó: Rege Galéria (a forrásban látható képkredit).",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Full original VEOL publication with the adult speaker and monk from the specific exhibition and printed Fotó: Rege Galéria; individual creator not established.",
+      "alt": {
+        "hu": "Koreny Dóra tihanyi kiállítása – eredeti VEOL-cikk a képpel és képkredittel",
+        "en": "Dóra Koreny exhibition in Tihany – original VEOL article with photograph and credit",
+        "de": "Ausstellung von Dóra Koreny in Tihany – Originalartikel von VEOL mit Foto und Bildnachweis"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-95aa5d06ecf0b91fdb5e",
+      "withheldPath": "/assets/focus-reference-archive/b3cab29bfdf1-pannon-fenykepeszkor-banhalmi-member-profile-label.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-95aa5d06ecf0b91fdb5e.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ee68f00ffb65d89fa5d1b0e725b3081e596f47a270f80a788d19afd7ee3185c4",
+      "sourceUrl": "https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/",
+      "sourceImageUrl": "https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/",
+      "sourceImageSha256": "6cbfd4646879b2eb701921de8348e71c8e43dfb294acfee429a831d7aff42175",
+      "creatorName": null,
+      "creditText": "Pannon Fényképészkör Egyesület",
+      "originalCredit": "Pannon Fényképészkör Egyesület – Bánhalmi Norbert tagportréja; fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original official association member profile displaying the named member portrait and publisher identity; photographer not printed.",
+      "alt": {
+        "hu": "Bánhalmi Norbert – a Pannon Fényképészkör eredeti tagi adatlapja és portréja",
+        "en": "Norbert Bánhalmi – original Pannon Fényképészkör member page and portrait",
+        "de": "Norbert Bánhalmi – ursprüngliches Mitgliedsprofil mit Porträt des Pannon Fényképészkör"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-c7ae477a43f88003e3c9",
+      "withheldPath": "/assets/focus-reference-archive/c7479965a92b-everness-banhalmi-speaker-profile-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-c7ae477a43f88003e3c9.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "d4904d0ab233622f66e1e4eb66fb9395ec422aa57ae0c10ba117548cb0ab3a1b",
+      "sourceUrl": "https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert",
+      "sourceImageUrl": "https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert",
+      "sourceImageSha256": "fef8c390d27cdb104a0a814f0e0a65851a8495ac4b46937b9d2d520d7b0442e2",
+      "creatorName": null,
+      "creditText": "Everness Fesztivál",
+      "originalCredit": "Everness Fesztivál – Bánhalmi Norbert előadói portréja; fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original official festival speaker page with the named speaker portrait and role; photographer not printed.",
+      "alt": {
+        "hu": "Bánhalmi Norbert – az Everness eredeti előadói adatlapja és portréja",
+        "en": "Norbert Bánhalmi – original Everness speaker page and portrait",
+        "de": "Norbert Bánhalmi – ursprüngliches Referentenprofil mit Porträt von Everness"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-4e4618cadb66b076f03c",
+      "withheldPath": "/assets/focus-reference-archive/9d6e2f252ccf-om-system-hungary-roster-banhalmi-label.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-4e4618cadb66b076f03c.webp",
+      "width": 1348,
+      "height": 1280,
+      "sha256": "fff18eec02e9f1b480659b939a2a8fe8d3a8ccfc039225d52d24258f65f0c6d0",
+      "sourceUrl": "https://www.milcclub.com/ambassadors",
+      "sourceImageUrl": "https://www.milcclub.com/ambassadors",
+      "sourceImageSha256": "8ca7ae3efd6b76d8fda81b0faa673a06464a71066d751f6b6e23cdfceb936ee9",
+      "creatorName": null,
+      "creditText": "MILC Club / OM SYSTEM",
+      "originalCredit": "MILC Club / OM SYSTEM – a nagyköveti névsor eredeti portréi; egyéni fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact unaltered 1348x1280 desktop page section showing the OM SYSTEM heading and named Norbert Bánhalmi portrait among the original ambassador roster; individual photographer not printed.",
+      "alt": {
+        "hu": "OM SYSTEM – eredeti nagyköveti névsor Bánhalmi Norbert portréjával",
+        "en": "OM SYSTEM – original ambassador roster with Norbert Bánhalmi portrait",
+        "de": "OM SYSTEM – ursprüngliche Ambassador-Liste mit Porträt von Norbert Bánhalmi"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-8e06c39dd9425df163ea",
+      "withheldPath": "/assets/focus-reference-archive/01c9345e7096-fotosviadal-2020-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-8e06c39dd9425df163ea.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ccdde38240e19f6e4163f66f65665c2ce38b689e51f3c0c906faec9e86aee6a3",
+      "sourceUrl": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+      "sourceImageUrl": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+      "sourceImageSha256": "e75f9b6fe63813e3afa002c32dc0972ef8a5d70ec87188908c182b68178da7a8",
+      "creatorName": null,
+      "creditText": "MILC Club",
+      "originalCredit": "MILC Club; Papp Zoltán – a cikk szerzője; fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Full original MILC Club desktop publication with the specific adult M5 interview photograph and printed caption; Papp Zoltán is the article author, not verified photographer.",
+      "alt": {
+        "hu": "IV. Budapesti Fotósviadal – a MILC Club eredeti cikke az M5 interjúfotójával",
+        "en": "IV Budapest Fotósviadal – original MILC Club article with M5 interview photograph",
+        "de": "IV. Budapester Fotósviadal – ursprünglicher MILC-Club-Artikel mit M5-Interviewfoto"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-f000497105e9ab5e187d",
+      "withheldPath": "/assets/focus-reference-archive/1ddb66b8245b-bme-impulzus-2017-18-masthead.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-f000497105e9ab5e187d.webp",
+      "width": 1170,
+      "height": 1241,
+      "sha256": "5f25d1c4c4a37754fbb44ab240a710b99ae46ca50d1c73cef7710f070fadda4f",
+      "sourceUrl": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf#page=16",
+      "sourceImageUrl": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf#page=16",
+      "sourceImageSha256": "e81ea391eadc83c75d8dc8a92cdab54c397ef4c938188ca1ea57af2f845797eb",
+      "creatorName": null,
+      "creditText": "IMPULZUS / BME VIK",
+      "originalCredit": "Fotó: Bánhalmi Norbert, SPOT Fotókör, pixabay.com (kollektív lapszintű kredit; egyéni képszerző nincs megjelölve).",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Unaltered exact rendering of original publisher PDF page 16 (printed page 30 and back cover) with publication photographs and collective issue photo credit. No attribution of individual images asserted.",
+      "alt": {
+        "hu": "IMPULZUS – a 2017/18-as különszám eredeti 16. PDF-oldala képekkel és kollektív fotókredittel",
+        "en": "IMPULZUS – original PDF page 16 of the 2017/18 special issue with images and collective photo credit",
+        "de": "IMPULZUS – ursprüngliche PDF-Seite 16 der Sonderausgabe 2017/18 mit Bildern und kollektivem Bildnachweis"
+      },
+      "label": {
+        "hu": "Eredeti, teljes forrásnézet a megjelent képpel.",
+        "en": "Original full source view with the published image.",
+        "de": "Ursprüngliche vollständige Quellenansicht mit dem veröffentlichten Bild."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28",
+      "sourceDocumentSha256": "a35731828f185a8e004d8ca9066e8ec016ab1b5fee4edf45cbcf59a61c257619"
+    },
+    {
+      "referenceId": "reference-entry-65e1a7989bb231a5f299",
+      "withheldPath": "/assets/focus-reference-archive/89b7bca142c9-rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-65e1a7989bb231a5f299.webp",
+      "width": 1182,
+      "height": 665,
+      "sha256": "0329339c432bba5a511052f0eeeb269762aebb33e7fc7a59efc6a76c9cb93202",
+      "sourceUrl": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/",
+      "sourceImageUrl": "https://rolunk.at/wp-content/uploads/2025/10/bmizongora-e1761662847779.jpg",
+      "sourceImageSha256": "049199a7fc11d1151f3e9c73ff00db124fdf25942af04db08e7f3435e726a8bf",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "Kiemelt kép, fotók: Bánhalmi Norbert",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact published lead image in the Rólunk piano campaign article; publisher footer explicitly credits Kiemelt kép, fotók: Bánhalmi Norbert. Owner-authorized project image; source file verified against actual photograph, not the unrelated climate project.",
+      "alt": {
+        "hu": "Zongoraadomány-gyűjtés – a Rólunk eredeti kiemelt fotója",
+        "en": "Piano fundraising campaign – original Rólunk lead photograph",
+        "de": "Spendenaktion für ein Klavier – ursprüngliches Aufmacherfoto von Rólunk"
+      },
+      "label": {
+        "hu": "A megjelenés eredeti fotója.",
+        "en": "The original published photograph.",
+        "de": "Das veröffentlichte Originalfoto."
+      },
+      "assetKind": "owner-authorized-exact-project-image",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-cd87f4170e37f9e8b43d",
+      "withheldPath": "/assets/focus-reference-archive/de0d63436009-honvedelem-2021-running-warrior-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-cd87f4170e37f9e8b43d.webp",
+      "width": 1728,
+      "height": 1152,
+      "sha256": "0df70a0a9cc37186b0f570db6ef6de6f6ef771dfccd312c34a8556234cf77071",
+      "sourceUrl": "https://honvedelem.hu/hirek/katonasportolok-az-akadalypalya-versenyen.html",
+      "sourceImageUrl": "https://honvedelem.hu/images/media/6167d90521994744180242.jpg",
+      "sourceImageSha256": "92538b74a6f1a9eafba34fc59943f06567d382f944f549818c1b9b5fa564e5c8",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "Szöveg: MH Sportszázad | Fotó: Bánhalmi Norbert fotóművész",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact original official sports publication photograph sportszazad_verseny (7) linked by the official photographer-tag listing https://honvedelem.hu/cimke/banhalmi-norbert-fotomuvesz.html; official article credits Bánhalmi Norbert fotóművész for its gallery. Adult athlete performing at sports obstacle rings; no weapons or operational context. Original full resolution 1728x1152 verified against source thumbnail.",
+      "alt": {
+        "hu": "Running Warrior akadálypályaverseny – katonasportoló a gyűrűs sportakadályon",
+        "en": "Running Warrior obstacle race – adult athlete on the overhead ring obstacle",
+        "de": "Running-Warrior-Hindernislauf – erwachsener Sportler am Ringhindernis"
+      },
+      "label": {
+        "hu": "A megjelenés eredeti fotója.",
+        "en": "The original published photograph.",
+        "de": "Das veröffentlichte Originalfoto."
+      },
+      "assetKind": "owner-authorized-exact-project-image",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-091be076fe5ecbe707d0",
+      "withheldPath": "/assets/focus-reference-archive/ba624f56cfee-moka-podcast-115-speier-viko-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-091be076fe5ecbe707d0.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "169cbd7fa158a486275c11b9ac5491fb3940127e5b3ca558d514b0f1d94cb9d9",
+      "sourceUrl": "https://mokapodcast.libsyn.com/website/115-speier-vik",
+      "sourceImageUrl": "https://mokapodcast.libsyn.com/website/115-speier-vik",
+      "sourceImageSha256": "50498b2b0abcdc68ee66884dadb80559c2e016090e0cb9e45fe74d2aa27a82ee",
+      "creatorName": null,
+      "creditText": "MÓKA Podcast / Libsyn",
+      "originalCredit": "MÓKA Podcast #115, Speier Vikó – hivatalos, portrékat tartalmazó epizódborító; fotós nincs feltüntetve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact full desktop publisher episode page with MÓKA masthead, #115 Speier Vikó title, publication date July 10 2022 and the authentic photo-based episode-specific cover of Vikó and hosts. Cover art is not a standalone session photograph; individual photographer not printed. Exact higher-resolution release cover separately cross-checked against the publisher OG artwork.",
+      "alt": {
+        "hu": "MÓKA Podcast 115 – Speier Vikó – eredeti epizódoldal a portrékat tartalmazó hivatalos borítóval",
+        "en": "MÓKA Podcast 115 – Speier Vikó – original episode page with official photo-based cover",
+        "de": "MÓKA Podcast 115 – Speier Vikó – ursprüngliche Episodenseite mit offiziellem porträtbasiertem Cover"
+      },
+      "label": {
+        "hu": "Eredeti epizódoldal a hivatalos borítóval (nem felvétel közbeni fotó).",
+        "en": "Original episode page with the official cover (not a session photo).",
+        "de": "Ursprüngliche Episodenseite mit offiziellem Cover (kein Aufnahmefoto)."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
     }
   ]
 }

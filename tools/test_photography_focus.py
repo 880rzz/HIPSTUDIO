@@ -137,7 +137,7 @@ visual_review=json.loads((R/'audit/reference-visual-review-2026-12-28.json').rea
 assert len(visual_review['records'])==325 and sum(x['primary'] for x in visual_review['records'])==312
 reviewed={x['referenceId']:x for x in visual_review['records']};assert len(reviewed)==325
 assert {r['referenceId'] for r in OWNER.values() if r.get('sourceVerifiedDate')=='2026-12-28'}=={rid for rid,x in reviewed.items() if x['status']=='replaced'}
-assert visual_review['counts']['replaced']==56 and visual_review['counts']['outstanding']==41
+assert visual_review['counts']['replaced']==68 and visual_review['counts']['outstanding']==29
 assert all(x['reason'] and x['sourcePage'].startswith('https://') and x['sourceLinks'] for x in reviewed.values())
 ACTIVE_PUBLISHABLE=PUBLISHABLE-SUPERSEDED
 CAPTURES={p:x for p,x in CAPTURES.items() if x['withheldPath'] not in SUPERSEDED}
