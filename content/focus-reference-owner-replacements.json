@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "referenceId": "reference-entry-a022d6cffd4fd3f61ece",
+      "withheldPath": "/assets/focus-reference-archive/2a1b07c2e02b-kultura-2021-the-frame-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-a022d6cffd4fd3f61ece.webp",
+      "width": 1600,
+      "height": 1066,
+      "sha256": "4e94c2292b6d25b0ca03fc137125ddc58d0e9c5074ae176bd3571d73c61163b1",
+      "sourceUrl": "https://www.banhalmi.art/hu/exhibitions/theframe.html",
+      "sourceImageUrl": "https://www.banhalmi.art/assets/img/exhibitions/theframe/theframe-30.webp",
+      "sourceImageSha256": "4e94c2292b6d25b0ca03fc137125ddc58d0e9c5074ae176bd3571d73c61163b1",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "The Frame — 20 év — Fotó: Bánhalmi Norbert",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact exhibition, ART gallery identifies the photograph and photographer.",
+      "alt": {
+        "hu": "Csellózó nő az esőben – The Frame",
+        "en": "Woman playing cello in the rain – The Frame",
+        "de": "Cellistin im Regen – The Frame"
+      },
+      "label": {
+        "hu": "A kiállítás eredeti fotóműve.",
+        "en": "Original work from the exhibition.",
+        "de": "Originalwerk der Ausstellung."
+      },
+      "sourceRevision": "36f696a1713296b2d814599b2aab5cc47752d128",
+      "license": "https://www.banhalmi.art/#copyright",
+      "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. Minden jog fenntartva."
+    },
+    {
+      "referenceId": "reference-entry-3077d0dfcc3c9389a327",
+      "withheldPath": "/assets/focus-reference-archive/e73745eb6c26-tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-3077d0dfcc3c9389a327.webp",
+      "width": 1600,
+      "height": 1143,
+      "sha256": "adc1f8b291d0ab0911596b120c8be0f7a93d4b96ce95f7173768d0e69025f093",
+      "sourceUrl": "https://www.banhalmi.art/hu/exhibitions/fotokiallitas3.html",
+      "sourceImageUrl": "https://www.banhalmi.art/assets/img/exhibitions/fotokiallitas3/fotokiallitas3-01.webp",
+      "sourceImageSha256": "adc1f8b291d0ab0911596b120c8be0f7a93d4b96ce95f7173768d0e69025f093",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "Magyar nők New Yorkban — Photo: Norbert Banhalmi",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact exhibition and verified ART photo title.",
+      "alt": {
+        "hu": "Magyar népviseletbe öltözött nő a Times Square-en",
+        "en": "Woman in Hungarian folk dress at Times Square",
+        "de": "Frau in ungarischer Tracht am Times Square"
+      },
+      "label": {
+        "hu": "A kiállítás eredeti fotóműve.",
+        "en": "Original work from the exhibition.",
+        "de": "Originalwerk der Ausstellung."
+      },
+      "sourceRevision": "36f696a1713296b2d814599b2aab5cc47752d128",
+      "license": "https://www.banhalmi.art/#copyright",
+      "copyrightNotice": "© Norbert Banhalmi / BANHALMI. All rights reserved."
+    },
+    {
+      "referenceId": "reference-entry-d7b4f5ebf7bb05ed2b5f",
+      "withheldPath": "/assets/focus-reference-archive/258b7c1ab564-banhalmi-art-2017-szosszenetek-book-heading.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-d7b4f5ebf7bb05ed2b5f.webp",
+      "width": 1600,
+      "height": 1067,
+      "sha256": "0e738b6db70225710c83881b5caed525b19f8846b42fd3006429e25ed9198e0c",
+      "sourceUrl": "https://www.banhalmi.art/hu/exhibitions/szosszenetek.html",
+      "sourceImageUrl": "https://www.banhalmi.art/assets/img/exhibitions/szosszenetek/szosszenetek-02.webp",
+      "sourceImageSha256": "0e738b6db70225710c83881b5caed525b19f8846b42fd3006429e25ed9198e0c",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "Szösszenetek — Fotó: Bánhalmi Norbert",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact book title and credited ART gallery photo.",
+      "alt": {
+        "hu": "Kalapos férfi a Szösszenetek könyvet olvassa",
+        "en": "Man in a hat reading the Szösszenetek book",
+        "de": "Mann mit Hut liest das Buch Szösszenetek"
+      },
+      "label": {
+        "hu": "A könyvhöz kapcsolódó eredeti alkotás.",
+        "en": "Original work associated with the book.",
+        "de": "Originalwerk zum Buch."
+      },
+      "sourceRevision": "36f696a1713296b2d814599b2aab5cc47752d128",
+      "license": "https://www.banhalmi.art/#copyright",
+      "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. Minden jog fenntartva."
+    },
+    {
+      "referenceId": "reference-entry-5d2de92e3a828161998a",
+      "withheldPath": "/assets/focus-reference-archive/ac7c84c36bc0-rolunk-as-i-like-it-exhibition-montage.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-5d2de92e3a828161998a.webp",
+      "width": 1800,
+      "height": 1104,
+      "sha256": "ab6e0092f5ca7b99f9c88cf1a455ed13ad9995f880d18282a40f7a62599d5701",
+      "sourceUrl": "https://blog.banhalmi.art/post/a-k%C3%B6z%C3%B6ss%C3%A9g-erej%C3%A9t%C5%91l-a-digit%C3%A1lis-univerzumig-az-1-%C3%A9ves-%C3%A9vfordul%C3%B3j%C3%A1t-%C3%BCnnepl%C5%91-b%C3%A9csi-magyar-iskola-bmi",
+      "sourceImageUrl": "https://static.wixstatic.com/media/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9~mv2.jpeg",
+      "sourceImageSha256": "577e543a0773974a249edb0efcd686503d85ffcde52f3ff5b95c9b4d20a0bdeb",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "Bánhalmi Norbert – kiállítási montázs",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Exact Wix image URL and original archive montage credit; creator is the montage author, not necessarily every component photograph.",
+      "alt": {
+        "hu": "A BMI Fotóklub eredeti kiállítási montázsa",
+        "en": "Original BMI Photo Club exhibition montage",
+        "de": "Originale Ausstellungsmontage des BMI Fotoclubs"
+      },
+      "label": {
+        "hu": "Az eredeti kiállítási montázs.",
+        "en": "Original exhibition montage.",
+        "de": "Originale Ausstellungsmontage."
+      }
+    },
+    {
+      "referenceId": "reference-entry-adae0db91009cc6f456e",
+      "withheldPath": "/assets/focus-reference-archive/2bd06a443e29-milcclub-2020-tancpartnered-olympus-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-adae0db91009cc6f456e.webp",
+      "width": 1800,
+      "height": 1200,
+      "sha256": "c63de6b4f805f1c2352891d747b76521a0ce1fc86c1906a51d8c1ac6b9885143",
+      "sourceUrl": "https://blog.banhalmi.art/post/amikor-csak-egy-t%C3%A1ncpartnered-van-eg%C3%A9sz-est%C3%A9re",
+      "sourceImageUrl": "https://static.wixstatic.com/media/b0aee1_64beaec0d6334e86a32268052c0945d9~mv2.jpeg",
+      "sourceImageSha256": "74f5a027379b3427578dec6e8b4b674ca438192d7d2f441aabb3d989e2571828",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "BANHALMI NORBERT (original EXIF Artist / IPTC byline)",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Matching article title and original Wix image; EXIF Artist and IPTC byline verified.",
+      "alt": {
+        "hu": "Portré a Táncpartner fotós történetből",
+        "en": "Portrait from the Dance Partner photographic story",
+        "de": "Porträt aus der Fotogeschichte Tanzpartner"
+      },
+      "label": {
+        "hu": "A fotós történet eredeti képe.",
+        "en": "Original image from the photographic story.",
+        "de": "Originalbild der Fotogeschichte."
+      }
+    },
+    {
+      "referenceId": "reference-entry-73eb5aab74455db97dea",
+      "withheldPath": "/assets/focus-reference-archive/a27c6d53d9e4-milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-73eb5aab74455db97dea.webp",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "c28448c2c7a0320e3047e2ae528039f965dde9e74223f2c12c17a35e90db2462",
+      "sourceUrl": "https://blog.banhalmi.art/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9",
+      "sourceImageUrl": "https://static.wixstatic.com/media/b0aee1_8614d2168bfc431fa1c758d7462f210e~mv2.png",
+      "sourceImageSha256": "18bb23e5a2c37ac61f6d15df8231d06cb427887dd0bbacb24743b31415f52832",
+      "creatorName": null,
+      "creditText": "HIPStudio",
+      "originalCredit": null,
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Matching article title and exact original Wix cover; photographer not verified.",
+      "alt": {
+        "hu": "Sziklás erdei helyszín az Úton a föld középpontja felé történetből",
+        "en": "Rocky woodland scene from Journey to the Centre of the Earth",
+        "de": "Felsige Waldszene aus Reise zum Mittelpunkt der Erde"
+      },
+      "label": {
+        "hu": "A történet eredeti Wix-képe.",
+        "en": "Original Wix image from the story.",
+        "de": "Originales Wix-Bild zur Geschichte."
+      }
+    }
+  ]
+}

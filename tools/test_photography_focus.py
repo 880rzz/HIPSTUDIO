@@ -126,11 +126,18 @@ OWNER_PROJECT=[x for x in CAPTURES.values() if x['captureKind']=='owner-authoriz
 assert len(OWNER_PROJECT)==1 and OWNER_PROJECT[0]['creditText']=='Bánhalmi Norbert / HIPStudio' and OWNER_PROJECT[0]['photoDate']=='2025-09-27' and OWNER_PROJECT[0]['publicationDate']=='2025-09-30' and len(OWNER_PROJECT[0]['sourceImageSha256'])==64
 assert 'drive.google.com' not in json.dumps(OWNER_PROJECT) and 'mail.google.com' not in json.dumps(OWNER_PROJECT)
 assert all(x['captureKind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') and x['sourceUrl'].startswith('https://') and x['captureDate']=='2026-12-27' and x['withheldPath'] not in PUBLISHABLE for x in CAPTURES.values())
+OWNER={x['path']:x for x in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
+SUPERSEDED={x['withheldPath'] for x in OWNER.values()}
+assert len(OWNER)==6 and len(SUPERSEDED)==6
+ACTIVE_PUBLISHABLE=PUBLISHABLE-SUPERSEDED
+CAPTURES={p:x for p,x in CAPTURES.items() if x['withheldPath'] not in SUPERSEDED}
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-source-captures').iterdir()}=={p.lstrip('/') for p in CAPTURES}
+assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-owner-photos').iterdir()}=={p.lstrip('/') for p in OWNER}
+assert all(sha256((R/p.lstrip('/')).read_bytes()).hexdigest()==sha256((D/p.lstrip('/')).read_bytes()).hexdigest()==x['sha256'] for p,x in OWNER.items())
 assert all(sha256((R/p.lstrip('/')).read_bytes()).hexdigest()==sha256((D/p.lstrip('/')).read_bytes()).hexdigest()==x['sha256'] for p,x in CAPTURES.items())
 REPLACEMENT_PATHS={'/assets/focus-portfolio/portrait-20-960.webp','/assets/focus-portfolio/commercial-09-960.webp'}
-VISUAL_PATHS=PUBLISHABLE|set(CAPTURES)|REPLACEMENT_PATHS
-assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-archive').iterdir()}=={p.lstrip('/') for p in PUBLISHABLE}
+VISUAL_PATHS=ACTIVE_PUBLISHABLE|set(CAPTURES)|REPLACEMENT_PATHS|set(OWNER)
+assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-archive').iterdir()}=={p.lstrip('/') for p in ACTIVE_PUBLISHABLE}
 assert all(x.get('reuseDecision',{}).get('basis') and x['reuseDecision'].get('source','').startswith('https://') for x in FULL_REFERENCE_ASSETS.values())
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
 assert len(LOGOS)==F['historicalPartnerLogos']==84 and len({x['name'] for x in LOGOS})==len(LOGOS)
@@ -284,10 +291,14 @@ for route in F['primaryRoutes']:
                 assert a.get('fetchpriority')=='high' if key=='stream' and record['id']==C['serviceHeroMedia']['stream']['id'] else a.get('loading')=='lazy'
                 continue
             if source.startswith('/assets/focus-reference-archive/'):
-                assert route in C['routes']['references'].values() and source in PUBLISHABLE
+                assert route in C['routes']['references'].values() and source in ACTIVE_PUBLISHABLE
                 a0=FULL_REFERENCE_ASSETS[source];assert a.get('alt') and int(a['width'])==a0['width'] and int(a['height'])==a0['height']
                 assert a.get('loading')=='lazy' and a.get('decoding')=='async'
                 assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==a0['sha256']
+                continue
+            if source in OWNER:
+                row=OWNER[source];assert route in C['routes']['references'].values() and a.get('data-owner-reference-photo')=='true' and a['alt']==row['alt'][lang] and a.get('loading')=='lazy' and a.get('decoding')=='async'
+                assert (int(a['width']),int(a['height']))==(row['width'],row['height'])
                 continue
             if source in CAPTURES:
                 cap=CAPTURES[source];assert route in C['routes']['references'].values() and a.get('data-reference-source-capture')=='true' and a.get('alt') and a.get('loading')=='lazy' and a.get('decoding')=='async'
@@ -536,10 +547,10 @@ for lang in ('hu','en','de'):
     for x in P['items']:
         assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
-    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==271 and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==59 and text.count('data-reference-image-withheld="true"')==0
+    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==266 and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==58 and text.count('data-owner-reference-photo="true"')==6 and text.count('data-reference-image-withheld="true"')==0
     for x in d['records']:
         assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS
-        assert (x['image'] in text)==(x['image'] in PUBLISHABLE)
+        assert (x['image'] in text)==(x['image'] in ACTIVE_PUBLISHABLE)
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
     assert machine['recordCount']==325 and machine['count']==312
     assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}
@@ -547,10 +558,27 @@ for lang in ('hu','en','de'):
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==325
+    rights=json.loads((D/'image-rights.json').read_text())
+    assert rights['referenceImageCount']==325 and len(rights['referenceImages'])==325
+    rr_by_id={x['referenceId']:x for x in rights['referenceImages']}
+    schema_by_id={x['item']['@id'].split('#')[-1]:x['item']['image'] for x in itemlist['itemListElement']}
+    for row in machine['references']:
+        rid=row['id'];ev=row['imageEvidence'];image=schema_by_id[rid];rightsrow=rr_by_id[rid]
+        assert image.get('creditText')==ev.get('credit')==rightsrow.get('creditText'),rid
+        assert image.get('license')==ev.get('license')==rightsrow.get('license'),rid
+        if row['image'] in OWNER:
+            x=OWNER[row['image']]
+            assert ev['kind']=='owner-authorized-exact-project-image' and ev['credit']==x['creditText'] and rightsrow['sourceSha256']==x['sourceImageSha256']
+            if x['creatorName']:assert image['creator']['name']==x['creatorName']
+            else:assert 'creator' not in image and ev['credit']=='HIPStudio'
+        if ev['kind']=='exact-public-license':
+            origin=next(x for x in d['records'] if x['id']==rid);original=FULL_REFERENCE_ASSETS[origin['image']]['sourceImageMetadata']
+            assert image['license']==original['license'] and image.get('creator')==original.get('creator') and image.get('copyrightNotice')==original.get('copyrightNotice')
+
     rr=next(x for x in machine['references'] if x['id']=='reference-entry-d5f36054a9da9c7f48a8');assert rr['image']=='/assets/focus-portfolio/portrait-20-960.webp' and rr['imageEvidence']['credit']=='Speier Vikó / HIPStudio' and rr['imageEvidence']['kind']=='exact-same-project-original'
     assert sum(x['top'] and 'image' in x for x in machine['references'])==312 and all('image' in x for x in machine['references'])
     art=next(x for x in machine['references'] if x['id']=='reference-entry-50a52f2c176270bbe6f4');assert art['image']=='/assets/focus-portfolio/commercial-09-960.webp' and art['imageEvidence']['credit']=='Bánhalmi Norbert / HIPStudio'
-    assert sum(x['imageEvidence']['kind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') for x in machine['references'])==59
+    assert sum(x['imageEvidence']['kind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') for x in machine['references'])==58
     assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
     assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]

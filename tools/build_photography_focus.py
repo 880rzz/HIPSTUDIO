@@ -3,7 +3,7 @@
 from pathlib import Path
 from html import escape
 import hashlib, json, os, re, shutil, posixpath
-from full_reference_archive import render as render_full_reference, schema_list, publish_assets as publish_reference_assets, machine_archive, DOCS as FULL_REFERENCE_DOCS
+from full_reference_archive import render as render_full_reference, schema_list, publish_assets as publish_reference_assets, machine_archive, reference_rights_manifest, DOCS as FULL_REFERENCE_DOCS
 
 R=Path(__file__).resolve().parents[1]
 D=R/'dist-platform'
@@ -156,6 +156,8 @@ for name in ('photography-focus.css','photography-focus.js','hipstudio-analytics
 rights_manifest={'@context':'https://schema.org','@type':'CollectionPage','name':'HIPStudio photograph provenance and credit','sourceRecords':194,'uniqueOriginals':177,'publishedOriginals':176,'withheldCount':1,'images':[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-portfolio/'+i['variants'][1]['file'],'creditText':i['creditText'],'sourceAliases':i['sourceAliases'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'originalSha256':i['originalSha256'],**({'creator':{'@type':'Person','name':i['creatorName']}} if i['creatorName'] else {})} for i in PORTFOLIO['images']]}
 rights_manifest['supplementalImages']=[{'@type':'ImageObject','contentUrl':BASE+portfolio_path(i)+i['variants'][1]['file'],'creator':{'@type':'Person','name':i['creatorName']},'creditText':i['creditText'],'sourcePage':i['sourcePage'],'sourcePhotoUrl':i['sourcePhotoUrl'],'sourceRightsEvidence':i['sourceRightsEvidence'],'sourceOriginalCredit':i['sourceOriginalCredit'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'sourceSha256':i['sourceSha256'],**({'sourceCollaborators':i['sourceCollaborators']} if i.get('sourceCollaborators') else {})} for i in PARTNER_RECORDS.values()]
 rights_manifest['supplementalCount']=len(PARTNER_RECORDS)
+rights_manifest['referenceImages']=reference_rights_manifest(BASE)
+rights_manifest['referenceImageCount']=len(rights_manifest['referenceImages'])
 (D/'image-rights.json').write_text(json.dumps(rights_manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (D/'assets/fonts').mkdir(parents=True,exist_ok=True)
 for fontfile in ('hipstudio-anton.woff','Anton-OFL.txt'):
@@ -728,7 +730,7 @@ for p in D.rglob('index.html'):
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
 publish_reference_assets(D)
-allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)

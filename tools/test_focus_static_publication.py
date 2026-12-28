@@ -138,5 +138,5 @@ for path,hash0 in public_m['sha256'].items():
     fpath=D/path.lstrip('/')
     if fpath.is_dir():fpath=fpath/'index.html'
     assert fpath.is_file() and hashlib.sha256(fpath.read_bytes()).hexdigest()==hash0,path
-assert len(public_m['sha256'])==105
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 105 exact-file hashes.')
+assert len(public_m['sha256'])==111
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 111 exact-file hashes.')
