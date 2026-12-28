@@ -111,6 +111,12 @@ assert {p.name for p in (D/'assets/focus-streaming-partner').iterdir()}=={v['fil
 # Only requested decorative pop-art illustrations; all service hero photos and reference evidence remain reviewed originals.
 assert not (D/'assets/focus-graphics').exists()
 assert {p.name for p in (D/'assets/focus-home-illustrations').iterdir()}=={'hero.svg','social.jpg','production.svg','production-social.jpg'}
+from xml.etree import ElementTree as _ET
+for filename,max_stroke in [('hero.svg',1.7),('production.svg',2.6)]:
+    vector=_ET.parse(D/'assets/focus-home-illustrations'/filename).getroot()
+    assert vector.get('viewBox') in ('0 0 640 420','0 0 640 640')
+    assert max(float(n.get('stroke-width')) for n in vector.iter() if n.get('stroke-width'))<=max_stroke
+    assert not any(n.tag.endswith('rect') or n.tag.endswith('image') for n in vector.iter())
 assert F['homeVisualStyle']=='original-pop-art-illustration' and F['homeDecisionStages']==HOME['steps']==['attention','understanding','trust','retention','action']
 assert F['photoOnlyEditorial'] is False and F['photoOnlyServiceEditorial'] is False and F['serviceHeroPhotosRemainOriginal'] is True and F['referenceGraphicsNeverEvidence'] is True and F['editorialPhotos']==C['editorialPhotos']
 assert 'focus-graphics/' not in (D/'assets/photography-focus.css').read_text()
@@ -773,14 +779,20 @@ for lang in ('hu','en','de'):
     assert all(x not in visible_contact for x in ('Stúdióüzemeltető:','Studio operator:','Studiobetreiberin:'))
     # No public roster, biographies or profile list; the actual founder and current operators remain.
     for html in (home,about):
-        assert re.findall(r'data-current-partner="([^"]+)"',html)==team['currentPartners']
-        cur=re.search(r'<div class="hs-current-partners">(.*?)</div>',html,re.S).group(1)
+        assert re.findall(r'data-professional-partner="([^"]+)"',html)==team['professionalPartners']
+        cur=re.search(r'<div class="hs-professional-partners">(.*?)</div>',html,re.S).group(1)
         assert '<a ' not in cur and 'https://' not in cur
+        heading={'hu':'Korábbi és jelenlegi partnereink','en':'Past and present partners','de':'Frühere und aktuelle Partner'}[lang]
+        assert heading in cur and 'data-current-partner=' not in html
+        assert all(x not in html for x in ('Jelenlegi szakmai partnereink','Our current professional partners','Unsere aktuellen Fachpartner'))
         assert 'hs-team-names' not in html and 'hs-team-grid' not in html
         assert all(p['facebook'] not in html and p['bio'][lang] not in html for p in team['people']+[team['videoPartner']])
         assert f'rel="describedby" type="application/ld+json" href="/entity-{lang}.json"' in html
         inline=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
         assert not any(n.get('@id','').endswith('#founding-team') for n in inline)
+        network=next(n for n in inline if n.get('@id','').endswith('#current-partners'))
+        assert len(network['itemListElement'])==5 and network['name']==heading
+        assert network['description']=={'hu':'Korábbi és jelenlegi önálló szakmai partnerek; a felsorolás nem igazol egyenként aktuális közreműködést. Az adott projekt csapatát külön egyeztetjük.','en':'Past and present independent professional partners; the list does not establish a current engagement for each individual. The team for each project is agreed separately.','de':'Frühere und heutige selbstständige Fachpartner; die Liste belegt keine aktuelle Zusammenarbeit für jede einzelne Person. Das Projektteam wird jeweils gesondert vereinbart.'}[lang]
         assert next(n for n in inline if n.get('@id')=='https://www.hipstudio.hu/#brand-history')['mentions']=={'@id':'https://www.banhalmi.art/#about'}
     g=json.loads((D/f'entity-{lang}.json').read_text())['@graph']
     assert next(n for n in g if n.get('@id')=='https://www.hipstudio.hu/#brand-history')['mentions']=={'@id':'https://www.banhalmi.art/#about'}

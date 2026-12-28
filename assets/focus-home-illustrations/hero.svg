@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
-  <title>Original editorial pop-art illustration: a profile, a lens and a sound wave</title>
-  <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#26282a" opacity=".44"/></pattern></defs>
-  <path d="M33 40h213v102H33Z" fill="url(#dots)" opacity=".55"/>
-  <circle cx="243" cy="196" r="142" fill="#dec9a5"/>
-  <path d="M94 350c10-42 45-66 96-81l7-21c-16-18-28-44-28-72 0-58 43-97 100-97 56 0 92 38 92 84l-1 17 26 30-22 8-2 31c-1 24-20 30-44 24l-4 24c20 8 44 31 50 53Z" fill="#26282a"/>
-  <path d="M201 161c12-44 41-65 76-65 17 0 40 6 50 15M305 177q16-10 33 0m-16 29 10-1m-15 43q18 5 29-2" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round"/>
-  <circle cx="480" cy="174" r="102" fill="#fff" stroke="#26282a" stroke-width="7"/>
-  <circle cx="480" cy="174" r="78" fill="#26282a"/>
-  <circle cx="480" cy="174" r="53" fill="#dec9a5"/>
-  <circle cx="480" cy="174" r="36" fill="#26282a"/>
-  <path d="M459 144c10-8 24-9 35-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-  <path d="M410 256h174v38H410Z" fill="#dec9a5"/>
-  <path d="M395 275h24l10-17 14 31 14-50 15 36h17l10-16 12 33 14-44 14 27h59" fill="none" stroke="#26282a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+ <title>Original abstract line artwork: a profile, a lens and sound</title>
+ <circle cx="328" cy="211" r="129" fill="#e6d6b8" fill-opacity=".45"/>
+ <g fill="none" stroke="#737679" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M222 356C231 311 266 287 302 270L308 250C288 232 276 204 281 177C288 132 323 105 367 108C410 110 438 143 438 183L451 207Q455 213 446 218L436 222L434 245Q432 262 407 259L401 281C435 299 459 325 465 355"/>
+  <path d="M301 153C320 128 350 126 371 132M410 185Q422 177 432 185" stroke="#bca175"/>
+  <path d="M440 100A111 111 0 0 1 599 220M475 253A111 111 0 0 0 574 259"/>
+  <circle cx="517" cy="180" r="76" stroke="#bca175"/><circle cx="517" cy="180" r="48"/>
+  <path d="M495 157A31 31 0 0 1 534 154" stroke="#bca175"/>
+  <path d="M164 322C204 322 208 289 223 288M467 304H491Q498 304 503 290L513 270L525 335L538 295L549 304H583" stroke="#bca175"/>
+ </g>
+ <circle cx="517" cy="180" r="24" fill="#e6d6b8" fill-opacity=".32"/>
 </svg>
