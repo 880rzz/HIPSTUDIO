@@ -262,7 +262,7 @@ for row in published_rows:
     files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
 for name in ('robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
-for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
+for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-reference-illustrations').glob('*.svg'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
     name=str(image.relative_to(DST))
     files['/'+name]=name
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}

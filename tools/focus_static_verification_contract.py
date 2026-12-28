@@ -37,10 +37,13 @@ def expected_static_targets(root):
     partner_paths={'/'+v['sourcePath']:v['sha256'] for v in variants}
     assert len(partner_paths)==len(variants) and all(path.startswith('/assets/focus-partner-portfolio/') and path.endswith('.webp') for path in partner_paths)
     production_graphics={path:hashlib.sha256((root/path.lstrip('/')).read_bytes()).hexdigest() for path in ('/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg')}
-    source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics}
-    assert len(source_digests)==len(owner_paths)+1+len(variants)+2
+    illustrations=read('focus-reference-illustrations.json')['records']
+    illustration_paths={r['path']:r['sha256'] for r in illustrations}
+    assert len(illustration_paths)==len(illustrations)==10 and all(path.startswith('/assets/focus-reference-illustrations/') and path.endswith('.svg') for path in illustration_paths)
+    source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics,**illustration_paths}
+    assert len(source_digests)==len(owner_paths)+1+len(variants)+2+len(illustration_paths)
     paths=primary|legacy|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==107+len(owner_paths)+len(partner_paths)+len(production_graphics)
+    assert len(paths)==107+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

@@ -1,13 +1,14 @@
 {
   "date": "2026-12-28",
-  "reviewScope": "Every canonical reference visual in the three localized HIPStudio archives; 325 canonical records, 312 main project cards, 332 rendered image instances per language, including index/group duplicates. Existing all-image invariant retained. Outstanding means the retained documentary/reference graphic is not presented as a completed photo repair. No new unrelated or synthetic images, unverifiable creators, or rights grants.",
+  "reviewScope": "Every canonical reference visual in the three localized HIPStudio archives; 325 canonical records, 312 main project cards, 332 rendered image instances per language, including index/group duplicates. Existing all-image invariant retained. Outstanding means the retained documentary/reference graphic is not presented as a completed photo repair. No new unrelated or synthetic images, unverifiable creators, or rights grants. Ten previously unresolved visual records now use clearly identified original thematic vector illustrations; underlying source and photograph-rights exceptions remain outstanding.",
   "sourceRevision": "e09fe118aab97c3608caffe35e5042a8a45b2f3e",
   "counts": {
     "retained-original-project-visual": 96,
     "retained-full-desktop-source-context": 51,
     "replaced": 87,
     "outstanding": 10,
-    "retained-original-video-visual": 81
+    "retained-original-video-visual": 81,
+    "illustratedOutstanding": 10
   },
   "records": [
     {
@@ -1207,7 +1208,13 @@
         "https://at.linkedin.com/company/ukkv",
         "https://www.linkedin.com/posts/banhalmi_vienna-family-network-on-instagram-celebrating-activity-7539812619952484352-uxnT",
         "https://www.linkedin.com/posts/norbertbanhalmi_vienna-family-network-on-instagram-celebrating-activity-7539810957833940992-7dIg"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/charity-portraits.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "bb8f96bb0940320a2a52d66519d47f428b9470fa61746b5ba547db2e470d6f32"
+      }
     },
     {
       "referenceId": "reference-entry-63fe6f6788a990d5d396",
@@ -1551,7 +1558,13 @@
         "https://mfvsz.com/hu/tagsag/uj-tagok/825",
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-76b2eb2ac781761e5b11",
         "https://www.kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/interview.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "4014e3e2478f2c14c266ddfb8ef36eb65277302780dfb06d8e7e4422b73b4526"
+      }
     },
     {
       "referenceId": "reference-entry-2b5b7bdbd77ad46a3255",
@@ -2211,7 +2224,13 @@
       "sourceLinks": [
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-185ecfa315bca393e84f",
         "https://www.bitcoinbazis.hu/a-magyar-fotomuvesz-aki-az-aktfotokat-az-nft-k-vilagaba-invitalta/"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/digital-art.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "f826a3d4f5520fb933aeea338d5c2a097635a5df96a14d365c7346b7470f741b"
+      }
     },
     {
       "referenceId": "reference-entry-29955daa1b6f3b8ea5c9",
@@ -2516,7 +2535,13 @@
       "sourceLinks": [
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-f053c132c6663eb9621c",
         "https://www.youtube.com/watch?v=r0pJ8t4PZ7k"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/photo-jury.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "85e65a3a4f99000c249bfe63ab3eb26bebbdfb49b8775f1d60a481e26c27aab6"
+      }
     },
     {
       "referenceId": "reference-entry-7586df53ab47f96a6496",
@@ -2618,7 +2643,13 @@
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-v_ZXeTURNFc",
         "https://www.youtube.com/watch?v=v_ZXeTURNFc",
         "https://i.ytimg.com/vi/v_ZXeTURNFc/hqdefault.jpg"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/tennis-film.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "ac365f189c6e8477f560ab515fdf15ed2d757c1952967dfc9c36447795361c9c"
+      }
     },
     {
       "referenceId": "reference-film-RVE_xd3w85k",
@@ -3003,7 +3034,13 @@
       "sourceLinks": [
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-024154ae54c7808454b6",
         "https://www.szamalk-szalezi.hu/hogyan-leszek-fotos/"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/photography-education.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "1b3a3833b5b47f60bf923a6572b381954d4063a0dc6bdd5593d11cecacb763f9"
+      }
     },
     {
       "referenceId": "reference-entry-70978c9196179d599814",
@@ -3316,7 +3353,13 @@
         "https://www.europeangymnastics.com/event/2017-european-championships-rhythmic-gymnastics/results",
         "https://i.ytimg.com/vi/KsIfME9_Euw/hqdefault.jpg",
         "https://www.hipstudio.hu/referencia-vide%C3%B3k#rvidrendezvny"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/rhythmic-gymnastics.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "cd98ca02b27ea6a1406155ebb331e5683b91110916ce856dc6af10049e9b0fde"
+      }
     },
     {
       "referenceId": "reference-entry-a986c3c557d9d249eac8",
@@ -3442,7 +3485,13 @@
         "https://welovebudapest.com/cikk/2016/08/19/igy-hazasodtatok-a-szigeten-kisfilmet-is-keszitettunk-rolatok/",
         "https://welovebudapest.com/cikk/2016/10/27/tortaeves-a-dunan-ilyen-volt-a-szigetes-nyerteseink-budapesti-alomnaszutja/",
         "https://welovebudapest.com/cikk/2016/08/17/ilyen-volt-a-2016-os-sziget-fesztival-fotogaleria/"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/festival-editorial.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "9488fbc2c4c3fa259f05fca5cde1b4ff814ce9bffd4f3173ddd4032f8febfad7"
+      }
     },
     {
       "referenceId": "reference-entry-9c7c317a2588afa43155",
@@ -4655,7 +4704,13 @@
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-0R48jdVF18A",
         "https://www.youtube.com/watch?v=0R48jdVF18A",
         "https://i.ytimg.com/vi/0R48jdVF18A/hqdefault.jpg"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/radio-beachball.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "e195abf30f8cd577f1d03a764dc915af1c7bd9e96da017617e2b57abcd30afed"
+      }
     },
     {
       "referenceId": "reference-film-nn0aA08aaqA",
@@ -5233,7 +5288,13 @@
         "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-tjffaCV_dk4",
         "https://www.youtube.com/watch?v=tjffaCV_dk4",
         "https://i.ytimg.com/vi/tjffaCV_dk4/hqdefault.jpg"
-      ]
+      ],
+      "displayFallback": {
+        "path": "/assets/focus-reference-illustrations/concert-film.svg",
+        "kind": "original-thematic-illustration",
+        "status": "illustration-only-original-photo-unavailable",
+        "sha256": "f815832ce395e33d7cef39a65e2d76b24b023e90b8a699e8adcde0161cd6066a"
+      }
     },
     {
       "referenceId": "reference-film-WN1mNEE1RfY",

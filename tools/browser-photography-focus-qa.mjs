@@ -7,9 +7,10 @@ import { gunzipSync } from 'node:zlib';
 const refManifest=JSON.parse(await fs.readFile('content/full-reference-assets.json','utf8')).assets;
 const refReplacements=JSON.parse(await fs.readFile('content/focus-reference-owner-replacements.json','utf8')).records;
 const refCaptures=JSON.parse(await fs.readFile('content/focus-reference-source-captures.json','utf8')).records;
+const refIllustrations=new Map(JSON.parse(await fs.readFile("content/focus-reference-illustrations.json","utf8")).records.map(x=>[x.archivePath,x]));
 const refOwners=new Map(refReplacements.map(x=>[x.withheldPath,x.path]));
-const refSourceCaptures=new Set(refCaptures.map(x=>x.withheldPath).filter(x=>!refOwners.has(x)));
-const refSourceArchives=new Set(refManifest.filter(x=>x.reuseDecision.status==='publish'&&!refOwners.has(x.path)).map(x=>x.path));
+const refSourceCaptures=new Set(refCaptures.map(x=>x.withheldPath).filter(x=>!refOwners.has(x)&&!refIllustrations.has(x)));
+const refSourceArchives=new Set(refManifest.filter(x=>x.reuseDecision.status==='publish'&&!refOwners.has(x.path)&&!refIllustrations.has(x.path)).map(x=>x.path));
 const root=path.resolve('dist-platform');
 const m=JSON.parse(await fs.readFile(path.join(root,'platform-build.json'),'utf8'));
 const c=JSON.parse(await fs.readFile('content/photography-focus.json','utf8'));
@@ -235,7 +236,17 @@ try{
      assert.equal(illustrated,originalPaths.filter(x=>refSourceArchives.has(x)).length);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
      assert.equal(await page.locator('#partner-references img[data-reference-source-capture]').count(),expectedCaptures);
      assert.equal(await page.locator('#partner-references img[data-owner-reference-photo]').count(),expectedOwners);
-     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners,332);
+     const fallbackPics=page.locator('#partner-references img[data-reference-illustration]');
+     assert.equal(await fallbackPics.count(),10);
+     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners+10,332);
+     for(const r of refIllustrations.values()){
+       const img=page.locator('#'+r.referenceId+' img[data-reference-illustration]');
+       assert.equal(await img.count(),1);
+       assert.equal(await img.getAttribute('alt'),r.alt[lang]);
+       assert.equal(await img.getAttribute('width'),'960');
+       assert.equal(await img.getAttribute('height'),'640');
+       assert.equal(await page.locator('#'+r.referenceId+' .hs-reference-illustration-note').textContent(),r.label[lang]);
+     }
      const actualOwners=await page.locator('#partner-references img[data-owner-reference-photo]').evaluateAll(imgs=>imgs.map(i=>new URL(i.getAttribute('src'),location.href).pathname));
      assert.deepEqual(actualOwners.sort(),originalPaths.filter(x=>refOwners.has(x)).map(x=>prefix+refOwners.get(x)).sort());
      assert.ok(await page.locator('#partner-references .reference-card-media img').evaluateAll(imgs=>imgs.length>0&&imgs.every(img=>getComputedStyle(img).borderRadius==='10px')));

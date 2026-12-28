@@ -806,7 +806,7 @@ for p in D.rglob('index.html'):
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
 publish_reference_assets(D)
-allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-reference-illustrations','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -909,7 +909,7 @@ for lang in LANGS:
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Unified illustrated team references / public source index\n')
     for lang in LANGS:
-        file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards; documented visual or source link, separately credited projects, no automatic commission claim.\n')
+        file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards; documented visual, clearly marked illustration or source link, separately credited projects, no automatic commission claim.\n')
 (D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 
