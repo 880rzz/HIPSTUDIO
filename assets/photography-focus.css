@@ -780,3 +780,34 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
    disclosure; information and fallback link must remain readable. */
 .hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption{background:#fff;color:#26282a;padding:8px 0 0}
 .hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption a{color:#634a19}
+
+/* The footer is a quiet, readable directory. Decorative bullets are hidden
+   from assistive technology; real lists retain their semantics and tap areas. */
+.hs-footer .hs-footer-main{gap:clamp(24px,4vw,64px);padding-bottom:clamp(32px,4.2vw,52px)}
+.hs-footer .hs-footer-heading{font-size:.77rem;letter-spacing:.065em;margin-bottom:12px;color:#26282a}
+.hs-footer .hs-footer-list{list-style:none;padding:0;margin:0;width:100%;display:grid;min-width:0;gap:0}
+.hs-footer .hs-footer-list>li,.hs-footer .hs-footer-operator-entry{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:start;gap:7px;min-width:0}
+.hs-footer .hs-footer-dot{font-size:.73rem;line-height:1;color:#8a6c34;align-self:start;margin-top:17px}
+.hs-footer .hs-footer-list a,.hs-footer .hs-footer-address{color:#3a3b3d;min-height:44px;line-height:1.45;overflow-wrap:anywhere}
+.hs-footer .hs-footer-contact .hs-footer-list a{color:#26282a;font-weight:550}
+.hs-footer .hs-footer-address{margin:0;padding:12px 0 4px;line-height:1.5}
+.hs-footer .hs-footer-operator-entry{margin:0;color:#3a3b3d;line-height:1.5}
+.hs-footer .hs-footer-operator-entry .hs-footer-dot{margin-top:5px}
+.hs-footer .hs-footer-legal{align-items:start;padding-top:24px}
+.hs-footer .hs-footer-legal nav .hs-footer-list{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:24px;row-gap:0}
+.hs-footer .hs-footer-legal nav .hs-footer-list>li{width:max-content;max-width:100%}
+.hs-focus .hs-goal-reference-art{grid-template-columns:minmax(0,1fr);align-items:center;justify-items:start}
+@media(max-width:850px){.hs-footer .hs-footer-main{gap:26px 30px}.hs-footer .hs-footer-legal nav .hs-footer-list{justify-content:flex-start;column-gap:18px}}
+@media(max-width:520px){.hs-footer .hs-footer-main{gap:22px 14px}.hs-footer .hs-footer-list>li{grid-template-columns:8px minmax(0,1fr);gap:5px}.hs-footer .hs-footer-list a{font-size:.86rem}.hs-focus .hs-goal-reference-art{grid-template-columns:minmax(0,1fr);margin-bottom:20px}.hs-focus .hs-goal-reference-art .hs-pop-art{max-width:min(100%,220px)}}
+@media(forced-colors:active){.hs-footer .hs-footer-dot,.hs-footer .hs-footer-address,.hs-footer .hs-footer-operator-entry,.hs-footer .hs-footer-heading{color:CanvasText}.hs-footer .hs-footer-list a,.hs-footer .hs-footer-contact .hs-footer-list a{color:LinkText}}
+/* Point-in-time Google Business Profile evidence, no remote widget or tracking. */
+.hs-focus .hs-google-review{margin:clamp(28px,5vw,58px) 0 0;padding:clamp(20px,3.8vw,42px);display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(20px,4.4vw,54px);align-items:center;background:linear-gradient(115deg,#fff 0%,#f6f5f2 100%);border-top:1px solid #d5c9b3;color:#303235;min-width:0}
+.hs-focus .hs-google-review-score{min-width:0;border-right:1px solid #d5c9b3;padding-right:24px}
+.hs-focus .hs-google-review-stars{font-size:clamp(1rem,2vw,1.4rem);line-height:1.2;letter-spacing:.16em;color:#846526;margin:0 0 8px}
+.hs-focus .hs-google-review-number{font-variant-numeric:tabular-nums;font-weight:450;font-size:clamp(2rem,4vw,3.35rem);line-height:1.14;color:#26282a;margin:0 0 4px}
+.hs-focus .hs-google-review-count,.hs-focus .hs-google-review-date{font-size:.92rem;line-height:1.5;color:#424446;margin:0 0 8px}
+.hs-focus .hs-google-review h3{margin:0 0 10px;font-size:clamp(1.35rem,2.4vw,2rem);font-weight:550;line-height:1.2;color:#26282a}
+.hs-focus .hs-google-review-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#60491c;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;line-height:1.4}
+.hs-focus .hs-google-review-link:hover{color:#26282a}
+@media(max-width:600px){.hs-focus .hs-google-review{grid-template-columns:minmax(0,1fr);gap:14px}.hs-focus .hs-google-review-score{border-right:0;border-bottom:1px solid #d5c9b3;padding:0 0 12px}.hs-focus .hs-google-review-stars{letter-spacing:.12em}}
+@media(forced-colors:active){.hs-focus .hs-google-review{background:Canvas;color:CanvasText;border-color:ButtonText}.hs-focus .hs-google-review-score{border-color:ButtonText}.hs-focus .hs-google-review :is(h3,p){color:CanvasText}.hs-focus .hs-google-review-link{color:LinkText}}

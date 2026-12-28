@@ -1,6 +1,6 @@
 {
   "version": "2026-12-28-owner-approved-selected-partner-service-photos",
-  "sourceCount": 85,
+  "sourceCount": 94,
   "images": [
     {
       "id": "bn-events-gallery-02",
@@ -4050,6 +4050,455 @@
       "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
       "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
       "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-08-vertical-light.webp"
+    },
+    {
+      "id": "deak-54688450218",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54688450218/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54688450218/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54688450218_9a95be3362_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "d1932e661361a1335d998c0d2470d784cd247fca2f114acfc9d35428cb1fa6be",
+      "sourceDimensions": [
+        1024,
+        768
+      ],
+      "sourceOriginalDimensions": [
+        8272,
+        6200
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Hosszú türkiz ruhás divatportré hegyi pataknál",
+        "en": "Fashion portrait in a flowing turquoise dress by a mountain stream",
+        "de": "Modeporträt im fließenden türkisfarbenen Kleid an einem Gebirgsbach"
+      },
+      "variants": [
+        {
+          "file": "deak-54688450218-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54688450218-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "0247695a09d117957af7e7244c9fea2e0dcecfa04a4c5454b392340a1e2b2099"
+        },
+        {
+          "file": "deak-54688450218-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54688450218-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "49ca3d7a4caec0086be30522f65bd56df192b4f6923190e2bc90b74645762687"
+        },
+        {
+          "file": "deak-54688450218-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54688450218-1024.webp",
+          "width": 1024,
+          "height": 768,
+          "sha256": "a1fb438e92270a3abd09c13986cf96796afe6832d870aa4c2a2c646c98f5bc27"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-55549898460",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/55549898460/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/55549898460/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/55549898460_bd87fb79e4_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "36b5f6d74b8ab155e4bf3fffaf55de6a0ce4c0cba2c22ed7fab7629a2fbc8864",
+      "sourceDimensions": [
+        1024,
+        1024
+      ],
+      "sourceOriginalDimensions": [
+        8742,
+        8742
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Egész alakos, sötét tónusú stúdióportré székkel",
+        "en": "Full-length dark-toned studio portrait with a chair",
+        "de": "Ganzkörper-Studioporträt in dunklen Tönen mit Stuhl"
+      },
+      "variants": [
+        {
+          "file": "deak-55549898460-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55549898460-480.webp",
+          "width": 480,
+          "height": 480,
+          "sha256": "f9b90b2f65f7adfe0dc1530523c5ea9a463b3d3d8fc40de44532c8ba4b452a20"
+        },
+        {
+          "file": "deak-55549898460-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55549898460-800.webp",
+          "width": 800,
+          "height": 800,
+          "sha256": "28fb194fb8b25ef0d0dd37f9bc229ae9c874f952514ad23a4a4bff105ebad09a"
+        },
+        {
+          "file": "deak-55549898460-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-55549898460-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "sha256": "13123aa0e7cc9ec8709d974cebcbcd13ff0d0aba33d9ce1433f7b17c833eb09a"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54415016499",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54415016499/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54415016499/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54415016499_680d1aff0a_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "4cac542be182b68628b1593e13919645f55b018fd2386395898a6847f3177614",
+      "sourceDimensions": [
+        1024,
+        576
+      ],
+      "sourceOriginalDimensions": [
+        6000,
+        3375
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Könyvet tartó nő hegyi tó előtt",
+        "en": "Woman holding a book beside a mountain lake",
+        "de": "Frau mit einem Buch an einem Bergsee"
+      },
+      "variants": [
+        {
+          "file": "deak-54415016499-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54415016499-480.webp",
+          "width": 480,
+          "height": 270,
+          "sha256": "a830b76a07406563aa6e18b6dd21ffa7098139c92a2a7068ad35a4babdf282ef"
+        },
+        {
+          "file": "deak-54415016499-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54415016499-800.webp",
+          "width": 800,
+          "height": 450,
+          "sha256": "b748f4c4553c65e86421cff9aad0120a53320744ad55331336b94b1b2c52d60f"
+        },
+        {
+          "file": "deak-54415016499-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54415016499-1024.webp",
+          "width": 1024,
+          "height": 576,
+          "sha256": "6ddec984a10d8303a60d3243061d7bccdece066d992ffa2b1476d38db966aa75"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54402260944",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54402260944/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54402260944/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54402260944_2d25c421d4_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "55bfd26f075d0f2e7fca70097a206d993993766817b2188438b88ef92a3d03ee",
+      "sourceDimensions": [
+        683,
+        1024
+      ],
+      "sourceOriginalDimensions": [
+        4000,
+        6000
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Mozdulatban megörökített divatportré hegyi tó mellett",
+        "en": "Fashion portrait in motion beside a mountain lake",
+        "de": "Modeporträt in Bewegung an einem Bergsee"
+      },
+      "variants": [
+        {
+          "file": "deak-54402260944-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54402260944-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "724481642ec9aaa0f383720199d960ae3cb416addf6ed1128d14d81e7801bc69"
+        },
+        {
+          "file": "deak-54402260944-683.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54402260944-683.webp",
+          "width": 683,
+          "height": 1024,
+          "sha256": "418e6c9dd44e2ea2704af62966bd4216b39b3b04a19ffc89e9ef4aa16a3bbd95"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54407341888",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54407341888/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54407341888/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54407341888_bacd350cef_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "dd63ab3d06fdb9045c15754f600f65ea447c388b95fb0aead144ad2169ba9d25",
+      "sourceDimensions": [
+        1024,
+        682
+      ],
+      "sourceOriginalDimensions": [
+        5872,
+        3911
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Történelmi kosztümös portré madárkalitka mellett",
+        "en": "Period-costume portrait beside a birdcage",
+        "de": "Porträt im historischen Kostüm neben einem Vogelkäfig"
+      },
+      "variants": [
+        {
+          "file": "deak-54407341888-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54407341888-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "c4660a05b46fcc1d7e89671befbb85edc1267a364671d5fc3c806aaf2e15c851"
+        },
+        {
+          "file": "deak-54407341888-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54407341888-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "f7eb7b4d54c092cff024069bd6d03a2a802d3ec4ae85f413fb53dc1497137aa1"
+        },
+        {
+          "file": "deak-54407341888-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54407341888-1024.webp",
+          "width": 1024,
+          "height": 682,
+          "sha256": "486ed0b6c87cbfc16396196154d4fa4f09afd34d5b8870220027b99750a0b273"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54390136058",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54390136058/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54390136058/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54390136058_48fe55dbf8_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "4dbb85ede9c600509d9182c211658efd027eb27ac572d00fbb21550384da0254",
+      "sourceDimensions": [
+        1024,
+        768
+      ],
+      "sourceOriginalDimensions": [
+        8272,
+        6200
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Városi lifestyle portré a Duna-parton napfelkeltekor",
+        "en": "Urban lifestyle portrait on the Danube riverbank at sunrise",
+        "de": "Urbanes Lifestyle-Porträt am Donauufer bei Sonnenaufgang"
+      },
+      "variants": [
+        {
+          "file": "deak-54390136058-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54390136058-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "c25447bdba8dcd50ce9667a6c344acf6ee0cb89c7cd5ef65083280cfebd143fb"
+        },
+        {
+          "file": "deak-54390136058-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54390136058-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "ddf929cac9e7032905b90cdf02a4710c3335c6e2efe167fbe2d599ecb58deb81"
+        },
+        {
+          "file": "deak-54390136058-1024.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54390136058-1024.webp",
+          "width": 1024,
+          "height": 768,
+          "sha256": "103ef4a76194ce485b8faa3cbdbb5cb913d1e56d46a7028ae3d3dcc121ee1206"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54396390304",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54396390304/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54396390304/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54396390304_1088f30587_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "128c4109263cd3ff17674a4ec3b01b19cf2707cdaf5412432ca535b751e1e692",
+      "sourceDimensions": [
+        767,
+        1023
+      ],
+      "sourceOriginalDimensions": [
+        5669,
+        7564
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Fekete-fehér egész alakos városi portré",
+        "en": "Full-length black-and-white urban portrait",
+        "de": "Schwarzweiß-Ganzkörperporträt im urbanen Umfeld"
+      },
+      "variants": [
+        {
+          "file": "deak-54396390304-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54396390304-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "91eb5ff88d4a7edb809f8eeb3913fa2b39eb45167648c57f80587022676960af"
+        },
+        {
+          "file": "deak-54396390304-767.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54396390304-767.webp",
+          "width": 767,
+          "height": 1023,
+          "sha256": "97239898e5e9c6924507851c30eb5aa77f80aa4945e3df07a73b04f722ba9e20"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54396390264",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54396390264/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54396390264/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54396390264_ee7359fae7_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "19b6d1d9e924c6d9b5a495803981ed8b83b4a759b85ceae0f182a6654e910b57",
+      "sourceDimensions": [
+        767,
+        1023
+      ],
+      "sourceOriginalDimensions": [
+        5846,
+        7800
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Fekete-fehér ülőportré stúdiókulisszában",
+        "en": "Black-and-white seated portrait in a studio setting",
+        "de": "Schwarzweiß-Sitzporträt in einer Studiokulisse"
+      },
+      "variants": [
+        {
+          "file": "deak-54396390264-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54396390264-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "cda17ea3c7d044f9a83ffcf323315dfe0e14ba77e02101eafc63a2a0dac593e1"
+        },
+        {
+          "file": "deak-54396390264-767.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54396390264-767.webp",
+          "width": 767,
+          "height": 1023,
+          "sha256": "d366562717e3296de50cedb97c200f8444f7e276ec2e5a9de74d281b04cd5ccb"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
+    },
+    {
+      "id": "deak-54274744494",
+      "service": "brand",
+      "sourcePage": "https://www.flickr.com/photos/deakandras/54274744494/",
+      "sourcePhotoUrl": "https://www.flickr.com/photos/deakandras/54274744494/",
+      "sourceImageUrl": "https://live.staticflickr.com/65535/54274744494_53765cbd0c_b.jpg",
+      "sourceKind": "Flickr",
+      "sourceSha256": "e8ee6a55ff8023b9d6a86a875e9c98eaac5af9e4411958f986202a9c6d6b7853",
+      "sourceDimensions": [
+        683,
+        1024
+      ],
+      "sourceOriginalDimensions": [
+        3781,
+        5671
+      ],
+      "creatorName": "Deák András",
+      "creditText": "Deák András / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-27",
+      "rightsScope": "Authorized independent professional portfolio illustration for this HIPStudio service; no specific HIPStudio commission, public reuse licence, exclusive rights or endorsement asserted.",
+      "alt": {
+        "hu": "Jelmezes művészi portré kifejező kézmozdulattal",
+        "en": "Artistic costume portrait with an expressive hand gesture",
+        "de": "Künstlerisches Kostümporträt mit ausdrucksstarker Handgeste"
+      },
+      "variants": [
+        {
+          "file": "deak-54274744494-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54274744494-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "1e25b4bebe98ffe6fe1fc9c43310f1b67f6dac081bdfd82bfc9e1e401168afa6"
+        },
+        {
+          "file": "deak-54274744494-683.webp",
+          "sourcePath": "assets/focus-partner-portfolio/deak-54274744494-683.webp",
+          "width": 683,
+          "height": 1024,
+          "sha256": "decfd6fcf22d91df1e784958c4b1b88beff6f786fad2686682f6a5b659621558"
+        }
+      ],
+      "sourceOriginalCredit": "Deák András / Andras Deak (Flickr account deakandras)",
+      "sourceRightsEvidence": "Photographer consent confirmed by owner; verified first-party Flickr photo page and account NSID 202112343@N02. Source marks all rights reserved; downloaded available normal-resolution public CDN variant. No public reuse licence asserted.",
+      "sourceCollaborators": ""
     }
   ],
   "skippedCandidates": [
@@ -4065,6 +4514,18 @@
   ],
   "portraitGallerySelection": {
     "selectedIds": [
+      "bn-banhalmi-executive-portrait-11-vertical-balanced",
+      "portrait-17",
+      "bn-banhalmi-executive-portrait-29-vertical-balanced",
+      "portrait-14",
+      "bn-banhalmi-executive-portrait-02-vertical-balanced",
+      "bn-banhalmi-executive-portrait-33-square-balanced",
+      "bn-banhalmi-executive-portrait-52-square-deep",
+      "portrait-10",
+      "bn-banhalmi-executive-portrait-35-vertical-deep",
+      "bn-banhalmi-executive-portrait-28-horizontal-balanced",
+      "portrait-18",
+      "portrait-01",
       "viko-portrait-wix-679a1a674b6b4a03",
       "bn-banhalmi-executive-portrait-12-square-deep",
       "viko-portrait-wix-47ab747796bd4612",
@@ -4090,6 +4551,41 @@
       "viko-portrait-wix-473cb502c4a94031",
       "viko-portrait-wix-0ada081ba0f343ba"
     ],
-    "basis": "Owner-requested complete replacement 2026-12-28; only adult, credited, authorised portrait examples from the two named portfolios. Current portrait and brand identities compared by source identifiers, crop-aware perceptual review and visual review; old portrait source inventory retained but not displayed."
+    "basis": "Owner-requested close portrait expansion 2026-12-28: 12 genuine face/head-and-shoulders photographs front-loaded, business and CV editorial portraits first, followed by diverse expressive personal portraits; preserve 24 already authorised adult portrait examples. Reuse 5 credited original HIPStudio/Vikó and 7 credited BANHALMI records; original and partner assets remain linked to their exact source and rights. No hero or brand identities; visual and multi-aspect localized crop perceptual comparison confirmed distinct frames.",
+    "closePortraitIds": [
+      "bn-banhalmi-executive-portrait-11-vertical-balanced",
+      "portrait-17",
+      "bn-banhalmi-executive-portrait-29-vertical-balanced",
+      "portrait-14",
+      "bn-banhalmi-executive-portrait-02-vertical-balanced",
+      "bn-banhalmi-executive-portrait-33-square-balanced",
+      "bn-banhalmi-executive-portrait-52-square-deep",
+      "portrait-10",
+      "bn-banhalmi-executive-portrait-35-vertical-deep",
+      "bn-banhalmi-executive-portrait-28-horizontal-balanced",
+      "portrait-18",
+      "portrait-01"
+    ]
+  },
+  "brandGallerySelection": {
+    "excludedProductIds": [
+      "commercial-04",
+      "commercial-07",
+      "commercial-14",
+      "commercial-17",
+      "portfolio-35"
+    ],
+    "basis": "Owner-requested removal of product photography from service scope. Visual inspection confirms object-focused vehicle and shoe compositions and sportswear product-focused arrangement. Historical source and rights inventory retained, but not rendered in Brand service gallery.",
+    "addedDeakIds": [
+      "deak-54688450218",
+      "deak-55549898460",
+      "deak-54415016499",
+      "deak-54402260944",
+      "deak-54407341888",
+      "deak-54390136058",
+      "deak-54396390304",
+      "deak-54396390264",
+      "deak-54274744494"
+    ]
   }
 }

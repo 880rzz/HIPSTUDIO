@@ -58,6 +58,19 @@ try{
         assert.equal(await footer.locator('.hs-footer-legal nav a').count(),3);
         assert.equal(await footer.locator('.hs-footer-contact a[href="mailto:info@hipstudio.hu"]').count(),1);
         assert.equal(await footer.locator('.hs-footer-contact a[href="tel:+36302215506"]').count(),1);
+        assert.equal(await footer.locator('.hs-footer-list[role=list]').count(),4);
+        assert.equal(await footer.locator('.hs-footer-dot[aria-hidden=true]').count(),17);
+        assert.equal((await footer.innerText()).match(/2006/g)?.length,1);
+        if(key==='home'){
+          assert.equal(await page.locator('.hs-goal-year').count(),0);
+          const review=page.locator('[data-google-review-snapshot]');assert.equal(await review.count(),1);
+          assert.match(await review.innerText(),/241/);assert.match(await review.innerText(),/2026/);
+          assert.match(await review.locator('a').getAttribute('href'),/query_place_id=ChIJe5JNQ63dQUcRPIyjTm4OTPs$/);
+          assert.equal(await review.locator('iframe,script').count(),0);
+          assert.ok(await review.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1;}));
+          const proofArt=await page.locator('.hs-goal-reference-art').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {w:r.width,h:r.height,artW:a.width,artH:a.height,contained:a.right<=r.right+1&&a.left>=r.left-1};});
+          assert.ok(proofArt.artW>0&&proofArt.artH>0&&proofArt.contained,JSON.stringify({path,width,proofArt}));
+        }
         const shell=await page.evaluate(()=>{
           const head=document.querySelector('.hs-header .hs-wrap'), f=document.querySelector('.hs-footer');
           const links=[...f.querySelectorAll('a')], rect=head.getBoundingClientRect();

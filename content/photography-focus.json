@@ -136,32 +136,35 @@
         "de": "Business-, Executive- und persönliche Porträts"
       },
       "tag": {
-        "hu": "CV, LinkedIn, vezetői bemutatkozás vagy személyes portré.",
-        "en": "CV, LinkedIn, executive profiles or personal portraits.",
-        "de": "Bewerbung, LinkedIn, Führungskräfteporträt oder persönliche Porträts."
+        "hu": "Vezetői, üzleti és CV portré, művészi arckép, társkereső vagy közösségi média.",
+        "en": "Executive, business and CV portraits, artistic headshots, dating or social media.",
+        "de": "Führungskräfte-, Business- und Bewerbungsfotos, künstlerische Porträts, Dating- oder Social-Media-Fotos."
       },
       "intro": {
-        "hu": "Egy CV-hez, LinkedInhez és vezetői bemutatkozáshoz más arckép illik. Budapesti stúdióban vagy Magyarország egész területén, az Önnel egyeztetett helyszínen készítünk portrékat. Megbeszéljük, hol jelenik meg a kép és milyen megjelenés áll közel Önhöz. Ha egyetlen jó arckép elég, nem javaslunk hosszabb sorozatot.",
-        "en": "A CV, LinkedIn headshot and executive profile call for different portraits. We photograph in a Budapest studio or at an agreed location throughout Hungary. We discuss where the image will appear and what feels natural to you. If one strong image is enough, we will not suggest a longer series.",
-        "de": "Ein Bewerbungsfoto, LinkedIn-Porträt und Führungskräfteprofil erfordern unterschiedliche Aufnahmen. Wir fotografieren im Budapester Studio oder am vereinbarten Ort in ganz Ungarn. Vorab klären wir, wo das Bild erscheint und welcher Auftritt zu Ihnen passt. Reicht ein gutes Bild, empfehlen wir keine längere Serie."
+        "hu": "Egy vezetői bemutatkozáshoz és egy CV-hez más arckép illik, mint egy művészi portréhoz vagy egy társkereső és közösségi média profilhoz. Budapesti stúdióban vagy Magyarország egész területén, az Önnel egyeztetett helyszínen készítünk portrékat. Megbeszéljük, hol jelenik meg a kép és milyen megjelenés áll közel Önhöz. Ha egyetlen jó arckép elég, nem javaslunk hosszabb sorozatot.",
+        "en": "An executive profile and a CV call for different portraits from an artistic image or a dating or social media profile. We photograph in a Budapest studio or at an agreed location throughout Hungary. We discuss where the image will appear and what feels natural to you. If one strong image is enough, we will not suggest a longer series.",
+        "de": "Ein Führungskräfteprofil und ein Bewerbungsfoto erfordern andere Porträts als ein künstlerisches Bild oder ein Dating- und Social-Media-Profil. Wir fotografieren im Budapester Studio oder am vereinbarten Ort in ganz Ungarn. Vorab klären wir, wo das Bild erscheint und welcher Auftritt zu Ihnen passt. Reicht ein gutes Bild, empfehlen wir keine längere Serie."
       },
       "scope": {
         "hu": [
           "Vezetői és üzleti portré, executive headshot",
           "Önéletrajz (CV), LinkedIn és munkatársi arcképek",
-          "Magazinportré, személyes portré és csapatfotózás",
+          "Magazinportré, művészi és személyes portré, csapatfotózás",
+          "Társkereső profil és közösségi média portré",
           "Budapesti stúdió vagy előzetesen egyeztetett helyszín"
         ],
         "en": [
           "Executive and business portraits, executive headshots",
           "CV, LinkedIn and employee headshots",
-          "Editorial and personal portraits, team photography",
+          "Editorial, artistic and personal portraits, team photography",
+          "Dating profile and social media portraits",
           "Budapest studio or a location agreed in advance"
         ],
         "de": [
           "Führungskräfte- und Businessporträts, Executive Headshots",
           "Bewerbung, LinkedIn und Mitarbeiterporträts",
-          "Magazin- und persönliche Porträts, Teamfotografie",
+          "Magazinporträts, künstlerische und persönliche Porträts, Teamfotografie",
+          "Datingprofil- und Social-Media-Porträts",
           "Budapester Studio oder vorab vereinbarter Ort"
         ]
       },
@@ -169,7 +172,7 @@
         "hu": [
           [
             "Milyen portréra van szükségem, és hány kép lenne ideális?",
-            "Egy önéletrajzhoz vagy LinkedIn-profilhoz tapasztalatunk szerint sokszor egyetlen, jól megválasztott arckép is elegendő. Vezetői bemutatkozáshoz, sajtóhoz vagy céges képtárhoz több környezet, képkivágás és öltözék lehet indokolt. A magazinportré, divat-, glamour- vagy boudoirfotózás felnőtteknek, előre egyeztetett, diszkrét keretek között szintén elérhető. Intim képeket csak külön kifejezett megállapodás alapján hozunk nyilvánosságra."
+            "Egy önéletrajzhoz vagy LinkedIn-profilhoz tapasztalatunk szerint sokszor egyetlen, jól megválasztott arckép is elegendő. Vezetői bemutatkozáshoz, sajtóhoz vagy céges képtárhoz több környezet, képkivágás és öltözék lehet indokolt. A magazinportré, divat-, glamour- vagy boudoirfotózás felnőtteknek, előre egyeztetett, diszkrét keretek között szintén elérhető. Intim képeket csak külön kifejezett megállapodás alapján hozunk nyilvánosságra. A társkereséshez, közösségi profilhoz vagy művészi bemutatkozáshoz is a természetes, személyiségéhez illő képet keressük."
           ],
           [
             "Készülhetnek a képek az irodánkban is?",
@@ -191,7 +194,7 @@
         "en": [
           [
             "What kind of portrait do I need, and how many images are right for me?",
-            "In our experience, one carefully chosen headshot is often enough for a CV or LinkedIn profile. Executive profiles, press or company libraries may call for multiple settings, crops and outfits. Editorial portraits, fashion, glamour and boudoir photography for adults are also available within discreet, pre-agreed boundaries. Intimate images are published only by separate explicit agreement."
+            "In our experience, one carefully chosen headshot is often enough for a CV or LinkedIn profile. Executive profiles, press or company libraries may call for multiple settings, crops and outfits. Editorial portraits, fashion, glamour and boudoir photography for adults are also available within discreet, pre-agreed boundaries. Intimate images are published only by separate explicit agreement. For a dating profile, social media or artistic introduction, we also look for a natural image that feels like you."
           ],
           [
             "Can we take the photographs at our office too?",
@@ -213,7 +216,7 @@
         "de": [
           [
             "Welches Porträt und wie viele Bilder brauche ich?",
-            "Für einen Lebenslauf oder ein LinkedIn-Profil genügt unserer Erfahrung nach oft ein einziges, gut ausgewähltes Porträt. Für Führungskräfteprofile, Presse oder Unternehmensbildmaterial können mehrere Umgebungen, Ausschnitte und Outfits sinnvoll sein. Magazinporträts, Mode-, Glamour- und Boudoirfotografie für Erwachsene sind ebenfalls in diskreten, vorab vereinbarten Rahmen möglich. Intime Bilder werden nur nach gesonderter ausdrücklicher Vereinbarung veröffentlicht."
+            "Für einen Lebenslauf oder ein LinkedIn-Profil genügt unserer Erfahrung nach oft ein einziges, gut ausgewähltes Porträt. Für Führungskräfteprofile, Presse oder Unternehmensbildmaterial können mehrere Umgebungen, Ausschnitte und Outfits sinnvoll sein. Magazinporträts, Mode-, Glamour- und Boudoirfotografie für Erwachsene sind ebenfalls in diskreten, vorab vereinbarten Rahmen möglich. Intime Bilder werden nur nach gesonderter ausdrücklicher Vereinbarung veröffentlicht. Für ein Datingprofil, Social Media oder eine künstlerische Vorstellung suchen wir ebenfalls ein natürliches Bild, das zu Ihnen passt."
           ],
           [
             "Können die Bilder auch bei uns im Büro entstehen?",
@@ -239,44 +242,41 @@
       "image": null,
       "source": "https://www.hipstudio.hu/reklamfoto-galeria",
       "name": {
-        "hu": "Brand- és termékfotózás",
-        "en": "Brand and product photography",
-        "de": "Brand- und Produktfotografie"
+        "hu": "Brandfotózás",
+        "en": "Brand photography",
+        "de": "Brandfotografie"
       },
       "tag": {
-        "hu": "A márkája, csapata vagy terméke képi megjelenése.",
-        "en": "The visual presentation of your brand, team or product.",
-        "de": "Der visuelle Auftritt Ihrer Marke, Ihres Teams oder Produkts."
+        "hu": "Az emberek és történetek, amelyek a márkáját képviselik.",
+        "en": "The people and stories behind your brand.",
+        "de": "Die Menschen und Geschichten hinter Ihrer Marke."
       },
       "intro": {
-        "hu": "A vizuális pozicionálás nálunk azzal kezdődik, hogy kinek és mit szeretne megmutatni. Személyes márkához, vállalati vagy munkáltatói kommunikációhoz, termékbevezetéshez és alkotói portfólióhoz más képek kellenek. Budapestről egész Magyarországon olyan sorozatot tervezünk, amely a kiválasztott felületeken következetesen használható.",
-        "en": "Visual positioning starts by understanding who you want to reach and what they should see. Personal brands, corporate or employer communications, product launches and creative portfolios call for different images. From Budapest, throughout Hungary, we plan a collection that can be used consistently across your chosen channels.",
-        "de": "Visuelle Positionierung beginnt damit, wen Sie erreichen und was Sie zeigen möchten. Personal Branding, Unternehmens- oder Arbeitgeberkommunikation, Produkteinführungen und kreative Portfolios erfordern unterschiedliche Bilder. Von Budapest aus in ganz Ungarn planen wir eine Serie, die auf Ihren vorgesehenen Kanälen einheitlich eingesetzt werden kann."
+        "hu": "A vizuális pozicionálás nálunk azzal kezdődik, hogy kinek és mit szeretne megmutatni. Személyes márkához, vállalati vagy munkáltatói kommunikációhoz és alkotói portfólióhoz más képek kellenek. Budapestről egész Magyarországon olyan sorozatot tervezünk, amely a kiválasztott felületeken következetesen használható.",
+        "en": "Visual positioning starts by understanding who you want to reach and what they should see. Personal brands, corporate or employer communications and creative portfolios call for different images. From Budapest, throughout Hungary, we plan a collection that can be used consistently across your chosen channels.",
+        "de": "Visuelle Positionierung beginnt damit, wen Sie erreichen und was Sie zeigen möchten. Personal Branding, Unternehmens- oder Arbeitgeberkommunikation und kreative Portfolios erfordern unterschiedliche Bilder. Von Budapest aus in ganz Ungarn planen wir eine Serie, die auf Ihren vorgesehenen Kanälen einheitlich eingesetzt werden kann."
       },
       "scope": {
         "hu": [
           "Személyes márka és vizuális pozicionálás",
           "Vállalati és munkáltatói márka képi anyaga",
-          "Termékfotózás, reklámfotó és kampányképek Budapesten",
+          "Emberekre épülő reklámfotó és kampányképek Budapesten és országszerte",
           "Művészeti, előadói és sportolói portfólió",
-          "Web, sajtó, közösségi és kampányformátumok; képi koncepció és helyszín egyeztetése",
-          "Középformátumú termékfotózás a technikai kapacitás egyeztetésével"
+          "Web, sajtó, közösségi és kampányformátumok; képi koncepció és helyszín egyeztetése"
         ],
         "en": [
           "Personal brand and visual positioning",
           "Corporate and employer-brand imagery",
-          "Product, advertising and campaign photography in Budapest",
+          "People-focused advertising and campaign photography in Budapest and across Hungary",
           "Artist, performer and athlete portfolios",
-          "Web, press, social and campaign formats; agreed visual concept and location",
-          "Medium-format product photography subject to technical availability"
+          "Web, press, social and campaign formats; agreed visual concept and location"
         ],
         "de": [
           "Personal Branding und visuelle Positionierung",
           "Bildmaterial für Unternehmens- und Arbeitgebermarke",
-          "Produkt-, Werbe- und Kampagnenfotografie in Budapest",
+          "Menschenbezogene Werbe- und Kampagnenfotografie in Budapest und ganz Ungarn",
           "Portfolios für Kunstschaffende, Darstellende und Sportler",
-          "Web-, Presse-, Social-Media- und Kampagnenformate; abgestimmtes Bildkonzept und Location",
-          "Mittelformat-Produktaufnahmen nach Abstimmung der technischen Kapazität"
+          "Web-, Presse-, Social-Media- und Kampagnenformate; abgestimmtes Bildkonzept und Location"
         ]
       },
       "faq": {
@@ -287,7 +287,7 @@
           ],
           [
             "Elegendő néhány kép, vagy többféle anyagra lesz szükség?",
-            "A mennyiséget nem mi találjuk ki: a felhasználás dönti el. Egy személyes bemutatkozás kevesebb képet, egy termékbevezetés vagy vállalati kampány több helyzetet, terméket és formátumot igényelhet. A közösségi médiához egyetlen produkciós napon is készülhetnek álló, fekvő, álló videós és rövid formátumú változatok. A tartalmak gyártása külön vagy egyeztetett, rendszeres együttműködésként is kérhető; fiókkezelést nem ígérünk automatikusan."
+            "A mennyiséget nem mi találjuk ki: a felhasználás dönti el. Egy személyes bemutatkozás kevesebb képet, egy vállalati vagy munkáltatói kampány több helyzetet, szereplőt és formátumot igényelhet. A közösségi médiához egyetlen produkciós napon is készülhetnek álló, fekvő, álló videós és rövid formátumú változatok. A tartalmak gyártása külön vagy egyeztetett, rendszeres együttműködésként is kérhető; fiókkezelést nem ígérünk automatikusan."
           ],
           [
             "Segítenek a helyszín és a stáb megszervezésében is?",
@@ -309,7 +309,7 @@
           ],
           [
             "Will a few photographs be enough, or do we need different kinds of material?",
-            "The quantity is not arbitrary: the intended use decides. A personal profile may need fewer images, whereas a product launch or company campaign can require several settings, products and formats. A single production day can also deliver vertical and horizontal stills and short-form video variants for social channels. Content production can be a single project or an agreed recurring collaboration; account management is not automatically included."
+            "The quantity is not arbitrary: the intended use decides. A personal profile may need fewer images, whereas a corporate or employer campaign can require several settings, people and formats. A single production day can also deliver vertical and horizontal stills and short-form video variants for social channels. Content production can be a single project or an agreed recurring collaboration; account management is not automatically included."
           ],
           [
             "Can you also help organise the location and team?",
@@ -331,7 +331,7 @@
           ],
           [
             "Reichen ein paar Bilder, oder benötigen wir unterschiedliche Materialien?",
-            "Die Menge ist nicht willkürlich: Der Verwendungszweck entscheidet. Ein persönliches Profil braucht weniger Bilder; ein Produktlaunch oder eine Firmenkampagne kann mehrere Situationen, Produkte und Formate erfordern. An einem Produktionstag können auch Hoch- und Querformatfotos sowie kurze Videoformate für Social Media entstehen. Die Content-Produktion ist einzeln oder als vereinbarte laufende Zusammenarbeit möglich; Account-Betreuung ist nicht automatisch enthalten."
+            "Die Menge ist nicht willkürlich: Der Verwendungszweck entscheidet. Ein persönliches Profil braucht weniger Bilder; eine Unternehmens- oder Arbeitgeberkampagne kann mehrere Situationen, Mitwirkende und Formate erfordern. An einem Produktionstag können auch Hoch- und Querformatfotos sowie kurze Videoformate für Social Media entstehen. Die Content-Produktion ist einzeln oder als vereinbarte laufende Zusammenarbeit möglich; Account-Betreuung ist nicht automatisch enthalten."
           ],
           [
             "Helfen Sie auch bei der Organisation von Location und Team?",
@@ -1176,14 +1176,14 @@
         "de": "Zeigt Ihr aktuelles Porträt anderen, wie Sie wahrgenommen werden möchten?"
       },
       "approach": {
-        "hu": "Egy CV-hez, LinkedInhez és vezetői bemutatkozáshoz más arckép illik. Budapesti stúdióban vagy Magyarország egész területén, az Önnel egyeztetett helyszínen készítünk portrékat. Megbeszéljük, hol jelenik meg a kép és milyen megjelenés áll közel Önhöz. Ha egyetlen jó arckép elég, nem javaslunk hosszabb sorozatot.",
-        "en": "A CV, LinkedIn headshot and executive profile call for different portraits. We photograph in a Budapest studio or at an agreed location throughout Hungary. We discuss where the image will appear and what feels natural to you. If one strong image is enough, we will not suggest a longer series.",
-        "de": "Ein Bewerbungsfoto, LinkedIn-Porträt und Führungskräfteprofil erfordern unterschiedliche Aufnahmen. Wir fotografieren im Budapester Studio oder am vereinbarten Ort in ganz Ungarn. Vorab klären wir, wo das Bild erscheint und welcher Auftritt zu Ihnen passt. Reicht ein gutes Bild, empfehlen wir keine längere Serie."
+        "hu": "Egy vezetői bemutatkozáshoz és egy CV-hez más arckép illik, mint egy művészi portréhoz vagy egy társkereső és közösségi média profilhoz. Budapesti stúdióban vagy Magyarország egész területén, az Önnel egyeztetett helyszínen készítünk portrékat. Megbeszéljük, hol jelenik meg a kép és milyen megjelenés áll közel Önhöz. Ha egyetlen jó arckép elég, nem javaslunk hosszabb sorozatot.",
+        "en": "An executive profile and a CV call for different portraits from an artistic image or a dating or social media profile. We photograph in a Budapest studio or at an agreed location throughout Hungary. We discuss where the image will appear and what feels natural to you. If one strong image is enough, we will not suggest a longer series.",
+        "de": "Ein Führungskräfteprofil und ein Bewerbungsfoto erfordern andere Porträts als ein künstlerisches Bild oder ein Dating- und Social-Media-Profil. Wir fotografieren im Budapester Studio oder am vereinbarten Ort in ganz Ungarn. Vorab klären wir, wo das Bild erscheint und welcher Auftritt zu Ihnen passt. Reicht ein gutes Bild, empfehlen wir keine längere Serie."
       },
       "audience": {
-        "hu": "Felsővezetőknek (C-level), cégtulajdonosoknak, vezetőknek, munkatársaknak, álláskeresőknek, orvosoknak, jogászoknak, informatikai szakembereknek és mindazoknak, akik üzleti vagy személyes portrét szeretnének.",
-        "en": "For C-level executives, business owners, managers, employees, job seekers, doctors, lawyers, IT professionals and anyone who needs a business or personal portrait.",
-        "de": "Für C-Level-Führungskräfte, Unternehmenseigentümer, leitende Angestellte, Mitarbeitende, Bewerbende, Ärzte, Juristen, IT-Fachleute und alle, die ein berufliches oder persönliches Porträt benötigen."
+        "hu": "Felsővezetőknek (C-level), cégtulajdonosoknak, vezetőknek, munkatársaknak, álláskeresőknek, orvosoknak, jogászoknak, informatikai szakembereknek és mindazoknak, akik üzleti, művészi vagy személyes portrét szeretnének.",
+        "en": "For C-level executives, business owners, managers, employees, job seekers, doctors, lawyers, IT professionals and anyone who needs a business, artistic or personal portrait.",
+        "de": "Für C-Level-Führungskräfte, Unternehmenseigentümer, leitende Angestellte, Mitarbeitende, Bewerbende, Ärzte, Juristen, IT-Fachleute und alle, die ein berufliches, künstlerisches oder persönliches Porträt benötigen."
       },
       "outcome": {
         "hu": "A megbeszélt felületekre, képarányban és egyeztetett kézi retussal átadott portrék.",
@@ -1213,14 +1213,14 @@
         "de": "Ergeben Ihre Bilder noch kein einheitliches Bild Ihrer Marke?"
       },
       "approach": {
-        "hu": "A vizuális pozicionálás nálunk azzal kezdődik, hogy kinek és mit szeretne megmutatni. Személyes márkához, vállalati vagy munkáltatói kommunikációhoz, termékbevezetéshez és alkotói portfólióhoz más képek kellenek. Budapestről egész Magyarországon olyan sorozatot tervezünk, amely a kiválasztott felületeken következetesen használható.",
-        "en": "Visual positioning starts by understanding who you want to reach and what they should see. Personal brands, corporate or employer communications, product launches and creative portfolios call for different images. From Budapest, throughout Hungary, we plan a collection that can be used consistently across your chosen channels.",
-        "de": "Visuelle Positionierung beginnt damit, wen Sie erreichen und was Sie zeigen möchten. Personal Branding, Unternehmens- oder Arbeitgeberkommunikation, Produkteinführungen und kreative Portfolios erfordern unterschiedliche Bilder. Von Budapest aus in ganz Ungarn planen wir eine Serie, die auf Ihren vorgesehenen Kanälen einheitlich eingesetzt werden kann."
+        "hu": "A vizuális pozicionálás nálunk azzal kezdődik, hogy kinek és mit szeretne megmutatni. Személyes márkához, vállalati vagy munkáltatói kommunikációhoz és alkotói portfólióhoz más képek kellenek. Budapestről egész Magyarországon olyan sorozatot tervezünk, amely a kiválasztott felületeken következetesen használható.",
+        "en": "Visual positioning starts by understanding who you want to reach and what they should see. Personal brands, corporate or employer communications and creative portfolios call for different images. From Budapest, throughout Hungary, we plan a collection that can be used consistently across your chosen channels.",
+        "de": "Visuelle Positionierung beginnt damit, wen Sie erreichen und was Sie zeigen möchten. Personal Branding, Unternehmens- oder Arbeitgeberkommunikation und kreative Portfolios erfordern unterschiedliche Bilder. Von Budapest aus in ganz Ungarn planen wir eine Serie, die auf Ihren vorgesehenen Kanälen einheitlich eingesetzt werden kann."
       },
       "audience": {
-        "hu": "Vállalkozóknak, cégvezetőknek, szakértőknek, vállalati és munkáltatói márkák csapatainak, művészeknek, előadóknak, sportolóknak és termékmárkáknak.",
-        "en": "For entrepreneurs, company leaders, experts, corporate and employer-brand teams, artists, performers, athletes and product brands.",
-        "de": "Für Unternehmer, Führungskräfte, Fachleute, Unternehmens- und Arbeitgebermarken-Teams, Kunstschaffende, Darstellende, Sportler und Produktmarken."
+        "hu": "Vállalkozóknak, cégvezetőknek, szakértőknek, vállalati és munkáltatói márkák csapatainak, művészeknek, előadóknak és sportolóknak.",
+        "en": "For entrepreneurs, company leaders, experts, corporate and employer-brand teams, artists, performers and athletes.",
+        "de": "Für Unternehmer, Führungskräfte, Fachleute, Unternehmens- und Arbeitgebermarken-Teams, Kunstschaffende, Darstellende und Sportler."
       },
       "outcome": {
         "hu": "Egységes vizuális irány, egyeztetett kép- és szükség esetén filmanyag a meghatározott felületekre, tisztázott felhasználással.",
@@ -1233,9 +1233,9 @@
         "de": "Bildsprache und vorgesehene Nutzung"
       },
       "decision": {
-        "hu": "Nem a képszámot határozzuk meg először. Átbeszéljük, hol találkozik a közönség a márkájával, milyen helyzeteket és termékeket kell látnia, és milyen formátumok kellenek. Ezekből készül a képi terv.",
-        "en": "We do not start with the number of images. We discuss where people encounter your brand, what situations and products they need to see, and which formats are required. That is how the visual plan comes together.",
-        "de": "Wir beginnen nicht mit der Bildanzahl. Wir klären, wo Ihr Publikum Ihrer Marke begegnet, welche Situationen und Produkte gezeigt werden sollen und welche Formate erforderlich sind. Daraus entsteht der Bildplan."
+        "hu": "Nem a képszámot határozzuk meg először. Átbeszéljük, hol találkozik a közönség a márkájával, milyen helyzeteket és emberi történeteket kell megmutatnunk, és milyen formátumok kellenek. Ezekből készül a képi terv.",
+        "en": "We do not start with the number of images. We discuss where people encounter your brand, which situations and human stories we need to show, and which formats are required. That is how the visual plan comes together.",
+        "de": "Wir beginnen nicht mit der Bildanzahl. Wir klären, wo Ihr Publikum Ihrer Marke begegnet, welche Situationen und menschlichen Geschichten wir zeigen sollen und welche Formate erforderlich sind. Daraus entsteht der Bildplan."
       },
       "nextDetail": {
         "hu": "Küldje el, mely felületekre készül a képanyag, mi a célja, és ha van, mutasson egy-két példát a kívánt képi világból. Ebből készül az egyeztetett képterv és ajánlat.",
@@ -1432,14 +1432,14 @@
   "serviceGalleries": {},
   "cardCopy": {
     "portrait": {
-      "hu": "CV, LinkedIn, vezetői bemutatkozás vagy személyes portré.",
-      "en": "CV, LinkedIn, executive profiles or personal portraits.",
-      "de": "Bewerbung, LinkedIn, Führungskräfteporträt oder persönliche Porträts."
+      "hu": "Vezetői, üzleti és CV portré, művészi arckép, társkereső vagy közösségi média.",
+      "en": "Executive, business and CV portraits, artistic headshots, dating or social media.",
+      "de": "Führungskräfte-, Business- und Bewerbungsfotos, künstlerische Porträts, Dating- oder Social-Media-Fotos."
     },
     "brand": {
-      "hu": "A márkája, csapata vagy terméke képi megjelenése.",
-      "en": "The visual presentation of your brand, team or product.",
-      "de": "Der visuelle Auftritt Ihrer Marke, Ihres Teams oder Produkts."
+      "hu": "Az emberek és történetek, amelyek a márkáját képviselik.",
+      "en": "The people and stories behind your brand.",
+      "de": "Die Menschen und Geschichten hinter Ihrer Marke."
     },
     "event": {
       "hu": "Konferenciák, céges, kulturális és családi események dokumentálása.",
@@ -1492,9 +1492,9 @@
         "de": "Unternehmens- und Arbeitgebermarke"
       },
       {
-        "hu": "Termék, reklám és kampány",
-        "en": "Product, advertising and campaign",
-        "de": "Produkt, Werbung und Kampagne"
+        "hu": "Emberek, reklám és kampány",
+        "en": "People, advertising and campaigns",
+        "de": "Menschen, Werbung und Kampagnen"
       }
     ],
     "event": [
@@ -1670,9 +1670,9 @@
         "de": "Porträt- und Brandfotografie"
       },
       "lead": {
-        "hu": "CV, LinkedIn, vezetői portré vagy a csapat egységes arcképei. A személyes, vállalati és munkáltatói márka, termék és kampány képi világát a felhasználás szerint tervezzük.",
-        "en": "CV, LinkedIn, executive portraits or consistent team headshots. We plan imagery for personal, corporate and employer brands, products and campaigns around its intended use.",
-        "de": "Bewerbung, LinkedIn, Führungskräfteporträts oder einheitliche Teambilder. Die Bildsprache für Personal-, Unternehmens- und Arbeitgebermarken, Produkte und Kampagnen planen wir nach ihrer Verwendung."
+        "hu": "CV, LinkedIn, vezetői portré vagy a csapat egységes arcképei. A személyes, vállalati és munkáltatói márka és kampány képi világát a felhasználás szerint tervezzük.",
+        "en": "CV, LinkedIn, executive portraits or consistent team headshots. We plan imagery for personal, corporate and employer brands and campaigns around its intended use.",
+        "de": "Bewerbung, LinkedIn, Führungskräfteporträts oder einheitliche Teambilder. Die Bildsprache für Personal-, Unternehmens- und Arbeitgebermarken und Kampagnen planen wir nach ihrer Verwendung."
       }
     },
     {
@@ -1903,15 +1903,15 @@
     "brand": {
       "hu": [
         "A weboldal, sajtó és közösségi felületek eltérő méretű képeket igényelnek. Egy közösen tervezett sorozatból választhatja ki a megfelelő anyagot.",
-        "A termék használatát vagy egy személy szakmai karakterét nem ugyanaz a kép mutatja meg. A célból és a költségkeretből indulunk ki."
+        "Egy vezető szakmai karakterét és egy csapat együttműködését másképp mutatjuk meg. A célból és a költségkeretből indulunk ki."
       ],
       "en": [
         "Websites, press and social channels require different crops. A jointly planned collection gives you the right material for each.",
-        "Showing how a product works is different from presenting a person’s professional character. We start with the purpose and budget."
+        "Presenting an executive’s professional character and a team’s collaboration calls for different images. We start with the purpose and budget."
       ],
       "de": [
         "Website, Presse und soziale Medien erfordern unterschiedliche Bildausschnitte. Eine gemeinsam geplante Serie liefert passendes Material.",
-        "Die Verwendung eines Produkts zu zeigen ist etwas anderes, als eine Person beruflich vorzustellen. Ausgangspunkt sind Ziel und Budget."
+        "Den beruflichen Charakter einer Führungskraft und die Zusammenarbeit eines Teams zeigen wir unterschiedlich. Ausgangspunkt sind Ziel und Budget."
       ]
     },
     "event": {

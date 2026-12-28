@@ -91,6 +91,10 @@ for key,originals in PORTFOLIO_BY_SERVICE.items():
     if not added:continue
     people={}
     for record in added:people.setdefault(record['creatorName'],[]).append(record)
+    if key=='brand':
+        recent=PARTNER_PORTFOLIO['brandGallerySelection']['addedDeakIds']
+        assert len(recent)==len(set(recent))==9 and all(PARTNER_RECORDS[x]['creatorName']=='Deák András' and PARTNER_RECORDS[x]['service']=='brand' for x in recent)
+        people['Deák András'].sort(key=lambda r: (r['id'] not in recent,recent.index(r['id']) if r['id'] in recent else 0))
     rotating=[]
     while any(people.values()):
         for group in people.values():
@@ -111,16 +115,23 @@ HOME_MEDIA=C['homeServiceMedia']
 HERO_PHOTOS={k:v['id'] for k,v in HERO_MEDIA.items() if v['kind'] in ('photo','portfolio-partner-photo')}
 for key,hero_id in HERO_PHOTOS.items():
     PORTFOLIO_BY_SERVICE[key]=[r for r in PORTFOLIO_BY_SERVICE[key] if r['id']!=hero_id]
-# Explicit owner replacement of portrait gallery: preserve source inventory, render only new vetted identities.
+# Owner-curated service gallery identities; source/rights inventory stays intact.
+brand_excluded=set(PARTNER_PORTFOLIO['brandGallerySelection']['excludedProductIds'])
+assert brand_excluded=={'commercial-04','commercial-07','commercial-14','commercial-17','portfolio-35'}
+assert brand_excluded<={r['id'] for r in PORTFOLIO_BY_SERVICE['brand']}
+PORTFOLIO_BY_SERVICE['brand']=[r for r in PORTFOLIO_BY_SERVICE['brand'] if r['id'] not in brand_excluded]
 portrait_selection=PARTNER_PORTFOLIO['portraitGallerySelection']['selectedIds']
-assert len(portrait_selection)==len(set(portrait_selection))==24 and HERO_PHOTOS['portrait'] not in portrait_selection
-portrait_records=[PARTNER_RECORDS[x] for x in portrait_selection]
-assert all(r['service']=='portrait' and r['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-28' for r in portrait_records)
+close_ids=PARTNER_PORTFOLIO['portraitGallerySelection']['closePortraitIds']
+assert len(portrait_selection)==len(set(portrait_selection))==36 and len(close_ids)==12 and portrait_selection[:12]==close_ids and HERO_PHOTOS['portrait'] not in portrait_selection
+portrait_records=[PORTFOLIO_RECORDS[x] for x in portrait_selection]
+assert all(r['service']=='portrait' and r['rightsStatus'] in ('user_confirmed_2026-09-07','owner-confirmed-service-portfolio-use-2026-12-27','owner-confirmed-service-portfolio-use-2026-12-28') for r in portrait_records)
 assert {r['creatorName'] for r in portrait_records}=={'Speier Vikó','Bánhalmi Norbert'}
-assert len({r['sourceSha256'] for r in portrait_records})==24
-brand_records=[r for r in PORTFOLIO_BY_SERVICE['brand'] if r['id'] in PARTNER_RECORDS]
-assert not {r['sourceSha256'] for r in portrait_records}&{r['sourceSha256'] for r in brand_records}
-assert not {r['sourcePhotoUrl'] for r in portrait_records}&{r['sourcePhotoUrl'] for r in brand_records}
+def original_hash(r):return r.get('sourceSha256') or r['originalSha256']
+def original_url(r):return r.get('sourcePhotoUrl') or r['originalUrl']
+assert len({original_hash(r) for r in portrait_records})==36
+brand_records=PORTFOLIO_BY_SERVICE['brand']+[PORTFOLIO_RECORDS[HERO_PHOTOS['brand']]]
+assert not {original_hash(r) for r in portrait_records}&{original_hash(r) for r in brand_records}
+assert not {original_url(r) for r in portrait_records}&{original_url(r) for r in brand_records}
 PORTFOLIO_BY_SERVICE['portrait']=portrait_records
 assert list(HOME_MEDIA)==C['serviceGroups'] and all(v=={'kind':'pop-art-illustration','id':k} for k,v in HOME_MEDIA.items())
 assert list(HOME_JOURNEY['goals'])==C['serviceGroups']
@@ -239,8 +250,11 @@ def analytics_panel(lang):
     return f'<div class="hs-consent" data-hs-analytics-consent hidden role="group" aria-label="{e(t(lang,"Analitika","Analytics","Analyse"))}"><p>{e(t(lang,"Opcionális Google Analytics csak az Ön külön hozzájárulásával. Hozzájárulását bármikor módosíthatja.","Optional Google Analytics requires your separate consent. You may change your choice at any time.","Optionale Google Analytics nur mit Ihrer gesonderten Einwilligung. Sie können Ihre Wahl jederzeit ändern."))}</p><div class="hs-actions"><button type="button" class="hs-button" data-hs-analytics-reject>{e(t(lang,"Elutasítom","Reject","Ablehnen"))}</button><button type="button" class="hs-button" data-hs-analytics-accept>{e(t(lang,"Elfogadom","Accept","Akzeptieren"))}</button></div></div>'
 def footer(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
-    services=''.join(a(h(k,lang),labels(k,lang)) for k in GROUPS)
-    studio_pages=''.join(a(h(k,lang),labels(k,lang)) for k in ('references','partners','about','contact'))
+    bullet='<span class="hs-footer-dot" aria-hidden="true">•</span>'
+    def entry(markup):return f'<li>{bullet}{markup}</li>'
+    def entries(items):return '<ul class="hs-footer-list" role="list">'+''.join(entry(item) for item in items)+'</ul>'
+    services=entries(a(h(k,lang),labels(k,lang)) for k in GROUPS)
+    studio_pages=entries(a(h(k,lang),labels(k,lang)) for k in ('references','partners','about','contact'))
     l=L('Weboldal üzemeltetője és székhelye','Website operator and registered office','Websitebetreiber und Firmensitz')
     studio=L('Budapesti stúdió','Budapest studio','Budapester Studio')
     legal=L('Jogi tájékoztatás','Legal information','Rechtliche Informationen')
@@ -248,14 +262,16 @@ def footer(lang):
     discover=L('A stúdió','The studio','Das Studio')
     contact=L('Közvetlen kapcsolat','Direct contact','Direkter Kontakt')
     mark=f'<a class="hs-brand" href="{h("home",lang)}"><span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span>Studio</span></span></a>'
+    contact_entries=entries((f'<a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a>',f'<a href="tel:+36302215506">+36 30 221 5506</a>',f'<p class="hs-footer-address">{e(studio)}<br>{e(C["operator"]["studio"])}</p>'))
+    legal_entries=entries((a(h("legal",lang),labels("legal",lang)),a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz")),a(h("trust",lang),labels("trust",lang))))
     return (
         f'<footer class="hs-footer"><div class="hs-wrap hs-footer-layout">'
         f'<div class="hs-footer-main"><div class="hs-footer-identity">{mark}<p class="hs-footer-heritage">{e(L("Alapítva 2006","Founded 2006","Gegründet 2006"))}</p></div>'
         f'<nav class="hs-footer-column" aria-label="{e(service_label)}"><p class="hs-footer-heading">{e(service_label)}</p>{services}</nav>'
         f'<nav class="hs-footer-column" aria-label="{e(discover)}"><p class="hs-footer-heading">{e(discover)}</p>{studio_pages}</nav>'
-        f'<div class="hs-footer-column hs-footer-contact"><p class="hs-footer-heading">{e(contact)}</p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><a href="tel:+36302215506">+36 30 221 5506</a><p class="hs-footer-address">{e(studio)}<br>{e(C["operator"]["studio"])}</p></div></div>'
-        f'<div class="hs-footer-legal"><div class="hs-footer-operator"><p class="hs-footer-heading">{e(l)}</p><p>{e(C["operator"]["name"])}<br>{e(C["operator"]["registered"])}</p></div>'
-        f'<nav aria-label="{e(legal)}">{a(h("legal",lang),labels("legal",lang))}{a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz"))}{a(h("trust",lang),labels("trust",lang))}<button type="button" class="hs-analytics-open" data-hs-analytics-open hidden>{e(L("Analitika beállításai","Analytics preferences","Analyse-Einstellungen"))}</button></nav></div></div></footer>'+analytics_panel(lang)
+        f'<div class="hs-footer-column hs-footer-contact"><p class="hs-footer-heading">{e(contact)}</p>{contact_entries}</div></div>'
+        f'<div class="hs-footer-legal"><div class="hs-footer-operator"><p class="hs-footer-heading">{e(l)}</p><p class="hs-footer-operator-entry">{bullet}<span>{e(C["operator"]["name"])}<br>{e(C["operator"]["registered"])}</span></p></div>'
+        f'<nav aria-label="{e(legal)}">{legal_entries}<button type="button" class="hs-analytics-open" data-hs-analytics-open hidden>{e(L("Analitika beállításai","Analytics preferences","Analyse-Einstellungen"))}</button></nav></div></div></footer>'+analytics_panel(lang)
     )
 def photo_credit(record,lang):
     return record['creditText']
@@ -371,6 +387,13 @@ def pop_art(key,home=True):
     dots=''.join(f'<circle cx="{x}" cy="{y}" r="1.15"/>' for x in range(8,177,6) for y in range(8,38,6) if x>126 or y<18)
     marker='data-home-line-art' if home else 'data-service-pop-art'
     return f'<svg class="hs-pop-art" {marker}="{e(key)}" aria-hidden="true" focusable="false" viewBox="0 0 180 144" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="178" height="142" fill="#f3f4f4"/><g fill="#292b2d" opacity=".23">{dots}</g><g stroke-linecap="round" stroke-linejoin="round">{themes[key]}</g><path d="M7 136h166" stroke="#bea578" stroke-width="2"/></svg>'
+def google_review_snapshot(lang):
+    r=HOME_JOURNEY['trust']['reviewSnapshot']
+    profile=next(x for x in STUDIO['separateBusinessProfiles'] if x['entity']==DOMAIN+'/#organization')
+    assert r['googlePlaceId']==profile['googlePlaceId']=='ChIJe5JNQ63dQUcRPIyjTm4OTPs' and (r['rating'],r['ratingScale'],r['reviewCount'],r['checkedDate'])==(5.0,5,241,'2026-12-28')
+    assert r['sourceUrl'].startswith('https://www.google.com/maps/search/?api=1&') and r['sourceUrl'].endswith('query_place_id='+profile['googlePlaceId'])
+    score=t(lang,'5,0 / 5','5.0 / 5','5,0 / 5')
+    return f'<aside data-google-review-snapshot class="hs-google-review" aria-labelledby="hs-google-review-heading"><div class="hs-google-review-score"><p class="hs-google-review-stars" aria-hidden="true">★★★★★</p><p class="hs-google-review-number">{e(score)}</p><p class="hs-google-review-count">{e(r["countLabel"][lang])}</p></div><div><h3 id="hs-google-review-heading">{e(r["heading"][lang])}</h3><p class="hs-google-review-date">{e(r["dateLabel"][lang])}</p><a class="hs-google-review-link" href="{e(r["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{e(r["linkLabel"][lang])} <span aria-hidden="true">↗</span></a></div></aside>'
 def home(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     data=HOME_JOURNEY
@@ -387,7 +410,7 @@ def home(lang):
         cards.append(f'<article class="hs-goal-card" data-client-need="{e(n["id"])}" data-service-card="{key}" data-media-kind="pop-art-illustration"><a href="{h(key,lang)}" data-service="{key}" class="hs-goal-link">{icon}<div><h3>{text(goal,"title")} <span aria-hidden="true">→</span></h3><span class="hs-goal-service">{e(labels(key,lang))}</span><p>{text(goal,"description")}</p></div></a></article>')
     out+=f'<section class="hs-section hs-goal-section" id="services" data-home-stage="understanding"><div class="hs-wrap"><h2>{e(data["goalsHeading"][lang])}</h2><p>{e(data["goalsLead"][lang])}</p><div class="hs-goal-grid">{"".join(cards)}</div><p class="hs-goal-undecided">{a(h("contact",lang)+"?service=other",data["undecided"][lang]+" →","hs-text-link")}</p></div></section>'
     T=data['trust']
-    out+=f'<section class="hs-section hs-goal-trust" id="evidence" data-home-stage="trust"><div class="hs-wrap hs-goal-story"><div class="hs-goal-reference-art">{pop_art("references")}<div class="hs-goal-year" aria-hidden="true">2006<span>—</span></div></div><div><h2>{text(T,"heading")}</h2><p>{text(T,"body")}</p>{current_partners(lang,True)}<div class="hs-actions">{a(h("references",lang),T["proofLink"][lang]+" →","hs-text-link")}{a(h("about",lang),T["aboutLink"][lang]+" →","hs-text-link")}</div></div></div></section>'
+    out+=f'<section class="hs-section hs-goal-trust" id="evidence" data-home-stage="trust"><div class="hs-wrap hs-goal-story"><div class="hs-goal-reference-art">{pop_art("references")}</div><div><h2>{text(T,"heading")}</h2><p>{text(T,"body")}</p>{current_partners(lang,True)}<div class="hs-actions">{a(h("references",lang),T["proofLink"][lang]+" →","hs-text-link")}{a(h("about",lang),T["aboutLink"][lang]+" →","hs-text-link")}</div></div></div><div class="hs-wrap">{google_review_snapshot(lang)}</div></section>'
     R0=data['retention']
     out+=f'<section class="hs-section hs-goal-retention" id="production-process" data-home-stage="retention"><div class="hs-wrap hs-goal-story"><h2>{text(R0,"heading")}</h2><div><p>{text(R0,"body")}</p><p class="hs-goal-fineprint">{text(R0,"boundary")}</p></div></div></section>'
     A=data['action']
