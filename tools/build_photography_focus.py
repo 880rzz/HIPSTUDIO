@@ -923,5 +923,15 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     for lang in LANGS:
         file.write(BASE+f'/full-reference-{lang}.json'+' — '+str(FULL_REFERENCE_DOCS[lang]['count'])+' primary reference cards; documented visual, clearly marked illustration or source link, separately credited projects, no automatic commission claim.\n')
 (D/'ai.txt').write_text('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.\nHuman verification; no form transmission, third-party analytics or public AI training licence granted.\n'+'\n'.join(absolute('trust',lang)+' '+absolute('privacy',lang) for lang in LANGS)+'\n',encoding='utf-8')
+# Source localization affects navigable links, not immutable source-photo provenance.
+from wix_local_sources import publish_documents,localize_html,rewrite_machine,localize_llms
+publish_documents(D)
+for lang in LANGS:
+    for route in [x for x in primary if x.startswith('/'+lang+'/')]:
+        p=D/route.strip('/')/'index.html';p.write_text(localize_html(p.read_text(),lang,BASE))
+    for filename in (f'full-reference-{lang}.json',f'entity-{lang}.json',f'routes-{lang}.json'):
+        p=D/filename;p.write_text(json.dumps(rewrite_machine(json.loads(p.read_text()),lang,BASE,filename.startswith('entity-')),ensure_ascii=False,indent=2)+'\n')
+p=D/'entity.json';p.write_text(json.dumps(rewrite_machine(json.loads(p.read_text()),'hu',BASE,True),ensure_ascii=False,indent=2)+'\n')
+p=D/'llms.txt';p.write_text(localize_llms(p.read_text(),BASE)+'\nLocal historical source summaries (not original documents or current offers): '+BASE+'/archive-documents.json\n')
 print('HIPStudio photography focus review:',len(primary),'primary routes; legacy review routes retained; no sends or indexing')
 

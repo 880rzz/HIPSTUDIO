@@ -118,9 +118,9 @@ for route in primary:
         # Reuse the reviewed fields as a strictly local mail composer. No HTML form action,
         # POST, network call, hidden backend or implied delivery. User sends from own mail app.
         copy={
-          'hu':('A kitöltött adatokból e-mailt készítünk az Ön levelezőprogramjához. Az oldal nem küldi el automatikusan; a levelet Ön ellenőrzi és küldi el.','E-mail előkészítése','Megnyitás a levelezőben','Megkeresés','Név','E-mail','Cég','Telefon','Szolgáltatás','Cél','Üzenet'),
-          'en':('We prepare an email from your entries for your mail application. The website does not send it automatically; you review and send the email.','Prepare email','Open in your mail app','Enquiry','Name','Email','Company','Phone','Service','Goal','Message'),
-          'de':('Aus Ihren Angaben wird eine E-Mail für Ihr E-Mail-Programm vorbereitet. Die Website versendet sie nicht automatisch; Sie prüfen und versenden die E-Mail selbst.','E-Mail vorbereiten','Im E-Mail-Programm öffnen','Anfrage','Name','E-Mail','Unternehmen','Telefon','Leistung','Ziel','Nachricht')
+          'hu':('A kitöltött adatokból e-mailt készítünk az Ön levelezőprogramjához, az info@hipstudio.hu és a banhalmi.norbert@hipstudio.hu címekre. Az oldal nem küldi el automatikusan; a levelet Ön ellenőrzi és küldi el.','E-mail előkészítése','Megnyitás a levelezőben','Megkeresés','Név','E-mail','Cég','Telefon','Szolgáltatás','Cél','Üzenet'),
+          'en':('We prepare an email in your mail application for info@hipstudio.hu and banhalmi.norbert@hipstudio.hu. The website does not send it automatically; you review and send the email.','Prepare email','Open in your mail app','Enquiry','Name','Email','Company','Phone','Service','Goal','Message'),
+          'de':('Aus Ihren Angaben wird eine E-Mail an info@hipstudio.hu und banhalmi.norbert@hipstudio.hu in Ihrem E-Mail-Programm vorbereitet. Die Website versendet sie nicht automatisch; Sie prüfen und versenden die E-Mail selbst.','E-Mail vorbereiten','Im E-Mail-Programm öffnen','Anfrage','Name','E-Mail','Unternehmen','Telefon','Leistung','Ziel','Nachricht')
         }[lang]
         def compose(m):
             fields=m.group(0)
@@ -169,7 +169,7 @@ email_composer=r"""
     button.addEventListener('click',()=>{
       for(const field of [...composer.querySelectorAll('input,select,textarea')])if(!field.reportValidity())return;
       const lines=fields.map((name,i)=>{const node=get(name);const value=node.tagName==='SELECT'?(node.value?node.selectedOptions[0].textContent.trim():''):node.value.trim();return value?c.labels[i]+': '+value:null;}).filter(Boolean);
-      draft.href='mailto:info@hipstudio.hu?subject='+encodeURIComponent(c.subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
+      draft.href='mailto:info@hipstudio.hu,banhalmi.norbert@hipstudio.hu?subject='+encodeURIComponent(c.subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
       draft.hidden=false;status.textContent=c.ready;draft.focus();
     });
   }
@@ -262,7 +262,7 @@ ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előn
 ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
 write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301','canonicalOrigin':ORIGIN,'counts':counts,'routes':published_rows,'futureFullEdgeRedirects':'not activated; separate gate remains closed'})
 M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
-M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True
+M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True;M['quoteRequest']['manualEmailRecipients']=['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 for legacy in M['photographyFocusLegacy']:
     legacy['status']='public_noindex_legacy_notice_not_server_redirect'
 write_json(DST/'platform-build.json',M)
@@ -274,11 +274,14 @@ for row in published_rows:
     old=unquote(row['from'])
     if old=='/' or row['relation']=='identity':continue
     files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
-for name in ('robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
+for name in ('archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
 for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-reference-illustrations').glob('*.svg'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
     name=str(image.relative_to(DST))
     files['/'+name]=name
+archive_sources=json.loads((R/'content/focus-wix-local-sources.json').read_text())['documents']
+for record in archive_sources:
+    for path in record['paths'].values():files[path]=path.lstrip('/')
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
 write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':'email_phone','contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()

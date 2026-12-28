@@ -1,0 +1,112 @@
+{
+  "version": "2026-12-28",
+  "scope": "Owner-directed migration of active direct Wix navigation. Two historical first-party PDFs are represented by locally hosted, clearly labeled public-source summaries; original PDF is withheld from publication. Raw third-party source URLs retained solely as provenance, not clickable navigation or runtime dependencies.",
+  "documents": [
+    {
+      "sourceUrl": "https://docs.wixstatic.com/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf",
+      "title": "HIPStudio története és referenciái – 2021",
+      "sourceSha256": "b68c73d601c9eb41e59b76aaf076040dccc62475b52ce5fa4379be3fc14a4160",
+      "sourceBytes": 3442486,
+      "pages": 24,
+      "creditText": "HIPStudio",
+      "rightsScope": "Historical first-party source; summary is new text, not original PDF or new license grant; no current services, staffing, ownership or historical marketing claim inferred.",
+      "paths": {
+        "hu": "/hu/archive/hipstudio-history-references-2021.html",
+        "en": "/en/archive/hipstudio-history-references-2021.html",
+        "de": "/de/archive/hipstudio-history-references-2021.html"
+      },
+      "availability": "local-paraphrased-public-source-summary-only",
+      "reason": "Full original PDF not included in repository or site; archival summary of verified public facts, original source retained as bibliographic provenance only."
+    },
+    {
+      "sourceUrl": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf",
+      "title": "HIPStudio cégbemutató – 2023",
+      "sourceSha256": "1f839c9932752706afd880c103dffee58451198f56b1b8433ac6c5fc7426c4e0",
+      "sourceBytes": 16911412,
+      "pages": 28,
+      "creditText": "HIPStudio",
+      "rightsScope": "Historical first-party source; summary is new text, not original PDF or new license grant; no current services, staffing, ownership or historical marketing claim inferred.",
+      "paths": {
+        "hu": "/hu/archive/hipstudio-company-profile-2023.html",
+        "en": "/en/archive/hipstudio-company-profile-2023.html",
+        "de": "/de/archive/hipstudio-company-profile-2023.html"
+      },
+      "availability": "local-paraphrased-public-source-summary-only",
+      "reason": "Full original PDF not included in repository or site; archival summary of verified public facts, original source retained as bibliographic provenance only."
+    }
+  ],
+  "mappedSourceLinks": [
+    {
+      "sourceUrl": "https://flugos.wixsite.com/ff01/kikvagyunk",
+      "path": "/assets/focus-reference-source-captures/team-work-timea-flugos-futam.webp",
+      "kind": "existing-documentary-source-capture",
+      "basis": "Previously verified exact public founder profile full desktop screenshot; publisher credited, photographer unknown. No website code rehosted."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9~mv2.jpeg",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-5d2de92e3a828161998a.webp",
+      "kind": "existing-owner-authorized-original-rendition",
+      "basis": "Existing exact source image original montage with verified Bánhalmi Norbert credit; local WebP already published."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f37b9018b6e64f02907d8cb9877dfc34~mv2.jpg",
+      "path": "/assets/focus-portfolio/commercial-09-960.webp",
+      "kind": "existing-exact-same-photograph-rendition",
+      "basis": "Exact same signed BANHALMI 2015 photo frame already verified as commercial-09; not claiming byte-identical to source file."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/9e4c51_bfec8795ab9941308b1ca4db5893929b~mv2.jpg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/94a708_05119c6d55c244e6bfc1814b322d3bb2~mv2.png",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/94a708_580a5954acd346f4b183f77b445adc2f~mv2.jpg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/94a708_dd1aae67a4ee4a718191ba372688092b~mv2.jpg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/94a708_37b86a18de244281962cb281f4041335~mv2.jpg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/94a708_bac50cef7e9843988ad1f22caf6aa177~mv2.jpg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_144855ba59d747c2806aa630afb70068~mv2.jpeg",
+      "path": null,
+      "kind": "source-provenance-only",
+      "basis": "Raw source-image click removed; exact standalone reuse rights or byte correspondence to already verified local reference visual not independently established. Existing documentary reference and original article link retained."
+    }
+  ],
+  "legacyRoutes": [
+    {
+      "sourceUrl": "https://www.hipstudio.hu/kapcsolat",
+      "routeKey": "contact",
+      "fragment": ""
+    },
+    {
+      "sourceUrl": "https://www.hipstudio.hu/referencia-vide%C3%B3k#rvidrendezvny",
+      "routeKey": "references",
+      "fragment": "#public-reference-catalog"
+    }
+  ]
+}

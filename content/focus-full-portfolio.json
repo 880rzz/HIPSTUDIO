@@ -10,12 +10,10 @@
       "sourceAliases": [
         {
           "id": "commercial-30",
-          "category": "commercial",
-          "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
-          "originalUrl": "https://static.wixstatic.com/media/b0aee1_afe6ae1474fd4af2b22d4194f625e8d5~mv2_d_4888_3211_s_4_2.jpg"
+          "category": "commercial"
         }
       ],
-      "reason": "Existing child-image exclusion gate; no new publication without specific clearance."
+      "reason": "Child-image exclusion; repository media variants, raw source URL and subject description removed. No re-download or new publication without specific clearance."
     }
   ],
   "categories": {

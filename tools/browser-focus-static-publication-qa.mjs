@@ -119,7 +119,10 @@ try{
             await composer.locator('[name=privacy_acknowledged]').check();
             await composer.locator('[data-hs-prepare-mail]').click();
             const mail=await composer.locator('[data-hs-mail-draft]').getAttribute('href');
-            assert.ok(mail.startsWith('mailto:info@hipstudio.hu?'));
+            assert.deepEqual(mail.split('?')[0].replace('mailto:','').split(','),['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']);
+            const params=new URLSearchParams(mail.split('?')[1]);
+            assert.ok(params.get('subject')&&params.get('body').includes('Local draft test only. No sending.'));
+            for(const field of ['service','goal'])assert.ok(params.get('body').includes(await composer.locator('[name='+field+'] option:checked').textContent()));
             const mailBody=decodeURIComponent(mail);
             assert.ok(mailBody.includes('Local draft test only. No sending.')&&mailBody.includes('local-test@example.invalid'));
           }

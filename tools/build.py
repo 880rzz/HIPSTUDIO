@@ -14,7 +14,7 @@ PEOPLE=json.loads((R/'content/people.json').read_text())
 CASE_STUDIES=json.loads((R/'content/case_studies.json').read_text())
 PROVENANCE=json.loads((R/'content/provenance.json').read_text())
 PRIVACY_CONFIG=json.loads((R/'content/privacy-config.json').read_text())
-IMAGES=json.loads((R/'content/images.json').read_text()); IMAGE={i['id']:i for i in IMAGES}
+IMAGES=[i for i in json.loads((R/'content/images.json').read_text()) if i.get('publicationRights')!='withheld_child_no_publication']; IMAGE={i['id']:i for i in IMAGES}
 CLIENT_LOGOS=json.loads((R/'audit/client-logo-manifest.json').read_text()) if (R/'audit/client-logo-manifest.json').exists() else []
 VIDEOS=json.loads((R/'content/videos.json').read_text())
 HOMEPAGE=json.loads((R/'content/homepage-redesign.json').read_text())

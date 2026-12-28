@@ -13,7 +13,7 @@ f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRout
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
 assert f['publicationScope']=='static_email_phone_only' and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
-assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone' and m['quoteRequest']['manualEmailComposer'] is True
+assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone' and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
 assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
 assert (D/'robots.txt').read_text()=='User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n'
@@ -164,13 +164,16 @@ illustration_assets={x['path'] for x in json.loads((R/'content/focus-reference-i
 assert len(illustration_assets)==10
 assert not any(path in (D/'sitemap.xml').read_text() for path in illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-illustrations/')}==illustration_assets
+archive_docs={p for x in json.loads((R/'content/focus-wix-local-sources.json').read_text())['documents'] for p in x['paths'].values()}
+assert archive_docs<=set(public_m['sha256']) and '/archive-documents.json' in public_m['sha256']
+assert not list(D.rglob('commercial-30-*.webp'))
 partner_assets={'/'+v['sourcePath'] for r in json.loads((R/'content/focus-partner-portfolio.json').read_text())['images'] for v in r['variants']}
 production_graphics={'/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg'}
-assert len(public_m['sha256'])==110+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert len(public_m['sha256'])==117+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==110+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==117+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}):
     try:verify_static_target_contract(broken,R)
