@@ -3,16 +3,19 @@ import {chromium} from 'playwright';
 import {AxeBuilder} from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 const cfg=JSON.parse(await readFile('content/photography-focus.json','utf8'));
+const art=JSON.parse(await readFile('content/focus-art-handoff.json','utf8'));
 const browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{});
 const origin='http://127.0.0.1:8765';
 const failures=[];let renders=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
-  const externalRequests=[];
+  const externalRequests=[];const approvedArtNavigations=[];
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
-    if(u.origin!==origin){externalRequests.push(u.href);return route.abort();}
+    if(u.origin!==origin){
+      if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
+      externalRequests.push(u.href);return route.abort();}
     return route.continue();
   });
   async function checkWordmark(root){
@@ -205,21 +208,26 @@ try{
   assert.equal(await page.locator('#reference-entry-9a98231d01067d21d5d3').evaluate(n=>!!n.closest('details')?.open),true);
   await page.goto(origin+'/oneletrajz-cv-fotozas-budapest/');
   await page.waitForURL(origin+cfg.routes.portrait.hu,{timeout:10000});
+  const handoffs=[...art.legacyRoutes.map(path=>[path,art.targets.hu]),...Object.entries(art.localizedAliases).map(([lang,path])=>[path,art.targets[lang]])];
   for(const width of [320,390,1440]){
     await page.setViewportSize({width,height:844});
-    await page.goto(origin+'/muveszi-aktfotozas-galeria/');
-    await page.waitForURL(origin+cfg.routes.private.hu+'#artistic-portfolio',{timeout:10000});
-    const entrance=page.locator('#artistic-portfolio');
-    assert.equal(await entrance.count(),1);
-    const gallery=entrance.locator('[data-private-gallery]');
-    assert.equal(await gallery.evaluate(n=>n.open),false);
-    assert.equal(await gallery.locator('img:visible').count(),0);
-    const summary=gallery.locator(':scope > summary');
-    assert.equal(await summary.count(),1);
-    assert.equal(await summary.isVisible(),true);
-    assert.ok(await entrance.evaluate(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.top<innerHeight;}));
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.hipstudio.hu'+cfg.routes.private.hu);
+    for(const [path,target] of handoffs){
+      await page.goto(origin+encodeURI(path.replace(/\/$/,'')+'/'));
+      await page.waitForURL(target,{timeout:10000});
+      assert.equal(page.url(),target);
+    }
+    for(const lang of ['hu','en','de']){
+      await page.goto(origin+cfg.routes.private[lang]);
+      assert.equal(await page.locator('[data-art-handoff] a').getAttribute('href'),art.targets[lang]);
+      const gallery=page.locator('[data-private-gallery]');
+      assert.equal(await gallery.evaluate(n=>n.open),false);
+      assert.equal(await gallery.locator('img').count(),5);
+      assert.equal(await gallery.locator('img:visible').count(),0);
+      assert.equal(await gallery.locator(':scope > summary').isVisible(),true);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    }
   }
+  assert.equal(approvedArtNavigations.length,21);
   await page.goto(origin+'/catering/');
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);

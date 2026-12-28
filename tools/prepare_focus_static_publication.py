@@ -180,18 +180,28 @@ runtime.write_text(js)
 
 # Existing unindexed preview-only retired paths remain notices, not false redirects.
 plan=json.loads((R/'content/photography-focus-migrations.json').read_text());assert len(plan['routes'])==39
-counts={'equivalent':0,'related':0,'identity':0};published_rows=[]
+art=json.loads((R/'content/focus-art-handoff.json').read_text()); art_targets=art['targets']
+assert art_targets=={'hu':'https://www.banhalmi.art/hu/exhibitions/ebredes.html','en':'https://www.banhalmi.art/exhibitions/ebredes.html','de':'https://www.banhalmi.art/de-at/exhibitions/ebredes.html'}
+counts={'equivalent':0,'related':0,'identity':0,'external_art_handoff':0};published_rows=[]
 def landing(target,kind,fragment=None,label='HIPStudio'):
     canonical=escape(target);addr=ORIGIN+canonical
     target=escape(target+('#'+fragment if fragment else ''));label=escape(label)
     if kind=='meta-refresh':
         return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">{label}</a></p></main></body></html>'
     return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/">Kapcsolat</a> · <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></main></body></html>'
+def external_art_landing(target,lang):
+    assert target==art_targets[lang]
+    label={'hu':'Ébredés – BANHALMI ART','en':'Awakening – BANHALMI ART','de':'Erwachen – BANHALMI ART'}[lang]
+    notice={'hu':'A művészi aktfotográfia önálló művészeti oldalra költözött. Ez nem HIPStudio időpontfoglalás.','en':'Artistic nude photography has moved to the independent art website. This is not a HIPStudio booking.','de':'Künstlerische Aktfotografie finden Sie auf der eigenständigen Kunstwebsite. Dies ist keine HIPStudio-Terminbuchung.'}[lang]
+    return f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer"><link rel="canonical" href="{escape(target)}"><meta http-equiv="refresh" content="0;url={escape(target)}"><title>{escape(label)}</title></head><body><main><h1>{escape(label)}</h1><p>{escape(notice)}</p><a href="{escape(target)}" rel="noreferrer">{escape(label)}</a></main></body></html>'
 for row in plan['routes']:
     old=unquote(row['from']);target=row['to'];relation=row['relation']
-    assert old.startswith('/') and target in primary and '..' not in old and relation in counts
+    assert old.startswith('/') and '..' not in old and relation in counts
+    assert target in primary or (relation=='external_art_handoff' and old in art['legacyRoutes'] and target==art_targets['hu'])
     counts[relation]+=1
-    if relation=='identity':
+    if relation=='external_art_handoff':
+        p=DST/old.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(external_art_landing(target,'hu'));mode='external_art_meta_refresh_0'
+    elif relation=='identity':
         assert old.rstrip('/')+'/'==target;mode='canonical_identity'
     else:
         assert old.rstrip('/')+'/' not in primary
@@ -209,7 +219,11 @@ for row in plan['routes']:
     published={'from':row['from'],'to':target,'relation':relation,'status':mode,'serverHttp301':False}
     if row.get('staticFragment'):published['navigationTarget']=target+'#'+row['staticFragment']
     published_rows.append(published)
-assert counts=={'equivalent':18,'related':20,'identity':1}
+assert counts=={'equivalent':15,'related':19,'identity':1,'external_art_handoff':4}
+for lang,old in art['localizedAliases'].items():
+    target=art_targets[lang];assert old not in primary and old not in {r['from'] for r in published_rows}
+    p=DST/old.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(external_art_landing(target,lang));published_rows.append({'from':old,'to':target,'relation':'external_art_handoff','status':'external_art_meta_refresh_0','serverHttp301':False,'source':'historical localized service slug'});counts['external_art_handoff']+=1
+assert counts=={'equivalent':15,'related':19,'identity':1,'external_art_handoff':7}
 (DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
 (DST/'.nojekyll').write_text('')
 (DST/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
@@ -268,4 +282,4 @@ for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
 write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':'email_phone','contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()
-print('Owner-approved static publication prepared: 45 indexable canonical URLs, 18 equivalent immediate HTML redirects including root, 20 related notices, no active form/analytics or HTTP 301.')
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; no active form/analytics or HTTP 301.')

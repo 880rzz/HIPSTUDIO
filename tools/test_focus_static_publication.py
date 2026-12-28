@@ -94,9 +94,10 @@ for u,loc in zip(urls,locs):
     assert {i.findtext('i:loc',namespaces=ns) for i in u.findall('i:image',ns)}==local_images[urlsplit(loc).path]
 # Only reviewed, equivalent former pages get a permanent HTML signal. No false 301.
 plan=json.loads((D/'migration-plan.json').read_text());srcplan=json.loads((R/'content/photography-focus-migrations.json').read_text())
-assert len(plan['routes'])==len(srcplan['routes'])==39
-assert plan['counts']=={'equivalent':18,'related':20,'identity':1}
-assert next(r for r in plan['routes'] if r['from']=='/aktfotozas')['to']=='/hu/privat-portre-es-muveszi-fotozas/'
+art=json.loads((R/'content/focus-art-handoff.json').read_text())
+assert len(plan['routes'])==42 and len(srcplan['routes'])==39
+assert plan['counts']=={'equivalent':15,'related':19,'identity':1,'external_art_handoff':7}
+assert next(r for r in plan['routes'] if r['from']=='/aktfotozas')['to']==art['targets']['hu']
 assert plan['status']=='PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301'
 indexable_redirects=set()
 for r,old in zip(plan['routes'],srcplan['routes']):
@@ -106,7 +107,10 @@ for r,old in zip(plan['routes'],srcplan['routes']):
     fpath=D/path.strip('/')/'index.html' if path!='/' else D/'index.html'
     html=fpath.read_text();p=parse(html)
     refresh=[a.get('content') for k,a in p.tags if k=='meta' and a.get('http-equiv')=='refresh']
-    if relation=='equivalent':
+    if relation=='external_art_handoff':
+        assert r['from'] in art['legacyRoutes'] and r['to']==art['targets']['hu'] and refresh==['0;url='+r['to']]
+        assert f'href="{r["to"]}"' in html and 'content="index,follow"' in html and 'időpontfoglalás' in html;indexable_redirects.add(fpath)
+    elif relation=='equivalent':
         navigation=r['to']+('#'+old['staticFragment'] if old.get('staticFragment') else '')
         assert refresh==['0;url='+navigation] and f'href="{ORIGIN+r["to"]}"' in html
         if old.get('staticFragment'):
@@ -117,8 +121,12 @@ for r,old in zip(plan['routes'],srcplan['routes']):
     else:
         assert not refresh and 'noindex,follow' in html and f'href="{r["to"]}"' in html
         assert not any(a.get('rel')=='canonical' for k,a in p.tags if k=='link'),r
-# The former gallery's entire authorized original set is retained, but its
-# deep-link entrance is outside the closed disclosure in all three languages.
+for r in plan['routes'][39:]:
+    lang=r['from'].split('/')[1];assert r['from']==art['localizedAliases'][lang] and r['to']==art['targets'][lang] and r['serverHttp301'] is False
+    fpath=D/r['from'].strip('/')/'index.html';html=fpath.read_text();p=parse(html)
+    assert [a.get('content') for k,a in p.tags if k=='meta' and a.get('http-equiv')=='refresh']==['0;url='+r['to']]
+    assert f'href="{r["to"]}"' in html and 'content="index,follow"' in html;indexable_redirects.add(fpath)
+# Legacy art source inventory remains untouched; active private portfolio is distinct.
 portfolio=json.loads((R/'content/focus-full-portfolio.json').read_text())
 legacy_art={r['id'] for r in portfolio['images'] if r['sourcePage'].rstrip('/')==ORIGIN+'/muveszi-aktfotozas-galeria'}
 assert legacy_art=={f'art-{i:02d}' for i in range(1,17)}
@@ -126,7 +134,8 @@ for route in private:
     html=(D/route.strip('/')/'index.html').read_text();p=parse(html)
     assert len([a for k,a in p.tags if k=='section' and a.get('id')=='artistic-portfolio'])==1
     assert len([a for k,a in p.tags if k=='details' and 'data-private-gallery' in a and 'open' not in a])==1
-    assert legacy_art<={a['data-portfolio-image'] for k,a in p.tags if k=='figure' and 'data-portfolio-image' in a}
+    assert {a['data-portfolio-image'] for k,a in p.tags if k=='figure' and 'data-portfolio-image' in a}==set(art['retainedPrivatePortraits'])
+    assert art['targets'][route.split('/')[1]] in html and 'data-art-handoff' in html
     assert '<meta name="rating" content="adult">' in html
 # All other old preview paths and 404 remain noindex and cannot activate a form.
 primary_files={D/r.strip('/')/'index.html' for r in primary}
@@ -157,14 +166,14 @@ assert not any(path in (D/'sitemap.xml').read_text() for path in illustration_as
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-illustrations/')}==illustration_assets
 partner_assets={'/'+v['sourcePath'] for r in json.loads((R/'content/focus-partner-portfolio.json').read_text())['images'] for v in r['variants']}
 production_graphics={'/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg'}
-assert len(public_m['sha256'])==107+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert len(public_m['sha256'])==110+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==107+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==110+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}):
     try:verify_static_target_contract(broken,R)
     except AssertionError:pass
     else:raise AssertionError('Expected strict static target contract rejection')
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 18 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 15 equivalent redirects, 19 related notices, 7 explicit ART handoffs, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')

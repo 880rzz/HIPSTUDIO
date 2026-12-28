@@ -26,6 +26,10 @@ def expected_static_targets(root):
     migration=read('photography-focus-migrations.json')['routes']
     legacy={unquote(row['from']).rstrip('/')+'/' for row in migration if row['from']!='/' and row['relation']!='identity'}
     assert len(migration)==39 and len(legacy)==37 and primary.isdisjoint(legacy)
+    art=read('focus-art-handoff.json')
+    aliases=set(art['localizedAliases'].values());assert len(aliases)==3 and aliases.isdisjoint(primary|legacy)
+    assert {r['from'] for r in migration if r['relation']=='external_art_handoff'}==set(art['legacyRoutes'])
+    legacy|=aliases
     owners=read('focus-reference-owner-replacements.json')['records']
     owner_paths={r['path']:r['sha256'] for r in owners}
     assert len(owner_paths)==len(owners) and all(path.startswith('/assets/focus-reference-owner-photos/') and path.endswith('.webp') for path in owner_paths)
@@ -43,7 +47,7 @@ def expected_static_targets(root):
     source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics,**illustration_paths}
     assert len(source_digests)==len(owner_paths)+1+len(variants)+2+len(illustration_paths)
     paths=primary|legacy|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==107+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)
+    assert len(paths)==110+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

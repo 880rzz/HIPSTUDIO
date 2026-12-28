@@ -16,12 +16,13 @@ const query='?utm_campaign=legacy&x=%C3%B6&x=2';
 assert.throws(()=>createLegacyHostHandler({plan,originHandler,activationApproved:'true'}));
 const fallbackUnverified=createLegacyHostHandler({plan,originHandler,activationApproved:true,bookingVerified:true});
 assert.equal((await fallbackUnverified(new Request(origin+'/kapcsolat'))).status,200);
-assert.equal(plan.routes.filter(r=>r.activationHold==='VERIFY_BOOKING_FLOW').length,10);
+assert.equal(plan.routes.filter(r=>r.activationHold==='VERIFY_BOOKING_FLOW').length,9);
 for(const row of plan.routes){
   const before=pass;
   const path=row.from;
   assert.equal((await disabled(new Request(origin+path+query))).status,200);
   assert.equal(pass,before+1);
+  if(row.relation==='external_art_handoff'){assert.equal((await enabled(new Request(origin+path+query))).status,200);assert.equal((await enabled(new Request('https://hipstudio.hu'+path+query,{method:'HEAD'}))).status,200);continue;}
   const local=await enabled(new Request(origin+path+query));
   if(row.kind==='identity'){
     assert.equal(local.status,200);assert.equal(pass,before+2);

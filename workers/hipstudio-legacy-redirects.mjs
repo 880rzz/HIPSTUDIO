@@ -17,7 +17,7 @@ export function legacyRedirectResponse(request,plan,{activationApproved=false,bo
   if(plan.status!=='REVIEW_NOT_ACTIVE'||plan.canonicalOrigin!=='https://www.hipstudio.hu')throw Error('Unexpected redirect plan');
   const key=normalizedLegacyPath(url.pathname);
   const row=plan.routes.find(r=>normalizedLegacyPath(r.from)===key&&key!==null);
-  if(!row||row.activationHold==="VERIFY_BOOKING_FLOW"&&!bookingVerified)return null;
+  if(!row||row.relation==='external_art_handoff'||row.activationHold==="VERIFY_BOOKING_FLOW"&&!bookingVerified)return null;
   const target=new URL(row.to,plan.canonicalOrigin);
   if(target.origin!==plan.canonicalOrigin||target.hash||target.search||!target.pathname.startsWith('/hu/'))throw Error('Invalid target');
   if(url.origin===target.origin&&url.pathname===target.pathname)return null;

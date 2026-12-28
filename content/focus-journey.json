@@ -86,14 +86,14 @@
     },
     "private": {
       "title": {
-        "hu": "Privát portré, glamour és aktfotózás Budapest",
-        "en": "Private portraits and artistic nudes Budapest",
-        "de": "Private Porträts und Aktfotografie Budapest"
+        "hu": "Privát portré, glamour és boudoir Budapest",
+        "en": "Private portraits, glamour and boudoir Budapest",
+        "de": "Private Porträts, Glamour und Boudoir Budapest"
       },
       "description": {
-        "hu": "Privát portré, glamour, boudoir és művészi aktfotózás felnőtteknek Budapesten, diszkréten. Publikálás csak külön kifejezett megállapodással.",
-        "en": "Discreet private portraits, glamour, boudoir and artistic nude photography for adults in Budapest. Publication only by separate explicit agreement.",
-        "de": "Diskrete private Porträts, Glamour, Boudoir und künstlerische Aktfotografie für Erwachsene in Budapest. Veröffentlichung nur nach gesonderter Vereinbarung."
+        "hu": "Privát portré, glamour és boudoir fotózás felnőtteknek Budapesten, diszkréten. Publikálás csak külön kifejezett megállapodással.",
+        "en": "Discreet private portraits, glamour and boudoir photography for adults in Budapest. Publication only by separate explicit agreement.",
+        "de": "Diskrete private Porträts, Glamour- und Boudoirfotografie für Erwachsene in Budapest. Veröffentlichung nur nach gesonderter Vereinbarung."
       }
     },
     "references": {
@@ -183,14 +183,14 @@
   },
   "private": {
     "heading": {
-      "hu": "Privát portré és művészi fotózás",
-      "en": "Private and artistic portraits",
-      "de": "Private und künstlerische Porträts"
+      "hu": "Privát portré, glamour és boudoir",
+      "en": "Private portraits, glamour and boudoir",
+      "de": "Private Porträts, Glamour und Boudoir"
     },
     "lead": {
-      "hu": "A fotózás lehet egészen személyes élmény is. Budapesten felnőtteknek személyes portrét, glamour-, boudoir- és művészi aktfotókat is készítünk, előre megbeszélt, diszkrét keretek között. Ez a portréfotózás egyik lehetősége.",
-      "en": "A photo session can be a very personal experience. In Budapest we also create personal portraits, glamour, boudoir and artistic nude photographs for adults, within discreet, pre-agreed boundaries. This is one option within our portrait service.",
-      "de": "Ein Fotoshooting kann auch ein sehr persönliches Erlebnis sein. In Budapest erstellen wir für Erwachsene persönliche Porträts, Glamour-, Boudoir- und künstlerische Aktfotos in einem vorab besprochenen, diskreten Rahmen. Dies ist eine Möglichkeit innerhalb unserer Porträtfotografie."
+      "hu": "A fotózás lehet egészen személyes élmény is. Budapesten felnőtteknek személyes portrét, glamour- és boudoirfotókat készítünk, előre megbeszélt, diszkrét keretek között. Ez a portréfotózás egyik lehetősége.",
+      "en": "A photo session can be a very personal experience. In Budapest we create personal portraits, glamour and boudoir photographs for adults within discreet, pre-agreed boundaries. This is one option within our portrait service.",
+      "de": "Ein Fotoshooting kann auch ein sehr persönliches Erlebnis sein. In Budapest erstellen wir für Erwachsene persönliche Porträts, Glamour- und Boudoirfotos in einem vorab besprochenen, diskreten Rahmen. Dies ist eine Möglichkeit innerhalb unserer Porträtfotografie."
     },
     "parts": [
       {
@@ -200,9 +200,9 @@
           "de": "Welches Bild passt zu Ihnen?"
         },
         "body": {
-          "hu": "Akár személyes arcképet, glamourportrét vagy művészi testtanulmányt képzelt el, szívesen átbeszéljük, milyen hangulatot, ruházatot, helyszínt szeretne, és hol vannak az Ön határai. Nem kell modellnek lennie.",
-          "en": "Whether you have a personal portrait, a glamour portrait or an artistic study of the body in mind, we can discuss the mood, clothing, location and your boundaries together. You do not need modelling experience.",
-          "de": "Ob persönliches Porträt, Glamourporträt oder künstlerische Körperstudie: Gerne besprechen wir die gewünschte Stimmung, Kleidung, Location und Ihre Grenzen gemeinsam. Modelerfahrung ist nicht nötig."
+          "hu": "Akár személyes arcképet, glamourportrét vagy boudoirportrét képzelt el, szívesen átbeszéljük, milyen hangulatot, ruházatot, helyszínt szeretne, és hol vannak az Ön határai. Nem kell modellnek lennie.",
+          "en": "Whether you have a personal portrait, a glamour portrait or a boudoir portrait in mind, we can discuss the mood, clothing, location and your boundaries together. You do not need modelling experience.",
+          "de": "Ob persönliches Porträt, Glamourporträt oder Boudoirporträt: Gerne besprechen wir die gewünschte Stimmung, Kleidung, Location und Ihre Grenzen gemeinsam. Modelerfahrung ist nicht nötig."
         }
       },
       {

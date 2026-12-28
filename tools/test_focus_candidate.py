@@ -63,11 +63,16 @@ for path in D.rglob('*.html'):
     assert 'content="noindex,nofollow"' in path.read_text(), path
 photos=json.loads((R/'content/focus-full-portfolio.json').read_text())
 assert len(photos['images'])==176 and photos['publishedOriginals']==176 and photos['sourceRecords']==194 and photos['uniqueOriginals']==177
-assert {i['id'] for i in photos['images']}==set(F['curatedPortfolioIds'])
+art=json.loads((R/'content/focus-art-handoff.json').read_text()); held=set(art['withheldPortfolioIds']); active=[i for i in photos['images'] if i['id'] not in held]
+assert len(active)==159 and set(F['artHandoffWithheldIds'])==held
+assert {i['id'] for i in active}==set(F['curatedPortfolioIds'])
 assert 'commercial-35' in photos['categories']['event']
-for item in photos['images']:
+for item in active:
     for variant in item['variants']:
         assert hashlib.sha256((D/'assets/focus-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']
+for item in photos['images']:
+    if item['id'] in held:
+        assert all(not (D/'assets/focus-portfolio'/v['file']).exists() for v in item['variants'])
 supp=json.loads((R/'content/focus-partner-portfolio.json').read_text())
 assert supp['sourceCount']==F['supplementalPortfolioCount']==61
 for item in supp['images']:
