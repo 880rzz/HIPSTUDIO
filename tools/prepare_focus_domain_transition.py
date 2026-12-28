@@ -42,7 +42,7 @@ for route in primary:
 # Preserve only the evidence-based migration table. Static pages are explicitly
 # not HTTP 301s; only equivalent targets may use an immediate client redirect.
 plan=json.loads((R/'content/photography-focus-migrations.json').read_text())
-assert len(plan['routes'])==38
+assert len(plan['routes'])==39
 count=0
 for row in plan['routes']:
  old=unquote(row['from']);target=row['to']

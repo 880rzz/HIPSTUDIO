@@ -165,7 +165,7 @@ STREAM=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-201
 assert STREAM['year']==2012 and STREAM['service']=='stream' and len(STREAM['sources'])==6
 EXP=C['streamingExperience']; CONF=EXP['conference']; PARTNER=EXP['partner']
 assert CONF['source']['url'].endswith('#page=22') and len(CONF['names'])==5 and len(PARTNER['projects'])==3
-assert PARTNER['profileUrl']=='https://www.deakandras.com/' and PARTNER['portfolioUrl']=='https://www.deakandras.com/videos'
+assert PARTNER['profileUrl']=='https://www.flickr.com/photos/deakandras/' and PARTNER['personId']=='https://www.deakandras.com/#person' and PARTNER['portfolioUrl']=='https://www.deakandras.com/videos'
 assert all(x in (D/'llms.txt').read_text() for x in STREAM['recognition'].values())
 assert {x['kind'] for x in STREAM['sources']}=={'first-party','independent-editorial','contemporaneous-advertisement','first-party-video','organizer-archive'}
 assert STREAM['mediaUse']=='Public document, article and outbound video links only; no copied or embedded images, video or music.'
@@ -239,9 +239,25 @@ for route in F['primaryRoutes']:
     assert len({p['googlePlaceId'] for p in profiles})==3 and len({p['entity'] for p in profiles})==3
     for profile in profiles:
         node=next(x for x in graph if x.get('@id')==profile['entity'])
-        assert node['subjectOf']['url']==profile['url'] and node['subjectOf']['identifier']['value']==profile['googlePlaceId'] and node['location']['@id']==studio['@id']
+        assert node['subjectOf']['url']==profile['url'] and node['subjectOf']['identifier']['value']==profile['googlePlaceId']
+        if profile['entity']=='https://www.banhalmiphotography.com/#organization':
+            assert node['location']==[{'@id':C['ecosystemEvidence']['banhalmiBusiness']['viennaStudio']['id']},{'@id':studio['@id']}] and node['foundingDate']=='2023'
+        else:assert node['location']['@id']==studio['@id']
 
     assert org['description'].endswith(C['studioRelationship']['tenantDescription'][lang])
+    by_node={n.get('@id'):n for n in graph};eco=C['ecosystemEvidence']
+    brand=by_node[eco['hipBrand']['id']];assert brand['@type']=='Brand' and brand['sameAs']==[eco['hipBrand']['wikidata']] and org['brand']=={'@id':brand['@id']}
+    assert 'foundingDate' not in org and 'founder' not in org and eco['hipBrand']['wikidata'] not in org.get('sameAs',[])
+    assert by_node[eco['banhalmiBusiness']['viennaStudio']['id']]['sameAs']==['https://www.wikidata.org/wiki/Q138426506']
+    assert 'https://www.wikidata.org/wiki/Q138830452' in studio['sameAs']
+    assert by_node[eco['vipach']['id']]['sameAs']==['https://www.wikidata.org/wiki/Q138416887']
+    assert by_node[eco['art']['id']]['url']=='https://www.banhalmi.art/'
+    assert by_node[PARTNER['personId']]['url']==PARTNER['profileUrl']
+    if route in C['routes']['about'].values():
+        from html import escape
+        assert escape(eco['pathway']['body'][lang],quote=True) in html and escape(eco['ambassadors']['body'][lang],quote=True) in html
+        amb=by_node[M['base']+route+'#om-system-ambassadors'];assert amb['citation']=='https://www.milcclub.com/ambassadors' and {x['@id'] for x in amb['about']}=={'https://www.banhalmi.art/#about','https://www.banhalmiphotography.com/speier-viko/#person','https://gamosvideo.com/#person'}
+
     assert {x['name'] for x in org['areaServed']}=={'Budapest','Hungary'}
     viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')
     assert viko['jobTitle']==C['studioRelationship']['role'][lang]
@@ -344,6 +360,13 @@ for route in F['primaryRoutes']:
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
     assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([C['serviceHeroMedia']['stream']['id'],*[r['id'] for r in STREAM_PHOTOS if r['id']!=C['serviceHeroMedia']['stream']['id']]] if key=='stream' else [])
+    if key in C['serviceGroups']:
+        from html import escape
+        service=next(s for s in C['services'] if s['key']==key)
+        service_node=next(n for n in graph if n.get('@type')=='Service')
+        scope_match=re.search(r'<div class="hs-service-scope" data-service-scope="'+key+r'">.*?</div>',html,re.S)
+        assert scope_match and all(escape(item,quote=True) in scope_match[0] and item in service_node['description'] and item in (D/'llms.txt').read_text() for item in service['scope'][lang]),(key,lang)
+        assert all(escape(cue,quote=True) in scope_match[0] for cue in C['serviceDecisionCues'][key][lang])
     expected=gallery_ids.get(gallery_key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and any(d in n.get('contentUrl','') for d in ('/assets/focus-portfolio/','/assets/focus-partner-portfolio/'))]
@@ -390,7 +413,7 @@ for route in F['primaryRoutes']:
         assert 'href="'+CONF['source']['url']+'"' not in html
         from html import escape
         assert escape(CONF['lead'][lang]) in html
-        partner_node=next(n for n in graph if n.get('@id')==PARTNER['profileUrl']+'#person')
+        partner_node=next(n for n in graph if n.get('@id')==PARTNER['personId'])
         assert partner_node['@type']=='Person' and not any(k in partner_node for k in ('worksFor','employee','affiliation','telephone','email'))
         conf_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+CONF['id'])
         assert conf_node['about']=={'@id':org['@id']} and conf_node['citation']==CONF['source']['url'] and PARTNER['name'] not in conf_node['description']
@@ -508,7 +531,7 @@ assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
     assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
-    header_text={'hu':'Budapest · 20+ éve töretlenül a piacon','en':'Budapest · in business for 20+ years without interruption','de':'Budapest · seit über 20 Jahren ununterbrochen am Markt'}[lang]
+    header_text={'hu':'20+ éve töretlenül a piacon','en':'In business for 20+ years without interruption','de':'Seit über 20 Jahren ununterbrochen am Markt'}[lang]
     footer_text={'hu':'Alapítva 2006','en':'Founded 2006','de':'Gegründet 2006'}[lang]
     assert home.count('<small>'+header_text+'</small>')==2
     assert home.count('<p class="hs-footer-heritage">'+footer_text+'</p>')==1
@@ -620,8 +643,10 @@ for lang in ('hu','en','de'):
     assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
     assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
-    assert len(orgs)==3 and len({x['@id'] for x in orgs})==3 and len({x['location']['@id'] for x in orgs})==1
-    assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka'}
+    assert len(orgs)==4 and len({x['@id'] for x in orgs})==4
+    assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka',None}
+    assert [x['@id'] for x in orgs if 'location' not in x]==['https://www.vipach.at/#organization']
+    assert all({'@id':'https://www.hipstudio.hu/#budapest-studio'} in (x['location'] if isinstance(x['location'],list) else [x['location']]) for x in orgs if 'location' in x)
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])
 # Team identities, credits, and deduplication: legal founder unchanged; no inferred employment/commission.
@@ -666,9 +691,9 @@ for lang in ('hu','en','de'):
         assert f'rel="describedby" type="application/ld+json" href="/entity-{lang}.json"' in html
         inline=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
         assert not any(n.get('@id','').endswith('#founding-team') for n in inline)
-        assert next(n for n in inline if n.get('name')=='HIPStudio')['founder']=={'@id':'https://www.banhalmi.art/#about'}
+        assert next(n for n in inline if n.get('@id')=='https://www.hipstudio.hu/#brand-history')['mentions']=={'@id':'https://www.banhalmi.art/#about'}
     g=json.loads((D/f'entity-{lang}.json').read_text())['@graph']
-    assert next(n for n in g if n.get('name')=='HIPStudio')['founder']=={'@id':'https://www.banhalmi.art/#about'}
+    assert next(n for n in g if n.get('@id')=='https://www.hipstudio.hu/#brand-history')['mentions']=={'@id':'https://www.banhalmi.art/#about'}
     assert len({n['@id'] for n in g if n.get('@type')=='Person'})==11
     assert not any('employee' in n or 'worksFor' in n for n in g)
     roster=next(n for n in g if n.get('@id','').endswith('#founding-team'))

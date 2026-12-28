@@ -94,8 +94,9 @@ for u,loc in zip(urls,locs):
     assert {i.findtext('i:loc',namespaces=ns) for i in u.findall('i:image',ns)}==local_images[urlsplit(loc).path]
 # Only reviewed, equivalent former pages get a permanent HTML signal. No false 301.
 plan=json.loads((D/'migration-plan.json').read_text());srcplan=json.loads((R/'content/photography-focus-migrations.json').read_text())
-assert len(plan['routes'])==len(srcplan['routes'])==38
-assert plan['counts']=={'equivalent':17,'related':20,'identity':1}
+assert len(plan['routes'])==len(srcplan['routes'])==39
+assert plan['counts']=={'equivalent':18,'related':20,'identity':1}
+assert next(r for r in plan['routes'] if r['from']=='/aktfotozas')['to']=='/hu/privat-portre-es-muveszi-fotozas/'
 assert plan['status']=='PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301'
 indexable_redirects=set()
 for r,old in zip(plan['routes'],srcplan['routes']):
@@ -133,6 +134,11 @@ for p in D.rglob('*.html'):
     txt=p.read_text();assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',txt,re.I),p
     if p not in primary_files|indexable_redirects:assert 'noindex' in txt,p
 assert 'noindex' in (D/'404.html').read_text()
+for route in ['/hu/adatvedelem/','/en/privacy/','/de/datenschutz/']:
+    page=(D/route.strip('/')/'index.html').read_text()
+    assert 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages' in page
+    assert {'hu':'IP-címét biztonsági célból naplózza és tárolja','en':'records and stores visitor IP addresses for security','de':'IP-Adressen der Besucher zu Sicherheitszwecken protokolliert und speichert'}[route.split('/')[1]] in page
+
 llms=(D/'llms.txt').read_text();assert llms.startswith('# HIPStudio creative production agency — public website') and not any(x in llms for x in review_fragments)
 assert (D/'ai.txt').read_text().startswith('HIPStudio public static website')
 for l in ('hu','en','de'):
@@ -147,14 +153,14 @@ for path,hash0 in public_m['sha256'].items():
 owner_assets={x['path'] for x in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
 partner_assets={'/'+v['sourcePath'] for r in json.loads((R/'content/focus-partner-portfolio.json').read_text())['images'] for v in r['variants']}
 production_graphics={'/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg'}
-assert len(public_m['sha256'])==106+len(owner_assets)+len(partner_assets)+len(production_graphics)
+assert len(public_m['sha256'])==107+len(owner_assets)+len(partner_assets)+len(production_graphics)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==106+len(owner_assets)+len(partner_assets)+len(production_graphics)
+assert verify_static_target_contract(public_m['sha256'],R)==107+len(owner_assets)+len(partner_assets)+len(production_graphics)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}):
     try:verify_static_target_contract(broken,R)
     except AssertionError:pass
     else:raise AssertionError('Expected strict static target contract rejection')
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 18 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')

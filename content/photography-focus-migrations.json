@@ -1,7 +1,7 @@
 {
   "status": "REVIEW_NOT_ACTIVE",
   "canonicalOrigin": "https://www.hipstudio.hu",
-  "policy": "38 individually reviewed source paths (34 observed Google Search Console web landing URLs in the available 2025-08-29 through 2026-12-24 window, plus four earlier Wix-inventory URLs). Dec 21 Search Console Pages indexed report had 18 URLs, all in this union; fresh inspection of the 38-path union on Dec 26: 19 PASS and 19 NEUTRAL. All destinations are final review primary routes, not generic stubs. No redirect, booking activation, indexing change or DNS switch in preview. Related targets disclose the current offered scope and do not claim discontinued services. Before production recheck current sitemap/index inventory, approve cutover and configure an actual HTTP 301 edge/host mechanism. The browser, not the server, receives URL fragments; do not insert a replacement fragment in Location. On December 26 the actual sitemap index and both children returned HTTP 200; their exact 29-path union matches the prior Wix matrix.",
+  "policy": "38 individually reviewed source paths (34 observed Google Search Console web landing URLs in the available 2025-08-29 through 2026-12-24 window, plus four earlier Wix-inventory URLs). Dec 21 Search Console Pages indexed report had 18 URLs, all in this union; fresh inspection of the 38-path union on Dec 26: 19 PASS and 19 NEUTRAL. All destinations are final review primary routes, not generic stubs. No redirect, booking activation, indexing change or DNS switch in preview. Related targets disclose the current offered scope and do not claim discontinued services. Before production recheck current sitemap/index inventory, approve cutover and configure an actual HTTP 301 edge/host mechanism. The browser, not the server, receives URL fragments; do not insert a replacement fragment in Location. On December 26 the actual sitemap index and both children returned HTTP 200; their exact 29-path union matches the prior Wix matrix. 2026-12-28: one further GSC legacy path /aktfotozas independently confirmed by the historical archived page; equivalent adult artistic portrait intent only.",
   "sources": {
     "gscHistorical": [
       "/",
@@ -91,6 +91,9 @@
       "/service-page/glamour-boudoir-fotózás",
       "/service-page/személyes-egyeztetés-online",
       "/service-page/üzleti-kreatív-portréfotózás"
+    ],
+    "postMigrationGscVerified": [
+      "/aktfotozas"
     ]
   },
   "routes": [
@@ -551,6 +554,19 @@
         "gsc_web_history"
       ],
       "intent": "Historical web design; visuals for websites, not a current web-development offer.",
+      "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
+    },
+    {
+      "from": "/aktfotozas",
+      "to": "/hu/privat-portre-es-muveszi-fotozas/",
+      "kind": "http_301_candidate",
+      "relation": "equivalent",
+      "status": "REVIEW_NOT_ACTIVE",
+      "evidence": [
+        "gsc_post_migration",
+        "https://web.archive.org/web/20120801054119id_/http://www.hipstudio.hu:80/aktfotozas"
+      ],
+      "intent": "Historically published artistic nude photography service; equivalent current adult artistic portrait page, with the gallery remaining closed by default.",
       "activationHold": "CUTOVER_APPROVAL_AND_NATIVE_HTTP_CHECK"
     }
   ]
