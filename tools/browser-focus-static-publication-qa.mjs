@@ -92,7 +92,34 @@ try{
           assert.equal(await page.locator('#request a[href="tel:+36302215506"]').count(),1);
 
         }
+        if(key==='about'&&width===390){
+          const ref=page.locator('.hs-story-reference').first();
+          assert.ok(await page.locator('.hs-story-reference').count()>=8);
+          const href=await ref.getAttribute('href');
+          assert.ok(href.startsWith(cfg.routes.references[lang]+'#'));
+          await ref.click();
+          await page.waitForURL('**'+href);
+          assert.ok(await page.locator('[id="'+href.split('#')[1]+'"]').isVisible());
+          await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+        }
         if(key==='contact'){
+          const composer=page.locator('[data-hs-mailto]');
+          assert.equal(await composer.count(),1);
+          await composer.locator('[name=service]').selectOption('portrait');
+          await composer.locator('[name=goal]').selectOption('goal-portrait');
+          assert.equal(await composer.locator('[name=service]').inputValue(),'portrait');
+          assert.equal(await composer.locator('[name=goal]').inputValue(),'goal-portrait');
+          if(width===390){
+            await composer.locator('[name=name]').fill('Local QA');
+            await composer.locator('[name=email]').fill('local-test@example.invalid');
+            await composer.locator('[name=message]').fill('Local draft test only. No sending.');
+            await composer.locator('[name=privacy_acknowledged]').check();
+            await composer.locator('[data-hs-prepare-mail]').click();
+            const mail=await composer.locator('[data-hs-mail-draft]').getAttribute('href');
+            assert.ok(mail.startsWith('mailto:info@hipstudio.hu?'));
+            const mailBody=decodeURIComponent(mail);
+            assert.ok(mailBody.includes('Local draft test only. No sending.')&&mailBody.includes('local-test@example.invalid'));
+          }
           assert.ok(await page.locator('a[href="mailto:info@hipstudio.hu"]').count());
           assert.ok(await page.locator('a[href="tel:+36302215506"]').count());
         }

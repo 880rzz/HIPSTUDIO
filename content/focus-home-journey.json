@@ -14,14 +14,14 @@
       "de": "HIPStudio · Budapest · seit 2006"
     },
     "heading": {
-      "hu": "Amit szeretne megmutatni, abban segítünk.",
-      "en": "We help you show what matters to you.",
-      "de": "Wir helfen Ihnen, das zu zeigen, was Ihnen wichtig ist."
+      "hu": "Fotó, film, podcast és élő közvetítés.",
+      "en": "Photography, film, podcasts and live broadcasts.",
+      "de": "Fotografie, Film, Podcasts und Liveübertragungen."
     },
     "lead": {
-      "hu": "Szerintünk a fotózás, a film és a hangfelvétel is többről szól, mint a technika. Egy ember, egy vállalkozás vagy egy rendezvény mögött mindig van egy történet. Szívesen segítünk megtalálni, hogyan lehet azt a legjobban elmesélni.",
-      "en": "For us, photography, film and sound are about more than the equipment. Behind every person, business or event there is a story. We would love to help you find the right way to tell yours.",
-      "de": "Für uns geht es bei Foto, Film und Ton um mehr als die Technik. Hinter jedem Menschen, jedem Unternehmen und jeder Veranstaltung steckt eine Geschichte. Gerne helfen wir Ihnen, den richtigen Weg zu finden, sie zu erzählen."
+      "hu": "2006 óta dolgozunk együtt fotósokkal, filmesekkel és más alkotókkal. Budapesten és Magyarországon készítünk portrékat, vállalati tartalmakat és rendezvényanyagokat. Egyetlen képhez és teljes produkcióhoz is fordulhat hozzánk.",
+      "en": "Since 2006 we have worked with photographers, filmmakers and other creatives. We make portraits, corporate content and event coverage in Budapest and across Hungary. You can come to us for a single image or a whole production.",
+      "de": "Seit 2006 arbeiten wir mit Fotografen, Filmschaffenden und anderen Kreativen zusammen. In Budapest und ganz Ungarn erstellen wir Porträts, Unternehmensinhalte und Veranstaltungsdokumentationen. Sie können sich für ein einzelnes Bild oder eine ganze Produktion an uns wenden."
     },
     "action": {
       "hu": "Miben segíthetünk?",
@@ -30,14 +30,14 @@
     }
   },
   "goalsHeading": {
-    "hu": "Miben tudunk Önnek segíteni?",
-    "en": "How can we help you?",
-    "de": "Wobei können wir Ihnen helfen?"
+    "hu": "Mire van szüksége?",
+    "en": "What do you need?",
+    "de": "Was brauchen Sie?"
   },
   "goalsLead": {
-    "hu": "Más-más feladattal keresnek meg bennünket. Válassza ki azt, amelyik legközelebb áll ahhoz, amit elképzelt.",
-    "en": "People come to us with very different ideas. Choose the one that best describes what you have in mind.",
-    "de": "Menschen kommen mit ganz unterschiedlichen Ideen zu uns. Wählen Sie aus, was Ihrer Vorstellung am nächsten kommt."
+    "hu": "Válasszon a feladatok közül. Mindegyik oldalon megnézheti a munkáinkat és a folyamatot.",
+    "en": "Choose a task to see examples of our work and how we approach it.",
+    "de": "Wählen Sie eine Aufgabe, um Beispiele unserer Arbeit und den Ablauf kennenzulernen."
   },
   "goals": {
     "portrait": {
@@ -126,14 +126,14 @@
   },
   "trust": {
     "heading": {
-      "hu": "Húsz év tapasztalata, sok közös történet.",
-      "en": "Twenty years of experience and many shared stories.",
-      "de": "Zwanzig Jahre Erfahrung und viele gemeinsame Geschichten."
+      "hu": "2006 óta",
+      "en": "Since 2006",
+      "de": "Seit 2006"
     },
     "body": {
-      "hu": "Négy fotósként kezdtünk együtt dolgozni 2005-ben, ebből született meg 2006-ban a HIPStudio. Azóta nagyon sokat változott a technika, de a közös munka öröme nem. Ma Budapestről, magyarországi szakmai partnereinkkel szervezzük a fotós, filmes és hangprodukciókat.",
-      "en": "Four photographers began working together in 2005, and HIPStudio grew out of that collaboration in 2006. Technology has changed enormously since then, but our enjoyment of working together has not. Today we organise photography, film and sound productions from Budapest with our professional partners across Hungary.",
-      "de": "2005 begannen vier Fotografen zusammenzuarbeiten. Daraus entstand 2006 HIPStudio. Die Technik hat sich seitdem enorm verändert, unsere Freude an gemeinsamer Arbeit nicht. Heute organisieren wir Foto-, Film- und Tonproduktionen von Budapest aus mit unseren Fachpartnern in ganz Ungarn."
+      "hu": "Négy fotóssal kezdtünk. Azóta a fotózás mellé film, hang és élő közvetítés került. Az egyes feladatokon önálló magyarországi szakmai partnereinkkel dolgozunk.",
+      "en": "We started with four photographers. Over time we added film, sound and live broadcasts. We work with independent professional partners in Hungary on individual projects.",
+      "de": "Wir begannen mit vier Fotografen. Mit der Zeit kamen Film, Ton und Liveübertragungen hinzu. Bei einzelnen Projekten arbeiten wir mit selbstständigen Fachpartnern in Ungarn."
     },
     "proofLink": {
       "hu": "Nézze meg, min dolgoztunk.",
@@ -148,14 +148,14 @@
   },
   "retention": {
     "heading": {
-      "hu": "Nem kell előre minden részletet ismernie.",
-      "en": "You do not need to know every detail in advance.",
-      "de": "Sie müssen nicht jedes Detail im Voraus kennen."
+      "hu": "Így kezdünk el egy munkát",
+      "en": "How we start a project",
+      "de": "So beginnt ein Projekt"
     },
     "body": {
-      "hu": "Meséljen arról, miért van szüksége az anyagra. Közösen átbeszéljük, hol és mire szeretné felhasználni, milyen keretben gondolkodik, és hogyan tudunk a leghatékonyabban segíteni. A megvalósításról az egyeztetett feltételek szerint gondoskodunk.",
-      "en": "Tell us why you need the material. Together we will discuss where and how you want to use it, your budget and the most practical way we can help. We take care of production within the agreed terms.",
-      "de": "Erzählen Sie uns, wofür Sie das Material benötigen. Gemeinsam besprechen wir die Nutzung, Ihr Budget und wie wir Sie am sinnvollsten unterstützen können. Die Umsetzung übernehmen wir im vereinbarten Rahmen."
+      "hu": "Először a felhasználás célját, a helyszínt, a határidőt és a rendelkezésre álló keretet egyeztetjük. Ezután készül az ajánlat.",
+      "en": "We first agree the intended use, location, deadline and available budget. Then we prepare the proposal.",
+      "de": "Zunächst besprechen wir Verwendungszweck, Ort, Termin und verfügbares Budget. Anschließend erstellen wir das Angebot."
     },
     "boundary": {
       "hu": "A csapat és a tényleges szerződő fél minden projektben az ajánlatban szerepel.",
@@ -165,14 +165,14 @@
   },
   "action": {
     "heading": {
-      "hu": "Örömmel megismerjük az elképzelését.",
-      "en": "We would love to hear your idea.",
-      "de": "Wir freuen uns, Ihre Idee kennenzulernen."
+      "hu": "Beszéljünk a feladatról.",
+      "en": "Let’s discuss the assignment.",
+      "de": "Besprechen wir die Aufgabe."
     },
     "body": {
-      "hu": "Kérjük, írja meg, miben gondolkodik, és ha már tudja, hol és mikorra szeretné megvalósítani. Ha még csak egy ötlete van, az is nagyon jó kiindulópont.",
-      "en": "Please tell us what you have in mind and, if you know already, where and by when you would like to realise it. An idea on its own is a good starting point too.",
-      "de": "Schreiben Sie uns bitte, was Sie sich vorstellen und, sofern schon bekannt, wo und bis wann Sie es umsetzen möchten. Auch eine erste Idee ist ein sehr guter Ausgangspunkt."
+      "hu": "Írja meg, mit szeretne elkészíttetni, hol és mikorra. Ha valamelyik részlet még nem világos, az egyeztetésen tisztázzuk.",
+      "en": "Tell us what you need, where and by when. We can clarify details that are still open in our discussion.",
+      "de": "Schreiben Sie uns, was Sie brauchen, wo und bis wann. Offene Details klären wir im Gespräch."
     },
     "label": {
       "hu": "Kapcsolatfelvétel",

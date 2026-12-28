@@ -12,7 +12,7 @@ f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRout
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
 assert f['publicationScope']=='static_email_phone_only' and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
-assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone'
+assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone' and m['quoteRequest']['manualEmailComposer'] is True
 assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
 assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
 assert (D/'robots.txt').read_text()=='User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n'
@@ -40,6 +40,11 @@ for route in primary:
     assert [a['href'] for k,a in tags if k=='link' and a.get('rel')=='canonical']==[ORIGIN+route]
     assert len([a for k,a in tags if k=='h1'])==1
     assert not any(k in ('form','iframe') for k,a in tags)
+    contact_route=route in catalog['routes']['contact'].values()
+    assert ('data-hs-mailto' in html)==contact_route
+    if contact_route:
+        assert 'name="goal"' in html and 'name="service"' in html and 'data-hs-prepare-mail disabled' in html and 'Németh Tímea' in html
+        assert '/assets/focus-team-portraits/nemeth-timea.webp' in html
     assert parser.values('script','src')==['/assets/photography-focus.js']
     if route in service_routes:
         body=re.search(r'<main id="main">(.*?)</main>',html,re.S).group(1)
@@ -138,5 +143,5 @@ for path,hash0 in public_m['sha256'].items():
     fpath=D/path.lstrip('/')
     if fpath.is_dir():fpath=fpath/'index.html'
     assert fpath.is_file() and hashlib.sha256(fpath.read_bytes()).hexdigest()==hash0,path
-assert len(public_m['sha256'])==111
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 111 exact-file hashes.')
+assert len(public_m['sha256'])==112
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 112 exact-file hashes.')

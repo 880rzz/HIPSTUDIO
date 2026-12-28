@@ -10,6 +10,7 @@ D=R/'dist-platform'
 C=json.loads((R/'content/photography-focus.json').read_text(encoding='utf-8'))
 J=json.loads((R/'content/focus-journey.json').read_text(encoding='utf-8'))
 HOME_JOURNEY=json.loads((R/'content/focus-home-journey.json').read_text(encoding='utf-8'))
+CONTACT_PROFILE=json.loads((R/'content/focus-contact-profile.json').read_text(encoding='utf-8'))
 ABOUT_STORY=json.loads((R/'content/focus-about-story.json').read_text(encoding='utf-8'))
 assert HOME_JOURNEY['steps']==['attention','understanding','trust','retention','action']
 M=json.loads((D/'platform-build.json').read_text(encoding='utf-8'))
@@ -156,6 +157,11 @@ for name in ('photography-focus.css','photography-focus.js','hipstudio-analytics
 rights_manifest={'@context':'https://schema.org','@type':'CollectionPage','name':'HIPStudio photograph provenance and credit','sourceRecords':194,'uniqueOriginals':177,'publishedOriginals':176,'withheldCount':1,'images':[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-portfolio/'+i['variants'][1]['file'],'creditText':i['creditText'],'sourceAliases':i['sourceAliases'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'originalSha256':i['originalSha256'],**({'creator':{'@type':'Person','name':i['creatorName']}} if i['creatorName'] else {})} for i in PORTFOLIO['images']]}
 rights_manifest['supplementalImages']=[{'@type':'ImageObject','contentUrl':BASE+portfolio_path(i)+i['variants'][1]['file'],'creator':{'@type':'Person','name':i['creatorName']},'creditText':i['creditText'],'sourcePage':i['sourcePage'],'sourcePhotoUrl':i['sourcePhotoUrl'],'sourceRightsEvidence':i['sourceRightsEvidence'],'sourceOriginalCredit':i['sourceOriginalCredit'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'sourceSha256':i['sourceSha256'],**({'sourceCollaborators':i['sourceCollaborators']} if i.get('sourceCollaborators') else {})} for i in PARTNER_RECORDS.values()]
 rights_manifest['supplementalCount']=len(PARTNER_RECORDS)
+portrait=CONTACT_PROFILE
+rights_manifest['teamPortraits']=[{'@type':'ImageObject','contentUrl':BASE+portrait['path'],'width':portrait['width'],'height':portrait['height'],'creditText':portrait['creditText'],'sourcePage':portrait['sourceUrl'],'sourcePdfSha256':portrait['sourcePdfSha256'],'sourceImageSha256':portrait['sourceImageSha256'],'sha256':portrait['sha256'],'rightsScope':portrait['rightsScope']}]
+profile_src=R/portrait['path'].lstrip('/')
+assert hashlib.sha256(profile_src.read_bytes()).hexdigest()==portrait['sha256']
+profile_dest=D/portrait['path'].lstrip('/');profile_dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(profile_src,profile_dest)
 rights_manifest['referenceImages']=reference_rights_manifest(BASE)
 rights_manifest['referenceImageCount']=len(rights_manifest['referenceImages'])
 (D/'image-rights.json').write_text(json.dumps(rights_manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -470,11 +476,18 @@ def about(lang):
         x=srcs[sid]
         if 'anchor' in x:return a(h('references',lang)+'#'+x['anchor'],x['label'],'hs-text-link')
         return ext(x['url'],x['label'])
+    def linked_body(part):
+        body=part['body'][lang];mapping={item['label'][lang]:item['anchor'] for item in part.get('referenceLinks',[])}
+        archive_ids={item['id'] for item in FULL_REFERENCE_DOCS[lang]['records']}
+        assert all(label in body and anchor in archive_ids for label,anchor in mapping.items()),part['id']
+        if not mapping:return e(body)
+        pattern='('+'|'.join(re.escape(label) for label in sorted(mapping,key=len,reverse=True))+')'
+        return ''.join(a(h('references',lang)+'#'+mapping[term],term,'hs-story-reference') if term in mapping else e(term) for term in re.split(pattern,body))
     sections=[]
     for n,part in enumerate(story['sections'],1):
         links=''.join(source_link(sid) for sid in part['sources'])
         refs=f'<details class="hs-story-evidence"><summary>{e(L("Források","Sources","Quellen"))}</summary><div class="hs-story-sources">{links}</div></details>' if links else ''
-        sections.append(f'<article class="hs-story-chapter" data-story-chapter="{e(part["id"])}"><p class="hs-index" aria-hidden="true">{n:02}</p><div><h2>{e(part["heading"][lang])}</h2><p>{e(part["body"][lang])}</p>{refs}</div></article>')
+        sections.append(f'<article class="hs-story-chapter" data-story-chapter="{e(part["id"])}"><p class="hs-index" aria-hidden="true">{n:02}</p><div><h2>{e(part["heading"][lang])}</h2><p>{linked_body(part)}</p>{refs}</div></article>')
     out=hero('about',lang,'HIPStudio · 2006',story['headline'][lang],story['lead'][lang],compact=True)
     out+=section(f'<div class="hs-story-chapters">{"".join(sections)}</div>','soft',id='founding-team')
     out+=section(current_partners(lang),'compact',id='current-partners')
@@ -487,17 +500,22 @@ def contact(lang):
     options=[('','—')]+[(SERVICE_PRESET[k],labels(k,lang)) for k in GROUPS]+[('other',t(lang,'Még nem tudom, melyik szolgáltatásra van szükségem','I am not sure which service I need','Ich weiß noch nicht, welche Leistung ich brauche'))]
     select=''.join(f'<option value="{e(v)}">{e(n)}</option>' for v,n in options)
     L=lambda hu,en,de:t(lang,hu,en,de)
+    goal_options=[('','—')]+[('goal-'+k,HOME_JOURNEY['goals'][k]['title'][lang]) for k in GROUPS]+[('goal-other',L('Egyéb vagy még nem tudom','Other or not sure yet','Sonstiges oder noch unklar'))]
+    goals=''.join(f'<option value="{e(v)}">{e(n)}</option>' for v,n in goal_options)
     form=f'''<form class="hs-form" data-hs-contact data-language="{lang}" data-mode="review" data-endpoint="" method="post" action="{h("contact",lang)}">
 <label>{L("Név *","Name *","Name *")}<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>{L("E-mail *","Email *","E-Mail *")}<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>{L("Cég (opcionális)","Company (optional)","Unternehmen (optional)")}<input name="company" autocomplete="organization" maxlength="160"></label>
 <label>{L("Telefon (opcionális)","Phone (optional)","Telefon (optional)")}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
 <label>{L("Melyik szolgáltatás érdekli?","Which service are you interested in?","Für welche Leistung interessieren Sie sich?")}<select name="service">{select}</select></label>
+<label>{L("Mi a célja?","What would you like to achieve?","Was möchten Sie erreichen?")}<select name="goal">{goals}</select></label>
 <label>{L("Üzenet *","Message *","Nachricht *")}<textarea name="message" required maxlength="4000"></textarea></label>
 <div class="hs-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="hs-checkbox"><input type="checkbox" name="privacy_acknowledged" required><span>{L("Elolvastam az adatkezelési tájékoztatót.","I have read the privacy notice.","Ich habe die Datenschutzhinweise gelesen.")} {a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz"))}</span></label>
 <button class="hs-button hs-button--solid" type="submit" disabled>{L("Üzenet küldése","Send enquiry","Anfrage senden")}</button><p data-status role="status" aria-live="polite">{L("Az előnézetben az űrlap nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.","This preview does not send the form. Please email or call us directly.","In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.")}</p></form>'''
-    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Örömmel beszélgetünk Önnel akkor is, ha még csak az ötlet született meg. Kérem, írja meg, mit szeretne megvalósítani, hol és mikorra. Közösen átbeszéljük, hogyan tudunk segíteni, és ez alapján készítjük el az ajánlatot.","We are happy to talk even if you are just starting with an idea. Please tell us what you would like to make happen, where and by when. Together we will work out how we can help and prepare the proposal on that basis.","Auch wenn Sie zunächst nur eine Idee haben, sprechen wir gerne mit Ihnen. Schreiben Sie uns bitte, was Sie verwirklichen möchten, wo und bis wann. Gemeinsam besprechen wir, wie wir Sie unterstützen können, und erstellen auf dieser Grundlage Ihr Angebot."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Kezdjük a beszélgetést","Start the conversation","Beginnen wir das Gespräch")}</h2>{form}</div><div><h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')
+    profile=CONTACT_PROFILE
+    profile_card=f'<div class="hs-contact-person"><img src="{e(profile["path"])}" width="{profile["width"]}" height="{profile["height"]}" alt="{e(profile["name"])}" loading="lazy" decoding="async"><div><h2>{e(profile["name"])}</h2><p class="hs-contact-role">{e(profile["role"][lang])}</p><p>{e(profile["bio"][lang])}</p></div></div>'
+    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Írja meg, milyen feladaton dolgozik, mi a célja, hol és mikorra van szüksége az anyagra. Ezek alapján egyeztetünk a részletekről.","Tell us about your assignment, its purpose, location and deadline. We will discuss the details from there.","Schreiben Sie uns, worum es bei Ihrer Aufgabe geht, was das Ziel ist, wo und bis wann Sie das Material benötigen. Anschließend besprechen wir die Details."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Megkeresés","Enquiry","Anfrage")}</h2>{form}</div><div>{profile_card}<h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')
 def trust(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     return hero('trust',lang,'HIPStudio',labels('trust',lang),L('A bizalomra minden munkánk során nagy hangsúlyt fektetünk. Fontos, hogy Ön is lássa, hogyan dolgozunk, hogyan gondoskodunk az adatairól és ki felel a döntésekért.','We place great importance on trust in every project. We want you to know how we work, how we look after your data and who is responsible for decisions.','Bei jedem Auftrag legen wir großen Wert auf Vertrauen. Sie sollen wissen, wie wir arbeiten, wie wir mit Ihren Daten umgehen und wer die Entscheidungen verantwortet.'),compact=True)+section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in J['trust'])+f'<div class="hs-actions">{a(PRIVACY[lang],labels("privacy",lang),"hs-button")}{a(h("legal",lang),labels("legal",lang)+" →","hs-text-link")}{a(h("contact",lang),labels("contact",lang)+" →","hs-text-link")}</div>')
@@ -539,7 +557,7 @@ def graph(key,lang,include_historical_team=False):
     banhalmi['description']=t(lang,'Elsősorban Bécsben működő, személyes vizuális pozicionálásra épülő fotográfiai márka, önálló vállalkozás.','Independent photography brand focused on personal visual positioning, primarily based in Vienna.','Eigenständige Fotomarke mit Schwerpunkt persönliche visuelle Positionierung, vorwiegend in Wien tätig.')+' '+STUDIO['tenantDescription'][lang]
     org['founder']={'@id':nid}
     org['sameAs']=['https://www.wikidata.org/wiki/Q138482177']
-    manager={'@type':'Person','@id':DOMAIN+'/#nemeth-timea','name':'Németh Tímea','jobTitle':t(lang,'Ügyvezető','Managing director','Geschäftsführerin'),'affiliation':{'@id':oid}}
+    manager={'@type':'Person','@id':DOMAIN+'/#nemeth-timea','name':'Németh Tímea','jobTitle':t(lang,'Ügyvezető','Managing director','Geschäftsführerin'),'affiliation':{'@id':oid},'description':CONTACT_PROFILE['bio'][lang],'image':{'@type':'ImageObject','contentUrl':BASE+CONTACT_PROFILE['path'],'width':CONTACT_PROFILE['width'],'height':CONTACT_PROFILE['height'],'creditText':CONTACT_PROFILE['creditText'],'isBasedOn':CONTACT_PROFILE['sourceUrl']}}
     # The independently operated studio is rented by the two other independent entities; no shared legal identity or employment.
     studio['subjectOf']=[{'@type':'WebPage','url':'https://www.hipstudio.hu/'},{'@type':'WebPage','url':'https://www.banhalmiphotography.com/impressum/'},{'@type':'WebPage','url':'https://www.vikospeier.com/contact'}]
     studio['sameAs']=STUDIO['physicalPlaceAliases']
@@ -730,7 +748,7 @@ for p in D.rglob('index.html'):
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
 publish_reference_assets(D)
-allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)

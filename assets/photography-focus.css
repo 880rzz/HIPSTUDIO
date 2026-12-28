@@ -689,3 +689,6 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 @media(forced-colors:active){.hs-focus :is(.hs-section,.hs-hero,.hs-footer){background-image:none}.hs-menu .hs-menu-link[aria-current]{background:Canvas;color:CanvasText;outline:2px solid Highlight;box-shadow:none}}
 
 .hs-focus .hs-more-portfolio.hs-expanded-inline>[data-portfolio-gallery]{display:none}
+
+/* Contact portrait and in-context evidence links. */
+.hs-contact-person{display:grid;grid-template-columns:minmax(0,125px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:32px}.hs-contact-person img{width:100%;height:auto;border-radius:10px;display:block}.hs-contact-person h2{margin-top:0}.hs-contact-person .hs-contact-role{font-size:.92em;font-weight:600}.hs-story-reference{color:inherit;text-decoration:underline;text-decoration-color:var(--hs-gold,#aa8a46);text-underline-offset:3px}.hs-story-reference:hover,.hs-story-reference:focus-visible{text-decoration-thickness:2px}.hs-form [data-hs-mail-draft][hidden]{display:none}@media(max-width:500px){.hs-contact-person{grid-template-columns:minmax(0,105px) minmax(0,1fr);gap:15px}}

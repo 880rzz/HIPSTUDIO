@@ -38,9 +38,9 @@ trust_title={
     'en':'How the website works',
     'de':'So funktioniert die Website'}
 trust_body={
-    'hu':'A GitHub Pages-en elérhető honlap nem használ online kapcsolatfelvételi űrlapot, analitikát vagy beágyazott külső videókat. E-mailben vagy telefonon érhet el minket. Külső hivatkozásra kattintva az adott oldal adatkezelése érvényes. Online űrlap vagy opcionális analitika csak külön ellenőrzés és megfelelő adatvédelmi feltételek mellett aktiválható.',
-    'en':'The website hosted on GitHub Pages has no online enquiry form, analytics or embedded third-party video. You can contact us by email or telephone. External links are governed by the destination website’s privacy practices. An online form or optional analytics will only be enabled after separate verification and appropriate privacy safeguards.',
-    'de':'Die auf GitHub Pages gehostete Website enthält kein Online-Kontaktformular, keine Analyse und keine eingebetteten externen Videos. Sie erreichen uns per E-Mail oder telefonisch. Bei externen Links gelten die Datenschutzbestimmungen der jeweiligen Website. Ein Online-Formular oder optionale Analyse wird erst nach gesonderter Prüfung und angemessenen Datenschutzmaßnahmen aktiviert.'}
+    'hu':'A GitHub Pages-en elérhető honlap nem használ online adatküldő űrlapot, analitikát vagy beágyazott külső videókat. A kapcsolatfelvételi felület az Ön levelezőprogramjához készít levelet, amelyet Ön küld el; e-mailben vagy telefonon érhet el minket. Külső hivatkozásra kattintva az adott oldal adatkezelése érvényes. Online űrlap vagy opcionális analitika csak külön ellenőrzés és megfelelő adatvédelmi feltételek mellett aktiválható.',
+    'en':'The website hosted on GitHub Pages has no online data-submitting form, analytics or embedded third-party video. The contact panel prepares a draft for your mail app, which you send yourself; you can contact us by email or telephone. External links are governed by the destination website’s privacy practices. An online form or optional analytics will only be enabled after separate verification and appropriate privacy safeguards.',
+    'de':'Die auf GitHub Pages gehostete Website enthält kein Online-Kontaktformular mit automatischer Datenübermittlung, keine Analyse und keine eingebetteten externen Videos. Die Kontaktoberfläche bereitet eine E-Mail vor, die Sie selbst versenden; Sie erreichen uns per E-Mail oder telefonisch. Bei externen Links gelten die Datenschutzbestimmungen der jeweiligen Website. Ein Online-Formular oder optionale Analyse wird erst nach gesonderter Prüfung und angemessenen Datenschutzmaßnahmen aktiviert.'}
 trust_desc={
     'hu':'Hogyan kezeljük a forrásokat, képek jogait és az adatokat? Emberi ellenőrzés, diszkréció, AI-használat és a honlap működése.',
     'en':'How we handle sources, image rights and data: human review, discretion, AI use and how this website works.',
@@ -54,9 +54,9 @@ replacements.update({
  'A kapcsolatfelvétel során kezelt személyes adatok és az előnézet működése.':'A kapcsolatfelvétel során kezelt személyes adatok és a honlap működése.',
  'The personal data used for contact and how this preview works.':'The personal data used for contact and how this website works.',
  'Personenbezogene Daten bei Kontaktaufnahme und Funktionsweise dieser Vorschau.':'Personenbezogene Daten bei Kontaktaufnahme und Funktionsweise dieser Website.',
- 'Az előnézeti űrlap nem továbbít adatot.':'A weboldalon nincs online kapcsolatfelvételi űrlap; e-mailben vagy telefonon érhet el minket.',
- 'The preview form does not transmit data.':'The website has no online contact form; contact us by email or telephone.',
- 'Das Vorschauformular übermittelt keine Daten.':'Die Website enthält kein Online-Kontaktformular; Sie erreichen uns per E-Mail oder telefonisch.',
+ 'Az előnézeti űrlap nem továbbít adatot.':'A weboldalon nincs online adatküldő űrlap. A kapcsolatfelvételi felület helyben készít e-mailt, amelyet Ön küld el.',
+ 'The preview form does not transmit data.':'The website has no online data-submitting form. The contact panel prepares an email locally for you to send.',
+ 'Das Vorschauformular übermittelt keine Daten.':'Die Website enthält kein Online-Kontaktformular mit automatischer Datenübermittlung. Die Kontaktoberfläche bereitet lokal eine E-Mail vor, die Sie selbst versenden.',
  'A felülvizsgálati oldalt GitHub Pages szolgálja ki. A Google Workspace/Gmail a közvetlen levelezést kezeli; a tervezett űrlap-backend és opcionális Google Analytics csak ellenőrzött éles konfiguráció után aktiválható. Analitika az Ön külön hozzájárulásához kötött, az előnézetben nem fut. Az adatfeldolgozói szerződéseket és adattovábbítási mechanizmusokat élesítés előtt ellenőrizzük.':'A honlap statikus tárhelyszolgáltatója a GitHub Pages. A megkeresés az Ön levelezőprogramján vagy telefonján keresztül történik; a honlap nem küld űrlapadatot és nem futtat Google Analytics szolgáltatást. A közvetlen levelezésnél a levelezőszolgáltató adatkezelése is releváns. A tárhelyszolgáltató a weboldal kiszolgálásához és biztonságához kapcsolódó technikai adatokat kezelhet. A további adatfeldolgozói és adattovábbítási információkról az adatkezelőnél érdeklődhet; új űrlap vagy elemzési szolgáltatás csak külön ellenőrzés után aktiválható.',
  'GitHub Pages hosts the review site. Google Workspace/Gmail handles direct email; the proposed form backend and optional Google Analytics require a verified production configuration before activation. Analytics requires separate consent and does not run in preview. Processor agreements and any transfer mechanisms must be checked before activation.':'GitHub Pages provides the static hosting. Enquiries use your email application or telephone; this website does not transmit form data or run Google Analytics. The privacy practices of the email provider are also relevant to direct correspondence. The hosting provider may process technical data for website delivery and security. For further information on processors and transfers, please contact the controller. An online form or analytics service will only be activated after separate verification.',
  'GitHub Pages hostet die Vorschau. Google Workspace/Gmail verarbeitet direkte E-Mails; das geplante Formular-Backend und optionale Google Analytics werden erst nach Prüfung der Produktivkonfiguration aktiviert. Analyse erfordert eine gesonderte Einwilligung und ist in der Vorschau deaktiviert. Verarbeitungsverträge und Übermittlungsmechanismen werden vor Aktivierung geprüft.':'GitHub Pages stellt das statische Hosting bereit. Anfragen erfolgen über Ihr E-Mail-Programm oder telefonisch; die Website übermittelt keine Formulardaten und verwendet kein Google Analytics. Bei direkter Korrespondenz gelten auch die Datenschutzpraktiken des E-Mail-Anbieters. Der Hostinganbieter kann technische Daten zur Bereitstellung und Sicherheit der Website verarbeiten. Weitere Informationen zu Auftragsverarbeitern und Übermittlungen erhalten Sie beim Verantwortlichen. Ein Online-Formular oder Analyse-Dienst wird erst nach gesonderter Prüfung aktiviert.'
@@ -115,8 +115,23 @@ for route in primary:
     s,n=re.subn(r'<div class="hs-consent" data-hs-analytics-consent hidden.*?</div></div>','',s,count=1,flags=re.S);assert n==1,route
     if 'data-hs-contact' in s:
         assert 'data-mode="review" data-endpoint=""' in s and 'type="submit" disabled' in s
-        link=f'<div class="hs-legal-item"><p>{escape(notices[lang])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a> · <a href="tel:+36302215506">+36 30 221 5506</a></p></div>'
-        s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',link,s,count=1,flags=re.S);assert n==1 and 'data-hs-contact' not in s
+        # Reuse the reviewed fields as a strictly local mail composer. No HTML form action,
+        # POST, network call, hidden backend or implied delivery. User sends from own mail app.
+        copy={
+          'hu':('A kitöltött adatokból e-mailt készítünk az Ön levelezőprogramjához. Az oldal nem küldi el automatikusan; a levelet Ön ellenőrzi és küldi el.','E-mail előkészítése','Megnyitás a levelezőben','Megkeresés','Név','E-mail','Cég','Telefon','Szolgáltatás','Cél','Üzenet'),
+          'en':('We prepare an email from your entries for your mail application. The website does not send it automatically; you review and send the email.','Prepare email','Open in your mail app','Enquiry','Name','Email','Company','Phone','Service','Goal','Message'),
+          'de':('Aus Ihren Angaben wird eine E-Mail für Ihr E-Mail-Programm vorbereitet. Die Website versendet sie nicht automatisch; Sie prüfen und versenden die E-Mail selbst.','E-Mail vorbereiten','Im E-Mail-Programm öffnen','Anfrage','Name','E-Mail','Unternehmen','Telefon','Leistung','Ziel','Nachricht')
+        }[lang]
+        def compose(m):
+            fields=m.group(0)
+            fields=re.sub(r'<form\b[^>]*>',f'<div class="hs-form" role="form" aria-label="{escape(copy[3])}" data-hs-mailto data-language="{lang}">',fields,count=1)
+            fields=re.sub(r'<div class="hs-honeypot".*?</div>','',fields,flags=re.S)
+            fields=fields.replace('maxlength="4000"','maxlength="1500"')
+            fields=re.sub(r'<button\b[^>]*type="submit"[^>]*>.*?</button>',f'<button class="hs-button hs-button--solid" type="button" data-hs-prepare-mail disabled>{escape(copy[1])}</button><a class="hs-button" data-hs-mail-draft hidden>{escape(copy[2])}</a>',fields,count=1,flags=re.S)
+            fields=re.sub(r'<p data-status[^>]*>.*?</p>',f'<p data-status role="status" aria-live="polite">{escape(copy[0])}</p>',fields,count=1,flags=re.S)
+            return fields.replace('</form>','</div>')
+        s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',compose,s,count=1,flags=re.S)
+        assert n==1 and 'data-hs-contact' not in s and 'data-hs-mailto' in s
     s=replace_html(s)
     assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
     assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
@@ -129,7 +144,37 @@ for route in primary:
 runtime=DST/'assets/photography-focus.js'
 js=runtime.read_text();marker="  const form=document.querySelector('[data-hs-contact]');"
 assert js.count(marker)==1 and js.rstrip().endswith('})();')
-js=js.split(marker,1)[0].replace('HIPStudio photography review shell. No external runtime requests in review.','HIPStudio static publication: local menu and reference archive only.')+'})();\n'
+# Static browser code has no network submission capability.
+email_composer=r"""
+  const composer=document.querySelector('[data-hs-mailto]');
+  if(composer){
+    const button=composer.querySelector('[data-hs-prepare-mail]'),draft=composer.querySelector('[data-hs-mail-draft]'),status=composer.querySelector('[data-status]');
+    const locale=composer.dataset.language;
+    const c={
+      hu:{subject:'HIPStudio – megkeresés',labels:['Név','E-mail','Cég','Telefon','Szolgáltatás','Cél','Üzenet'],ready:'A levél elkészült. Nyissa meg a levelezőben, ellenőrizze, és küldje el.'},
+      en:{subject:'HIPStudio – enquiry',labels:['Name','Email','Company','Phone','Service','Goal','Message'],ready:'Your email is prepared. Open it in your mail application, review it and send it.'},
+      de:{subject:'HIPStudio – Anfrage',labels:['Name','E-Mail','Unternehmen','Telefon','Leistung','Ziel','Nachricht'],ready:'Die E-Mail ist vorbereitet. Öffnen Sie sie im E-Mail-Programm, prüfen Sie sie und versenden Sie sie.'}
+    }[locale];
+    const fields=['name','email','company','phone','service','goal','message'];
+    const get=name=>composer.querySelector('[name="'+name+'"]');
+    const original=status.textContent;
+    const qs=new URLSearchParams(location.search);
+    const alias={photo:'other',broadcast:'streaming',video:'production',business:'other'};
+    const preset=alias[qs.get('service')]||qs.get('service');
+    if([...get('service').options].some(o=>o.value===preset))get('service').value=preset;
+    if([...get('goal').options].some(o=>o.value===qs.get('goal')))get('goal').value=qs.get('goal');
+    const reset=()=>{draft.hidden=true;draft.removeAttribute('href');status.textContent=original;};
+    composer.addEventListener('input',reset);composer.addEventListener('change',reset);
+    button.disabled=false;
+    button.addEventListener('click',()=>{
+      for(const field of [...composer.querySelectorAll('input,select,textarea')])if(!field.reportValidity())return;
+      const lines=fields.map((name,i)=>{const node=get(name);const value=node.tagName==='SELECT'?(node.value?node.selectedOptions[0].textContent.trim():''):node.value.trim();return value?c.labels[i]+': '+value:null;}).filter(Boolean);
+      draft.href='mailto:info@hipstudio.hu?subject='+encodeURIComponent(c.subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
+      draft.hidden=false;status.textContent=c.ready;draft.focus();
+    });
+  }
+"""
+js=js.split(marker,1)[0].replace('HIPStudio photography review shell. No external runtime requests in review.','HIPStudio static publication: local menu, reference archive and manual email composer.')+email_composer+'})();\n'
 assert 'fetch(' not in js and 'FormData' not in js and 'data-hs-contact' not in js
 runtime.write_text(js)
 
@@ -203,7 +248,7 @@ ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előn
 ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
 write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301','canonicalOrigin':ORIGIN,'counts':counts,'routes':published_rows,'futureFullEdgeRedirects':'not activated; separate gate remains closed'})
 M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
-M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False
+M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True
 for legacy in M['photographyFocusLegacy']:
     legacy['status']='public_noindex_legacy_notice_not_server_redirect'
 write_json(DST/'platform-build.json',M)
@@ -217,7 +262,7 @@ for row in published_rows:
     files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
 for name in ('robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
-for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp')):
+for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp')):
     name=str(image.relative_to(DST))
     files['/'+name]=name
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
