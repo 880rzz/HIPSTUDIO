@@ -116,6 +116,7 @@
   const legacy={photo:'other',broadcast:'streaming',video:'production',business:'other'};
   const preset=legacy[qs.get('service')]||qs.get('service');
   if(allowed.has(preset))form.elements.service.value=preset;
+  const goalPreset=qs.get('goal'); if(goalPreset&&[...form.elements.goal.options].some(o=>o.value===goalPreset))form.elements.goal.value=goalPreset;
   let requestId='',pending=false,accepted=false;
   const enabled=endpoint.startsWith('https://') && form.dataset.mode==='production';
   submit.disabled=!enabled;
@@ -129,7 +130,8 @@
     if(service&&!allowed.has(service))return;
     if(fd.get('website'))return;
     if(!requestId){if(!globalThis.crypto?.randomUUID){status.textContent=copy.error;return;}requestId=crypto.randomUUID();}
-    const payload={payload_version:'hipstudio-contact-v1',request_id:requestId,language:locale,name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),company:String(fd.get('company')||'').trim(),phone:String(fd.get('phone')||'').trim(),service,message:String(fd.get('message')||'').trim(),privacy_acknowledged:fd.get('privacy_acknowledged')==='on',website:''};
+    const goal=form.elements.goal.selectedOptions[0]; const goalText=goal?.value?goal.textContent.trim():''; const brief=String(fd.get('message')||'').trim();
+    const payload={payload_version:'hipstudio-contact-v1',request_id:requestId,language:locale,name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),company:String(fd.get('company')||'').trim(),phone:String(fd.get('phone')||'').trim(),service,message:goalText?goalText+'\n\n'+brief:brief,privacy_acknowledged:fd.get('privacy_acknowledged')==='on',website:''};
     pending=true;submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent=copy.sending;
     try{
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),credentials:'omit'});

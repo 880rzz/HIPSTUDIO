@@ -270,6 +270,12 @@ for route in F['primaryRoutes']:
                 assert (a.get('width'),a.get('height'))==('640','420') and sha256((D/source.lstrip('/')).read_bytes()).digest()==sha256((R/source.lstrip('/')).read_bytes()).digest()
                 continue
             assert not is_home,(route,'The homepage may only show its original line drawing')
+            if source=='/assets/focus-team-portraits/nemeth-timea.webp':
+                profile=json.loads((R/'content/focus-contact-profile.json').read_text())
+                assert route in C['routes']['contact'].values() and a.get('alt')==profile['name']
+                assert (int(a['width']),int(a['height']))==(profile['width'],profile['height'])
+                assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==profile['sha256']
+                continue
             if source in LOGO_PATHS:
                 logo=LOGO_PATHS[source]
                 assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
@@ -401,7 +407,7 @@ for route in F['primaryRoutes']:
     if route in C['routes']['contact'].values():
         assert 'data-mode="review" data-endpoint=""' in html
         assert 'type="submit" disabled' in html and 'name="privacy_acknowledged" required' in html
-        for field in ('name','email','company','phone','service','message','website'):
+        for field in ('name','email','company','phone','service','goal','message','website'):
             assert 'name="'+field+'"' in html
     for service in C['services']:
         if route in C['routes'][service['key']].values():
@@ -414,7 +420,7 @@ for route in F['primaryRoutes']:
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
         assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'href="#request"' in html
     if route in C['routes']['contact'].values():
-        assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other'}
+        assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other','goal-portrait','goal-brand','goal-event','goal-production','goal-podcast','goal-stream','goal-other'}
     if route in C['routes']['partners'].values():
         assert len(re.findall(r'data-partner-logo=',html))==len(LOGOS)
         node=next(x for x in graph if x.get('@type')=='ItemList')
@@ -599,7 +605,12 @@ for lang in ('hu','en','de'):
     assert re.findall(r'data-story-chapter="([^"]+)"',about)==[part['id'] for part in story['sections']]
     for part in story['sections']:
         from html import escape
-        assert escape(part['heading'][lang],quote=True) in about and escape(part['body'][lang],quote=True) in about
+        assert escape(part['heading'][lang],quote=True) in about
+        assert escape(part['body'][lang],quote=True) in re.sub(r'</?a\b[^>]*>','',about)
+        for link in part.get('referenceLinks',[]):
+            target=C['routes']['references'][lang]+'#'+link['anchor']
+            assert 'href="'+target+'"' in about and 'class="hs-story-reference"' in about
+            assert 'id="'+link['anchor']+'"' in refs
         assert part['body'][lang] in (D/'llms.txt').read_text()
     assert 'id="story-sources"' in about and all(u in about for u in story['interview']['videos']+[story['interview']['playlist']])
     visible_about=re.search(r'<main id="main">(.*?)</main>',about,re.S)[1]
@@ -609,6 +620,9 @@ for lang in ('hu','en','de'):
     assert C['positioning'][lang] not in visible_partner and 'https://www.vikospeier.com/' not in visible_partner
     contact=(D/C['routes']['contact'][lang].strip('/')/'index.html').read_text()
     visible_contact=re.search(r'<main id="main">(.*?)</main>',contact,re.S)[1]
+    profile=json.loads((R/'content/focus-contact-profile.json').read_text())
+    assert profile['name'] in visible_contact and escape(profile['bio'][lang],quote=True) in visible_contact
+    assert rights['teamPortraits'][0]['creditText']=='HIPStudio' and 'creator' not in rights['teamPortraits'][0]
     assert all(x not in visible_contact for x in ('Stúdióüzemeltető:','Studio operator:','Studiobetreiberin:'))
     # No public roster, biographies or profile list; the actual founder and current operators remain.
     for html in (home,about):

@@ -26,7 +26,7 @@ for i in range(7):
     except Exception as e:
         if i==6:raise
         print('Waiting for exact new public manifest:',str(e)[:160],flush=True);time.sleep(15)
-targets=m['sha256'];assert len(targets)==111
+targets=m['sha256'];assert len(targets)==112
 def check(pair):
     path,digest=pair
     try:

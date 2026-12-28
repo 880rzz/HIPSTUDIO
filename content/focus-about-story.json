@@ -1,136 +1,220 @@
 {
   "version": "2026-12-27-team-history-v1",
   "headline": {
-    "hu": "Így találtuk meg a közös utunkat.",
-    "en": "How we found our way together.",
-    "de": "Wie wir unseren gemeinsamen Weg gefunden haben."
+    "hu": "Hogyan lettünk HIPStudio?",
+    "en": "How HIPStudio came to be",
+    "de": "Wie HIPStudio entstand"
   },
   "lead": {
-    "hu": "Nagy öröm számunkra visszagondolni arra a több mint húsz évre, amelyben a fotózásból, a filmekből és a közös munkából a HIPStudio története kialakult. A jó képnél mindig fontos volt számunkra az is, hogy kihez jut el és mit tud átadni.",
-    "en": "It is a real pleasure to look back on more than twenty years of photography, film and working together that shaped HIPStudio. Beyond making a good image, we have always cared about who sees it and what it conveys.",
-    "de": "Wir blicken mit großer Freude auf mehr als zwanzig Jahre Foto, Film und gemeinsame Arbeit zurück, aus denen sich die Geschichte von HIPStudio entwickelt hat. Über das gute Bild hinaus hat uns immer interessiert, wen es erreicht und was es vermittelt."
+    "hu": "Négy fotós kezdett együtt dolgozni 2005-ben. Egy évvel később lett a közös munkából HIPStudio. A fotózás mellé idővel filmek, közvetítések és teljes produkciók kerültek.",
+    "en": "Four photographers began working together in 2005. A year later that collaboration became HIPStudio. Over time, film, live broadcasts and full productions joined photography.",
+    "de": "2005 begannen vier Fotografen zusammenzuarbeiten. Ein Jahr später entstand daraus HIPStudio. Mit der Zeit kamen zum Fotografieren Filme, Liveübertragungen und ganze Produktionen hinzu."
   },
   "sections": [
     {
       "id": "beginnings",
       "heading": {
-        "hu": "Négy fotós, egy közös elképzelés.",
-        "en": "Four photographers, one shared idea.",
-        "de": "Vier Fotografen, eine gemeinsame Idee."
+        "hu": "A kezdetek",
+        "en": "The beginnings",
+        "de": "Die Anfänge"
       },
       "body": {
-        "hu": "2005-ben négy fotósként kezdtünk együtt dolgozni. Akkoriban annak is nagyon nagy jelentősége volt, hogy egy esti rendezvény után másnap reggel már ott legyenek a fotók az interneten. Még a névjegyünket is úgy terveztük, hogy ha egy buli után a zsebben marad, kibírja a mosást. Jó volt megtapasztalni, hogy a kreativitás mennyit segít a gyakorlati kérdésekben is. 2006. február 27-én ebből a közös munkából született meg a HIPStudio márka.",
-        "en": "In 2005, four photographers began working together. Back then, it mattered enormously that photos from an evening event were online the following morning. We even designed business cards to survive the wash if they stayed in a pocket after a party. It was good to discover how useful creativity could be in solving practical problems. On 27 February 2006, HIPStudio grew out of that collaboration.",
-        "de": "2005 begannen vier Fotografen gemeinsam zu arbeiten. Damals war es besonders wichtig, dass die Fotos einer Abendveranstaltung schon am nächsten Morgen online standen. Selbst unsere Visitenkarten gestalteten wir so, dass sie die Wäsche überstanden, falls sie nach einer Party in der Tasche blieben. Wir erlebten, wie hilfreich Kreativität auch bei praktischen Fragen sein kann. Am 27. Februar 2006 entstand aus dieser Zusammenarbeit HIPStudio."
+        "hu": "2005-ben négy fotósként kezdtünk együtt dolgozni. Az esti események fotóit másnap reggel már az interneten lehetett látni. A névjegyünket is úgy készítettük, hogy túlélje a mosást, ha egy buli után a zsebben maradt. 2006. február 27-én ebből született meg a HIPStudio.",
+        "en": "Four of us began working together in 2005. Photos from evening events were online the next morning. We even made our business cards washable in case they stayed in a pocket after a party. HIPStudio grew out of this on 27 February 2006.",
+        "de": "2005 begannen wir zu viert zu fotografieren. Die Fotos der Abendveranstaltungen waren am nächsten Morgen online. Selbst unsere Visitenkarten mussten eine Wäsche überstehen, falls sie nach einer Party in der Tasche blieben. Daraus entstand am 27. Februar 2006 HIPStudio."
       },
       "sources": [
         "zarido-1",
         "flugos-team",
         "company-history"
-      ]
+      ],
+      "referenceLinks": []
     },
     {
       "id": "nightlife",
       "heading": {
-        "hu": "Egy éjszaka alatt, az első képtől a kész filmig.",
-        "en": "From the first photograph to a finished film, overnight.",
-        "de": "Über Nacht, vom ersten Foto bis zum fertigen Film."
+        "hu": "A kluboktól a filmekig",
+        "en": "From clubs to films",
+        "de": "Von Clubs zu Filmen"
       },
       "body": {
-        "hu": "Az éjszakai klubok és az autós rendezvények után egyre többféle feladatot kaptunk. A Hungaroring programjai, a Roxy Rádió, a Rise FM és a Coke Club munkái során tanultuk meg igazán, milyen fontos, hogy egy ilyen helyzetben a csapat jól működjön együtt. Egy pillanatot nem lehet újrarendezni. A Coke Club rendezvényeiről például másnap reggelre a rövid film is készen volt. Így lett a fotó, a film és a digitális kommunikáció fokozatosan közös feladat.",
-        "en": "After nightclubs and automotive events, the assignments gradually became more varied. The Hungaroring programmes and our work with Roxy Rádió, Rise FM and Coke Club taught us how important it is for a team to work well together. A moment cannot be restaged. At Coke Club events, for instance, the short film was ready by the next morning. Photography, film and digital communication gradually became part of the same job.",
-        "de": "Nach Nachtclubs und Automobilveranstaltungen wurden die Aufgaben immer vielfältiger. Bei den Programmen am Hungaroring und der Arbeit für Roxy Rádió, Rise FM und Coke Club lernten wir, wie wichtig das Zusammenspiel des Teams ist. Einen Moment kann man nicht nachstellen. Bei den Veranstaltungen des Coke Club war zum Beispiel schon am nächsten Morgen der Kurzfilm fertig. So wurden Foto, Film und digitale Kommunikation nach und nach zu einer gemeinsamen Aufgabe."
+        "hu": "Az éjszakai klubok és az autós rendezvények mellett a Roxy Rádió, a Rise FM és a Coke Club munkáin is dolgoztunk. Egy rendezvényen nincs második felvétel a döntő pillanatról. A fotósoknak és a filmeseknek ezért együtt kellett gondolkodniuk. A Coke Club rövid filmjei például másnap reggelre elkészültek.",
+        "en": "Alongside nightclubs and automotive events, we worked on projects for Roxy Radio, Rise FM and Coke Club. At an event, there is no second take of a decisive moment. Photographers and filmmakers had to work together. For example, the short Coke Club films were ready by the next morning.",
+        "de": "Neben Nachtclubs und Automobilveranstaltungen arbeiteten wir an Projekten für Roxy Radio, Rise FM und Coke Club. Bei einer Veranstaltung lässt sich ein entscheidender Moment nicht wiederholen. Fotografen und Filmemacher mussten deshalb zusammenarbeiten. Die kurzen Coke Club-Filme waren zum Beispiel am nächsten Morgen fertig."
       },
       "sources": [
         "zarido-1",
         "founder-archive"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "Roxy Rádió",
+            "en": "Roxy Radio",
+            "de": "Roxy Radio"
+          },
+          "anchor": "reference-film-XbYEqSck8cY"
+        },
+        {
+          "label": {
+            "hu": "Rise FM",
+            "en": "Rise FM",
+            "de": "Rise FM"
+          },
+          "anchor": "reference-film-xybbrNusPCI"
+        },
+        {
+          "label": {
+            "hu": "Coke Club",
+            "en": "Coke Club",
+            "de": "Coke Club"
+          },
+          "anchor": "reference-film-Cb-mKUvtQeY"
+        }
       ]
     },
     {
       "id": "community",
       "heading": {
-        "hu": "Amikor a tartalom közösséget teremt.",
-        "en": "When content brings people together.",
-        "de": "Wenn Inhalte Gemeinschaft schaffen."
+        "hu": "A Flúgos Futam",
+        "en": "The Flúgos Futam",
+        "de": "Die Flúgos Futam"
       },
       "body": {
-        "hu": "2009-ben egy számunkra nagyon kedves irányba indultunk el: megszületett a később Flúgos Futamként ismert jótékonysági rendezvénysorozat. Az autók, játékos kihívások és a közös élmények mögött az állt, hogy segítsünk a gyermekeknek. A támogatott ügyek között szerepelt a fóti gyermekváros, a Magyar Gyermekmentő Alapítvány, a miskolci Ronald Ház és a Heim Pál Gyermekkórház. Hálásak vagyunk ezért a tapasztalatért, mert megmutatta nekünk, hogy ha egy ügy valóban fontos, a kommunikáció embereket tud mellé állítani.",
-        "en": "In 2009, we began something particularly close to our hearts: the charity event series that became known as the Flúgos Futam. Behind the cars, playful challenges and shared experiences was the aim of helping children. Supported causes included the children’s home in Fót, the Hungarian Children’s Rescue Foundation, Ronald House in Miskolc and Heim Pál Children’s Hospital. We are grateful for the experience: it showed us that communication can bring people together behind a cause that genuinely matters.",
-        "de": "2009 begannen wir etwas, das uns besonders am Herzen lag: die Benefizveranstaltungsreihe, die später als Flúgos Futam bekannt wurde. Hinter den Autos, spielerischen Herausforderungen und gemeinsamen Erlebnissen stand das Ziel, Kindern zu helfen. Zu den unterstützten Einrichtungen gehörten das Kinderheim in Fót, die Ungarische Kinderrettungsstiftung, das Ronald-Haus in Miskolc und das Heim-Pál-Kinderkrankenhaus. Wir sind dankbar für diese Erfahrung, denn sie zeigte uns, dass Kommunikation Menschen für ein wirklich wichtiges Anliegen zusammenbringen kann."
+        "hu": "2009-ben indult el a Flúgos Futam jótékonysági rendezvénysorozat. Autós túrákat és játékos feladatokat szerveztünk, hogy gyermekeket segítő szervezeteket támogassunk. Az első évek élményei ma is meghatározzák, hogyan gondolkodunk a közös munkáról.",
+        "en": "The Flúgos Futam charity event series started in 2009. We organised motoring tours and playful challenges to support organisations helping children. Those early experiences still shape how we work together.",
+        "de": "2009 startete die Wohltätigkeitsreihe Flúgos Futam. Mit Autotouren und spielerischen Aufgaben unterstützten wir Organisationen, die Kindern helfen. Die Erfahrungen aus diesen ersten Jahren prägen unsere Zusammenarbeit bis heute."
       },
       "sources": [
         "zarido-1",
         "flugos-team",
         "flugos-reference"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "Flúgos Futam",
+            "en": "Flúgos Futam",
+            "de": "Flúgos Futam"
+          },
+          "anchor": "reference-entry-0f5188403d890d765b10"
+        }
       ]
     },
     {
       "id": "broadcast",
       "heading": {
-        "hu": "Nemcsak rögzítettük, hanem közvetítettük is.",
-        "en": "We did more than record: we went live.",
-        "de": "Wir zeichneten nicht nur auf, wir übertrugen live."
+        "hu": "Amikor élőben kellett dolgozni",
+        "en": "Working live",
+        "de": "Live arbeiten"
       },
       "body": {
-        "hu": "2012-ben a miskolci A Város Hangja énekes tehetségkutató kapcsán ismét új tapasztalatokat szereztünk. A Varga Zsuzsa vezette projekt szervezési és szponzorációs feladatai, a videózás és az élő internetes közvetítés jóval többet jelentettek egy rendezvényfotózásnál. A HIPStudio a versenyhez kapcsolódó videóklip elkészítésében is közreműködött. Az évek során így kapcsolódtak össze a fotós és filmes munkáink, a reklámfilmektől és zenei klipektől a konferenciákig és vállalati rendezvényekig.",
-        "en": "In 2012, the A Város Hangja singing competition in Miskolc brought new experiences. The organisation and sponsorship tasks connected to the project led by Varga Zsuzsa, video and live online broadcasting went far beyond event photography. HIPStudio also contributed to the competition’s music video. Over the years our photography and film work became increasingly connected, from commercials and music videos to conferences and corporate events.",
-        "de": "2012 sammelten wir beim Gesangswettbewerb A Város Hangja in Miskolc erneut neue Erfahrungen. Organisation und Sponsoring im Zusammenhang mit dem von Varga Zsuzsa geleiteten Projekt, Video und Liveübertragung im Internet gingen weit über Veranstaltungsfotografie hinaus. HIPStudio wirkte auch am Musikvideo des Wettbewerbs mit. Im Laufe der Jahre verbanden sich unsere Foto- und Filmarbeiten immer stärker, von Werbefilmen und Musikvideos bis hin zu Konferenzen und Firmenveranstaltungen."
+        "hu": "2012-ben a miskolci A Város Hangja énekes tehetségkutató új feladatokat hozott. A Varga Zsuzsa vezette projektben a szervezést, a szponzorációt, a videózást és az online közvetítést is össze kellett hangolni. A HIPStudio a versenyhez kapcsolódó videóklip elkészítésében működött közre.",
+        "en": "In 2012, the Miskolc singing competition A Város Hangja brought new tasks. The project led by Varga Zsuzsa involved coordination of organisation, sponsorship, video and an online broadcast. HIPStudio contributed to the competition’s music video.",
+        "de": "2012 brachte der Gesangswettbewerb A Város Hangja in Miskolc neue Aufgaben. Im von Varga Zsuzsa geleiteten Projekt mussten Organisation, Sponsoring, Video und Onlineübertragung zusammengebracht werden. HIPStudio wirkte am Musikvideo des Wettbewerbs mit."
       },
       "sources": [
         "zarido-1",
         "minap",
         "varos-reference"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "A Város Hangja",
+            "en": "A Város Hangja",
+            "de": "A Város Hangja"
+          },
+          "anchor": "reference-entry-4103943ff2278fe6e571"
+        }
       ]
     },
     {
       "id": "art",
       "heading": {
-        "hu": "Az alkotói látásmód a munkánk része.",
-        "en": "An artistic perspective is part of our work.",
-        "de": "Die künstlerische Sichtweise gehört zu unserer Arbeit."
+        "hu": "A fotózás másik oldala",
+        "en": "Another side of photography",
+        "de": "Eine andere Seite der Fotografie"
       },
       "body": {
-        "hu": "Számunkra a fotózás mindig többről szólt, mint egy technikailag jó felvétel elkészítéséről. A reklám és a rendezvénydokumentáció mellett teret adtunk a művészi portrénak, a személyes történeteknek és a különböző alkotói látásmódoknak is. Az alapító önálló kiállításai és könyvei, majd a fotográfiai technológiához és oktatáshoz kapcsolódó szakmai tapasztalatai tovább gazdagították ezt a szemléletet. Mindig azt keressük, milyen kép áll igazán közel az adott emberhez, márkához vagy történethez.",
-        "en": "For us, photography has always meant more than producing a technically good image. Alongside advertising and event documentation, we have made room for artistic portraits, personal stories and different creative perspectives. The founder’s independent exhibitions and books, followed by professional experience in photographic technology and education, enriched that approach. We look for images that genuinely suit the person, brand or story.",
-        "de": "Fotografie bedeutete für uns immer mehr als eine technisch gute Aufnahme. Neben Werbung und Veranstaltungsdokumentation ließen wir Raum für künstlerische Porträts, persönliche Geschichten und unterschiedliche kreative Sichtweisen. Die eigenständigen Ausstellungen und Bücher des Gründers und seine beruflichen Erfahrungen in Fototechnik und Ausbildung bereicherten diesen Ansatz. Wir suchen nach Bildern, die wirklich zum jeweiligen Menschen, zur Marke oder zur Geschichte passen."
+        "hu": "A rendezvények és a reklámok mellett kollégáinknak saját alkotói munkára is szükségük volt. Az alapító önálló munkái közül a Magyar nők New Yorkban, a Szösszenetek és a The Frame három különböző állomás. A művészi portrék és a személyes történetek máig jelen vannak a közös munkában.",
+        "en": "Alongside events and advertising, our colleagues needed space for their own creative work. Hungarian Women in New York, Szösszenetek and The Frame are three distinct milestones in our founder’s independent work. Artistic portraits and personal stories still inform our work together.",
+        "de": "Neben Veranstaltungen und Werbung brauchten unsere Kollegen Raum für eigene künstlerische Arbeit. Magyar nők New Yorkban, Szösszenetek und The Frame sind drei unterschiedliche Stationen im eigenständigen Werk unseres Gründers. Künstlerische Porträts und persönliche Geschichten prägen unsere gemeinsame Arbeit bis heute."
       },
       "sources": [
         "zarido-2",
         "zarido-3",
         "founder-archive"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "Magyar nők New Yorkban",
+            "en": "Hungarian Women in New York",
+            "de": "Magyar nők New Yorkban"
+          },
+          "anchor": "reference-entry-3077d0dfcc3c9389a327"
+        },
+        {
+          "label": {
+            "hu": "Szösszenetek",
+            "en": "Szösszenetek",
+            "de": "Szösszenetek"
+          },
+          "anchor": "reference-entry-d7b4f5ebf7bb05ed2b5f"
+        },
+        {
+          "label": {
+            "hu": "The Frame",
+            "en": "The Frame",
+            "de": "The Frame"
+          },
+          "anchor": "reference-entry-a022d6cffd4fd3f61ece"
+        }
       ]
     },
     {
       "id": "creative-production",
       "heading": {
-        "hu": "A stúdióból kommunikációs műhely.",
-        "en": "From a studio to a communications workshop.",
-        "de": "Vom Studio zur Kommunikationswerkstatt."
+        "hu": "Egy kép helyett egész produkciók",
+        "en": "From a single image to full productions",
+        "de": "Vom Einzelbild zur ganzen Produktion"
       },
       "body": {
-        "hu": "2018-tól egyre tudatosabban foglalkoztunk a vállalati tartalomgyártással. A tapasztalatunk az volt, hogy egyre többen nem egyetlen felvételt kértek, hanem a különböző felületekre illő, egymással összhangban készült anyagokat. A 2019-es kazanyi WorldSkills eseményről megjelent szakmai magazin a HIPStudio Kft.-t is megjelölte a fotók forrásaként. A fotó és a film mellett idővel a podcast, a többkamerás közvetítés és a teljes kreatív produkció szervezése is a munkánk része lett. Minden feladathoz azokat a kollégákat választjuk, akik az adott területen tudnak segíteni.",
-        "en": "From 2018 onward, we focused more deliberately on corporate content production. We found that more people were asking for coherent material suited to different channels, rather than a single image. A professional magazine covering WorldSkills in Kazan in 2019 also named HIPStudio Kft. as a source of photographs. Over time, podcasts, multicamera broadcasts and full creative production coordination joined photography and film in our work. We choose colleagues who can help in the particular area required.",
-        "de": "Ab 2018 beschäftigten wir uns verstärkt mit der Content-Produktion für Unternehmen. Wir stellten fest, dass immer mehr Menschen nicht eine einzelne Aufnahme, sondern aufeinander abgestimmtes Material für unterschiedliche Kanäle brauchten. Ein Fachmagazin über die WorldSkills 2019 in Kasan nannte auch HIPStudio Kft. als Fotoquelle. Mit der Zeit kamen Podcast, Mehrkamera-Liveübertragung und die Organisation kompletter Kreativproduktionen zu Foto und Film hinzu. Für jede Aufgabe wählen wir die Kolleginnen und Kollegen aus, die im jeweiligen Bereich helfen können."
+        "hu": "2018-tól egyre több vállalati feladatban együtt terveztük a fotókat és filmeket. A 2019-es kazanyi WorldSkills eseményről megjelent szakmai magazin a HIPStudio Kft.-t is megjelölte a képek forrásaként. Később a podcast, a többkamerás közvetítés és a teljes produkciószervezés is bekerült a munkáink közé.",
+        "en": "From 2018 onward, more corporate projects involved planning photographs and films together. The trade magazine covering WorldSkills Kazan 2019 also named HIPStudio Kft. as a source of photographs. Later, podcasts, multicamera broadcasts and full production coordination became part of our work.",
+        "de": "Ab 2018 planten wir in immer mehr Unternehmensprojekten Fotos und Filme gemeinsam. Das Fachmagazin über WorldSkills Kazan 2019 nannte auch HIPStudio Kft. als Bildquelle. Später kamen Podcasts, Mehrkameraübertragungen und die gesamte Produktionsorganisation hinzu."
       },
       "sources": [
         "worldskills",
         "founder-archive",
         "company-production"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "WorldSkills",
+            "en": "WorldSkills Kazan 2019",
+            "de": "WorldSkills Kazan 2019"
+          },
+          "anchor": "reference-film-KeLVKz1jmgg"
+        }
       ]
     },
     {
       "id": "today",
       "heading": {
-        "hu": "Húsz év után is ugyanaz a kíváncsiság.",
-        "en": "The same curiosity, twenty years later.",
-        "de": "Nach zwanzig Jahren dieselbe Neugier."
+        "hu": "Ma",
+        "en": "Today",
+        "de": "Heute"
       },
       "body": {
-        "hu": "Ma önálló szakmai partnereinkkel dolgozunk együtt, és nagyon örülünk annak, hogy ennyiféle alkotói látásmód találkozik a csapatban. Egy portré, egy reklámfilm vagy egy élő közvetítés megtervezésekor először szeretnénk megérteni, mi az Ön célja, kikhez szeretne szólni, és mi az a megoldás, amely valóban illik ehhez. Jó érzés, ha közösen találjuk meg a választ.",
-        "en": "Today we work with independent professional partners and are delighted to have so many different creative perspectives in the team. When planning a portrait, a commercial or a live broadcast, we first want to understand your goal, whom you wish to reach and what approach truly suits it. It is rewarding to find the answer together.",
-        "de": "Heute arbeiten wir mit unabhängigen Fachpartnern zusammen und freuen uns über die vielen unterschiedlichen kreativen Sichtweisen im Team. Ob Porträt, Werbefilm oder Liveübertragung: Zunächst möchten wir Ihr Ziel verstehen, wen Sie erreichen wollen und welcher Ansatz wirklich dazu passt. Es ist schön, die Antwort gemeinsam zu finden."
+        "hu": "Ma Budapestről, önálló szakmai partnereinkkel dolgozunk. Van, aki portréra, van, aki filmre, más egy rendezvény közvetítésére kér bennünket. A feladat ismeretében választjuk ki a résztvevőket és egyeztetjük a részleteket.",
+        "en": "Today we work from Budapest with independent professional partners. Some people need a portrait, others a film or an event broadcast. We choose the people involved and agree the details once we understand the assignment.",
+        "de": "Heute arbeiten wir von Budapest aus mit selbstständigen Fachpartnern. Manche Menschen brauchen ein Porträt, andere einen Film oder die Übertragung einer Veranstaltung. Je nach Aufgabe bestimmen wir die Beteiligten und stimmen die Details ab."
       },
-      "sources": []
+      "sources": [],
+      "referenceLinks": []
     }
   ],
   "sources": [
