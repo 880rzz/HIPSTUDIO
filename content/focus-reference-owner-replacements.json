@@ -2081,6 +2081,314 @@
       },
       "assetKind": "documentary-full-source-screenshot",
       "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-7e6ad02adefc2f4e79e9",
+      "withheldPath": "/assets/focus-reference-archive/62cab39f62d8-fotosviadal-2025-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-7e6ad02adefc2f4e79e9.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "c16baa184d25289d4df73dbd5af8195f80dfd86fd9a63e6ce6de1fdc8156eae8",
+      "sourceUrl": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+      "sourceImageUrl": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+      "sourceImageSha256": "6812a199d83f915a4806631d3fe0af5a2143385670dbff2bdc61b62c1c91da16",
+      "creatorName": null,
+      "creditText": "Pannon Fényképészkör Egyesület",
+      "originalCredit": "Pannon Fényképészkör Egyesület; Császár László – cikk szerzője; a csoportkép fotósa nincs megjelölve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original full desktop publisher viewport with logo, article heading, date 2025-06-01, article byline and actual adult group photograph showing PFE and Fotósviadal event banners. Article byline is not photographer attribution.",
+      "alt": {
+        "hu": "IX. Fotósviadal – a Pannon Fényképészkör eredeti cikke a csoportfotóval",
+        "en": "IX Fotósviadal – original Pannon Fényképészkör article with group photograph",
+        "de": "IX. Fotósviadal – ursprünglicher Artikel des Pannon Fényképészkör mit Gruppenfoto"
+      },
+      "label": {
+        "hu": "Eredeti, teljes asztali forrásnézet a megjelent fotóval.",
+        "en": "Original full desktop source view with published photograph.",
+        "de": "Ursprüngliche vollständige Desktop-Quellenansicht mit veröffentlichtem Foto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-73cde84b0274e5c46a27",
+      "withheldPath": "/assets/focus-reference-archive/659b38f2328b-fotosviadal-veszprem-2021-model-photography-slot-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-73cde84b0274e5c46a27.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "e8e0ff8bfb47da0feb8e522f8b71eda50be506bac8e606bd369231e37251307f",
+      "sourceUrl": "https://fotosviadal.hu/fotosviadal-hetvege-2021/",
+      "sourceImageUrl": "https://fotosviadal.hu/fotosviadal-hetvege-2021/",
+      "sourceImageSha256": "9e4bad64d08db78ac55f6eebfbabc666cbdb08b554402ef4c36803480e24642f",
+      "creatorName": null,
+      "creditText": "Fotósviadal",
+      "originalCredit": "Fotósviadal – előadói programoldal; Bánhalmi Norbert portréja, a portré fotósa nincs megjelölve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact full desktop official Fotósviadal 2021 programme speaker section, sticky publisher logo, named Bánhalmi portrait and accompanying text explicitly naming the model-photography lecture. It is the official speaker portrait, not a photograph of the lecture.",
+      "alt": {
+        "hu": "Bánhalmi Norbert portréja és modellfotózás-előadása a Fotósviadal 2021 eredeti előadói programoldalán",
+        "en": "Norbert Bánhalmi portrait and model-photography lecture on the original Fotósviadal 2021 programme",
+        "de": "Norbert Bánhalmi und sein Model-Fotografie-Vortrag im ursprünglichen Fotósviadal-Programm 2021"
+      },
+      "label": {
+        "hu": "Eredeti előadói programoldal, nem helyszíni fotó.",
+        "en": "Original speaker programme, not an on-site photograph.",
+        "de": "Ursprüngliches Vortragsprogramm, kein Veranstaltungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-e7c9fcee17bf80f8db6f",
+      "withheldPath": "/assets/focus-reference-archive/c7ca58530def-youtube-vu8YhpasTxE.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-e7c9fcee17bf80f8db6f.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "cef47bbb63342e364d86502a662d1551da0673c69be14d349f4bc0b095efdd6b",
+      "sourceUrl": "https://www.bme.hu/hirek/20130116/robonaut_2013",
+      "sourceImageUrl": "https://www.bme.hu/hirek/20130116/robonaut_2013",
+      "sourceImageSha256": "a8580e532dc5395643d2a6c37d4ef29e928d1e1161c585d521be07ba4c5ad95b",
+      "creatorName": null,
+      "creditText": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+      "originalCredit": "Fotók: a Villamosmérnöki és Informatikai Kar SPOT Fotóköre, Bányász Gábor, ill. HIPStudio.hu (kollektív publikációs kredit, egyéni szerző nincs azonosítva).",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original full desktop viewport of BME article 2013-01-16 at the final published actual awards-group photograph and original collective photo credit; official BME identity visible in site banner. Actual RobonAUT 2013 event documentation, not a still from the HIPStudio teaser; no individual image authorship inferred.",
+      "alt": {
+        "hu": "RobonAUT 2013 – a BME eredeti beszámolója a díjazottak fotójával és kollektív fotókredittel",
+        "en": "RobonAUT 2013 – original BME article with awards group photo and collective photo credit",
+        "de": "RobonAUT 2013 – ursprünglicher BME-Bericht mit Gruppenfoto der Ausgezeichneten und kollektivem Bildnachweis"
+      },
+      "label": {
+        "hu": "Eredeti forrásnézet a versenyfotóval és kollektív kredittel; nem a beharangozó film képkockája.",
+        "en": "Original source view with competition photograph and collective credit; not a teaser film frame.",
+        "de": "Ursprüngliche Quellenansicht mit Wettbewerbsfoto und kollektivem Bildnachweis; kein Standbild der Vorschau."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-d684959cb51bc2ea06ef",
+      "withheldPath": "/assets/focus-reference-archive/e75630d7232e-banhalmi-art-2019-meses-konyv-book-heading.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-d684959cb51bc2ea06ef.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "e2735bcc349be9a3ca905061791d205db7eea78e1edd704c9873eb0cdfffcbe8",
+      "sourceUrl": "https://www.banhalmi.art/hu/books/book-meses-konyv.html",
+      "sourceImageUrl": "https://www.banhalmi.art/hu/books/book-meses-konyv.html",
+      "sourceImageSha256": "adc701f41df93fd7f12fd88000f6674f37ad37c5b1e45974f707ae193d6b6d88",
+      "creatorName": null,
+      "creditText": "BANHALMI ART",
+      "originalCredit": "BANHALMI ART – a könyv fotográfiai közreműködője Bánhalmi Norbert; borító önálló szerzői joga nincs megállapítva.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact first-party BANHALMI ART desktop bibliographic page with title, year, ISBN 978-615-6030-04-7, original cover shown in its existing source context and named photo contribution, publisher newkids, and other book authors. This is a documented book record, no separate cover or literary copyright claim.",
+      "alt": {
+        "hu": "Mesés könyv – eredeti BANHALMI ART könyvadatlap, borítóval, ISBN-nel és fotográfiai kredittel",
+        "en": "Mesés könyv – original BANHALMI ART book record with cover, ISBN and photography credit",
+        "de": "Mesés könyv – ursprünglicher BANHALMI-ART-Buchdatensatz mit Cover, ISBN und Fotografie-Nachweis"
+      },
+      "label": {
+        "hu": "Eredeti bibliográfiai forrásnézet, nem önálló borítófelhasználás.",
+        "en": "Original bibliographic source view, not standalone cover reuse.",
+        "de": "Ursprüngliche bibliografische Quellenansicht, keine eigenständige Covernutzung."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-5e0b2117c01c2ddc2fcc",
+      "withheldPath": "/assets/focus-reference-archive/659b1603225e-vfn-banhalmi-photography-directory-label.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-5e0b2117c01c2ddc2fcc.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "1721f3818505d65a4d04742f855fb69b7317b8345624c072cdc81a81c80fa627",
+      "sourceUrl": "https://viennafamilynetwork.com/business-members/",
+      "sourceImageUrl": "https://viennafamilynetwork.com/business-members/",
+      "sourceImageSha256": "4a23ba354224ed87451118e22d44b222a7eb7b6a014395ca9aa0c5b2ab078eac",
+      "creatorName": null,
+      "creditText": "Vienna Family Network",
+      "originalCredit": "Vienna Family Network – BANHALMI Photography nyilvános taglistás bejegyzése; nem fotókredit.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact full desktop public Vienna Family Network business directory viewport with publisher masthead, named BANHALMI Photography entry, original brand seal and profile text. Adjacent public professional listings only; no private contacts displayed. This is a directory entry, not photographic commission, client endorsement or event photo.",
+      "alt": {
+        "hu": "BANHALMI Photography a Vienna Family Network nyilvános üzleti taglistáján",
+        "en": "BANHALMI Photography on the original Vienna Family Network business directory",
+        "de": "BANHALMI Photography im ursprünglichen Unternehmensverzeichnis des Vienna Family Network"
+      },
+      "label": {
+        "hu": "Eredeti taglistás forrásnézet, nem eseményfotó vagy ajánlás.",
+        "en": "Original directory source view, not event photography or endorsement.",
+        "de": "Ursprüngliche Verzeichnisansicht, kein Veranstaltungsfoto und keine Empfehlung."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-ee052b4f4eb41eb8f86a",
+      "withheldPath": "/assets/focus-reference-archive/c2f86ceaad95-tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-ee052b4f4eb41eb8f86a.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "0b249b001296d298a96f2508c4d75dc0a82b866b08bfb016922bd241d85482e8",
+      "sourceUrl": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028",
+      "sourceImageUrl": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028",
+      "sourceImageSha256": "cd5aaab108fb6ef1e54d1f2b1c226d8e420691856eaa12061f28d9b9e445d179",
+      "creatorName": null,
+      "creditText": "Tixa / Be Smart Klub",
+      "originalCredit": "Tixa / Be Smart Klub – hivatalos eseményoldal és képkollázs; az egyéni képszerző nincs megjelölve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original full desktop Tixa event listing with publisher masthead, exact workshop title/date (2017-10-28), named presenter Bánhalmi Norbert and the organizer’s photo-based promotional collage. No explicit screenshot prohibition located in Tixa terms; no separate reuse or individual photo claim. Not an event photograph.",
+      "alt": {
+        "hu": "Mit üzensz a képeiddel? – a 2017-es workshop eredeti Tixa-eseményoldala",
+        "en": "Mit üzensz a képeiddel? – original Tixa event listing for the 2017 workshop",
+        "de": "Mit üzensz a képeiddel? – ursprünglicher Tixa-Veranstaltungseintrag des Workshops 2017"
+      },
+      "label": {
+        "hu": "Eredeti eseményoldal promóciós képkollázzsal, nem helyszíni fotó.",
+        "en": "Original event listing with promotional image collage, not an on-site photograph.",
+        "de": "Ursprünglicher Veranstaltungseintrag mit Werbebildcollage, kein Veranstaltungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "team-work-gamos-milc-club",
+      "withheldPath": "/assets/focus-reference-archive/gamos-milc-club.webp",
+      "path": "/assets/focus-reference-owner-photos/team-work-gamos-milc-club.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "5b2c61af0bea6e84f2e91757b45fa0eab281ced8cfda9be71f9113ea75879470",
+      "sourceUrl": "https://gamosvideo.com/?mtheme_portfolio=milc-club-podcast",
+      "sourceImageUrl": "https://gamosvideo.com/?mtheme_portfolio=milc-club-podcast",
+      "sourceImageSha256": "057ef2387d40c755dc32997776178005cd061d453faef64675e1b4d4be1ec33b",
+      "creatorName": null,
+      "creditText": "Gamos Videography",
+      "originalCredit": "Gamos Videography – saját nyilvános portfólióoldal, MILC Club Podcast eredeti logója; nem fotókredit.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact full desktop first-party Gamos Videography portfolio page showing its masthead, precise project title MILC Club Podcast and the original project logo. The page links to the official MILC playlist; no individual session photograph displayed. Documentary portfolio source, not a session still or separate logo reuse.",
+      "alt": {
+        "hu": "MILC Club Podcast – a Gamos Videography eredeti portfólióoldala",
+        "en": "MILC Club Podcast – original Gamos Videography portfolio page",
+        "de": "MILC Club Podcast – ursprüngliche Portfolioseite von Gamos Videography"
+      },
+      "label": {
+        "hu": "Eredeti alkotói portfólióoldal, nem felvétel közbeni fotó.",
+        "en": "Original creator portfolio page, not a session photograph.",
+        "de": "Ursprüngliche Portfolioseite des Produzenten, kein Aufnahmefoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-4b822272be7c0d438824",
+      "withheldPath": "/assets/focus-reference-archive/23bbfe027a5f-podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-4b822272be7c0d438824.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "415b6adf3b805f28b3560bb6f8d0e98b9bd1cf6b3d5b25310a500324c051f0a9",
+      "sourceUrl": "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a",
+      "sourceImageUrl": "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a",
+      "sourceImageSha256": "f8bc6f837870de60672ad8a9370188c3590e7fed05e4825f7d3c6c118461d0ab",
+      "creatorName": null,
+      "creditText": "Podiverzum / 90.9 Jazzy – Dr. Jazzy",
+      "originalCredit": "Podiverzum / 90.9 Jazzy – Dr. Jazzy nyilvános epizódadata; a műsor általános borítóportréja, nem a vendég fényképe; egyéni fotós nincs megjelölve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original full desktop episode source with Podiverzum masthead, exact guest title, show name, episode synopsis, duration and official generic show-host cover image. Cover is not a photograph of Bánhalmi Norbert, the session, or client work; no separate image reuse or photographer attribution.",
+      "alt": {
+        "hu": "Dr. Jazzy – eredeti Podiverzum-epizódoldal Bánhalmi Norbert adásáról",
+        "en": "Dr. Jazzy – original Podiverzum episode record for Norbert Bánhalmi",
+        "de": "Dr. Jazzy – ursprüngliche Podiverzum-Episodenseite zu Norbert Bánhalmi"
+      },
+      "label": {
+        "hu": "Eredeti epizódoldal a műsor általános borítójával, nem vendég- vagy stúdiófotó.",
+        "en": "Original episode record with generic show cover; not a guest or studio photograph.",
+        "de": "Ursprüngliche Episodenseite mit allgemeinem Sendungcover; kein Gast- oder Studiofoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-638f653471c324fbca10",
+      "withheldPath": "/assets/focus-reference-archive/f54a3c0a1115-veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-638f653471c324fbca10.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "7929f067cbda4f5086c0be5ecec74aa1a32666b9f31156840dceca689d5f551d",
+      "sourceUrl": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/",
+      "sourceImageUrl": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/",
+      "sourceImageSha256": "642b958f4ff5a75da193b48f955d3a5689dfd47a977e3e6080e4c94fce292bd6",
+      "creatorName": null,
+      "creditText": "Veszprém Kukac",
+      "originalCredit": "Veszprém Kukac eredeti sajtóközlés (2023.08.18.); az AI-kiállítás közölt generált alkotása, egyéni szerzői kredit nem igazolt.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Exact unaltered full desktop publisher article with Veszprém Kukac masthead, heading and date, displaying the original published AI-themed exhibition artwork. The visible work is AI-generated art, not an authentic photographed event, and no photographer or artwork author is attributed. This is documentary source context of that original publication, not promotion of synthetic content as HIPStudio photo work.",
+      "alt": {
+        "hu": "Az internet hazugságai – eredeti Veszprém Kukac sajtócikk, AI-alkotással",
+        "en": "Az internet hazugságai – original Veszprém Kukac article displaying AI artwork",
+        "de": "Az internet hazugságai – ursprünglicher Veszprém-Kukac-Artikel mit KI-Kunstwerk"
+      },
+      "label": {
+        "hu": "Eredeti sajtóközlés az AI-kiállítás generált alkotásával; nem valódi eseményfotó.",
+        "en": "Original press publication showing generated art from the AI exhibition; not an authentic event photograph.",
+        "de": "Ursprüngliche Presseveröffentlichung mit generiertem Werk der KI-Ausstellung; kein authentisches Veranstaltungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-bf753f2db54b9c013e15",
+      "withheldPath": "/assets/focus-reference-archive/63415da86d1c-om-system-day-2025-programme-screenshot.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-bf753f2db54b9c013e15.webp",
+      "width": 1348,
+      "height": 926,
+      "sha256": "ed68241a04ef7c74922c0ed68434ed11212d05e09f43ffbbef5cc7726507899b",
+      "sourceUrl": "https://teddprobara.hu/event",
+      "sourceImageUrl": "https://teddprobara.hu/event",
+      "sourceImageSha256": "449b2d134e178f94811b0e3d1c49c4ddcfef76cad30e64ff0afd292bbd86d64d",
+      "creatorName": null,
+      "creditText": "OM SYSTEM / Tedd próbára",
+      "originalCredit": "OM SYSTEM Day – a hivatalos szervezői program és promóciós grafika; egyéni fotós nincs megjelölve.",
+      "rightsScope": "Original full source publication context reproduced as documentary reference evidence only; no standalone photo reuse, individual author attribution, or public reuse licence asserted.",
+      "basis": "Original complete desktop organizer event listing showing the named live portrait workshop led by Bánhalmi Norbert, OM SYSTEM Day official graphic dated 7 November 2025 and original website navigation. The visible image is official promotional artwork, not a workshop photograph, with no individual photo credit or independent reuse asserted.",
+      "alt": {
+        "hu": "OM SYSTEM Day 2025 – eredeti szervezői program és Bánhalmi Norbert portréworkshopja",
+        "en": "OM SYSTEM Day 2025 – original organizer programme and Norbert Bánhalmi portrait workshop",
+        "de": "OM SYSTEM Day 2025 – ursprüngliches Veranstalterprogramm mit Norbert Bánhalmis Porträtworkshop"
+      },
+      "label": {
+        "hu": "Eredeti szervezői programoldal az eseménygrafikával, nem helyszíni fotó.",
+        "en": "Original organizer programme with event artwork, not an on-site photograph.",
+        "de": "Ursprüngliches Veranstalterprogramm mit Veranstaltungsgrafik, kein Veranstaltungsfoto."
+      },
+      "assetKind": "documentary-full-source-screenshot",
+      "sourceVerifiedDate": "2026-12-28"
+    },
+    {
+      "referenceId": "reference-entry-70978c9196179d599814",
+      "withheldPath": "/assets/focus-reference-archive/1406812e5fc9-tripont-olympus-wayback-source-excerpt.webp",
+      "path": "/assets/focus-reference-owner-photos/reference-entry-70978c9196179d599814.webp",
+      "width": 1280,
+      "height": 720,
+      "sha256": "73995e1fc60c011140ed824e60c650e3f6e82dbd29d716cadb1a51fa514a0d28",
+      "sourceUrl": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott",
+      "sourceImageUrl": "https://3.bp.blogspot.com/-Y1o072fsSS4/W2DMd3MXfXI/AAAAAAAADro/56HYDl-HRy0JTwJTxWKndKGK2qBjKG4pQCEwYBhgL/s1600/BN170676.jpeg",
+      "sourceImageSha256": "8ad72a6f87d07c4547d1e9e52160fd78e1e05f2f67176f00b2d8d1e459532066",
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "originalCredit": "EXIF Artist: BANHALMI NORBERT; Copyright: www.norbertbanhalmi.com",
+      "rightsScope": "Owner-authorized HIPStudio reference-page display; no new public reuse permission.",
+      "basis": "Archived Tripont 2018 first-person Bánhalmi Norbert article about Olympus EPL-7, original source HTML linked this exact photo, direct Blogger CDN HTTP 200. Actual photo of Olympus lenses on tabletop. Original EXIF Artist BANHALMI NORBERT and Copyright www.norbertbanhalmi.com, SHA256 8ad72a6f87d07c4547d1e9e52160fd78e1e05f2f67176f00b2d8d1e459532066.",
+      "alt": {
+        "hu": "Olympus objektívek – Bánhalmi Norbert eredeti Tripont cikkéhez készült fotó",
+        "en": "Olympus lenses – Norbert Bánhalmi original photograph from the Tripont article",
+        "de": "Olympus-Objektive – Norbert Bánhalmis Originalfoto aus dem Tripont-Artikel"
+      },
+      "label": {
+        "hu": "A korabeli megjelenés eredeti fotója.",
+        "en": "The original photograph published at the time.",
+        "de": "Das zeitgenössisch veröffentlichte Originalfoto."
+      },
+      "assetKind": "owner-authorized-exact-project-image",
+      "sourceVerifiedDate": "2026-12-28"
     }
   ]
 }
