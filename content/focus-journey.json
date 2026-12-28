@@ -2,98 +2,98 @@
   "metadata": {
     "home": {
       "title": {
-        "hu": "Digitális tartalomgyártás Budapest",
-        "en": "Digital content production Budapest",
-        "de": "Digitale Content-Produktion Budapest"
+        "hu": "Digitális tartalomgyártás Magyarországon · Budapest",
+        "en": "Digital content production across Hungary · Budapest",
+        "de": "Digitale Content-Produktion in Ungarn · Budapest"
       },
       "description": {
-        "hu": "Fotó, videó, social tartalom, podcast, élő közvetítés és teljes produkció. HIPStudio 2006 óta, Budapestről egész Magyarországon.",
-        "en": "Photography, video, social content, podcasts, live streaming and full production. HIPStudio since 2006, from Budapest across Hungary.",
-        "de": "Foto, Video, Social Content, Podcasts, Livestreaming und Gesamtproduktion. HIPStudio seit 2006, von Budapest aus in ganz Ungarn."
+        "hu": "HIPStudio, 2006 óta. Portré, brand- és termékfotózás, rendezvényfotó és videó, reklámfilm, podcast és streaming. Budapestről egész Magyarországon.",
+        "en": "HIPStudio since 2006. Portrait, brand and product photography, event photo and video, commercial films, podcasts and streaming. From Budapest across Hungary.",
+        "de": "HIPStudio seit 2006. Porträt-, Brand- und Produktfotografie, Eventfoto und Video, Werbefilm, Podcast und Livestreaming. Von Budapest aus in ganz Ungarn."
       }
     },
     "portrait": {
       "title": {
-        "hu": "Portréfotózás, CV és üzleti portré Budapest",
-        "en": "Business, CV and personal portraits Budapest",
-        "de": "Business- und Bewerbungsfotos Budapest"
+        "hu": "Vezetői, üzleti és CV portréfotózás Budapest · országosan",
+        "en": "Executive, business and CV portraits Budapest · Hungary",
+        "de": "Business- und Bewerbungsfotos Budapest · Ungarn"
       },
       "description": {
-        "hu": "CV, LinkedIn, vezetői és személyes portré Budapesten. Magazinminőségű képek, csapatfotózás és diszkrét privát portré, egyeztetett keretekkel.",
-        "en": "CV, LinkedIn, executive and personal portraits in Budapest. Editorial-quality images, team photography and discreet private sessions by arrangement.",
-        "de": "Bewerbung, LinkedIn, Executive- und persönliche Porträts in Budapest. Magazinporträts, Teamfotos und diskrete private Shootings nach Vereinbarung."
+        "hu": "Vezetői és üzleti portréfotózás, CV, LinkedIn-headshot, csapatfotó és privát portré Budapesten és országszerte. A célt, képszámot és átadást előre egyeztetjük.",
+        "en": "Executive and business portraits, CV and LinkedIn headshots, team and private portraits in Budapest and across Hungary. Image count and delivery agreed.",
+        "de": "Führungskräfte- und Businessporträts, Bewerbungs- und LinkedIn-Fotos, Team- und Privatporträts in Budapest und ganz Ungarn. Übergabe nach Absprache."
       }
     },
     "brand": {
       "title": {
-        "hu": "Brand- és reklámfotózás Budapest",
-        "en": "Brand and advertising photography Budapest",
-        "de": "Brand- und Werbefotografie Budapest"
+        "hu": "Brand-, reklám- és termékfotózás Budapest · országosan",
+        "en": "Brand and product photography · Budapest, Hungary",
+        "de": "Brand-, Werbe- und Produktfotografie Budapest · Ungarn"
       },
       "description": {
-        "hu": "Személyes és vállalati márka, reklám- és termékfotók, magazin- és kampánytartalom Budapesten, egységes vizuális pozicionálással.",
-        "en": "Personal and corporate branding, advertising and product photography, editorial and campaign content in Budapest with a coherent visual direction.",
-        "de": "Personal und Corporate Branding, Werbe- und Produktfotografie, Magazin- und Kampagnencontent in Budapest mit einheitlicher Bildsprache."
+        "hu": "Vizuális pozicionálás, personal és corporate branding, munkáltatói márka, reklám- és termékfotózás Budapesten és országszerte. Képi irány és felhasználás egyeztetve.",
+        "en": "Visual positioning, personal and corporate branding, employer brand, advertising and product photography in Budapest and across Hungary. Agreed usage.",
+        "de": "Visuelle Positionierung, Personal und Corporate Branding, Arbeitgebermarke, Werbe- und Produktfotografie in Budapest und ganz Ungarn. Nutzung nach Absprache."
       }
     },
     "event": {
       "title": {
-        "hu": "Rendezvényfotózás és videó Budapest",
-        "en": "Event photography and video Budapest",
-        "de": "Eventfotografie und Eventvideo Budapest"
+        "hu": "Céges rendezvényfotózás és videózás Budapest · országosan",
+        "en": "Corporate event photography and video Budapest · Hungary",
+        "de": "Firmen-Eventfotografie und Video Budapest · Ungarn"
       },
       "description": {
-        "hu": "Konferencia, céges, kulturális és privát esemény fotó- és videódokumentációja Budapesten és Magyarországon, egyeztetett átadással.",
-        "en": "Photo and video coverage of conferences, corporate, cultural and private events in Budapest and across Hungary, with agreed delivery.",
-        "de": "Foto- und Videodokumentation von Konferenzen, Firmen-, Kultur- und Privatveranstaltungen in Budapest und Ungarn mit vereinbarter Übergabe."
+        "hu": "Céges rendezvényfotózás és videózás, konferencia, diplomáciai, kulturális és családi esemény Budapestről országosan. Egyeztetett átadás.",
+        "en": "Corporate event photography and video, conferences, diplomatic, cultural and family events from Budapest throughout Hungary. Agreed delivery.",
+        "de": "Firmenveranstaltungsfotografie und Eventvideo, Konferenzen, diplomatische, kulturelle und Familienanlässe von Budapest aus in ganz Ungarn. Vereinbarte Übergabe."
       }
     },
     "production": {
       "title": {
-        "hu": "Teljes fotó- és videóprodukció Budapest",
-        "en": "Full photo and video production Budapest",
-        "de": "Foto- und Videoproduktion Budapest"
+        "hu": "Reklámfilm és videóprodukció Budapest · országosan",
+        "en": "Commercial film and video production Budapest · Hungary",
+        "de": "Werbefilmproduktion und Videoproduktion Budapest · Ungarn"
       },
       "description": {
-        "hu": "Koncepció, helyszín, modell, stáb, technika, forgatás és utómunka. Teljes fotó- és videóprodukció Budapesten és országosan.",
-        "en": "Concept, location, cast, crew, technology, filming and post-production. Complete photo and video production in Budapest and across Hungary.",
-        "de": "Konzept, Location, Mitwirkende, Team, Technik, Dreh und Nachbearbeitung. Foto- und Videoproduktion in Budapest und ganz Ungarn."
+        "hu": "Reklámfilm-készítés, vállalati imázsfilm, termék- és kampányfilm Budapestről országosan. Koncepció, forgatás, stáb, vágás, egyeztetett átadás.",
+        "en": "Commercial film production, corporate films, product and campaign videos from Budapest throughout Hungary. Concept, crew, filming, editing and delivery.",
+        "de": "Werbefilmproduktion, Unternehmensfilm, Produkt- und Kampagnenvideo von Budapest aus in ganz Ungarn. Konzept, Team, Dreh, Schnitt und vereinbarte Übergabe."
       }
     },
     "podcast": {
       "title": {
-        "hu": "Podcastkészítés Budapest",
-        "en": "Podcast production Budapest",
-        "de": "Podcast-Produktion Budapest"
+        "hu": "Hang- és videópodcast készítés Budapest · országosan",
+        "en": "Audio and video podcast production Budapest · Hungary",
+        "de": "Audio- und Videopodcast-Produktion Budapest · Ungarn"
       },
       "description": {
-        "hu": "Hang- és videópodcast cégeknek, vezetőknek és szakértőknek Budapesten. Tervezés, felvétel, szerkesztés és egyeztetett epizódok.",
-        "en": "Audio and video podcasts for businesses, leaders and experts in Budapest. Planning, recording, editing and agreed episodes.",
-        "de": "Audio- und Videopodcasts für Unternehmen, Führungskräfte und Fachleute in Budapest. Planung, Aufnahme, Bearbeitung und vereinbarte Folgen."
+        "hu": "Vállalati és szakértői podcastkészítés Budapesten és országszerte: hang, videó, stúdió vagy mobil felvétel, egyeztetett vágás és átadás.",
+        "en": "Corporate and expert podcast production in Budapest and across Hungary: audio, video, studio or mobile recording, agreed editing and delivery.",
+        "de": "Unternehmens- und Expertenpodcast-Produktion in Budapest und ganz Ungarn: Audio, Video, Studio oder mobile Aufnahme, vereinbarter Schnitt und Übergabe."
       }
     },
     "stream": {
       "title": {
-        "hu": "Élő közvetítés, live streaming Budapest",
-        "en": "Live streaming and live commerce Budapest",
-        "de": "Livestreaming und Live Commerce Budapest"
+        "hu": "Élő közvetítés és live streaming Budapest · országosan",
+        "en": "Live event streaming Budapest · Hungary",
+        "de": "Liveübertragung und Livestreaming Budapest · Ungarn"
       },
       "description": {
-        "hu": "Élő rendezvényközvetítés, konferencia, webinárium és live commerce Budapesten és Magyarországon. Többkamerás adás egyeztetett feltételekkel.",
-        "en": "Live event broadcasts, conferences, webinars and live commerce in Budapest and Hungary. Multicamera production by arrangement.",
-        "de": "Liveübertragung von Events, Konferenzen, Webinaren und Live Commerce in Budapest und Ungarn. Mehrkameraproduktion nach Vereinbarung."
+        "hu": "Élő rendezvényközvetítés, konferencia, webinárium, hibrid esemény és live commerce Budapestről országosan. Többkamerás adás egyeztetve.",
+        "en": "Live event streaming, conferences, webinars, hybrid events and live commerce from Budapest throughout Hungary. Agreed multicamera production.",
+        "de": "Liveübertragung von Events, Konferenzen, Webinaren, hybriden Veranstaltungen und Live Commerce von Budapest aus in ganz Ungarn. Mehrkameraproduktion nach Absprache."
       }
     },
     "private": {
       "title": {
-        "hu": "Privát portré, glamour és boudoir Budapest",
-        "en": "Private portraits, glamour and boudoir Budapest",
-        "de": "Private Porträts, Glamour und Boudoir Budapest"
+        "hu": "Privát portré, glamour és boudoir Budapest · országosan",
+        "en": "Private portraits, glamour and boudoir Budapest · Hungary",
+        "de": "Private Porträts, Glamour und Boudoir Budapest · Ungarn"
       },
       "description": {
-        "hu": "Privát portré, glamour és boudoir fotózás felnőtteknek Budapesten, diszkréten. Publikálás csak külön kifejezett megállapodással.",
-        "en": "Discreet private portraits, glamour and boudoir photography for adults in Budapest. Publication only by separate explicit agreement.",
-        "de": "Diskrete private Porträts, Glamour- und Boudoirfotografie für Erwachsene in Budapest. Veröffentlichung nur nach gesonderter Vereinbarung."
+        "hu": "Privát portré, glamour és boudoir fotózás felnőtteknek Budapesten és országszerte, diszkréten. Publikálás csak külön kifejezett megállapodással.",
+        "en": "Discreet private portraits, glamour and boudoir photography for adults in Budapest and across Hungary. Publication only by separate explicit agreement.",
+        "de": "Diskrete private Porträts, Glamour- und Boudoirfotografie für Erwachsene in Budapest und ganz Ungarn. Veröffentlichung nur nach gesonderter Vereinbarung."
       }
     },
     "references": {
@@ -134,14 +134,14 @@
     },
     "contact": {
       "title": {
-        "hu": "Ajánlatkérés és kapcsolat Budapest",
-        "en": "Request a quote and contact Budapest",
-        "de": "Angebot und Kontakt Budapest"
+        "hu": "Ajánlatkérés és kapcsolat Budapest · országosan",
+        "en": "Request a quote and contact Budapest · Hungary",
+        "de": "Angebot und Kontakt Budapest · Ungarn"
       },
       "description": {
-        "hu": "Írja meg a feladatot, helyszínt és határidőt: egyedi ajánlat fotózásra, videóra, podcastra, streamingre és produkcióra Budapesten.",
-        "en": "Tell us the assignment, location and timing: individual proposals for photography, video, podcasts, streaming and production in Budapest.",
-        "de": "Teilen Sie Auftrag, Ort und Zeitrahmen mit: individuelle Angebote für Fotografie, Video, Podcasts, Streaming und Produktion in Budapest."
+        "hu": "Írja meg a feladatot, helyszínt és határidőt: egyedi ajánlat fotózásra, videóra, podcastra, streamingre és produkcióra Budapesten és országszerte.",
+        "en": "Tell us the assignment, location and timing: individual proposals for photography, video, podcasts, streaming and production in Budapest and across Hungary.",
+        "de": "Teilen Sie Auftrag, Ort und Zeitrahmen mit: individuelle Angebote für Fotografie, Video, Podcasts, Streaming und Produktion in Budapest und ganz Ungarn."
       }
     },
     "trust": {
@@ -188,9 +188,9 @@
       "de": "Private Porträts, Glamour und Boudoir"
     },
     "lead": {
-      "hu": "A fotózás lehet egészen személyes élmény is. Budapesten felnőtteknek személyes portrét, glamour- és boudoirfotókat készítünk, előre megbeszélt, diszkrét keretek között. Ez a portréfotózás egyik lehetősége.",
-      "en": "A photo session can be a very personal experience. In Budapest we create personal portraits, glamour and boudoir photographs for adults within discreet, pre-agreed boundaries. This is one option within our portrait service.",
-      "de": "Ein Fotoshooting kann auch ein sehr persönliches Erlebnis sein. In Budapest erstellen wir für Erwachsene persönliche Porträts, Glamour- und Boudoirfotos in einem vorab besprochenen, diskreten Rahmen. Dies ist eine Möglichkeit innerhalb unserer Porträtfotografie."
+      "hu": "A fotózás lehet egészen személyes élmény is. Budapesti stúdiónkban vagy országszerte egyeztetett helyszínen felnőtteknek személyes portrét, glamour- és boudoirfotókat készítünk, előre megbeszélt, diszkrét keretek között. Ez a portréfotózás egyik lehetősége.",
+      "en": "A photo session can be a very personal experience. In a Budapest studio or at an agreed location throughout Hungary, we create personal portraits, glamour and boudoir photographs for adults within discreet, pre-agreed boundaries. This is one option within our portrait service.",
+      "de": "Ein Fotoshooting kann auch ein sehr persönliches Erlebnis sein. In Budapest oder an einem vereinbarten Ort in ganz Ungarn erstellen wir für Erwachsene persönliche Porträts, Glamour- und Boudoirfotos in einem vorab besprochenen, diskreten Rahmen. Dies ist eine Möglichkeit innerhalb unserer Porträtfotografie."
     },
     "parts": [
       {

@@ -26,18 +26,22 @@ try{
       return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold-wordmark)'),ink:getComputedStyle(studio).color===normalize('var(--hs-ink)')};
     }),{text:'HIPStudio',hip:'HIP',studio:'Studio',gold:true,ink:true});
   }
-  const targets=['home','about','portrait','brand','event','production','podcast','stream','references','contact','trust'];
+  const targets=['home','about','portrait','brand','event','production','podcast','stream','references','contact','trust','private','partners','legal','privacy'];
   for(const lang of ['hu','en','de']){
+    const routeIndex=JSON.parse(await readFile(`dist-focus-static-publication/routes-${lang}.json`,'utf8'));const paths=Object.fromEntries(routeIndex.routes.map(r=>[r.key,new URL(r.canonical).pathname]));
     for(const width of [320,390,768,1024,1440,1920,2560,3840]){
-      await page.setViewportSize({width,height:900});
+      await page.setViewportSize({width,height:width===1024?712:900});
       // Full page geometry across language/device classes. Large desktop checks
       // include the new long-form about and direct-contact layout on each language.
       for(const key of (width===390||width===1440?targets:['home','about','contact',...cfg.serviceGroups])){
-        const path=cfg.routes[key][lang];
+        const path=paths[key];
         const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
-        const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
+        const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('main *, header *, footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==='string'?n.className:'',right:Math.round(n.getBoundingClientRect().right)})):[],robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        const backdrop=await page.locator(key==='home'?'main [data-home-line-art=hero]':'main [data-hero-backdrop]').evaluate(n=>{
+          const box=n.getBoundingClientRect(),hero=n.closest('.hs-hero').getBoundingClientRect(),style=getComputedStyle(n),copy=n.closest('.hs-hero').querySelector('.hs-goal-hero-copy,.hs-hero-copy').getBoundingClientRect();return {key:n.dataset.heroBackdrop||n.dataset.homeLineArt,full:[box.left-hero.left,box.top-hero.top,box.width-hero.width,box.height-hero.height],copy:[copy.left-hero.left,hero.right-copy.right,copy.top-hero.top,hero.bottom-copy.bottom],pointer:style.pointerEvents,position:style.position,opacity:Number(style.opacity),mask:style.maskImage||style.webkitMaskImage};});
+        assert.equal(backdrop.key,key==='home'?'hero':key);assert.equal(backdrop.position,'absolute');assert.equal(backdrop.pointer,'none');assert.ok(backdrop.opacity>0&&backdrop.opacity<=.43);assert.match(backdrop.mask,/linear-gradient/);assert.ok(backdrop.full.every(x=>Math.abs(x)<2)&&backdrop.copy.every(x=>x>=-1),JSON.stringify({path,width,backdrop}));
         // The annotated home and service actions share the same control family.
         const controls=await page.evaluate(()=>{
           const selected=[...document.querySelectorAll('main .hs-button,main a.hs-text-link[href^="/"],main a.hs-text-link[href^="#"],.hs-header .hs-menu-open,[data-hs-direct-contact] .hs-direct-trigger,main .hs-more-portfolio>summary')].filter(n=>n.getBoundingClientRect().height>0);
@@ -135,8 +139,9 @@ try{
   }
   // Inspect the actual open dialog at each language and device size.
   for(const lang of ['hu','en','de']){
+    const routeIndex=JSON.parse(await readFile(`dist-focus-static-publication/routes-${lang}.json`,'utf8'));const paths=Object.fromEntries(routeIndex.routes.map(r=>[r.key,new URL(r.canonical).pathname]));
     for(const width of [320,390,768,1024,1440,1920,2560,3840]){
-      await page.setViewportSize({width,height:900});
+      await page.setViewportSize({width,height:width===1024?712:900});
       await page.goto(origin+cfg.routes.home[lang],{waitUntil:'domcontentloaded'});
       const dock=page.locator('[data-hs-direct-contact]');
       const direct=dock.locator('.hs-direct-trigger');
