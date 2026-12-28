@@ -142,14 +142,28 @@ reviewed={x['referenceId']:x for x in visual_review['records']};assert len(revie
 assert {r['referenceId'] for r in OWNER.values() if r.get('sourceVerifiedDate')=='2026-12-28'}=={rid for rid,x in reviewed.items() if x['status']=='replaced'}
 assert visual_review['counts']['replaced']==87 and visual_review['counts']['outstanding']==10
 assert all(x['reason'] and x['sourcePage'].startswith('https://') and x['sourceLinks'] for x in reviewed.values())
-ACTIVE_PUBLISHABLE=PUBLISHABLE-SUPERSEDED
-CAPTURES={p:x for p,x in CAPTURES.items() if x['withheldPath'] not in SUPERSEDED}
+ILLS={x['path']:x for x in json.loads((R/'content/focus-reference-illustrations.json').read_text())['records']}
+ILL_RAW={x['archivePath']:x for x in ILLS.values()}
+assert len(ILLS)==len(ILL_RAW)==10 and {x['referenceId'] for x in ILLS.values()}=={rid for rid,x in reviewed.items() if x['status']=='outstanding'}
+assert visual_review['counts']['illustratedOutstanding']==10
+import xml.etree.ElementTree as ET
+for path,x in ILLS.items():
+    rid=x['referenceId']; fallback=reviewed[rid]['displayFallback']
+    assert fallback['path']==path and fallback['sha256']==x['sha256']
+    for root0 in (R,D):
+        b=(root0/path.lstrip('/')).read_bytes(); assert sha256(b).hexdigest()==x['sha256']
+        svg=ET.fromstring(b)
+        assert svg.attrib['viewBox']=='0 0 960 640'
+        assert not any(n.tag.split('}')[-1] in ('image','script','foreignObject','a') or any('href' in k.lower() for k in n.attrib) for n in svg.iter())
+assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-illustrations').iterdir()}=={p.lstrip('/') for p in ILLS}
+ACTIVE_PUBLISHABLE=PUBLISHABLE-SUPERSEDED-set(ILL_RAW)
+CAPTURES={p:x for p,x in CAPTURES.items() if x['withheldPath'] not in SUPERSEDED|set(ILL_RAW)}
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-source-captures').iterdir()}=={p.lstrip('/') for p in CAPTURES}
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-owner-photos').iterdir()}=={p.lstrip('/') for p in OWNER}
 assert all(sha256((R/p.lstrip('/')).read_bytes()).hexdigest()==sha256((D/p.lstrip('/')).read_bytes()).hexdigest()==x['sha256'] for p,x in OWNER.items())
 assert all(sha256((R/p.lstrip('/')).read_bytes()).hexdigest()==sha256((D/p.lstrip('/')).read_bytes()).hexdigest()==x['sha256'] for p,x in CAPTURES.items())
 REPLACEMENT_PATHS={'/assets/focus-portfolio/portrait-20-960.webp','/assets/focus-portfolio/commercial-09-960.webp'}
-VISUAL_PATHS=ACTIVE_PUBLISHABLE|set(CAPTURES)|REPLACEMENT_PATHS|set(OWNER)
+VISUAL_PATHS=ACTIVE_PUBLISHABLE|set(CAPTURES)|REPLACEMENT_PATHS|set(OWNER)|set(ILLS)
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-archive').iterdir()}=={p.lstrip('/') for p in ACTIVE_PUBLISHABLE}
 assert all(x.get('reuseDecision',{}).get('basis') and x['reuseDecision'].get('source','').startswith('https://') for x in FULL_REFERENCE_ASSETS.values())
 LOGOS=json.loads((R/'content/focus-partner-logos.json').read_text())['logos']
@@ -339,6 +353,10 @@ for route in F['primaryRoutes']:
                 row=OWNER[source];assert route in C['routes']['references'].values() and a.get('data-owner-reference-photo')=='true' and a['alt']==row['alt'][lang] and a.get('loading')=='lazy' and a.get('decoding')=='async'
                 assert (int(a['width']),int(a['height']))==(row['width'],row['height'])
                 assert a.get('data-reference-visual-kind')==row.get('assetKind','owner-authorized-exact-project-image')
+                continue
+            if source in ILLS:
+                row=ILLS[source]; assert route in C['routes']['references'].values() and a.get('data-reference-illustration')=='true' and a['alt']==row['alt'][lang]
+                assert (int(a['width']),int(a['height']))==(960,640) and a.get('loading')=='lazy' and a.get('decoding')=='async' and a.get('data-reference-visual-kind')==row['assetKind']
                 continue
             if source in CAPTURES:
                 cap=CAPTURES[source];assert route in C['routes']['references'].values() and a.get('data-reference-source-capture')=='true' and a.get('alt') and a.get('loading')=='lazy' and a.get('decoding')=='async'
@@ -604,7 +622,11 @@ for lang in ('hu','en','de'):
     expected_owner=sum(p in SUPERSEDED for p in raw_paths)
     expected_active=sum(p in ACTIVE_PUBLISHABLE for p in raw_paths)
     expected_capture=sum(p in {x['withheldPath'] for x in CAPTURES.values()} for p in raw_paths)
-    assert expected_active+expected_capture+expected_owner+2==332
+    expected_illustrations=sum(p in ILL_RAW for p in raw_paths)
+    assert expected_illustrations==10 and expected_active+expected_capture+expected_owner+2+expected_illustrations==332
+    assert text.count('data-reference-illustration="true"')==10
+    for p,x in ILLS.items():
+        assert text.count('src="'+p+'"')==1 and x['label'][lang] in text
     assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==expected_active and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==expected_capture and text.count('data-owner-reference-photo="true"')==expected_owner and text.count('data-reference-image-withheld="true"')==0
     for p,x in OWNER.items():
         assert len(re.findall(r'<img\b[^>]*\bsrc="'+re.escape(p)+r'"',text))==raw_paths.count(x['withheldPath']),p
@@ -614,8 +636,8 @@ for lang in ('hu','en','de'):
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
     assert machine['recordCount']==325 and machine['count']==312
     assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}==set(reviewed)
-    assert all(x['image']==reviewed[x['id']]['currentPath'] and x['imageEvidence']['kind']==reviewed[x['id']]['currentKind'] for x in machine['references'])
-    assert all(('image' in x)==(x['imageStatus']=='documented-reference-visual') and (x.get('image') in VISUAL_PATHS if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
+    assert all(x['image']==(reviewed[x['id']].get('displayFallback') or {'path':reviewed[x['id']]['currentPath']})['path'] and x['imageEvidence']['kind']==(ILLS[x['image']]['assetKind'] if x['image'] in ILLS else reviewed[x['id']]['currentKind']) for x in machine['references'])
+    assert all(('image' in x)==(x['imageStatus'] in ('documented-reference-visual','illustrative-reference-visual')) and (x.get('image') in VISUAL_PATHS if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==325
@@ -627,6 +649,12 @@ for lang in ('hu','en','de'):
         rid=row['id'];ev=row['imageEvidence'];image=schema_by_id[rid];rightsrow=rr_by_id[rid]
         assert image.get('creditText')==ev.get('credit')==rightsrow.get('creditText'),rid
         assert image.get('license')==ev.get('license')==rightsrow.get('license'),rid
+        if row['image'] in ILLS:
+            x=ILLS[row['image']]
+            assert row['imageStatus']=='illustrative-reference-visual' and ev['kind']==rightsrow['kind']==x['assetKind']
+            assert image['encodingFormat']==rightsrow['encodingFormat']=='image/svg+xml'
+            assert image['caption']==x['alt'][lang] and image['description']==x['label'][lang] and ev['credit']=='HIPStudio'
+            assert not any(k in image or k in rightsrow for k in ('creator','license','isBasedOn','sourcePhotoUrl','sourceOriginalCredit'))
         if row['image'] in OWNER:
             x=OWNER[row['image']]
             assert ev['kind']==x.get('assetKind','owner-authorized-exact-project-image') and ev['credit']==x['creditText'] and rightsrow['sourceSha256']==x['sourceImageSha256']

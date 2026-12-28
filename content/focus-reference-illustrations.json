@@ -1,0 +1,245 @@
+{
+  "version": "2026-12-28",
+  "records": [
+    {
+      "referenceId": "featured-vfn-charity-portraits",
+      "archivePath": "/assets/focus-reference-archive/7426a815a285-vfn-instagram-thanks-source-excerpt.webp",
+      "previousDisplayPath": "/assets/focus-reference-source-captures/featured-vfn-charity-portraits.webp",
+      "path": "/assets/focus-reference-illustrations/charity-portraits.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Jótékonysági portréprojekt témájú vonalrajz (nem eseményfotó).",
+        "en": "Line illustration of a charitable portrait project (not an event photo).",
+        "de": "Linienillustration eines karitativen Porträtprojekts (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#featured-vfn-charity-portraits",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "bb8f96bb0940320a2a52d66519d47f428b9470fa61746b5ba547db2e470d6f32"
+    },
+    {
+      "referenceId": "reference-entry-76b2eb2ac781761e5b11",
+      "archivePath": "/assets/focus-reference-archive/04bbb045dee3-kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/04bbb045dee3-kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+      "path": "/assets/focus-reference-illustrations/interview.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Interjú témájú, egymásba fonódó beszédbuborékok (nem eseményfotó).",
+        "en": "Interlocking speech bubbles, illustrating an interview (not an event photo).",
+        "de": "Verflochtene Sprechblasen als Illustration eines Interviews (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-76b2eb2ac781761e5b11",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "4014e3e2478f2c14c266ddfb8ef36eb65277302780dfb06d8e7e4422b73b4526"
+    },
+    {
+      "referenceId": "reference-entry-185ecfa315bca393e84f",
+      "archivePath": "/assets/focus-reference-archive/c1be590c5b53-bitcoinbazis-2022-banhalmi-nft-article-title.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/c1be590c5b53-bitcoinbazis-2022-banhalmi-nft-article-title.webp",
+      "path": "/assets/focus-reference-illustrations/digital-art.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Digitális művészetet és fényképezést jelképező geometrikus vonalrajz (nem eseményfotó).",
+        "en": "Geometric line drawing symbolising digital art and photography (not an event photo).",
+        "de": "Geometrische Linienzeichnung für digitale Kunst und Fotografie (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-185ecfa315bca393e84f",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "f826a3d4f5520fb933aeea338d5c2a097635a5df96a14d365c7346b7470f741b"
+    },
+    {
+      "referenceId": "reference-entry-f053c132c6663eb9621c",
+      "archivePath": "/assets/focus-reference-archive/bd677eb9dfca-fotosviadal-2021-norbert-jury-video-title.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/bd677eb9dfca-fotosviadal-2021-norbert-jury-video-title.webp",
+      "path": "/assets/focus-reference-illustrations/photo-jury.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Fotópályázati zsűrizést jelképező képkeretek és értékelési jelek (nem eseményfotó).",
+        "en": "Frames and evaluation marks symbolising a photography jury (not an event photo).",
+        "de": "Bilderrahmen und Bewertungszeichen als Symbol einer Fotojury (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-f053c132c6663eb9621c",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "85e65a3a4f99000c249bfe63ab3eb26bebbdfb49b8775f1d60a481e26c27aab6"
+    },
+    {
+      "referenceId": "reference-film-v_ZXeTURNFc",
+      "archivePath": "/assets/focus-reference-archive/6c1d9b90c30b-yt-v_ZXeTURNFc.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/6c1d9b90c30b-yt-v_ZXeTURNFc.webp",
+      "path": "/assets/focus-reference-illustrations/tennis-film.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Teniszütő, labda és filmkocka absztrakt vonalrajza (nem eseményfotó).",
+        "en": "Abstract line drawing of a tennis racket, ball and film frame (not an event photo).",
+        "de": "Abstrakte Linienzeichnung von Tennisschläger, Ball und Filmkader (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-v_ZXeTURNFc",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "ac365f189c6e8477f560ab515fdf15ed2d757c1952967dfc9c36447795361c9c"
+    },
+    {
+      "referenceId": "reference-entry-024154ae54c7808454b6",
+      "archivePath": "/assets/focus-reference-archive/33a6acc49454-szamalk-2018-hogyan-leszek-fotos-headline.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/33a6acc49454-szamalk-2018-hogyan-leszek-fotos-headline.webp",
+      "path": "/assets/focus-reference-illustrations/photography-education.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Fotótanulást jelképező nyitott könyv és fényképezőgép (nem eseményfotó).",
+        "en": "Open book and camera symbolising photography education (not an event photo).",
+        "de": "Offenes Buch und Kamera als Symbol der Fotoausbildung (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-024154ae54c7808454b6",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "1b3a3833b5b47f60bf923a6572b381954d4063a0dc6bdd5593d11cecacb763f9"
+    },
+    {
+      "referenceId": "reference-film-KsIfME9_Euw",
+      "archivePath": "/assets/focus-reference-archive/0d8d949c4b08-yt-KsIfME9_Euw.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/0d8d949c4b08-yt-KsIfME9_Euw.webp",
+      "path": "/assets/focus-reference-illustrations/rhythmic-gymnastics.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Ritmikus gimnasztika témájú absztrakt szalagmozgás (nem eseményfotó).",
+        "en": "Abstract ribbon movement illustrating rhythmic gymnastics (not an event photo).",
+        "de": "Abstrakte Bandbewegung als Illustration der rhythmischen Sportgymnastik (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-KsIfME9_Euw",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "cd98ca02b27ea6a1406155ebb331e5683b91110916ce856dc6af10049e9b0fde"
+    },
+    {
+      "referenceId": "reference-entry-67ae65c45ee310cccc87",
+      "archivePath": "/assets/focus-reference-archive/38fad93fef19-wlb-sziget-2016-source-excerpt.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/38fad93fef19-wlb-sziget-2016-source-excerpt.webp",
+      "path": "/assets/focus-reference-illustrations/festival-editorial.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Fesztivál és esküvői sajtófotózás témájú szimbolikus vonalrajz (nem eseményfotó).",
+        "en": "Symbolic line illustration of festival and wedding editorial photography (not an event photo).",
+        "de": "Symbolische Linienillustration für Festival- und Hochzeits-Reportagefotografie (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-67ae65c45ee310cccc87",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "9488fbc2c4c3fa259f05fca5cde1b4ff814ce9bffd4f3173ddd4032f8febfad7"
+    },
+    {
+      "referenceId": "reference-film-0R48jdVF18A",
+      "archivePath": "/assets/focus-reference-archive/532f58e908a8-yt-0R48jdVF18A.webp",
+      "previousDisplayPath": "/assets/focus-reference-archive/532f58e908a8-yt-0R48jdVF18A.webp",
+      "path": "/assets/focus-reference-illustrations/radio-beachball.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Rádióműsor és strandesemény témájú hanghullám és labda (nem eseményfotó).",
+        "en": "Sound waves and a beach ball symbolising radio and a beach event (not an event photo).",
+        "de": "Schallwellen und Strandball als Symbol für Radio und Strandveranstaltung (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-0R48jdVF18A",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "e195abf30f8cd577f1d03a764dc915af1c7bd9e96da017617e2b57abcd30afed"
+    },
+    {
+      "referenceId": "reference-film-tjffaCV_dk4",
+      "archivePath": "/assets/focus-reference-archive/b88c4da65e8a-yt-tjffaCV_dk4.webp",
+      "previousDisplayPath": "/assets/focus-reference-source-captures/reference-film-tjffaCV_dk4.webp",
+      "path": "/assets/focus-reference-illustrations/concert-film.svg",
+      "width": 960,
+      "height": 640,
+      "assetKind": "original-thematic-illustration",
+      "alt": {
+        "hu": "Koncertfilm témájú mikrofon és fénykúpok (nem eseményfotó).",
+        "en": "Microphone and light beams illustrating concert film (not an event photo).",
+        "de": "Mikrofon und Lichtkegel als Illustration eines Konzertfilms (kein Veranstaltungsfoto)."
+      },
+      "label": {
+        "hu": "Illusztráció · eredeti fotó nem elérhető.",
+        "en": "Illustration · original photo unavailable.",
+        "de": "Illustration · Originalfoto nicht verfügbar."
+      },
+      "creditText": "HIPStudio",
+      "sourceUrl": "https://www.banhalmiphotography.com/hu/referenciak/#reference-film-tjffaCV_dk4",
+      "basis": "New original theme-specific vector line illustration, based only on the documented reference title/context; decorative fallback, not an actual event photo, screenshot, person or evidence of participation.",
+      "rightsScope": "Original HIPStudio website graphic; no third-party photograph, logo, personal depiction, source photo licence or public reuse grant. Original reference-source evidence and outstanding reuse restriction remain separate.",
+      "sha256": "f815832ce395e33d7cef39a65e2d76b24b023e90b8a699e8adcde0161cd6066a"
+    }
+  ]
+}

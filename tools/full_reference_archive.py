@@ -38,8 +38,14 @@ assert all(r.get('assetKind','owner-authorized-exact-project-image') in OWNER_VI
 assert all(r.get('assetKind')!='owner-authorized-exact-video-frame' or (r['creatorName'] is None and r['sourceUrl'].startswith('https://www.youtube.com/watch?v=') and r['sourceImageUrl'].startswith('https://i.ytimg.com/vi/') and r.get('originalCredit') and r.get('sourceImageSha256')) for r in OWNER_REPLACEMENTS.values())
 assert all(r['sourceUrl'].startswith('https://') and r['sourceImageUrl'].startswith('https://') and r['basis'] and r['rightsScope'] and (r['creditText']==(r['creatorName']+' / HIPStudio' if r['creatorName'] else 'HIPStudio') if r.get('assetKind')!='documentary-full-source-screenshot' else r['creatorName'] is None and r['creditText'] and r['originalCredit'] and not r.get('license')) for r in OWNER_REPLACEMENTS.values())
 assert all({r['id']:r['image'] for r in d['records']}[v['referenceId']]==k for d in DOCS.values() for k,v in OWNER_REPLACEMENTS.items())
-ACTIVE_PUBLISHABLE=PUBLISHABLE-set(OWNER_REPLACEMENTS)
-ACTIVE_CAPTURES={k:v for k,v in CAPTURES.items() if k not in OWNER_REPLACEMENTS}
+# Ten reviewed but unresolved photos get original thematic art, not documentary evidence.
+ILLUSTRATIONS={r['archivePath']:r for r in json.loads((R/'content/focus-reference-illustrations.json').read_text())['records']}
+assert len(ILLUSTRATIONS)==10 and len({r['path'] for r in ILLUSTRATIONS.values()})==10
+assert set(ILLUSTRATIONS)<=set(ASSETS) and set(ILLUSTRATIONS).isdisjoint(set(OWNER_REPLACEMENTS)|set(REPLACEMENTS))
+assert all(r['assetKind']=='original-thematic-illustration' and r['path'].startswith('/assets/focus-reference-illustrations/') and r['path'].endswith('.svg') and r['creditText']=='HIPStudio' and r['sourceUrl'].startswith('https://') and r['basis'] and r['rightsScope'] and set(r['alt'])==set(LANGS) and set(r['label'])==set(LANGS) and not any(k in r for k in ('creatorName','sourceImageUrl','license','originalCredit')) for r in ILLUSTRATIONS.values())
+assert all({r['id']:r['image'] for r in d['records']}[v['referenceId']]==k for d in DOCS.values() for k,v in ILLUSTRATIONS.items())
+ACTIVE_PUBLISHABLE=PUBLISHABLE-set(OWNER_REPLACEMENTS)-set(ILLUSTRATIONS)
+ACTIVE_CAPTURES={k:v for k,v in CAPTURES.items() if k not in OWNER_REPLACEMENTS and k not in ILLUSTRATIONS}
 # Only explicit per-image source credits are eligible for a photographer name.
 CREDIT_ALIASES={
     'Bánhalmi Norbert':('Bánhalmi Norbert','Norbert Bánhalmi','Norbert Banhalmi','Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography','Bánhalmi Norbert / BANHALMI Photography','Bánhalmi Norbert / Bécsi Magyar Iskola','Bánhalmi Norbert / Embassy of Hungary in Vienna','Bánhalmi Norbert | BANHALMI Photography','Bánhalmi Norbert · VIPACH','Norbert Bánhalmi / BANHALMI Photography'),
@@ -52,8 +58,14 @@ CREDIT_NAMES={alias:canonical for canonical,aliases in CREDIT_ALIASES.items() fo
 def owner_image(r,lang):
     return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(r["alt"][lang])}" data-owner-reference-photo="true" data-reference-visual-kind="{e(r.get("assetKind","owner-authorized-exact-project-image"))}" loading="lazy" decoding="async">'
 
+def illustration_image(r,lang):
+    return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(r["alt"][lang])}" data-reference-illustration="true" data-reference-visual-kind="original-thematic-illustration" loading="lazy" decoding="async">'
+
 def reference_metadata(path,lang):
     """Image display credit is not a license grant; retain original evidence and terms separately."""
+    if path in ILLUSTRATIONS:
+        v=ILLUSTRATIONS[path]
+        return {**v,'kind':v['assetKind'],'alt':v['alt'][lang],'description':v['label'][lang],'metadata':{'encodingFormat':'image/svg+xml'}}
     if path in OWNER_REPLACEMENTS:
         v=OWNER_REPLACEMENTS[path]
         meta={k:v[k] for k in ('license','copyrightNotice','copyrightHolder','acquireLicensePage') if v.get(k)}
@@ -78,11 +90,11 @@ def reference_rights_manifest(base):
     result=[]
     for row in DOCS['hu']['records']:
         v=reference_metadata(row['image'],'hu')
-        meta={k:v['metadata'][k] for k in ('creator','license','copyrightNotice','copyrightHolder','acquireLicensePage') if k in v['metadata']}
+        meta={k:v['metadata'][k] for k in ('creator','license','copyrightNotice','copyrightHolder','acquireLicensePage','encodingFormat') if k in v['metadata']}
         result.append({'@type':'ImageObject','referenceId':row['id'],'contentUrl':base+v['path'],'width':v['width'],'height':v['height'],'kind':v['kind'],'sourcePage':v['sourceUrl'],**({'sourcePhotoUrl':v['sourceImageUrl']} if v.get('sourceImageUrl') else {}),**({'creditText':v['creditText']} if v.get('creditText') else {}),**({'sourceOriginalCredit':v['originalCredit']} if v.get('originalCredit') else {}),**({'sha256':v['sha256']} if v.get('sha256') else {}),**({'sourceSha256':v['sourceImageSha256']} if v.get('sourceImageSha256') else {}),'rightsEvidence':v.get('basis'),'rightsScope':v.get('rightsScope','Documented source-specific reuse decision; no new public license grant.'),**meta})
     return result
 
-def reference_image_allowed(path):return path in PUBLISHABLE or path in REPLACEMENTS or path in CAPTURES
+def reference_image_allowed(path):return path in PUBLISHABLE or path in REPLACEMENTS or path in CAPTURES or path in ILLUSTRATIONS
 def capture_alt(r,lang):
     if r['captureKind']=='owner-authorized-project-photo':return t(lang,'Az üres nosztalgiabusz belső tere és az ablak tükröződései, az eredeti archív fotó','Empty vintage bus interior and window reflections, original archive photograph','Innenraum des leeren Nostalgiebusses mit Fensterspiegelungen, originales Archivfoto')
     if r['captureKind']=='original-credited-publication-photo':return t(lang,'Bánhalmi Norbert interjú közben, a SHE eredeti HIPStudio-fotója','Norbert Bánhalmi being interviewed, original HIPStudio photo published by SHE','Norbert Bánhalmi im Interview, bei SHE veröffentlichtes Originalfoto von HIPStudio')
@@ -97,12 +109,18 @@ def capture_image(r,lang):
     return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(capture_alt(r,lang))}" data-reference-source-capture="true" loading="lazy" decoding="async">'
 
 def reference_render_markup(markup,lang):
-    # A missing cleared image is represented by a transparent source link,
+    # A missing cleared image may use a clearly marked original illustration,
     # never by an invented or unlicensed photograph. The rest of the card,
     # IDs, authorship, role, source references and chronology remain intact.
     def fix_figure(m):
         figure=m.group(0); found=re.search(r'<img\b[^>]*\bsrc="(/assets/focus-reference-archive/[^"]+)"[^>]*>',figure)
         if not found:return figure
+        if found[1] in ILLUSTRATIONS:
+            r=ILLUSTRATIONS[found[1]]
+            figure=figure.replace(found.group(0),illustration_image(r,lang),1)
+            figure=re.sub(r' data-source-text-excerpt(?=[ >])','',figure)
+            figure=re.sub(r'<figcaption\b[^>]*>.*?</figcaption>','',figure,flags=re.S)
+            return figure.replace('</figure>',f'<figcaption class="hs-reference-capture-note hs-reference-illustration-note">{e(r["label"][lang])}</figcaption>',1)
         if found[1] in OWNER_REPLACEMENTS:
             r=OWNER_REPLACEMENTS[found[1]]
             figure=figure.replace(found.group(0),owner_image(r,lang),1)
@@ -120,6 +138,19 @@ def reference_render_markup(markup,lang):
         figure=re.sub(r'<figcaption\b[^>]*>.*?</figcaption>','',figure,flags=re.S)
         return figure.replace('</figure>',f'<figcaption class="hs-reference-capture-note">{e(capture_label(r,lang))}</figcaption>',1)
     markup=re.sub(r'<figure\b[^>]*>.*?</figure>',fix_figure,markup,flags=re.S)
+    # Remove obsolete displayed-thumbnail claims only within the ten affected
+    # cards, not the original externally linked publication/source labels.
+    for r in ILLUSTRATIONS.values():
+        article=r'<article\b[^>]*\bid="'+re.escape(r['referenceId'])+r'"[^>]*>.*?</article>'
+        def clean_illustrated_card(m):
+            card=re.sub(r'<div class="reference-image-credit">.*?</div>','',m.group(0),flags=re.S)
+            if r['referenceId']=='reference-entry-67ae65c45ee310cccc87':
+                old,new=ORIGINAL_PHOTO_CREDIT[lang]
+                card=card.replace(old,new)
+            return card
+        markup,n=re.subn(article,clean_illustrated_card,markup,flags=re.S)
+        assert n==1,r['referenceId']
+
     # The lecture illustration is now the exact portrait discussed there, not the former AI-labelled event poster.
     # Its original CC BY-SA attribution stays visible; this does not assert an event photograph.
     one_shot_context={
@@ -135,6 +166,7 @@ def reference_render_markup(markup,lang):
     markup=markup.replace(old,new).replace(old_detail,new_detail)
     def replace(m):
         tag,path=m.group(0),m.group(1)
+        if path in ILLUSTRATIONS:return illustration_image(ILLUSTRATIONS[path],lang)
         if path in OWNER_REPLACEMENTS:return owner_image(OWNER_REPLACEMENTS[path],lang)
         if path in PUBLISHABLE:return tag
         if path in CAPTURES:return capture_image(CAPTURES[path],lang)
@@ -151,8 +183,14 @@ PEN_IMAGE_CONTEXT={
  'hu':('FOTOPLUS-képernyőrészlet: programadatok és fotókredit','A FOTOPLUS bemutatóhoz közölt eredeti mintafotó.','Az itt megjelenő kép a program képernyőrészlete.','Az itt megjelenő fotó az eredeti mintagalériából származik.'),
  'en':('Screenshot from FOTOPLUS: programme details and photo credit','Original image sample published for the FOTOPLUS presentation.','The image shown here is a screenshot from the programme.','The image shown here comes from the original sample gallery.'),
  'de':('Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit','Originales Bildbeispiel zur FOTOPLUS-Präsentation.','Das hier gezeigte Bild ist ein Programmausschnitt.','Das hier gezeigte Foto stammt aus der Original-Beispielgalerie.')}
+ORIGINAL_PHOTO_CREDIT={'hu':('Fotós kredit:','Az eredeti publikáció fotókreditje:'),'en':('Photo credit:','Photo credit in the original publication:'),'de':('Fotocredit:','Fotocredit der Originalveröffentlichung:')}
+OBSOLETE_PREVIEW_CREDIT={'hu':('Eredeti YouTube-előkép','Instagram · Vienna Family Network, forráskivágás'),'en':('Original YouTube thumbnail','Instagram · Vienna Family Network, source excerpt'),'de':('Originales YouTube-Titelbild','Instagram · Vienna Family Network, Quellenausschnitt')}
 def reference_project_credit(r,lang):
     text=r['creditText']
+    if r['image'] in ILLUSTRATIONS:
+        for old in OBSOLETE_PREVIEW_CREDIT[lang]:text=text.replace(old,'').strip()
+        if r['id']=='reference-entry-67ae65c45ee310cccc87':
+            old,new=ORIGINAL_PHOTO_CREDIT[lang];text=text.replace(old,new)
     if r['id']=='reference-entry-9b64cfccec73d6297fb1':
         old,new,*_=PEN_IMAGE_CONTEXT[lang]
         text=text.replace(old,new)
@@ -162,7 +200,7 @@ def public_reference_record(r,lang):
     if reference_image_allowed(r['image']):
         v=reference_metadata(r['image'],lang)
         evidence={'kind':v['kind'],'source':v['sourceUrl'],'basis':v.get('basis'),**({'credit':v['creditText']} if v.get('creditText') else {}),**({'sourceCredit':v['originalCredit']} if v.get('originalCredit') else {}),**({'license':v['metadata']['license']} if v['metadata'].get('license') else {})}
-        return {**r,'creditText':reference_project_credit(r,lang),'image':v['path'],'alt':v.get('alt') if isinstance(v.get('alt'),str) else r['alt'],'imageStatus':'documented-reference-visual','imageEvidence':evidence}
+        return {**r,'creditText':reference_project_credit(r,lang),'image':v['path'],'alt':v.get('alt') if isinstance(v.get('alt'),str) else r['alt'],'imageStatus':'illustrative-reference-visual' if r['image'] in ILLUSTRATIONS else 'documented-reference-visual','imageEvidence':evidence}
     return {**{k:v for k,v in r.items() if k not in ('image','alt')},'imageStatus':'source-link-only','imageSource':r['original']}
 
 assert all(d['sourceRevision']==MANIFEST['sourceRevision'] and d['language']==l for l,d in DOCS.items())
@@ -192,6 +230,12 @@ def publish_assets(destination):
         src=R/r['path'].lstrip('/')
         assert src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==r['sha256']
         shutil.copyfile(src,owner_out/src.name)
+    illustration_out=destination/'assets/focus-reference-illustrations';shutil.rmtree(illustration_out,ignore_errors=True);illustration_out.mkdir(parents=True,exist_ok=True)
+    for r in ILLUSTRATIONS.values():
+        src=R/r['path'].lstrip('/')
+        assert src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==r['sha256']
+        shutil.copyfile(src,illustration_out/src.name)
+    assert {p.name for p in illustration_out.iterdir()}=={Path(r['path']).name for r in ILLUSTRATIONS.values()}
 
 def render(lang):
     d=DOCS[lang];count=d['count'];
@@ -213,6 +257,12 @@ def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id,base):
         project_id=page_url+'#'+r['id'];v=reference_metadata(r['image'],lang)
         im={'@type':'ImageObject','@id':base+v['path']+'#image','contentUrl':base+v['path'],'width':v['width'],'height':v['height'],'caption':v.get('alt') if isinstance(v.get('alt'),str) else r['alt'],'isBasedOn':list(dict.fromkeys(x for x in (v['sourceUrl'],v.get('sourceImageUrl')) if x))}
         im.update(v['metadata'])
+        if r['image'] in ILLUSTRATIONS:
+            # The project source belongs to the project, not to the unrelated
+            # original vector file. Explicitly identify the illustrative asset.
+            im.pop('isBasedOn',None)
+            im['name']=v['description']
+
         if v.get('creditText'):im['creditText']=v['creditText']
         if v.get('description'):im['description']=v['description']
         item={'@type':'CreativeWork','@id':project_id,'name':r['title'],'url':project_id,'isBasedOn':r['original'],'description':r['label']+' · '+reference_project_credit(r,lang),'citation':list(dict.fromkeys(r['links'])),'inLanguage':lang,**({'image':im} if reference_image_allowed(r['image']) else {})}
