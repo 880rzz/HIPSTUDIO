@@ -1,0 +1,254 @@
+{
+  "production": {
+    "hu": [
+      {
+        "title": "Nem több reklámra van szükség. Hanem jobb kapcsolatokra.",
+        "body": "Egy jó kép vagy film nem attól értékes, hogy sokan látják. Attól, hogy az, akinek szól, megérti, miért fontos számára. A produkciós munka nálunk ezért nem a kamerával kezdődik, hanem azzal, hogy megértjük, mit szeretne elmondani, és kinek."
+      },
+      {
+        "title": "Ismerős valamelyik helyzet?",
+        "cards": [
+          [
+            "Sokan látják a márkáját, de kevesen értik, miért válasszák Önt.",
+            "Közösen tisztázzuk a célközönséget és az üzenetet, majd ebből készítünk kép- és filmtartalmat."
+          ],
+          [
+            "Jó a termék vagy a szolgáltatás, de nehezen mutatható meg.",
+            "Használat közben, valós környezetben, vagy egy érthető történeten keresztül mutatjuk be. Az eszközt a mondanivalóhoz választjuk."
+          ],
+          [
+            "Minden felület más tartalmat igényel, és a márka szétesik.",
+            "Egy vizuális koncepcióból, közös forgatási és fotózási terv alapján állítjuk össze az előre egyeztetett formátumokat."
+          ],
+          [
+            "Nincs idő külön egyeztetni a helyszínnel, szereplőkkel, fotóssal és filmes stábbal.",
+            "Egy közös ütemezésben és jóváhagyott költségtervben koordináljuk a szükséges partnereket."
+          ],
+          [
+            "Kérdéses, hol használhatók fel a képek és filmek.",
+            "A szerződéseket, szereplői hozzájárulásokat, felhasználási területet, időtartamot és célokat előre tisztázzuk."
+          ]
+        ]
+      },
+      {
+        "title": "Amit együtt tisztázunk, azt együtt is tudjuk megvalósítani.",
+        "body": "A brief után meghatározzuk a koncepciót, a szükséges helyszínt, castingot, stábot, technikát, logisztikát és határidőket. Tételesen egyeztetjük a költségeket és a jóváhagyási pontokat. A fotózást, forgatást, utómunkát és átadást a megállapodás szerint szervezzük; a felelősöket és felhasználási jogokat előre rögzítjük."
+      },
+      {
+        "title": "Az emberek nem egy reklámra szeretnének emlékezni, hanem arra, amit megértettek.",
+        "body": "A márka és ügyfele között a bizalmat nem lehet kikényszeríteni. Olyan anyagokat szeretnénk készíteni, amelyek valódi értéket mutatnak meg, következetesen használhatók, és segítenek a közönségnek saját döntést hozni. Nem ígérünk vásárlási eredményt; a felhasználási célnak megfelelő produkciót vállaljuk."
+      },
+      {
+        "title": "Kezdjük három kérdéssel.",
+        "body": "Kinek szól? Mit szeretne, hogy megértsen? Hol fog találkozni a tartalommal? Ezek alapján tudjuk közösen meghatározni a következő lépést és a költségkeretet."
+      }
+    ],
+    "en": [
+      {
+        "title": "You may not need more advertising. You may need better relationships.",
+        "body": "The value of an image or film is not simply how many people see it, but whether the people it is meant for understand why it matters to them. For us, production starts not with a camera, but with what you want to say and whom you want to reach."
+      },
+      {
+        "title": "Does any of this sound familiar?",
+        "cards": [
+          [
+            "People see your brand but may not understand why they should choose you.",
+            "We clarify the audience and message with you, then produce images and films around them."
+          ],
+          [
+            "Your product or service is good, but difficult to show.",
+            "We show it in use, in an appropriate setting or through a clear story. The medium serves the message."
+          ],
+          [
+            "Every channel needs different content, and the brand starts to lose coherence.",
+            "We work from one visual concept and a shared shooting plan to deliver the formats agreed in advance."
+          ],
+          [
+            "There is no time to coordinate the location, cast, photographers and film crew individually.",
+            "We coordinate the required partners through a shared schedule and approved budget."
+          ],
+          [
+            "It is unclear where the images and films may be used.",
+            "We clarify contracts, releases, permitted uses, territories and terms in advance."
+          ]
+        ]
+      },
+      {
+        "title": "What we clarify together, we can produce together.",
+        "body": "After the briefing, we establish the concept, location, casting, crew, equipment, logistics and deadlines. We agree an itemised budget and approval points. Photography, filming, post-production and delivery are coordinated within the agreed scope; responsibilities and usage rights are established in advance."
+      },
+      {
+        "title": "People want to remember what they understood, not an advertisement.",
+        "body": "Trust between a brand and its customers cannot be forced. We aim to make content that shows real value, can be used consistently and helps audiences make their own decisions. We do not promise sales results; we commit to production suited to the agreed purpose."
+      },
+      {
+        "title": "Let's begin with three questions.",
+        "body": "Who is it for? What would you like them to understand? Where will they encounter the content? Together we can establish the next step and budget."
+      }
+    ],
+    "de": [
+      {
+        "title": "Sie brauchen vielleicht nicht mehr Werbung. Sondern bessere Beziehungen.",
+        "body": "Der Wert eines Bildes oder Films hängt nicht allein davon ab, wie viele Menschen ihn sehen. Entscheidend ist, ob diejenigen, für die er gedacht ist, verstehen, weshalb er für sie wichtig ist. Unsere Produktionsarbeit beginnt deshalb nicht mit der Kamera, sondern mit Ihrer Botschaft und den Menschen, die Sie erreichen möchten."
+      },
+      {
+        "title": "Kennen Sie eine dieser Situationen?",
+        "cards": [
+          [
+            "Viele Menschen sehen Ihre Marke, verstehen aber nicht, warum sie sich für Sie entscheiden sollten.",
+            "Gemeinsam klären wir Zielgruppe und Botschaft und erstellen darauf abgestimmte Bilder und Filme."
+          ],
+          [
+            "Ihr Produkt oder Ihre Dienstleistung ist gut, lässt sich aber schwer vermitteln.",
+            "Wir zeigen die Anwendung, ein passendes Umfeld oder eine verständliche Geschichte. Das Medium richtet sich nach der Botschaft."
+          ],
+          [
+            "Jeder Kanal benötigt andere Inhalte, und die Marke verliert ihren Zusammenhang.",
+            "Aus einem visuellen Konzept und einem gemeinsamen Dreh- und Fotoplan entstehen die vorab vereinbarten Formate."
+          ],
+          [
+            "Sie haben keine Zeit, Location, Mitwirkende, Fotografen und Filmteam einzeln zu koordinieren.",
+            "Wir koordinieren die benötigten Partner mit einem gemeinsamen Zeitplan und freigegebenen Budget."
+          ],
+          [
+            "Es ist unklar, wo Bilder und Filme eingesetzt werden dürfen.",
+            "Verträge, Einwilligungen, Nutzungszwecke, Gebiete und Laufzeiten klären wir vorab."
+          ]
+        ]
+      },
+      {
+        "title": "Was wir gemeinsam klären, können wir gemeinsam umsetzen.",
+        "body": "Nach dem Briefing definieren wir Konzept, Location, Casting, Team, Technik, Logistik und Termine. Kosten und Freigabepunkte stimmen wir transparent ab. Fotografie, Dreh, Nachbearbeitung und Übergabe koordinieren wir im vereinbarten Rahmen; Verantwortlichkeiten und Nutzungsrechte halten wir vorab fest."
+      },
+      {
+        "title": "Menschen möchten sich an das erinnern, was sie verstanden haben, nicht an eine Werbung.",
+        "body": "Vertrauen zwischen einer Marke und ihren Kunden lässt sich nicht erzwingen. Wir möchten Inhalte schaffen, die einen echten Wert sichtbar machen, konsistent eingesetzt werden können und Menschen bei ihrer eigenen Entscheidung unterstützen. Verkaufsergebnisse versprechen wir nicht; wir übernehmen die Produktion für den vereinbarten Zweck."
+      },
+      {
+        "title": "Beginnen wir mit drei Fragen.",
+        "body": "Für wen sind die Inhalte gedacht? Was sollen diese Menschen verstehen? Wo werden sie den Inhalten begegnen? So können wir gemeinsam den nächsten Schritt und das Budget klären."
+      }
+    ]
+  },
+  "stream": {
+    "hu": [
+      {
+        "title": "Aki nincs a teremben, annak is érthető legyen, ami ott történik.",
+        "body": "Egy élő adás nem pusztán a helyszíni kamera képe. A távoli nézőnek hallania kell a kérdéseket, látnia kell az előadást és követnie a történéseket. A rendezvény vagy termékbemutató céljához igazítjuk a képet, hangot, prezentációt és az adás menetét."
+      },
+      {
+        "title": "Mire szeretné használni az élő adást?",
+        "cards": [
+          [
+            "Konferencia, vállalati tájékoztató, hibrid esemény",
+            "a helyszíni és online közönség egyaránt értse az előadást, a beszélgetést és a prezentációt."
+          ],
+          [
+            "Képzés és webinárium",
+            "a tananyag, bemutató és kérdések jól követhetőek legyenek; az interakció a választott felület lehetőségeitől függ."
+          ],
+          [
+            "Termékbemutató, live commerce",
+            "a termék működését érthetően mutassuk be, a moderált kérdések és a webshop- vagy foglalási linkek támogatásával, amennyiben a platform ezt lehetővé teszi."
+          ],
+          [
+            "Nyilvános vagy zárt közvetítés",
+            "a felületet, hozzáférést és a résztvevők jogosultságait a rendezvény jellegéhez igazítjuk."
+          ]
+        ]
+      },
+      {
+        "title": "Az élő adás a próba előtt kezdődik.",
+        "body": "A programon, a helyszínen és a nézői igényeken túl ellenőrizzük a hangot, internetkapcsolatot, prezentációkat, kamerákat, platformot és hozzáféréseket. A helyszín lehetőségei alapján egyeztetjük a többkamerás képi váltást, a szükséges próba- és tartalék megoldásokat, a stáb feladatait és az adásmenetet. Élő kérdések, moderálás és több felületre történő közvetítés kompatibilitás és jogosultság esetén tervezhető."
+      },
+      {
+        "title": "Mi történik, amikor véget ér az adás?",
+        "body": "Igény esetén külön megállapodunk a rögzítésről, visszanézhető változatról, utómunkáról és rendelkezésre álló mérési adatokról. A hozzáférést, nyilvánosságot, szereplői hozzájárulásokat és prezentációk felhasználását előzetesen tisztázzuk. Nem garantálunk elérést, értékesítést vagy megszakításmentességet."
+      },
+      {
+        "title": "Öt információval már elindulhatunk.",
+        "body": "Mi a program, mikor és hol lesz, mekkora az online közönség, és melyik felületen szeretné elérni? Ha nincs még választott platform, ezt is átbeszélhetjük."
+      }
+    ],
+    "en": [
+      {
+        "title": "People who cannot be in the room should still understand what is happening there.",
+        "body": "A live broadcast is more than the view from a camera at the venue. Remote viewers need to hear the questions, see the presentation and follow the programme. We adapt pictures, sound, presentation and running order to the purpose of the event or product demonstration."
+      },
+      {
+        "title": "What do you want to achieve with the live broadcast?",
+        "cards": [
+          [
+            "Conference, corporate briefing or hybrid event",
+            "audiences in the room and online should be able to follow the presentations and discussion."
+          ],
+          [
+            "Training and webinars",
+            "make the learning material, demonstration and questions easy to follow; interaction depends on the selected platform."
+          ],
+          [
+            "Product demonstration and live commerce",
+            "show how the product works, with moderated questions and shopping or booking links where supported by the platform."
+          ],
+          [
+            "Public or restricted broadcast",
+            "match the platform, access and participant permissions to the event."
+          ]
+        ]
+      },
+      {
+        "title": "Live production starts before the rehearsal.",
+        "body": "Alongside the programme, venue and audience needs, we check sound, internet, presentations, cameras, platform and access. According to the venue and requirements, we agree multicamera switching, rehearsal and contingency arrangements, crew responsibilities and the running order. Live questions, moderation and delivery to multiple platforms can be planned subject to compatibility and permissions."
+      },
+      {
+        "title": "What happens when the live broadcast ends?",
+        "body": "Recording, replay, post-production and available measurement data can be agreed separately. We clarify access, publication, participant permissions and presentation rights in advance. We do not guarantee reach, sales or uninterrupted delivery."
+      },
+      {
+        "title": "Five details are enough to get started.",
+        "body": "What is the programme, when and where does it take place, how large is the online audience, and which platform would you like to reach them on? If a platform has not been chosen yet, we can discuss that too."
+      }
+    ],
+    "de": [
+      {
+        "title": "Auch wer nicht im Saal ist, soll verstehen, was dort passiert.",
+        "body": "Eine Live-Übertragung ist mehr als das Bild einer Kamera vor Ort. Online-Zuschauer sollen Fragen hören, Präsentationen sehen und dem Ablauf folgen können. Bild, Ton, Präsentation und Regie richten wir am Ziel der Veranstaltung oder Produktpräsentation aus."
+      },
+      {
+        "title": "Was möchten Sie mit der Live-Übertragung erreichen?",
+        "cards": [
+          [
+            "Konferenz, Unternehmensinformation oder Hybridveranstaltung",
+            "Publikum vor Ort und online sollen Vorträge und Gespräche nachvollziehen können."
+          ],
+          [
+            "Schulung und Webinar",
+            "Lerninhalte, Demonstrationen und Fragen verständlich vermitteln; Interaktion richtet sich nach der gewählten Plattform."
+          ],
+          [
+            "Produktpräsentation und Live-Commerce",
+            "Die Anwendung des Produkts zeigen, mit moderierten Fragen und Shop- oder Buchungslinks, sofern die Plattform diese unterstützt."
+          ],
+          [
+            "Öffentliche oder geschlossene Übertragung",
+            "Plattform, Zugang und Berechtigungen werden auf die Veranstaltung abgestimmt."
+          ]
+        ]
+      },
+      {
+        "title": "Die Live-Produktion beginnt vor der Probe.",
+        "body": "Neben Programm, Veranstaltungsort und Anforderungen des Publikums prüfen wir Ton, Internet, Präsentationen, Kameras, Plattform und Zugänge. Abhängig von den örtlichen Möglichkeiten stimmen wir Mehrkamera-Bildregie, Probe, Ausweichmöglichkeiten, Aufgaben des Teams und Sendeablauf ab. Live-Fragen, Moderation und Übertragung auf mehrere Plattformen können bei entsprechenden Berechtigungen und Kompatibilität geplant werden."
+      },
+      {
+        "title": "Was passiert nach Ende der Live-Übertragung?",
+        "body": "Aufzeichnung, Wiedergabe, Nachbearbeitung und verfügbare Auswertungsdaten können gesondert vereinbart werden. Zugang, Veröffentlichung, Einwilligungen der Beteiligten und Präsentationsrechte klären wir vorab. Reichweite, Verkäufe und unterbrechungsfreie Übertragung garantieren wir nicht."
+      },
+      {
+        "title": "Mit fünf Informationen können wir beginnen.",
+        "body": "Welches Programm, wann und wo, wie groß ist das Online-Publikum, und über welche Plattform möchten Sie es erreichen? Falls die Plattform noch nicht feststeht, besprechen wir das ebenfalls."
+      }
+    ]
+  },
+  "productionSource": "https://www.hipstudio.hu/kapcsolat",
+  "sourceNote": "Adaptation of old Wix search-indexed relationship-building copy, not a quotation. Production photography intentionally absent from the service page; original asset records preserved for reference provenance."
+}
