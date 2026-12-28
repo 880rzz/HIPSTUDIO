@@ -55,6 +55,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Check public source privacy (redacted)
+        run: python3 tools/test_public_source_privacy.py && python3 tools/check_public_source_privacy.py --source
       - run: npm ci
       - name: Validate review-safe build before production
         env:
@@ -100,6 +102,8 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Check actual Pages artifact privacy (redacted)
+        run: python3 tools/check_public_source_privacy.py --artifact dist-pages-production
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages-production

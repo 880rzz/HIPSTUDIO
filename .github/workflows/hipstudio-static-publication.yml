@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check public source privacy (redacted)
+        run: python3 tools/test_public_source_privacy.py && python3 tools/check_public_source_privacy.py --source
       - run: npm ci
       - name: Build and verify exact review source with unchanged original gates
         env:
@@ -36,7 +38,7 @@ jobs:
           PLATFORM_URL: https://www.hipstudio.hu
         run: npm run build:focus && npm run test:focus
       - name: Prepare approved direct-contact static publication independently
-        run: python3 tools/prepare_focus_static_publication.py && python3 tools/test_focus_static_publication.py
+        run: python3 tools/prepare_focus_static_publication.py && python3 tools/test_focus_static_publication.py && python3 tools/test_focus_gsc_alignment.py
       - name: Install Chromium for static publication browser QA
         run: npx playwright install --with-deps chromium
       - name: Verify the static website in a browser before deployment
@@ -83,6 +85,8 @@ jobs:
           PY
       - uses: actions/configure-pages@v5
         if: steps.domain.outputs.allowed == 'true'
+      - name: Check actual Pages artifact privacy (redacted)
+        run: python3 tools/check_public_source_privacy.py --artifact dist-focus-static-publication
       - uses: actions/upload-pages-artifact@v3
         if: steps.domain.outputs.allowed == 'true'
         with:

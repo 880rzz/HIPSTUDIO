@@ -1,0 +1,11 @@
+{
+  "version": "hipstudio-public-source-privacy-v1",
+  "policy": "Public source and public artifact must not contain confidential imports or held image bytes. Exceptions are exact reviewed public-source files only; a public URL does not itself grant publication rights.",
+  "knownPublicGzipJson": [
+    "content/full-reference-de.json.gz",
+    "content/full-reference-en.json.gz",
+    "content/full-reference-hu.json.gz",
+    "content/partner-reference-index.json.gz"
+  ],
+  "approvedPublicDocuments": []
+}

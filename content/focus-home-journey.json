@@ -14,14 +14,14 @@
       "de": "HIPStudio · Budapest · seit 2006"
     },
     "heading": {
-      "hu": "Fotó, film, podcast és élő közvetítés Budapesten.",
-      "en": "Photography, film, podcasts and live streaming in Budapest.",
-      "de": "Fotografie, Film, Podcasts und Livestreaming in Budapest."
+      "hu": "Megvan a cél. De milyen tartalom segít elérni?",
+      "en": "You know your goal. What content will help you reach it?",
+      "de": "Sie kennen Ihr Ziel. Welche Inhalte helfen Ihnen, es zu erreichen?"
     },
     "lead": {
-      "hu": "Más képre van szüksége egy cégvezetőnek, egy művésznek és egy rendezvény szervezőjének. 2006 óta dolgozunk együtt fotósokkal és filmesekkel. Az a fontos, hogy kinek szól az anyag, hol és mikor szeretné használni. Ennek megfelelően választjuk ki a szakembereket és az eszközöket. Budapestről Magyarország egész területén dolgozunk.",
-      "en": "A company director, an artist and an event organiser need different things. We have worked with photographers and filmmakers since 2006. We start by finding out who the material is for and where and when you intend to use it. That guides our choice of people and equipment. We work from Budapest throughout Hungary.",
-      "de": "Eine Führungskraft, ein Kunstschaffender und ein Veranstalter brauchen unterschiedliche Bilder. Seit 2006 arbeiten wir mit Fotografie- und Filmfachleuten zusammen. Zunächst klären wir, für wen das Material gedacht ist, wo und wann Sie es einsetzen möchten. Danach wählen wir die passenden Fachleute und die Technik. Von Budapest aus arbeiten wir in ganz Ungarn."
+      "hu": "Fotó, film, podcast és élő közvetítés. Budapestről Magyarország egész területén dolgozunk. Először azt beszéljük meg, kinek szól az anyag, hol és mikorra kell. Ennek megfelelően választjuk ki a szakembereket és a technikát.",
+      "en": "Photography, film, podcasts and live streaming. Based in Budapest, we work throughout Hungary. First we discuss who the material is for, where it will be used and when it is needed. We then choose the people and equipment that fit the assignment.",
+      "de": "Fotografie, Film, Podcasts und Livestreaming. Von Budapest aus arbeiten wir in ganz Ungarn. Zuerst besprechen wir, für wen das Material gedacht ist, wo es eingesetzt und bis wann es benötigt wird. Danach wählen wir die passenden Fachleute und die Technik aus."
     },
     "action": {
       "hu": "Miben segíthetünk?",
@@ -42,53 +42,53 @@
   "goals": {
     "portrait": {
       "title": {
-        "hu": "Önéletrajz, vezetői vagy személyes portré",
-        "en": "CV, executive or personal portrait",
-        "de": "Bewerbungs-, Executive- oder persönliches Porträt"
+        "hu": "Üzleti portré, CV vagy személyes arckép",
+        "en": "Business portrait, CV or personal headshot",
+        "de": "Businessporträt, Bewerbungsfoto oder persönliches Porträt"
       },
       "description": {
-        "hu": "Egy természetes arcképhez, üzleti bemutatkozáshoz vagy művészi portréhoz másképp közelítünk.",
-        "en": "We take a different approach to a natural portrait, a business introduction or an artistic portrait.",
-        "de": "Ein natürliches Porträt, ein beruflicher Auftritt und ein künstlerisches Porträt brauchen unterschiedliche Ansätze."
+        "hu": "Egy vezetői magazinportréhoz, LinkedIn-képhez vagy munkatársi arcképhez másképp közelítünk.",
+        "en": "We approach an executive editorial portrait, a LinkedIn image and employee headshots differently.",
+        "de": "Ein Führungskräfte-Magazinporträt, ein LinkedIn-Bild und Mitarbeiterporträts erfordern unterschiedliche Ansätze."
       },
       "path": "M7 43 Q7 35 17 31 L20 28 Q13 23 14 15 Q15 6 24 6 Q33 6 34 15 Q35 23 28 28 L31 31 Q41 35 41 43 M7 43 H41"
     },
     "brand": {
       "title": {
-        "hu": "Képanyag márkához, vállalkozáshoz",
-        "en": "Images for a business or brand",
-        "de": "Bildmaterial für Unternehmen und Marke"
+        "hu": "Képanyag márkához, termékhez vagy alkotói munkához",
+        "en": "Images for a brand, product or creative work",
+        "de": "Bilder für Marke, Produkt oder kreative Arbeit"
       },
       "description": {
-        "hu": "Segítünk, hogy vállalkozása, terméke vagy alkotói munkája olyan képi világot kapjon, amellyel azonosulni tud.",
-        "en": "We help you find imagery for your business, product or creative work that feels right to you.",
-        "de": "Wir helfen Ihnen, eine Bildsprache für Ihr Unternehmen, Ihr Produkt oder Ihre künstlerische Arbeit zu finden, mit der Sie sich identifizieren."
+        "hu": "Személyes és vállalati márkaképek, munkáltatói kommunikáció, kampányok és termékfotók egy egyeztetett képi irány szerint.",
+        "en": "Personal and corporate brand imagery, employer communications, campaigns and product photos following an agreed visual direction.",
+        "de": "Personal- und Corporate-Branding, Arbeitgeberkommunikation, Kampagnen- und Produktbilder nach abgestimmter Bildsprache."
       },
       "path": "M7 37 C13 19 24 8 37 8 Q42 8 41 13 Q40 17 33 17 H15 Q8 17 8 23 Q8 30 17 31 H37 Q41 31 41 37 Q41 42 36 42 H9"
     },
     "event": {
       "title": {
-        "hu": "Esemény dokumentálása",
-        "en": "Document an event",
-        "de": "Veranstaltung dokumentieren"
+        "hu": "Céges rendezvény, konferencia vagy családi esemény",
+        "en": "Company event, conference or family occasion",
+        "de": "Firmenveranstaltung, Konferenz oder Familienanlass"
       },
       "description": {
-        "hu": "Megőrizzük a céges, kulturális vagy családi esemény fontos és emberi pillanatait fotón és filmen.",
-        "en": "We capture the important and human moments of business, cultural and family events in photographs and film.",
-        "de": "Wir halten die wichtigen und menschlichen Momente geschäftlicher, kultureller und familiärer Veranstaltungen in Foto und Film fest."
+        "hu": "A program fontos pillanatait fotón és filmen őrizzük meg, az előre egyeztetett átadással.",
+        "en": "We document the important moments in photographs and video, with delivery agreed in advance.",
+        "de": "Wir dokumentieren wichtige Momente in Fotos und Video, mit vorab vereinbarter Übergabe."
       },
       "path": "M7 12 L14 12 L17 7 H31 L34 12 H41 Q44 12 44 16 V36 Q44 40 40 40 H8 Q4 40 4 36 V16 Q4 12 7 12 Z M24 18 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18 M35 17 H39"
     },
     "production": {
       "title": {
-        "hu": "Fotó- és filmprodukció szervezése",
-        "en": "Plan a photo or film production",
-        "de": "Foto- oder Filmproduktion planen"
+        "hu": "Reklámfilm, vállalati film vagy teljes produkció",
+        "en": "Commercial film, corporate film or complete production",
+        "de": "Werbefilm, Unternehmensfilm oder Gesamtproduktion"
       },
       "description": {
-        "hu": "Ha egy ötletből kész anyagot szeretne, szívesen segítünk a szervezéstől a fotókon és filmen át a közösségi tartalomig.",
-        "en": "If you want to turn an idea into finished material, we can help with coordination, photography, film and social content.",
-        "de": "Wenn aus Ihrer Idee fertiges Material entstehen soll, helfen wir gerne bei Organisation, Foto, Film und Social-Media-Inhalten."
+        "hu": "Az ötlettől a koncepción, forgatáson és egyeztetett utómunkán át a kész filmig. A kapcsolódó fotózást és partnereket is megtervezhetjük.",
+        "en": "From idea through concept, filming and agreed post-production to the finished film. We can also plan related photography and partners.",
+        "de": "Von der Idee über Konzept, Dreh und vereinbarte Nachbearbeitung bis zum fertigen Film. Begleitende Fotografie und Partner können wir ebenfalls planen."
       },
       "path": "M8 39 V17 H40 V39 Z M8 17 L6 11 L36 4 L39 11 Z M14 13 L19 7 M25 10 L30 5 M20 23 L31 29 L20 35 Z"
     },
@@ -148,14 +148,14 @@
   },
   "retention": {
     "heading": {
-      "hu": "Így kezdünk el egy munkát",
-      "en": "How we start a project",
-      "de": "So beginnt ein Projekt"
+      "hu": "A célból lesz a terv.",
+      "en": "The goal shapes the plan.",
+      "de": "Aus dem Ziel wird ein Plan."
     },
     "body": {
-      "hu": "Először a felhasználás célját, a helyszínt, a határidőt és a rendelkezésre álló keretet egyeztetjük. Ezután készül az ajánlat.",
-      "en": "We first agree the intended use, location, deadline and available budget. Then we prepare the proposal.",
-      "de": "Zunächst besprechen wir Verwendungszweck, Ort, Termin und verfügbares Budget. Anschließend erstellen wir das Angebot."
+      "hu": "Nem kell előre kiválasztania a kamerát vagy a stábot. A felhasználás célja, a helyszín, a határidő és a keret alapján állítjuk össze az ajánlatot.",
+      "en": "You do not need to choose the camera or crew in advance. We prepare the proposal around the intended use, location, deadline and budget.",
+      "de": "Sie müssen Kamera oder Team nicht im Voraus auswählen. Wir erstellen das Angebot nach Verwendungszweck, Ort, Termin und Budget."
     },
     "boundary": {
       "hu": "A csapat és a tényleges szerződő fél minden projektben az ajánlatban szerepel.",

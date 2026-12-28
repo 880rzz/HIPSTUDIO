@@ -116,38 +116,38 @@
   "production": [
     {
       "name": {
-        "hu": "Brief és felelősség",
-        "en": "Brief and responsibility",
-        "de": "Briefing und Verantwortung"
+        "hu": "Üzenet és forgatási cél",
+        "en": "Message and filming purpose",
+        "de": "Botschaft und Drehziel"
       },
       "text": {
-        "hu": "Az Ön elképzeléséből indulunk ki. Átbeszéljük az elérhető költségkeretet és tisztázzuk, ki lesz a szerződő fél.",
-        "en": "We start with your idea, discuss the available budget and clarify who the contracting party will be.",
-        "de": "Wir beginnen mit Ihrer Idee, besprechen das verfügbare Budget und klären den Vertragspartner."
+        "hu": "A reklámfilm vagy imázsfilm közönségét, felhasználását, keretét és szerződő felét tisztázzuk. Utána készül a jóváhagyandó koncepció.",
+        "en": "We clarify the audience, intended use, budget and contracting party. The concept is then prepared for approval.",
+        "de": "Wir klären Zielgruppe, Nutzung, Budget und Vertragspartner. Danach erstellen wir das Konzept zur Freigabe."
       }
     },
     {
       "name": {
-        "hu": "Szervezés és jóváhagyás",
-        "en": "Coordination and approval",
-        "de": "Organisation und Freigabe"
+        "hu": "Jóváhagyás és forgatás",
+        "en": "Approval and filming",
+        "de": "Freigabe und Dreh"
       },
       "text": {
-        "hu": "Egy közös tervben foglaljuk össze, milyen helyszínre, szereplőkre, stábtagokra és technikára lesz szükség.",
-        "en": "We put the required location, participants, crew and equipment into one shared plan.",
-        "de": "Wir fassen in einem gemeinsamen Plan zusammen, welche Location, Mitwirkenden, Teammitglieder und Technik wir brauchen."
+        "hu": "Tételes ajánlat, helyszín, szereplők, stáb és menetrend: a jóváhagyott feladatokat hangoljuk össze. A forgatáskor a megbeszélt képi és hangi terv szerint dolgozunk.",
+        "en": "Itemised proposal, location, cast, crew and schedule: we coordinate the approved tasks. During filming we follow the agreed visual and sound plan.",
+        "de": "Detailliertes Angebot, Location, Mitwirkende, Team und Zeitplan: Wir koordinieren die freigegebenen Aufgaben. Beim Dreh arbeiten wir nach dem vereinbarten Bild- und Tonplan."
       }
     },
     {
       "name": {
-        "hu": "Megvalósítás és átadás",
-        "en": "Production and delivery",
-        "de": "Umsetzung und Übergabe"
+        "hu": "Vágás és átadás",
+        "en": "Editing and delivery",
+        "de": "Schnitt und Übergabe"
       },
       "text": {
-        "hu": "A jóváhagyott anyagok elkészítését, utómunkáját és átadását az Önnel megbeszélt keretben szervezzük.",
-        "en": "We coordinate production, post-production and delivery of the approved content within the framework agreed with you.",
-        "de": "Produktion, Nachbearbeitung und Übergabe der freigegebenen Inhalte organisieren wir im mit Ihnen vereinbarten Rahmen."
+        "hu": "Az egyeztetett vágási és jóváhagyási körök után a kész anyagot a meghatározott formátumokban adjuk át. A felhasználási jogok írásban szerepelnek.",
+        "en": "After the agreed edit and approval rounds, we deliver the finished material in the specified formats. Usage rights are recorded in writing.",
+        "de": "Nach den vereinbarten Schnitt- und Freigaberunden liefern wir das fertige Material in den vorgesehenen Formaten. Die Nutzungsrechte werden schriftlich festgehalten."
       }
     }
   ],

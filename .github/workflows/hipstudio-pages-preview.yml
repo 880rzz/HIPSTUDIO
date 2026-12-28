@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Check public source privacy (redacted)
+        run: python3 tools/test_public_source_privacy.py && python3 tools/check_public_source_privacy.py --source
       - name: Install dependencies
         run: npm ci
       - name: Generate review site
@@ -62,6 +64,8 @@ jobs:
           PY2
       - uses: actions/configure-pages@v5
         if: steps.preview_domain.outputs.allowed == 'true'
+      - name: Check actual Pages artifact privacy (redacted)
+        run: python3 tools/check_public_source_privacy.py --artifact dist-platform
       - uses: actions/upload-pages-artifact@v3
         if: steps.preview_domain.outputs.allowed == 'true'
         with:

@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Check public source privacy (redacted)
+        run: python3 tools/test_public_source_privacy.py && python3 tools/check_public_source_privacy.py --source
       - run: npm ci
       - run: npm run build:all
       - run: npm test
