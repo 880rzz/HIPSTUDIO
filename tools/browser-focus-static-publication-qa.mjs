@@ -244,7 +244,9 @@ try{
     assert.ok(galleryOnlyPaths.length>143);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
     const sample=galleries.first().locator('img').first();
     await galleries.first().locator(':scope > summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
-    await galleries.first().locator('.hs-more-portfolio>summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),36);
+    await galleries.first().locator('.hs-more-portfolio>summary').click();
+    await page.waitForFunction(()=>{const fold=document.querySelector('[data-reference-gallery=portrait]'),more=fold.querySelector('.hs-more-portfolio'),first=fold.querySelector('.hs-reference-gallery-content>.hs-gallery');return more.open&&more.classList.contains('hs-expanded-inline')&&first.querySelectorAll('[data-portfolio-image]').length===36;});
+    assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),36);
     await galleries.nth(1).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(1).locator('[data-portfolio-image]:visible').count(),15);
     await galleries.nth(2).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(2).locator('[data-portfolio-image]:visible').count(),15);
     assert.ok(await galleries.nth(2).locator('a[href="'+cfg.routes.event[lang]+'#portfolio"]').isVisible());
