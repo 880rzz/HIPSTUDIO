@@ -20,6 +20,8 @@ const partnerPortfolio=JSON.parse(await fs.readFile('content/focus-partner-portf
 const partnerIds=new Set(partnerPortfolio.images.map(i=>i.id));
 const galleryIds=m.photographyFocus.serviceGalleryIds;
 const art=JSON.parse(await fs.readFile('content/focus-art-handoff.json','utf8'));
+const wix=JSON.parse(await fs.readFile('content/focus-wix-local-sources.json','utf8'));
+const history=wix.documents.find(x=>x.title.includes('2021'));assert.ok(history);
 const logos=JSON.parse(await fs.readFile('content/focus-partner-logos.json','utf8')).logos;
 const streamPhotos=JSON.parse(await fs.readFile('content/focus-streaming-partner.json','utf8')).records;
 const portfolioById=new Map([...portfolio.images,...partnerPortfolio.images].map(i=>[i.id,i]));
@@ -38,6 +40,7 @@ try{
   await page.setViewportSize({width,height:900});
   for(const route of m.photographyFocus.primaryRoutes){
    const response=await page.goto(origin+prefix+route,{waitUntil:'load'});
+   assert.equal(await page.locator('[href],[src],[srcset],[poster],[action]').evaluateAll(nodes=>nodes.filter(n=>['href','src','srcset','poster','action'].some(k=>/(?:https?:)?\/\/[^\s/]*(?:wixstatic\.com|wixsite\.com|wix\.com|wixpress\.com|wixapps\.net)(?:[/:]|$)/i.test(n.getAttribute(k)||''))).length),0,`No active Wix navigation or asset: ${route} @ ${width}`);
    await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
    const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('[data-original-graphic],img[src*="focus-graphics/"]')].map(n=>n.outerHTML.slice(0,200)),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.querySelectorAll('[data-portfolio-image] img')].map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')})),categoryImages:[...document.querySelectorAll('[data-category-visual] img')].map(i=>({id:i.closest('[data-category-visual]').dataset.categoryVisual,url:i.currentSrc,alt:i.alt})),referencePreviews:[...document.querySelectorAll('[data-reference-preview] img')].map(i=>i.currentSrc),streamPhotos:[...document.querySelectorAll('[data-stream-partner-photo] img')].map(i=>({id:i.closest('[data-stream-partner-photo]').dataset.streamPartnerPhoto,url:i.currentSrc,alt:i.alt}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
@@ -186,7 +189,7 @@ try{
      const partner=page.locator('#deak-andras-partner');
      assert.equal(await conference.count(),1);assert.equal(await partner.count(),1);
      assert.equal(await conference.isVisible(),true);assert.equal(await partner.isVisible(),true);
-     assert.equal(await conference.locator('a[href$="#page=22"]').count(),0);
+     assert.equal(await conference.locator('a[href="'+prefix+history.paths[lang]+'#page-22"],a[href$="#page=22"]').count(),0);
      assert.equal(await partner.locator('a[href="https://www.deakandras.com/videos"],a[href="https://www.deakandras.com/"]').count(),0);
      assert.equal(await partner.locator('li').count(),3);
      assert.equal(await page.locator('#historical-conference-streaming img,#deak-andras-partner img,#historical-conference-streaming video,#deak-andras-partner video').count(),0);
@@ -202,13 +205,22 @@ try{
      assert.equal(await streamingCard.count(),1);
      assert.equal(await streamingCard.isVisible(),true);
      assert.equal(await streamingCard.locator('#varos-hangja-miskolc-2012').count(),1);
-     assert.equal(await streamingCard.locator('a[href$="#page=21"]').count(),1);
+     const archivedPath=prefix+history.paths[lang]+'#page-21';
+     const archiveSource=streamingCard.locator('a[href="'+archivedPath+'"]');
+     assert.equal(await archiveSource.count(),1);
+     assert.equal(await archiveSource.getAttribute('data-source-provenance'),history.sourceUrl+'#page=21');
+     assert.equal(await streamingCard.locator('a[href="'+history.sourceUrl+'#page=21"]').count(),0);
      assert.ok(await streamingCard.locator('.hs-evidence-links .hs-source-links a').count()>=6);
      assert.equal(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').count(),1);
      assert.match(await streamingCard.locator('a[href="https://www.youtube.com/watch?v=fnQivsllXbA"]').textContent(),/BANHALMI X HIPStudio/);
      assert.match(await streamingCard.innerText(),/New Kids on the Block/);
      assert.equal(await streamingCard.locator('img').count(),1);
      assert.equal(await streamingCard.locator('video,audio,iframe').count(),0);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+     await page.goto(origin+archivedPath,{waitUntil:'load'});
+     assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('#page-21').count(),1);
+     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+     assert.equal(await page.locator('a[href^="https://docs.wixstatic.com/"]').count(),0);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
      await page.goto(origin+prefix+c.routes.references[lang],{waitUntil:'load'});
      assert.equal(await page.locator('[data-archive-search],input[type=search]').count(),0);assert.equal(await page.locator('[data-reference-year-select]').count(),1);
