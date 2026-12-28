@@ -32,25 +32,27 @@ rights=json.loads((D/'image-rights.json').read_text());assert rights['sourceReco
 assert M['base']+'/image-rights.json' in (D/'llms.txt').read_text()
 PARTNER_PORT=json.loads((R/'content/focus-partner-portfolio.json').read_text())
 partner_by_id={i['id']:i for i in PARTNER_PORT['images']}
-assert len(partner_by_id)==PARTNER_PORT['sourceCount']==85 and set(partner_by_id).isdisjoint(by_id)
-assert {k:sum(r['service']==k for r in partner_by_id.values()) for k in ('event','portrait','brand','production')}=={'event':24,'portrait':39,'brand':20,'production':2}
-assert rights['supplementalCount']==85 and len(rights['supplementalImages'])==85
+assert len(partner_by_id)==PARTNER_PORT['sourceCount']==94 and set(partner_by_id).isdisjoint(by_id)
+assert {k:sum(r['service']==k for r in partner_by_id.values()) for k in ('event','portrait','brand','production')}=={'event':24,'portrait':39,'brand':29,'production':2}
+assert rights['supplementalCount']==94 and len(rights['supplementalImages'])==94
 assert all(x['creator']['name'] in ('Bánhalmi Norbert','Deák András','Speier Vikó') and x['creditText']==x['creator']['name']+' / HIPStudio' and 'licence' in x['rightsScope'] and 'license' not in x for x in rights['supplementalImages'])
-assert F['supplementalPortfolioCount']==85
+assert F['supplementalPortfolioCount']==94
 gallery_ids=F['serviceGalleryIds']
 for k,ids in gallery_ids.items():
     expected_extra={r['id'] for r in partner_by_id.values() if r['service']==k}
     hero=C['serviceHeroMedia'].get(k,{}).get('id')
     if k=='portrait':
-        assert ids==PARTNER_PORT['portraitGallerySelection']['selectedIds'] and len(ids)==len(set(ids))==24 and hero not in ids
-        assert {partner_by_id[x]['creatorName'] for x in ids}=={'Speier Vikó','Bánhalmi Norbert'}
-        assert all(partner_by_id[x]['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-28' for x in ids)
+        assert ids==PARTNER_PORT['portraitGallerySelection']['selectedIds'] and len(ids)==len(set(ids))==36 and hero not in ids
+        assert ids[:12]==PARTNER_PORT['portraitGallerySelection']['closePortraitIds']
+        assert {(by_id|partner_by_id)[x]['creatorName'] for x in ids}=={'Speier Vikó','Bánhalmi Norbert'}
+        assert all((by_id|partner_by_id)[x]['rightsStatus'] in ('user_confirmed_2026-09-07','owner-confirmed-service-portfolio-use-2026-12-27','owner-confirmed-service-portfolio-use-2026-12-28') for x in ids)
         continue
     if k=='production':
         assert ids==[] and set(F['productionPortfolioNotRenderedIds'])==set(PORT['categories'][k])|expected_extra and set(rights['productionPortfolioNotRenderedIds'])==set(F['productionPortfolioNotRenderedIds'])
         continue
-    assert len(ids)==len(set(ids)) and set(ids)==(set(PORT['categories'][k])|expected_extra)-{hero}-held
-    assert [i for i in ids if i in by_id]==[i for i in PORT['categories'][k] if i!=hero and i not in held]
+    excluded=set(PARTNER_PORT['brandGallerySelection']['excludedProductIds']) if k=='brand' else set()
+    assert len(ids)==len(set(ids)) and set(ids)==(set(PORT['categories'][k])|expected_extra)-{hero}-held-excluded
+    assert [i for i in ids if i in by_id]==[i for i in PORT['categories'][k] if i!=hero and i not in held and i not in excluded]
     if expected_extra:assert ids[0] in by_id and ids[1] in partner_by_id and any(i in partner_by_id for i in ids[:15]) and any(i in by_id for i in ids[:15])
 partner_paths={}
 for i in partner_by_id.values():
@@ -123,13 +125,23 @@ assert C['serviceHeroMedia']=={'portrait':{'kind':'portfolio-partner-photo','id'
 for key,v in C['serviceHeroMedia'].items():
     if v['kind'] in ('photo','portfolio-partner-photo'):assert (by_id|partner_by_id)[v['id']]['service']==key
 assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
-# Owner-selected hero and entirely renewed portrait gallery, exact verified provenance.
-new_portraits=[partner_by_id[x] for x in PARTNER_PORT['portraitGallerySelection']['selectedIds']]
-assert sum(r['creatorName']=='Speier Vikó' for r in new_portraits)==14 and sum(r['creatorName']=='Bánhalmi Norbert' for r in new_portraits)==10
-prior_portrait_brand=[r for r in partner_by_id.values() if r['service'] in ('portrait','brand') and r['id'] not in {x['id'] for x in new_portraits}]
-assert not {r['sourceSha256'] for r in new_portraits}&{r['sourceSha256'] for r in prior_portrait_brand}
-assert not {r['sourcePhotoUrl'] for r in new_portraits}&{r['sourcePhotoUrl'] for r in prior_portrait_brand}
-assert not {r['sourceSha256'] for r in new_portraits}&{r['originalSha256'] for r in PORT['images'] if r['service'] in ('portrait','brand')}
+# Exact close-up expansion and retained original 24; no hero/brand identity.
+portrait_selection=PARTNER_PORT['portraitGallerySelection']
+assert portrait_selection['closePortraitIds']==['bn-banhalmi-executive-portrait-11-vertical-balanced', 'portrait-17', 'bn-banhalmi-executive-portrait-29-vertical-balanced', 'portrait-14', 'bn-banhalmi-executive-portrait-02-vertical-balanced', 'bn-banhalmi-executive-portrait-33-square-balanced', 'bn-banhalmi-executive-portrait-52-square-deep', 'portrait-10', 'bn-banhalmi-executive-portrait-35-vertical-deep', 'bn-banhalmi-executive-portrait-28-horizontal-balanced', 'portrait-18', 'portrait-01']
+assert set(PARTNER_PORT['brandGallerySelection']['excludedProductIds'])=={'commercial-04','commercial-07','commercial-14','commercial-17','portfolio-35'}
+assert PARTNER_PORT['brandGallerySelection']['addedDeakIds']==['deak-54688450218','deak-55549898460','deak-54415016499','deak-54402260944','deak-54407341888','deak-54390136058','deak-54396390304','deak-54396390264','deak-54274744494']
+assert all(partner_by_id[x]['creatorName']=='Deák András' and partner_by_id[x]['service']=='brand' and 'all rights reserved' in partner_by_id[x]['sourceRightsEvidence'] and max(partner_by_id[x]['sourceDimensions'])<=1024 for x in PARTNER_PORT['brandGallerySelection']['addedDeakIds'])
+assert len(set(PARTNER_PORT['brandGallerySelection']['addedDeakIds'])&set(gallery_ids['brand'][:15]))>=3
+assert not set(PARTNER_PORT['brandGallerySelection']['excludedProductIds'])&set(gallery_ids['brand'])
+new_portraits=[(by_id|partner_by_id)[x] for x in portrait_selection['selectedIds']]
+assert sum(r['creatorName']=='Speier Vikó' for r in new_portraits)==19 and sum(r['creatorName']=='Bánhalmi Norbert' for r in new_portraits)==17
+assert all(r['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-28' for r in new_portraits[12:])
+brand_records=[(by_id|partner_by_id)[x] for x in gallery_ids['brand']+[C['serviceHeroMedia']['brand']['id']]]
+def original_hash(r):return r.get('sourceSha256') or r['originalSha256']
+def original_url(r):return r.get('sourcePhotoUrl') or r['originalUrl']
+assert len({original_hash(r) for r in new_portraits})==36
+assert not {original_hash(r) for r in new_portraits}&{original_hash(r) for r in brand_records}
+assert not {original_url(r) for r in new_portraits}&{original_url(r) for r in brand_records}
 hero_record=partner_by_id[C['serviceHeroMedia']['portrait']['id']]
 assert hero_record['variants'][-1]['file']=='bn-banhalmi-executive-portrait-07-vertical-balanced-939.webp'
 assert hero_record['sourceDimensions']==[939,1399] and hero_record['creditText']=='Bánhalmi Norbert / HIPStudio'
@@ -595,6 +607,13 @@ for lang in ('hu','en','de'):
     footer_text={'hu':'Alapítva 2006','en':'Founded 2006','de':'Gegründet 2006'}[lang]
     assert home.count('<small>'+header_text+'</small>')==2
     assert home.count('<p class="hs-footer-heritage">'+footer_text+'</p>')==1
+    footer_html=home.split('<footer class="hs-footer">',1)[1].split('</footer>',1)[0]
+    assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==17
+    assert 'class="hs-goal-year"' not in home
+    review=HOME['trust']['reviewSnapshot'];assert (review['rating'],review['ratingScale'],review['reviewCount'],review['checkedDate'])==(5.0,5,241,'2026-12-28')
+    assert home.count('data-google-review-snapshot')==1 and review['heading'][lang] in home and review['countLabel'][lang] in home and review['dateLabel'][lang] in home
+    assert review['sourceUrl'].replace('&','&amp;') in home and 'target="_blank" rel="noopener noreferrer"' in home
+    assert 'AggregateRating' not in home and '"@type":"Review"' not in home
     from html import escape
     assert re.findall(r'data-home-stage="([^"]+)"',home)==HOME['steps']
     assert home.count('class="hs-goal-card"')==6 and home.count('data-client-need=')==6
@@ -616,6 +635,7 @@ for lang in ('hu','en','de'):
     assert '1111 Budapest' in home
     for part in ('hero','trust','retention','action'):
         for field,value in HOME[part].items():
+            if part=='trust' and field=='reviewSnapshot':continue # separately tested exact sourced review snapshot above
             assert escape(value[lang],quote=True) in home,(lang,part,field)
     assert escape(HOME['goalsHeading'][lang],quote=True) in home and escape(HOME['goalsLead'][lang],quote=True) in home
     assert escape(HOME['undecided'][lang],quote=True) in home

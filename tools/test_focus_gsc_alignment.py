@@ -90,8 +90,8 @@ for lang in LANGS:
         count+=1
 # Exact user-aligned semantic intentions, without geographic overreach or SEO guarantee.
 expected={
- 'portrait':('vezetői','üzleti','CV','LinkedIn','cég','orvos','jogász','informatikai','munkatárs'),
- 'brand':('vizuális pozicionálás','munkáltatói','termék','művész','sportoló','kampány'),
+ 'portrait':('vezetői','üzleti','CV','LinkedIn','cég','orvos','jogász','informatikai','munkatárs','művészi','társkereső','közösségi média'),
+ 'brand':('vizuális pozicionálás','munkáltatói','emberekre épülő','művész','sportoló','kampány'),
  'event':('céges rendezvényfotózás','rendezvényvideózás','konferenci','diplomáciai','családi'),
  'production':('reklámfilm','videóprodukció','imázsfilm','koncepció','forgatás','vágás'),
  'podcast':('podcastkészítés','stúdió','hang','videó'),
@@ -100,6 +100,9 @@ expected={
 for k,terms in expected.items():
     text=norm(' '.join(Page((D/C['routes'][k]['hu'].strip('/')/'index.html').read_text()).main_text)).casefold()
     assert all(t.casefold() in text for t in terms),(k,[t for t in terms if t.casefold() not in text])
+for lang,pattern in {'hu':r'termékfotó|termékbevezetés|termékmárka','en':r'product photography|product launch|product brand|product photos','de':r'produktfotografie|produkteinführung|produktlaunch|produktmarke|produktbilder'}.items():
+    path=D/C['routes']['brand'][lang].strip('/')/'index.html'
+    assert not re.search(pattern,norm(' '.join(Page(path.read_text()).main_text)),re.I),lang
 # Legacy handoff remains HTML semantic, not server 301 or restored old booking.
 for old,k in [('rovidfilm-keszites','production'),('oneletrajz-cv-fotozas-budapest','portrait'),('rendezvenyfotozas-budapest','event'),('reklam-fotozas-budapest','brand')]:
     src=(D/old/'index.html').read_text()

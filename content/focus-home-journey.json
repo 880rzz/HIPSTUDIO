@@ -47,22 +47,22 @@
         "de": "Businessporträt, Bewerbungsfoto oder persönliches Porträt"
       },
       "description": {
-        "hu": "Egy vezetői magazinportréhoz, LinkedIn-képhez vagy munkatársi arcképhez másképp közelítünk.",
-        "en": "We approach an executive editorial portrait, a LinkedIn image and employee headshots differently.",
-        "de": "Ein Führungskräfte-Magazinporträt, ein LinkedIn-Bild und Mitarbeiterporträts erfordern unterschiedliche Ansätze."
+        "hu": "Vezetői magazinportréhoz, CV-hez, művészi arcképhez, társkereső vagy közösségi profilhoz másképp közelítünk.",
+        "en": "We approach an executive editorial portrait, a CV headshot, an artistic image or a dating or social media profile differently.",
+        "de": "Ein Führungskräfte-Magazinporträt, ein Bewerbungsfoto, ein künstlerisches Porträt oder ein Dating- oder Social-Media-Profil erfordern unterschiedliche Ansätze."
       },
       "path": "M7 43 Q7 35 17 31 L20 28 Q13 23 14 15 Q15 6 24 6 Q33 6 34 15 Q35 23 28 28 L31 31 Q41 35 41 43 M7 43 H41"
     },
     "brand": {
       "title": {
-        "hu": "Képanyag márkához, termékhez vagy alkotói munkához",
-        "en": "Images for a brand, product or creative work",
-        "de": "Bilder für Marke, Produkt oder kreative Arbeit"
+        "hu": "Képanyag márkához vagy alkotói munkához",
+        "en": "Images for a brand or creative work",
+        "de": "Bilder für Marke oder kreative Arbeit"
       },
       "description": {
-        "hu": "Személyes és vállalati márkaképek, munkáltatói kommunikáció, kampányok és termékfotók egy egyeztetett képi irány szerint.",
-        "en": "Personal and corporate brand imagery, employer communications, campaigns and product photos following an agreed visual direction.",
-        "de": "Personal- und Corporate-Branding, Arbeitgeberkommunikation, Kampagnen- und Produktbilder nach abgestimmter Bildsprache."
+        "hu": "Személyes és vállalati márkaképek, munkáltatói kommunikáció és emberekre épülő kampányok egy egyeztetett képi irány szerint.",
+        "en": "Personal and corporate brand imagery, employer communications and people-centred campaigns following an agreed visual direction.",
+        "de": "Personal- und Corporate-Branding, Arbeitgeberkommunikation und menschenbezogene Kampagnen nach abgestimmter Bildsprache."
       },
       "path": "M7 37 C13 19 24 8 37 8 Q42 8 41 13 Q40 17 33 17 H15 Q8 17 8 23 Q8 30 17 31 H37 Q41 31 41 37 Q41 42 36 42 H9"
     },
@@ -144,6 +144,35 @@
       "hu": "Ismerje meg a csapatot.",
       "en": "Meet the team.",
       "de": "Lernen Sie das Team kennen."
+    },
+    "reviewSnapshot": {
+      "googlePlaceId": "ChIJe5JNQ63dQUcRPIyjTm4OTPs",
+      "rating": 5.0,
+      "ratingScale": 5,
+      "reviewCount": 241,
+      "checkedDate": "2026-12-28",
+      "source": "Google Business Profile",
+      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=HIPStudio%20Budapest%20L%C3%A1gym%C3%A1nyosi%20u.%2015&query_place_id=ChIJe5JNQ63dQUcRPIyjTm4OTPs",
+      "heading": {
+        "hu": "Rólunk mondták",
+        "en": "What clients say",
+        "de": "Das sagen Kunden"
+      },
+      "countLabel": {
+        "hu": "241 Google-értékelés",
+        "en": "241 Google reviews",
+        "de": "241 Google-Bewertungen"
+      },
+      "dateLabel": {
+        "hu": "A Google Cégprofil 2026. december 28-án ellenőrzött adata. Az értékelések száma és átlaga változhat.",
+        "en": "Google Business Profile figures checked on 28 December 2026. The review count and average rating may change.",
+        "de": "Daten des Google-Unternehmensprofils, geprüft am 28. Dezember 2026. Anzahl und Durchschnitt der Bewertungen können sich ändern."
+      },
+      "linkLabel": {
+        "hu": "Az összes Google-értékelés megnyitása",
+        "en": "Read all Google reviews",
+        "de": "Alle Google-Bewertungen lesen"
+      }
     }
   },
   "retention": {

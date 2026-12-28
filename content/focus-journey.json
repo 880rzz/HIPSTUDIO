@@ -7,9 +7,9 @@
         "de": "Digitale Content-Produktion in Ungarn · Budapest"
       },
       "description": {
-        "hu": "HIPStudio, 2006 óta. Portré, brand- és termékfotózás, rendezvényfotó és videó, reklámfilm, podcast és streaming. Budapestről egész Magyarországon.",
-        "en": "HIPStudio since 2006. Portrait, brand and product photography, event photo and video, commercial films, podcasts and streaming. From Budapest across Hungary.",
-        "de": "HIPStudio seit 2006. Porträt-, Brand- und Produktfotografie, Eventfoto und Video, Werbefilm, Podcast und Livestreaming. Von Budapest aus in ganz Ungarn."
+        "hu": "HIPStudio, 2006 óta. Portré, brandfotózás, rendezvényfotó és videó, reklámfilm, podcast és streaming. Budapestről egész Magyarországon.",
+        "en": "HIPStudio since 2006. Portrait and brand photography, event photo and video, commercial films, podcasts and streaming. From Budapest across Hungary.",
+        "de": "HIPStudio seit 2006. Porträt- und Brandfotografie, Eventfoto und Video, Werbefilm, Podcast und Livestreaming. Von Budapest aus in ganz Ungarn."
       }
     },
     "portrait": {
@@ -19,21 +19,21 @@
         "de": "Business- und Bewerbungsfotos Budapest · Ungarn"
       },
       "description": {
-        "hu": "Vezetői és üzleti portréfotózás, CV, LinkedIn-headshot, csapatfotó és privát portré Budapesten és országszerte. A célt, képszámot és átadást előre egyeztetjük.",
-        "en": "Executive and business portraits, CV and LinkedIn headshots, team and private portraits in Budapest and across Hungary. Image count and delivery agreed.",
-        "de": "Führungskräfte- und Businessporträts, Bewerbungs- und LinkedIn-Fotos, Team- und Privatporträts in Budapest und ganz Ungarn. Übergabe nach Absprache."
+        "hu": "Vezetői, üzleti és CV portré, művészi arckép, társkereső és közösségi média portré Budapesten és országszerte. Egyeztetett cél, képszám, átadás.",
+        "en": "Executive, business and CV portraits, artistic, dating and social media portraits in Budapest and across Hungary. Image count and delivery agreed.",
+        "de": "Führungskräfte-, Business- und Bewerbungsfotos, künstlerische, Dating- und Social-Media-Porträts in Budapest und ganz Ungarn. Übergabe nach Absprache."
       }
     },
     "brand": {
       "title": {
-        "hu": "Brand-, reklám- és termékfotózás Budapest · országosan",
-        "en": "Brand and product photography · Budapest, Hungary",
-        "de": "Brand-, Werbe- und Produktfotografie Budapest · Ungarn"
+        "hu": "Brandfotózás Budapest · országosan",
+        "en": "Brand photography · Budapest, Hungary",
+        "de": "Brandfotografie Budapest · Ungarn"
       },
       "description": {
-        "hu": "Vizuális pozicionálás, personal és corporate branding, munkáltatói márka, reklám- és termékfotózás Budapesten és országszerte. Képi irány és felhasználás egyeztetve.",
-        "en": "Visual positioning, personal and corporate branding, employer brand, advertising and product photography in Budapest and across Hungary. Agreed usage.",
-        "de": "Visuelle Positionierung, Personal und Corporate Branding, Arbeitgebermarke, Werbe- und Produktfotografie in Budapest und ganz Ungarn. Nutzung nach Absprache."
+        "hu": "Vizuális pozicionálás, personal és corporate branding, munkáltatói márka és emberekre épülő reklámfotózás Budapesten, országszerte. Egyeztetett képi irány.",
+        "en": "Visual positioning, personal and corporate branding, employer brand and people-focused advertising photography in Budapest and across Hungary. Agreed usage.",
+        "de": "Visuelle Positionierung, Personal und Corporate Branding, Arbeitgebermarke und menschenbezogene Werbefotografie in Budapest und ganz Ungarn. Nutzung nach Absprache."
       }
     },
     "event": {
