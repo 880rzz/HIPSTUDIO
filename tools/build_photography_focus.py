@@ -460,7 +460,10 @@ def portfolio_gallery(key,lang,embedded=False):
         src=media_path+v['file']
         srcset=', '.join(media_path+x['file']+' '+str(x['width'])+'w' for x in variants)
         credit=photo_credit(record,lang)
-        figures.append(f'<figure data-portfolio-image="{e(record["id"])}"><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) calc((100vw - 72px) / 2), 420px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"></figure>')
+        # Hidden lazy-loaded reference images need a reserved, verified ratio
+        # before intrinsic image dimensions are decoded; no new crop or load.
+        placeholder=f' style="--hs-reference-photo-ratio:{v["width"]}/{v["height"]}"' if embedded else ''
+        figures.append(f'<figure data-portfolio-image="{e(record["id"])}"{placeholder}><img src="{e(src)}" srcset="{e(srcset)}" sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 850px) calc((100vw - 72px) / 2), 420px" width="{v["width"]}" height="{v["height"]}" alt="{e(record["alt"][lang])}" loading="lazy" decoding="async"></figure>')
     title={'portrait':L('Válogatott portréfotók','Selected portrait photographs','Ausgewählte Porträtfotografien'),'brand':L('Válogatott vizuális portfólió','Selected visual portfolio','Ausgewähltes visuelles Portfolio'),'event':L('Rendezvényfotó-portfólió','Event photography portfolio','Eventfotografie-Portfolio'),'production':L('Vizuális koncepciók és helyszínek','Visual concepts and locations','Visuelle Konzepte und Schauplätze'),'private':L('Személyes portrék','Personal portraits','Persönliche Porträts')}[key]
     intro=L('Összegyűjtöttünk néhány képet korábbi munkáinkból. Ezeken keresztül talán könnyebb megmutatnunk, hogyan gondolkodunk a fotózásról.','We have put together a few photographs from earlier work. They may help us show how we think about photography.','Wir haben einige Bilder aus früheren Arbeiten zusammengestellt. Vielleicht lässt sich so am besten zeigen, wie wir über Fotografie denken.')
     first=''.join(figures[:15]);more=''

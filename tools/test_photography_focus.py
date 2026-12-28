@@ -529,6 +529,11 @@ for route in F['primaryRoutes']:
         folds=[a for tag,a in p.tags if tag=='details' and 'data-reference-gallery' in a]
         assert [a['data-reference-gallery'] for a in folds]==['portrait','brand','event'] and all('open' not in a and a['name']=='reference-photo-gallery' for a in folds)
         assert len(re.findall(r'class="hs-more-portfolio"',html))==3
+        placeholders=[a for tag,a in p.tags if tag=='figure' and 'data-portfolio-image' in a]
+        assert len(placeholders)==143
+        for a in placeholders:
+            v=(by_id|partner_by_id)[a['data-portfolio-image']]['variants'][1]
+            assert a['style']==f'--hs-reference-photo-ratio:{v["width"]}/{v["height"]}'
         assert not any(i in reference_ids for i in gallery_ids['private'])
         assert C['routes']['stream'][lang]+'#stream-partner-project' in html and C['routes']['private'][lang]+'#artistic-portfolio' in html
         for dest,fragment in [('portrait','portfolio'),('brand','portfolio'),('event','portfolio'),('production','portfolio'),('stream','stream-partner-project'),('private','artistic-portfolio')]:

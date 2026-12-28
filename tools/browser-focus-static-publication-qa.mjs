@@ -243,7 +243,11 @@ try{
     const galleryOnlyPaths=await page.evaluate(()=>{const paths=n=>[n.getAttribute('src'),...(n.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(' ')[0])].filter(Boolean);const all=[...document.images],inside=new Set(all.filter(n=>n.closest('[data-reference-gallery]')).flatMap(paths)),outside=new Set(all.filter(n=>!n.closest('[data-reference-gallery]')).flatMap(paths));return [...inside].filter(p=>!outside.has(p));});
     assert.ok(galleryOnlyPaths.length>143);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
     const sample=galleries.first().locator('img').first();
-    await galleries.first().locator(':scope > summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
+    await galleries.first().locator(':scope > summary').click();
+    await page.waitForFunction(()=>{const n=document.querySelector('[data-reference-gallery=portrait]');return n.open&&[...n.querySelectorAll('.hs-reference-gallery-content>.hs-gallery>figure')].every(f=>{const r=f.getBoundingClientRect();return r.width>0&&r.height>0;});});
+    assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);
+    const slots=await galleries.first().locator('.hs-reference-gallery-content>.hs-gallery>figure').evaluateAll(ns=>ns.map(f=>{const r=f.getBoundingClientRect(),i=f.querySelector('img');return {w:r.width,h:r.height,sourceRatio:Number(i.getAttribute('width'))/Number(i.getAttribute('height'))};}));assert.equal(slots.length,15);assert.ok(slots.every(r=>Math.abs(r.h-r.w/r.sourceRatio)<2),'Reserved photo dimensions preserve their exact original aspect ratios before decoding');
+    await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
     await galleries.first().locator('.hs-more-portfolio>summary').click();
     await page.waitForFunction(()=>{const fold=document.querySelector('[data-reference-gallery=portrait]'),more=fold.querySelector('.hs-more-portfolio'),first=fold.querySelector('.hs-reference-gallery-content>.hs-gallery');return more.open&&more.classList.contains('hs-expanded-inline')&&first.querySelectorAll('[data-portfolio-image]').length===36;});
     assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),36);
