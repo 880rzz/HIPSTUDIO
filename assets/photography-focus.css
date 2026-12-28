@@ -449,12 +449,12 @@ body.hs-focus{margin:0;color:var(--hs-ink);background:var(--hs-paper);font:400 1
 .hs-focus .hs-goal-grid,.hs-focus .hs-goal-card{border-color:#e1e2e2}
 .hs-focus .hs-goal-year{color:#343638}
 .hs-focus .hs-goal-year span{color:#ad905b}
-.hs-focus .hs-current-partners{margin-block:20px 10px}
-.hs-focus .hs-current-partners h3{font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:8px}
-.hs-focus .hs-current-partners ul{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;padding:0;margin:0;color:#505356;font-size:.95rem}
-.hs-focus .hs-current-partners li:not(:last-child)::after{content:" ·";color:#a58652;margin-left:10px}
-.hs-focus .hs-current-partners li{white-space:normal}
-@media(max-width:600px){.hs-focus .hs-current-partners ul{gap:4px 8px}}
+.hs-focus .hs-professional-partners{margin-block:20px 10px}
+.hs-focus .hs-professional-partners h3{font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:8px}
+.hs-focus .hs-professional-partners ul{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;padding:0;margin:0;color:#505356;font-size:.95rem}
+.hs-focus .hs-professional-partners li:not(:last-child)::after{content:" ·";color:#a58652;margin-left:10px}
+.hs-focus .hs-professional-partners li{white-space:normal}
+@media(max-width:600px){.hs-focus .hs-professional-partners ul{gap:4px 8px}}
 @media(forced-colors:active){.hs-header,.hs-menu,.hs-footer,.hs-focus .hs-hero,.hs-focus .hs-section--soft,.hs-focus .hs-section--dark{background:Canvas;color:CanvasText}.hs-header .hs-brand,.hs-header .hs-brand span,.hs-menu .hs-brand,.hs-menu .hs-brand span,.hs-header .hs-brand .hs-wordmark-hip,.hs-menu .hs-brand .hs-wordmark-hip{color:CanvasText}}
 
 /* Premium editorial Pop Art: limited graphite / white / pale gold, halftone print texture.
@@ -811,3 +811,10 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-google-review-link:hover{color:#26282a}
 @media(max-width:600px){.hs-focus .hs-google-review{grid-template-columns:minmax(0,1fr);gap:14px}.hs-focus .hs-google-review-score{border-right:0;border-bottom:1px solid #d5c9b3;padding:0 0 12px}.hs-focus .hs-google-review-stars{letter-spacing:.12em}}
 @media(forced-colors:active){.hs-focus .hs-google-review{background:Canvas;color:CanvasText;border-color:ButtonText}.hs-focus .hs-google-review-score{border-color:ButtonText}.hs-focus .hs-google-review :is(h3,p){color:CanvasText}.hs-focus .hs-google-review-link{color:LinkText}}
+
+/* Hero-only art direction: delicate linework, champagne washes and open space.
+   Preserve original photo and video media, full-block geometry and text masks. */
+.hs-focus .hs-home-hero-art{opacity:.34}
+.hs-focus .hs-thematic-backdrop{opacity:.24}
+@media(max-width:850px){.hs-focus .hs-home-hero-art{opacity:.29}.hs-focus .hs-thematic-backdrop{opacity:.20}}
+@media(max-width:600px){.hs-focus .hs-home-hero-art{opacity:.23}.hs-focus .hs-thematic-backdrop{opacity:.15}}

@@ -110,14 +110,14 @@
     },
     "partners": {
       "title": {
-        "hu": "Partnerek és történeti együttműködések",
-        "en": "Partners and historical collaborations",
-        "de": "Partner und frühere Zusammenarbeit"
+        "hu": "Korábbi és jelenlegi partnereink",
+        "en": "Past and present partners",
+        "de": "Frühere und aktuelle Partner"
       },
       "description": {
-        "hu": "A HIPStudio válogatott partnerlogói és független szakmai partnerei. A korábbi együttműködés nem jelent automatikusan mai megbízást.",
-        "en": "Selected HIPStudio partner logos and independent professional partners. Historical appearance does not establish a current commission.",
-        "de": "Ausgewählte HIPStudio-Partnerlogos und selbstständige Fachpartner. Ein früherer Eintrag belegt keinen aktuellen Auftrag."
+        "hu": "Korábbi és jelenlegi önálló szakmai partnereink és válogatott történeti partnerlogók. A múltbeli együttműködés nem jelent automatikusan mai megbízást.",
+        "en": "Past and present independent professional partners and selected historical partner logos. Historical appearance does not establish a current commission.",
+        "de": "Frühere und heutige selbstständige Fachpartner und ausgewählte historische Partnerlogos. Ein früherer Eintrag belegt keinen aktuellen Auftrag."
       }
     },
     "about": {

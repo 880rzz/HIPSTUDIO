@@ -471,9 +471,9 @@
     }
   ],
   "boundary": {
-    "hu": "Alapító csapattagjaink korábbi és önálló szakmai munkáiból, valamint jelenlegi partnereink referenciáiból válogattunk. Az eredeti kreditek nevezik meg a tényleges szerepeket; egyik önálló munka sem automatikusan HIPStudio-megbízás.",
-    "en": "Selected past and independent professional work by our founding team, along with references from current partners. Original credits identify the actual roles; independent work is not automatically a HIPStudio commission.",
-    "de": "Ausgewählte frühere und eigenständige Arbeiten des Gründungsteams sowie Referenzen heutiger Partner. Die Originalcredits benennen die tatsächlichen Rollen; eigenständige Arbeiten sind nicht automatisch HIPStudio-Aufträge."
+    "hu": "Alapító csapattagjaink korábbi és önálló szakmai munkáiból, valamint korábbi és jelenlegi partnereink referenciáiból válogattunk. Az eredeti kreditek nevezik meg a tényleges szerepeket; egyik önálló munka sem automatikusan HIPStudio-megbízás.",
+    "en": "Selected past and independent professional work by our founding team, along with references from past and present partners. Original credits identify the actual roles; independent work is not automatically a HIPStudio commission.",
+    "de": "Ausgewählte frühere und eigenständige Arbeiten des Gründungsteams sowie Referenzen früherer und heutiger Partner. Die Originalcredits benennen die tatsächlichen Rollen; eigenständige Arbeiten sind nicht automatisch HIPStudio-Aufträge."
   },
   "videoPartner": {
     "id": "szabo-gamos-attila",
@@ -494,12 +494,12 @@
     "ambassadorSource": "https://www.milcclub.com/ambassadors",
     "bgeSource": "https://gamosvideo.com/?mtheme_portfolio=bge-business-podcast"
   },
-  "currentPartners": [
+  "professionalPartners": [
     "toth-laszlo-rudolf",
     "deak-andras",
     "speier-viko",
     "banhalmi-norbert",
     "szabo-gamos-attila"
   ],
-  "currentPartnersBasis": "Owner confirmed current independent partner team on 2026-12-27; no employment, corporate ownership or individual assignment implied."
+  "professionalPartnersBasis": "Owner clarified on 2026-12-28 that this list represents former and present independent professional partners; it does not assert individual current engagement, employment, corporate ownership or assignment. Specific verified individual roles and dated project evidence remain separate."
 }
