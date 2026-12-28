@@ -33,7 +33,10 @@ def replacement_image(path,lang):
 OWNER_REPLACEMENTS={r['withheldPath']:r for r in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
 assert set(OWNER_REPLACEMENTS)<=set(ASSETS) and set(OWNER_REPLACEMENTS).isdisjoint(REPLACEMENTS)
 assert len({r['path'] for r in OWNER_REPLACEMENTS.values()})==len(OWNER_REPLACEMENTS)
-assert all(r['sourceUrl'].startswith('https://') and r['sourceImageUrl'].startswith('https://') and r['basis'] and r['rightsScope'] and r['creditText']==(r['creatorName']+' / HIPStudio' if r['creatorName'] else 'HIPStudio') for r in OWNER_REPLACEMENTS.values())
+OWNER_VISUAL_KINDS={'owner-authorized-exact-project-image','owner-authorized-exact-video-frame','documentary-full-source-screenshot'}
+assert all(r.get('assetKind','owner-authorized-exact-project-image') in OWNER_VISUAL_KINDS for r in OWNER_REPLACEMENTS.values())
+assert all(r.get('assetKind')!='owner-authorized-exact-video-frame' or (r['creatorName'] is None and r['sourceUrl'].startswith('https://www.youtube.com/watch?v=') and r['sourceImageUrl'].startswith('https://i.ytimg.com/vi/') and r.get('originalCredit') and r.get('sourceImageSha256')) for r in OWNER_REPLACEMENTS.values())
+assert all(r['sourceUrl'].startswith('https://') and r['sourceImageUrl'].startswith('https://') and r['basis'] and r['rightsScope'] and (r['creditText']==(r['creatorName']+' / HIPStudio' if r['creatorName'] else 'HIPStudio') if r.get('assetKind')!='documentary-full-source-screenshot' else r['creatorName'] is None and r['creditText'] and r['originalCredit'] and not r.get('license')) for r in OWNER_REPLACEMENTS.values())
 assert all({r['id']:r['image'] for r in d['records']}[v['referenceId']]==k for d in DOCS.values() for k,v in OWNER_REPLACEMENTS.items())
 ACTIVE_PUBLISHABLE=PUBLISHABLE-set(OWNER_REPLACEMENTS)
 ACTIVE_CAPTURES={k:v for k,v in CAPTURES.items() if k not in OWNER_REPLACEMENTS}
@@ -47,15 +50,15 @@ CREDIT_ALIASES={
 }
 CREDIT_NAMES={alias:canonical for canonical,aliases in CREDIT_ALIASES.items() for alias in aliases}
 def owner_image(r,lang):
-    return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(r["alt"][lang])}" data-owner-reference-photo="true" loading="lazy" decoding="async">'
+    return f'<img src="{e(r["path"])}" width="{r["width"]}" height="{r["height"]}" alt="{e(r["alt"][lang])}" data-owner-reference-photo="true" data-reference-visual-kind="{e(r.get("assetKind","owner-authorized-exact-project-image"))}" loading="lazy" decoding="async">'
 
 def reference_metadata(path,lang):
     """Image display credit is not a license grant; retain original evidence and terms separately."""
     if path in OWNER_REPLACEMENTS:
         v=OWNER_REPLACEMENTS[path]
-        meta={k:v[k] for k in ('license','copyrightNotice') if v.get(k)}
+        meta={k:v[k] for k in ('license','copyrightNotice','copyrightHolder','acquireLicensePage') if v.get(k)}
         if v['creatorName']:meta['creator']={'@type':'Person','name':v['creatorName']}
-        return {**v,'kind':'owner-authorized-exact-project-image','alt':v['alt'][lang],'description':v['label'][lang],'metadata':meta}
+        return {**v,'kind':v.get('assetKind','owner-authorized-exact-project-image'),'alt':v['alt'][lang],'description':v['label'][lang],'metadata':meta}
     if path in REPLACEMENTS:
         v=replacement_image(path,lang);p=FULL_PORTFOLIO[REPLACEMENTS[path]['id']]
         return {**v,'kind':'exact-same-project-original','sourceUrl':v['source'],'sourceImageUrl':p['originalUrl'],'creditText':v['credit'],'originalCredit':v['credit'],'metadata':{'creator':{'@type':'Person','name':v['creator']}}}
@@ -104,7 +107,11 @@ def reference_render_markup(markup,lang):
             r=OWNER_REPLACEMENTS[found[1]]
             figure=figure.replace(found.group(0),owner_image(r,lang),1)
             figure=re.sub(r'<figcaption\b[^>]*>.*?</figcaption>','',figure,flags=re.S)
-            return figure.replace('</figure>',f'<figcaption class="hs-reference-capture-note">{e(r["label"][lang])}</figcaption>',1)
+            attribution=''
+            if r.get('visibleLicenseAttribution'):
+                figure=figure.replace(' data-reference-announcement','')
+                attribution=f' <span>{e(r["originalCredit"])}</span> · <a href="{e(r["acquireLicensePage"])}" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a> · <a href="{e(r["license"])}" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>'
+            return figure.replace('</figure>',f'<figcaption class="hs-reference-capture-note">{e(r["label"][lang])}{attribution}</figcaption>',1)
         if found[1] in REPLACEMENTS:
             return re.sub(r'<figcaption\b[^>]*>.*?</figcaption>','',figure,flags=re.S)
         if found[1] not in CAPTURES:return figure
@@ -113,6 +120,19 @@ def reference_render_markup(markup,lang):
         figure=re.sub(r'<figcaption\b[^>]*>.*?</figcaption>','',figure,flags=re.S)
         return figure.replace('</figure>',f'<figcaption class="hs-reference-capture-note">{e(capture_label(r,lang))}</figcaption>',1)
     markup=re.sub(r'<figure\b[^>]*>.*?</figure>',fix_figure,markup,flags=re.S)
+    # The lecture illustration is now the exact portrait discussed there, not the former AI-labelled event poster.
+    # Its original CC BY-SA attribution stays visible; this does not assert an event photograph.
+    one_shot_context={
+      'hu':('A borító a beharangozóból készült kivágás, nem a helyszínen készült fotó.','Az előadásban bemutatott, megjelent portré szerepel itt, nem helyszíni fotó.','Az előadás eredeti Instagram-plakátja; a platform AI-tartalomként jelölte. Nem helyszíni fotó.'),
+      'en':('The cover is an excerpt from the advance announcement, not a photograph of the lecture.','The published portrait discussed in the lecture is shown here, not a photograph of the lecture itself.','Original Instagram announcement, labelled AI content by the platform; not a photograph of the lecture.'),
+      'de':('Das Titelbild ist ein Auszug aus der Ankündigung und kein Foto des Vortrags.','Hier ist das im Vortrag besprochene veröffentlichte Porträt zu sehen, kein Foto des Vortrags selbst.','Originale Instagram-Ankündigung mit KI-Kennzeichnung der Plattform; kein Veranstaltungsfoto.')}
+    old,new,obsolete=one_shot_context[lang]
+    assert markup.count(old)==1 and markup.count(obsolete)==1
+    markup=markup.replace(old,new).replace('<p class="reference-image-context">'+obsolete+'</p>','')
+    # Source text precisely describes the currently displayed image, not the previously excerpted programme headline.
+    old,new,old_detail,new_detail=PEN_IMAGE_CONTEXT[lang]
+    assert markup.count(old)==1 and markup.count(old_detail)==1
+    markup=markup.replace(old,new).replace(old_detail,new_detail)
     def replace(m):
         tag,path=m.group(0),m.group(1)
         if path in OWNER_REPLACEMENTS:return owner_image(OWNER_REPLACEMENTS[path],lang)
@@ -127,11 +147,22 @@ def reference_render_markup(markup,lang):
         copy=t(lang,'Az eredeti megjelenés megtekintése','View the original publication','Originalveröffentlichung ansehen')
         return '<a class="hs-reference-source-only" data-reference-image-withheld="true" href="'+e(r['original'])+'" rel="noopener noreferrer" target="_blank">'+e(copy)+'</a>'
     return re.sub(r'<img\b[^>]*\bsrc="(/assets/focus-reference-archive/[^"]+)"[^>]*>',replace,markup)
+PEN_IMAGE_CONTEXT={
+ 'hu':('FOTOPLUS-képernyőrészlet: programadatok és fotókredit','A FOTOPLUS bemutatóhoz közölt eredeti mintafotó.','Az itt megjelenő kép a program képernyőrészlete.','Az itt megjelenő fotó az eredeti mintagalériából származik.'),
+ 'en':('Screenshot from FOTOPLUS: programme details and photo credit','Original image sample published for the FOTOPLUS presentation.','The image shown here is a screenshot from the programme.','The image shown here comes from the original sample gallery.'),
+ 'de':('Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit','Originales Bildbeispiel zur FOTOPLUS-Präsentation.','Das hier gezeigte Bild ist ein Programmausschnitt.','Das hier gezeigte Foto stammt aus der Original-Beispielgalerie.')}
+def reference_project_credit(r,lang):
+    text=r['creditText']
+    if r['id']=='reference-entry-9b64cfccec73d6297fb1':
+        old,new,*_=PEN_IMAGE_CONTEXT[lang]
+        text=text.replace(old,new)
+    return text
+
 def public_reference_record(r,lang):
     if reference_image_allowed(r['image']):
         v=reference_metadata(r['image'],lang)
         evidence={'kind':v['kind'],'source':v['sourceUrl'],'basis':v.get('basis'),**({'credit':v['creditText']} if v.get('creditText') else {}),**({'sourceCredit':v['originalCredit']} if v.get('originalCredit') else {}),**({'license':v['metadata']['license']} if v['metadata'].get('license') else {})}
-        return {**r,'image':v['path'],'alt':v.get('alt') if isinstance(v.get('alt'),str) else r['alt'],'imageStatus':'documented-reference-visual','imageEvidence':evidence}
+        return {**r,'creditText':reference_project_credit(r,lang),'image':v['path'],'alt':v.get('alt') if isinstance(v.get('alt'),str) else r['alt'],'imageStatus':'documented-reference-visual','imageEvidence':evidence}
     return {**{k:v for k,v in r.items() if k not in ('image','alt')},'imageStatus':'source-link-only','imageSource':r['original']}
 
 assert all(d['sourceRevision']==MANIFEST['sourceRevision'] and d['language']==l for l,d in DOCS.items())
@@ -184,7 +215,7 @@ def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id,base):
         im.update(v['metadata'])
         if v.get('creditText'):im['creditText']=v['creditText']
         if v.get('description'):im['description']=v['description']
-        item={'@type':'CreativeWork','@id':project_id,'name':r['title'],'url':project_id,'isBasedOn':r['original'],'description':r['label']+' · '+r['creditText'],'citation':list(dict.fromkeys(r['links'])),'inLanguage':lang,**({'image':im} if reference_image_allowed(r['image']) else {})}
+        item={'@type':'CreativeWork','@id':project_id,'name':r['title'],'url':project_id,'isBasedOn':r['original'],'description':r['label']+' · '+reference_project_credit(r,lang),'citation':list(dict.fromkeys(r['links'])),'inLanguage':lang,**({'image':im} if reference_image_allowed(r['image']) else {})}
         kind=r['kind']
         if kind in ('norbert','norbert_appearance'):item['about']={'@id':norbert_id}
         elif kind in ('viko','viko_appearance'):item['about']={'@id':viko_id}

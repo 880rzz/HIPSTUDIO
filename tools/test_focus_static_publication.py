@@ -143,5 +143,7 @@ for path,hash0 in public_m['sha256'].items():
     fpath=D/path.lstrip('/')
     if fpath.is_dir():fpath=fpath/'index.html'
     assert fpath.is_file() and hashlib.sha256(fpath.read_bytes()).hexdigest()==hash0,path
-assert len(public_m['sha256'])==112
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, 112 exact-file hashes.')
+owner_assets={x['path'] for x in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
+assert len(public_m['sha256'])==112-6+len(owner_assets)
+assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 17 equivalent instant HTML redirects, 20 related noindex notices, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')

@@ -128,7 +128,17 @@ assert 'drive.google.com' not in json.dumps(OWNER_PROJECT) and 'mail.google.com'
 assert all(x['captureKind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') and x['sourceUrl'].startswith('https://') and x['captureDate']=='2026-12-27' and x['withheldPath'] not in PUBLISHABLE for x in CAPTURES.values())
 OWNER={x['path']:x for x in json.loads((R/'content/focus-reference-owner-replacements.json').read_text())['records']}
 SUPERSEDED={x['withheldPath'] for x in OWNER.values()}
-assert len(OWNER)==6 and len(SUPERSEDED)==6
+assert len(OWNER)>=49 and len(SUPERSEDED)==len(OWNER)
+OWNER_KINDS={'owner-authorized-exact-project-image','owner-authorized-exact-video-frame','documentary-full-source-screenshot'}
+assert all(x.get('assetKind','owner-authorized-exact-project-image') in OWNER_KINDS and (x.get('originalCredit') or 'assetKind' not in x) and len(x['sourceImageSha256'])==64 for x in OWNER.values())
+frames=[x for x in OWNER.values() if x.get('assetKind')=='owner-authorized-exact-video-frame']
+assert len(frames)>=43 and all(x['creatorName'] is None and x['creditText']=='HIPStudio' and 'https://www.youtube.com/watch?v=' in x['sourceUrl'] and 'https://i.ytimg.com/vi/' in x['sourceImageUrl'] for x in frames)
+visual_review=json.loads((R/'audit/reference-visual-review-2026-12-28.json').read_text())
+assert len(visual_review['records'])==325 and sum(x['primary'] for x in visual_review['records'])==312
+reviewed={x['referenceId']:x for x in visual_review['records']};assert len(reviewed)==325
+assert {r['referenceId'] for r in OWNER.values() if r.get('sourceVerifiedDate')=='2026-12-28'}=={rid for rid,x in reviewed.items() if x['status']=='replaced'}
+assert visual_review['counts']['replaced']==56 and visual_review['counts']['outstanding']==41
+assert all(x['reason'] and x['sourcePage'].startswith('https://') and x['sourceLinks'] for x in reviewed.values())
 ACTIVE_PUBLISHABLE=PUBLISHABLE-SUPERSEDED
 CAPTURES={p:x for p,x in CAPTURES.items() if x['withheldPath'] not in SUPERSEDED}
 assert {str(p.relative_to(D)) for p in (D/'assets/focus-reference-source-captures').iterdir()}=={p.lstrip('/') for p in CAPTURES}
@@ -305,6 +315,7 @@ for route in F['primaryRoutes']:
             if source in OWNER:
                 row=OWNER[source];assert route in C['routes']['references'].values() and a.get('data-owner-reference-photo')=='true' and a['alt']==row['alt'][lang] and a.get('loading')=='lazy' and a.get('decoding')=='async'
                 assert (int(a['width']),int(a['height']))==(row['width'],row['height'])
+                assert a.get('data-reference-visual-kind')==row.get('assetKind','owner-authorized-exact-project-image')
                 continue
             if source in CAPTURES:
                 cap=CAPTURES[source];assert route in C['routes']['references'].values() and a.get('data-reference-source-capture')=='true' and a.get('alt') and a.get('loading')=='lazy' and a.get('decoding')=='async'
@@ -553,13 +564,23 @@ for lang in ('hu','en','de'):
     for x in P['items']:
         assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
-    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==266 and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==58 and text.count('data-owner-reference-photo="true"')==6 and text.count('data-reference-image-withheld="true"')==0
+    raw_markup=d['wiki']+''.join(y['html'] for y in d['years'])
+    raw_paths=re.findall(r'<img\b[^>]*\bsrc="(/assets/focus-reference-archive/[^"]+)"',raw_markup)
+    assert len(raw_paths)==332
+    expected_owner=sum(p in SUPERSEDED for p in raw_paths)
+    expected_active=sum(p in ACTIVE_PUBLISHABLE for p in raw_paths)
+    expected_capture=sum(p in {x['withheldPath'] for x in CAPTURES.values()} for p in raw_paths)
+    assert expected_active+expected_capture+expected_owner+2==332
+    assert len(re.findall(r'<img[^>]+src="/assets/focus-reference-archive/',text))==expected_active and text.count('data-same-project-original="true"')==2 and text.count('data-reference-source-capture="true"')==expected_capture and text.count('data-owner-reference-photo="true"')==expected_owner and text.count('data-reference-image-withheld="true"')==0
+    for p,x in OWNER.items():
+        assert len(re.findall(r'<img\b[^>]*\bsrc="'+re.escape(p)+r'"',text))==raw_paths.count(x['withheldPath']),p
     for x in d['records']:
         assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS
         assert (x['image'] in text)==(x['image'] in ACTIVE_PUBLISHABLE)
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
     assert machine['recordCount']==325 and machine['count']==312
-    assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}
+    assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}==set(reviewed)
+    assert all(x['image']==reviewed[x['id']]['currentPath'] and x['imageEvidence']['kind']==reviewed[x['id']]['currentKind'] for x in machine['references'])
     assert all(('image' in x)==(x['imageStatus']=='documented-reference-visual') and (x.get('image') in VISUAL_PATHS if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
@@ -574,9 +595,9 @@ for lang in ('hu','en','de'):
         assert image.get('license')==ev.get('license')==rightsrow.get('license'),rid
         if row['image'] in OWNER:
             x=OWNER[row['image']]
-            assert ev['kind']=='owner-authorized-exact-project-image' and ev['credit']==x['creditText'] and rightsrow['sourceSha256']==x['sourceImageSha256']
+            assert ev['kind']==x.get('assetKind','owner-authorized-exact-project-image') and ev['credit']==x['creditText'] and rightsrow['sourceSha256']==x['sourceImageSha256']
             if x['creatorName']:assert image['creator']['name']==x['creatorName']
-            else:assert 'creator' not in image and ev['credit']=='HIPStudio'
+            else:assert 'creator' not in image and (ev['credit']=='HIPStudio' if x.get('assetKind')!='documentary-full-source-screenshot' else ev['credit']==x['creditText'] and 'license' not in image)
         if ev['kind']=='exact-public-license':
             origin=next(x for x in d['records'] if x['id']==rid);original=FULL_REFERENCE_ASSETS[origin['image']]['sourceImageMetadata']
             assert image['license']==original['license'] and image.get('creator')==original.get('creator') and image.get('copyrightNotice')==original.get('copyrightNotice')
@@ -584,7 +605,7 @@ for lang in ('hu','en','de'):
     rr=next(x for x in machine['references'] if x['id']=='reference-entry-d5f36054a9da9c7f48a8');assert rr['image']=='/assets/focus-portfolio/portrait-20-960.webp' and rr['imageEvidence']['credit']=='Speier Vikó / HIPStudio' and rr['imageEvidence']['kind']=='exact-same-project-original'
     assert sum(x['top'] and 'image' in x for x in machine['references'])==312 and all('image' in x for x in machine['references'])
     art=next(x for x in machine['references'] if x['id']=='reference-entry-50a52f2c176270bbe6f4');assert art['image']=='/assets/focus-portfolio/commercial-09-960.webp' and art['imageEvidence']['credit']=='Bánhalmi Norbert / HIPStudio'
-    assert sum(x['imageEvidence']['kind'] in ('original-archive-source-screenshot','partner-public-title-screenshot','original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot','original-credited-publication-photo','owner-authorized-project-photo') for x in machine['references'])==58
+    assert sum(x['image'] in CAPTURES for x in machine['references'])==len(CAPTURES)
     assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
     assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
