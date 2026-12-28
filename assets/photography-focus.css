@@ -776,3 +776,7 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero{aspect-ratio:auto;display:block;overflow:visible}
 .hs-focus .hs-video-hero .hs-video-stage{aspect-ratio:1/1;height:auto}
 .hs-focus .hs-video-hero .hs-video-trigger{position:absolute;inset:0}
+/* Explicitly override the legacy dark figure-caption surface for the video
+   disclosure; information and fallback link must remain readable. */
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption{background:#fff;color:#26282a;padding:8px 0 0}
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption a{color:#634a19}
