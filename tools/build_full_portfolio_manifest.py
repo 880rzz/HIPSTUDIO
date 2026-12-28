@@ -12,7 +12,7 @@ source=json.loads((R/'content/images.json').read_text())
 curated=json.loads((R/'content/focus-portfolio.json').read_text())
 by_id={x['id']:x for x in source}; known={x['id']:x for x in curated['images']}
 assert len(source)==194 and len({x['sha256'] for x in source})==177
-assert all(x['publicationRights']=='user_confirmed_2026-09-07' for x in source)
+assert all(x['publicationRights']=='user_confirmed_2026-09-07' or (x['id']=='commercial-30' and x['publicationRights']=='withheld_child_no_publication' and 'original' not in x) for x in source)
 # Visual review: separate discreet personal/artistic work; commercial work
 # selected by the actual scene, not by guessing a client, event or commission.
 private_extra={'commercial-18','commercial-27','commercial-34','portfolio-03','portfolio-09','portfolio-26'}
@@ -37,7 +37,7 @@ for i in sequence:
  if sha in seen:continue
  seen.add(sha); assert sum(a['id'] in known for a in aliases)<=1
  if i=='commercial-30':
-  withheld.append({'id':i,'originalSha256':sha,'sourceAliases':[{'id':k['id'],'category':k['category'],'sourcePage':k['sourcePage'],'originalUrl':k['original']} for k in aliases],'reason':'Existing child-image exclusion gate; no new publication without specific clearance.'});continue
+  withheld.append({'id':i,'originalSha256':sha,'sourceAliases':[{'id':k['id'],'category':k['category']} for k in aliases],'reason':'Child-image exclusion; repository media variants, raw source URL and subject description removed. No re-download or new publication without specific clearance.'});continue
  if any(a['id'] in known for a in aliases):assert i in known
  variants=[]
  for w,v in sorted(x['variants'].items(),key=lambda z:int(z[0])):

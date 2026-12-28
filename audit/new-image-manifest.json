@@ -954,19 +954,10 @@
   {
     "id": "commercial-30",
     "category": "commercial",
-    "sourcePage": "https://www.hipstudio.hu/reklamfoto-galeria",
-    "original": "https://static.wixstatic.com/media/b0aee1_afe6ae1474fd4af2b22d4194f625e8d5~mv2_d_4888_3211_s_4_2.jpg",
-    "sourceAlt": "",
-    "publicationRights": "user_confirmed_2026-09-07",
-    "alt": {},
-    "apiItemId": "3ab1a0d8-52bd-42db-bb16-e304793c2ca6",
     "sha256": "7f9234952affde4b0d39f74f1d25eb42be62ee19510de640bab34f3d40e7180b",
-    "originalSize": [
-      4888,
-      3211
-    ],
-    "width": 4888,
-    "height": 3211
+    "apiItemId": "3ab1a0d8-52bd-42db-bb16-e304793c2ca6",
+    "publicationRights": "withheld_child_no_publication",
+    "exclusion": "Withheld image. No media file, raw source URL, subject description, rendition or publication without separate specific clearance."
   },
   {
     "id": "commercial-31",

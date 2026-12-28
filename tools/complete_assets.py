@@ -5,10 +5,10 @@ from PIL import Image, ImageOps, ImageDraw
 R=Path(__file__).resolve().parents[1]
 existing=json.loads((R/'content/images.json').read_text()); data=json.loads((R/'audit/api-gallery-items.json').read_text());new=[]
 for cat,items in data.items():
- old=[x for x in existing if x['category']==cat];known={x['original'] for x in old};n=len(old)
+ old=[x for x in existing if x['category']==cat];known={x.get('original') for x in old}; blocked={x.get('apiItemId') for x in old if x.get('publicationRights')=='withheld_child_no_publication'};n=len(old)
  for item in items:
   info=item['image']['imageInfo']
-  if info['url'] in known:continue
+  if info['url'] in known or item.get('id') in blocked:continue
   n+=1;new.append({'id':f'{cat}-{n:02}','category':cat,'sourcePage':old[0]['sourcePage'],'original':info['url'],'sourceAlt':info.get('altText',''),'publicationRights':'user_confirmed_2026-09-07','alt':{},'apiItemId':item['id']})
 def fetch(item):
  path=R/'audit/raw/images'/item['id']

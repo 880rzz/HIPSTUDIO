@@ -4,7 +4,7 @@ from urllib.parse import unquote
 import hashlib,json,re
 
 FIXED_FILES={
-    'robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json',
+    'archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json',
     'image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json',
     'routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json',
     'full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css',
@@ -46,8 +46,10 @@ def expected_static_targets(root):
     assert len(illustration_paths)==len(illustrations)==10 and all(path.startswith('/assets/focus-reference-illustrations/') and path.endswith('.svg') for path in illustration_paths)
     source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics,**illustration_paths}
     assert len(source_digests)==len(owner_paths)+1+len(variants)+2+len(illustration_paths)
-    paths=primary|legacy|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==110+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)
+    archive=read('focus-wix-local-sources.json')['documents'];archive_paths={p for r in archive for p in r['paths'].values()}
+    assert len(archive)==2 and len(archive_paths)==6 and all('/archive/' in p and p.endswith('.html') for p in archive_paths)
+    paths=primary|legacy|archive_paths|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
+    assert len(paths)==117+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

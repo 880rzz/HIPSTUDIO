@@ -152,6 +152,8 @@ class ReleaseTests(unittest.TestCase):
   for item in pending:
    self.assertFalse((D/'assets/photos'/f"{item['id']}-960.webp").exists())
   for item in active:
+   if item.get('publicationRights')=='withheld_child_no_publication':
+    self.assertEqual(item['id'],'commercial-30');self.assertNotIn('original',item);self.assertFalse(any((R/'assets/photos').glob('commercial-30-*')));self.assertFalse(any((D/'assets/photos').glob('commercial-30-*')));continue
    self.assertEqual(set(item['alt']),{'hu','en','de'})
    self.assertTrue(all(item['alt'].values()))
 if __name__=='__main__':unittest.main(verbosity=2)

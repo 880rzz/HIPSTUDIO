@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import json,re
+from wix_local_sources import wix_url,canonical as source_target,map_source,DOCS,SOURCES,LEGACY
 R=Path(__file__).resolve().parents[1];D=R/'dist-platform'
 M=json.loads((D/'platform-build.json').read_text());F=M['photographyFocus'];C=json.loads((R/'content/photography-focus.json').read_text()); HOME=json.loads((R/'content/focus-home-journey.json').read_text())
 assert M['mode']==F['mode']=='review';assert F['publicationApproved'] is False
@@ -216,8 +217,8 @@ for route in F['primaryRoutes']:
     assert 'noindex,nofollow' in html and 'data-hs-mode="review"' in html
     assert '<iframe' not in html
     assert '/assets/photos/' not in html,route
-    # Bibliographic Wix links are permitted; hotlinked assets must never be embedded.
-    assert all('wixstatic.com/media' not in a.get('src','') and 'wixstatic.com/media' not in a.get('poster','') for _,a in p.tags)
+    # Raw provenance may appear in data attributes and metadata; actual navigation and runtime sources never point to Wix.
+    assert all(not wix_url(a.get(k,'')) for _,a in p.tags for k in ('href','src','poster','action'))
     assert set(re.findall(r'[A-Za-z0-9._%+-]+@hipstudio\.hu',html)) <= {'info@hipstudio.hu'}
     head=p.tags
     canonical=[a['href'] for tag,a in head if tag=='link' and a.get('rel')=='canonical']
@@ -436,7 +437,7 @@ for route in F['primaryRoutes']:
         partner_node=next(n for n in graph if n.get('@id')==PARTNER['personId'])
         assert partner_node['@type']=='Person' and not any(k in partner_node for k in ('worksFor','employee','affiliation','telephone','email'))
         conf_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+CONF['id'])
-        assert conf_node['about']=={'@id':org['@id']} and conf_node['citation']==CONF['source']['url'] and PARTNER['name'] not in conf_node['description']
+        assert conf_node['about']=={'@id':org['@id']} and conf_node['citation']==source_target(CONF['source']['url'],lang,M['base']) and PARTNER['name'] not in conf_node['description']
         projects_node=next(n for n in graph if n.get('@id')==M['base']+route+'#'+PARTNER['id'])
         assert projects_node['@type']=='ItemList' and len(projects_node['itemListElement'])==3
         assert [x['item']['name'] for x in projects_node['itemListElement']]==[x['name'] for x in PARTNER['projects']]
@@ -458,8 +459,8 @@ for route in F['primaryRoutes']:
         assert STREAM['recognition'][lang] in rec['description'] and 'award' not in rec and 'award' not in next(n for n in graph if n.get('@id')==org['@id'])
         assert not any(k in rec for k in ('creator','organizer','provider','image','license','datePublished'))
         assert rec['about']['@type']=='Thing' and rec['contentLocation']['name']=='Miskolc'
-        assert rec['citation']==[{'@id':source['url']} for source in STREAM['sources']]
-        assert all(source['url'] in html and source['url'] in (D/'llms.txt').read_text() for source in STREAM['sources'])
+        assert [x['@id'] for x in rec['citation']]==[source_target(source['url'],lang,M['base']) for source in STREAM['sources']]
+        assert all(source['url'] in html and source_target(source['url'],'hu',M['base']) in (D/'llms.txt').read_text() for source in STREAM['sources'])
         assert len([a for tag,a in p.tags if tag=='a' and a.get('href')==AWARD_VIDEO])==1
         assert 'data-wix-film-reference=' not in html and 'id="wix-film-catalogue"' not in html
         assert 'id="wix-photo-galleries"' in html
@@ -739,8 +740,8 @@ for lang in ('hu','en','de'):
     for w in team['works']:
         assert refs.count('id="team-work-'+w['id']+'"')==1
         n=next(n for n in gg if n.get('@id','').endswith('#team-work-'+w['id']))
-        assert n['description']==w['desc'][lang] and n['citation']==[u for _,u in w['links']] and 'provider' not in n
-        assert all(u in refs for _,u in w['links'])
+        assert n['description']==w['desc'][lang] and n['citation']==[source_target(u,lang,M['base']) for _,u in w['links'] if source_target(u,lang,M['base'])] and 'provider' not in n
+        assert all(u in refs or (source_target(u,lang,M['base']) or '') in refs for _,u in w['links'])
     for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
     assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
 print('Team and attribution PASS: 10 founding team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
@@ -812,3 +813,24 @@ for lang in ('hu','en','de'):
     assert all(escape(part['title'][lang],quote=True) in trust and escape(part['body'][lang],quote=True) in trust for part in J['trust'])
     assert C['routes']['portrait'][lang] in private
 print('Localized journey PASS: 45 pages, 3 route indexes + entity graphs, 15 unique metadata pairs per language, discreet secondary portrait not a seventh offer, noindex retained.')
+
+# Independent exact local historical summary and no raw active Wix link contract.
+class ArchiveParser(HTMLParser):
+    def __init__(self):super().__init__();self.tags=[]
+    def handle_starttag(self,k,a):self.tags.append((k,dict(a)))
+assert len(DOCS)==2 and len(SOURCES)==10 and len(LEGACY)==2
+for r in DOCS.values():
+    for path in r['paths'].values():
+        p=D/path.lstrip('/');assert p.is_file() and 'noindex,nofollow' in p.read_text()
+for lang in ('hu','en','de'):
+    machine=json.loads((D/f'full-reference-{lang}.json').read_text())
+    assert len(machine['references'])==325
+    for row in machine['references']:
+        assert not any(wix_url(u) for u in row['links'])
+        assert not wix_url(row.get('original',''))
+    for route in (C['routes']['references'][lang],C['routes']['about'][lang]):
+        page=(D/route.strip('/')/'index.html').read_text();p=ArchiveParser();p.feed(page)
+        assert any(a.get('href','').startswith('/'+lang+'/archive/') for tag,a in p.tags if tag=='a')
+        assert not any(wix_url(a.get('href','')) for tag,a in p.tags if tag=='a')
+assert not list((R/'assets/photos').glob('commercial-30-*')) and not list(D.rglob('commercial-30-*.webp'))
+assert not list(D.rglob('hipstudio-history-references-2021.pdf')) and not list(D.rglob('hipstudio-company-profile-2023.pdf'))
