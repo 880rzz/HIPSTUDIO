@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check exact immutable publication bytes after a successful Pages deployment."""
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from focus_static_verification_contract import verify_static_target_contract
 from urllib.parse import quote
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
@@ -26,7 +28,7 @@ for i in range(7):
     except Exception as e:
         if i==6:raise
         print('Waiting for exact new public manifest:',str(e)[:160],flush=True);time.sleep(15)
-targets=m['sha256'];assert len(targets)==112
+targets=m['sha256'];verify_static_target_contract(targets,Path(__file__).resolve().parents[1])
 def check(pair):
     path,digest=pair
     try:
