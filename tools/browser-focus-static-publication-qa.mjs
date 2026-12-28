@@ -243,10 +243,10 @@ try{
     const galleryOnlyPaths=await page.evaluate(()=>{const paths=n=>[n.getAttribute('src'),...(n.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(' ')[0])].filter(Boolean);const all=[...document.images],inside=new Set(all.filter(n=>n.closest('[data-reference-gallery]')).flatMap(paths)),outside=new Set(all.filter(n=>!n.closest('[data-reference-gallery]')).flatMap(paths));return [...inside].filter(p=>!outside.has(p));});
     assert.ok(galleryOnlyPaths.length>143);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
     const sample=galleries.first().locator('img').first();
-    await galleries.first().locator('summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
+    await galleries.first().locator(':scope > summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
     await galleries.first().locator('.hs-more-portfolio>summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),36);
-    await galleries.nth(1).locator('summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(1).locator('[data-portfolio-image]:visible').count(),15);
-    await galleries.nth(2).locator('summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(2).locator('[data-portfolio-image]:visible').count(),15);
+    await galleries.nth(1).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(1).locator('[data-portfolio-image]:visible').count(),15);
+    await galleries.nth(2).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(2).locator('[data-portfolio-image]:visible').count(),15);
     assert.ok(await galleries.nth(2).locator('a[href="'+cfg.routes.event[lang]+'#portfolio"]').isVisible());
     assert.ok(await page.locator('#wix-photo-galleries a[href="'+cfg.routes.private[lang]+'#artistic-portfolio"]').isVisible());assert.equal(await page.locator('[data-reference-gallery] [data-private-gallery]').count(),0);page.off('request',observe);
   }
