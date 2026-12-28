@@ -818,3 +818,61 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 .hs-focus .hs-thematic-backdrop{opacity:.24}
 @media(max-width:850px){.hs-focus .hs-home-hero-art{opacity:.29}.hs-focus .hs-thematic-backdrop{opacity:.20}}
 @media(max-width:600px){.hs-focus .hs-home-hero-art{opacity:.23}.hs-focus .hs-thematic-backdrop{opacity:.15}}
+
+/* Compact, native disclosure navigation: one group opens at a time rather
+   than requiring an entire page of navigation to be scrolled. */
+.hs-menu .hs-menu-inner{width:min(100%,1080px);padding:clamp(12px,2.4vw,36px);min-width:0}
+.hs-menu .hs-menu-top{margin:0 0 12px;padding:0 0 10px;gap:12px;min-width:0}
+.hs-menu .hs-menu-inner>.hs-menu-heading{margin:0 0 8px}
+.hs-menu .hs-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.hs-menu .hs-menu-fold{display:block;min-width:0;padding:0;background:#f5f6f6;border:1px solid #dfe0e0;border-radius:12px;overflow:clip;align-self:start}
+.hs-menu .hs-menu-fold>summary{list-style:none;position:relative;display:flex;align-items:center;min-height:48px;min-width:0;padding:9px 36px 9px 13px;margin:0;color:#3b3220;font-size:.95rem;font-weight:650;letter-spacing:0;text-transform:none;line-height:1.28;cursor:pointer;overflow-wrap:anywhere;box-sizing:border-box}
+.hs-menu .hs-menu-fold>summary::-webkit-details-marker{display:none}
+.hs-menu .hs-menu-fold>summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid #846526;border-bottom:1.5px solid #846526;transform:translateY(-65%) rotate(45deg)}
+.hs-menu .hs-menu-fold[open]>summary::after{transform:translateY(-25%) rotate(225deg)}
+.hs-menu .hs-menu-fold[open]>summary{border-bottom:1px solid #d3d5d5}
+.hs-menu .hs-menu-fold:not([open])>.hs-menu-fold-links{display:none}
+.hs-menu .hs-menu-fold[open]>.hs-menu-fold-links{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 10px 6px}
+.hs-menu .hs-menu-fold .hs-menu-group{margin:0;min-width:0}
+.hs-menu .hs-menu-fold .hs-menu-link{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:9px 26px 9px 8px;border-top:0;border-bottom:1px solid #dfe0e0;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.hs-menu .hs-menu-fold .hs-menu-group:last-child .hs-menu-link{border-bottom:0}
+.hs-menu .hs-menu-fold .hs-menu-link strong{font-size:.98rem;line-height:1.25;margin:0 0 4px;overflow-wrap:anywhere}
+.hs-menu .hs-menu-fold .hs-menu-link span{font-size:.81rem;line-height:1.35}
+.hs-menu .hs-menu-fold .hs-menu-link::after{right:12px;top:50%;transform:translateY(-50%) rotate(45deg)}
+.hs-menu .hs-menu-fold .hs-menu-link[aria-current]{padding-right:50px}
+.hs-menu .hs-menu-fold .hs-menu-link[aria-current]::after{right:18px}
+.hs-menu .hs-menu-other-nav{margin-top:10px;min-width:0}
+.hs-menu .hs-menu-secondary.hs-menu-fold{background:#2b2d2f;border-color:#2b2d2f;margin:0;padding:0;color:#fff}
+.hs-menu .hs-menu-secondary.hs-menu-fold>summary{color:#f0dfb8}
+.hs-menu .hs-menu-secondary.hs-menu-fold>summary::after{border-color:#dec9a5}
+.hs-menu .hs-menu-secondary.hs-menu-fold[open]>summary{border-color:#626466}
+.hs-menu .hs-menu-secondary.hs-menu-fold[open]>.hs-menu-fold-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.hs-menu .hs-menu-secondary.hs-menu-fold .hs-menu-link{border-color:#626466;color:#fff}
+.hs-menu .hs-menu-secondary.hs-menu-fold .hs-menu-link strong{color:inherit}
+@media(max-width:850px){.hs-menu .hs-menu-grid{grid-template-columns:minmax(0,1fr);gap:7px}.hs-menu .hs-menu-other-nav{margin-top:7px}.hs-menu .hs-menu-fold[open]>.hs-menu-fold-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.hs-menu .hs-menu-secondary.hs-menu-fold[open]>.hs-menu-fold-links{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-menu .hs-menu-fold .hs-menu-link span{display:none}.hs-menu .hs-menu-fold .hs-menu-link strong{font-size:.92rem;margin:0}.hs-menu .hs-menu-fold .hs-menu-link{min-height:44px;padding-top:8px;padding-bottom:8px}}
+@media(max-width:520px){.hs-menu .hs-menu-inner{padding:10px 12px 14px}.hs-menu .hs-menu-top{margin:0 0 8px;padding:0 0 8px}.hs-menu .hs-menu-fold>summary{min-height:46px;font-size:.91rem;padding:8px 32px 8px 10px}.hs-menu .hs-menu-fold[open]>.hs-menu-fold-links{padding:0 6px 5px;gap:0 5px}.hs-menu .hs-menu-fold .hs-menu-link{padding-inline:6px 22px}.hs-menu .hs-menu-fold .hs-menu-link::after{right:7px}.hs-menu .hs-menu-fold .hs-menu-link[aria-current]{padding-right:50px}.hs-menu .hs-menu-fold .hs-menu-link[aria-current]::after{right:18px}.hs-menu .hs-menu-fold .hs-menu-link strong{font-size:.86rem}}
+@media(max-height:590px){.hs-menu .hs-menu-inner{padding-block:8px 10px}.hs-menu .hs-menu-top{padding-bottom:6px;margin-bottom:6px}.hs-menu .hs-menu-inner>.hs-menu-heading{margin-bottom:5px}.hs-menu .hs-menu-fold .hs-menu-link span{display:none}.hs-menu .hs-menu-fold .hs-menu-link strong{margin:0}}
+@media(forced-colors:active){.hs-menu .hs-menu-fold,.hs-menu .hs-menu-secondary.hs-menu-fold{background:Canvas;color:CanvasText;border:1px solid ButtonText}.hs-menu .hs-menu-fold>summary,.hs-menu .hs-menu-secondary.hs-menu-fold>summary,.hs-menu .hs-menu-secondary.hs-menu-fold .hs-menu-link{color:CanvasText}.hs-menu .hs-menu-fold>summary::after{border-color:CanvasText}}
+
+/* Reference galleries reuse the exact service selection and existing 15+More
+   component, without expanding it by default or exposing adult-only media. */
+.hs-focus .hs-reference-photo-disclosures{display:grid;gap:10px;margin-top:22px;min-width:0}
+.hs-focus .hs-reference-photo-fold{border:1px solid #d9d4c9;border-radius:12px;background:#fff;min-width:0;overflow:clip}
+.hs-focus .hs-reference-photo-fold>summary{min-height:56px;display:flex;align-items:center;gap:13px;list-style:none;cursor:pointer;position:relative;padding:14px 43px 14px 18px;font-weight:650;line-height:1.35;color:#26282a;overflow-wrap:anywhere}
+.hs-focus .hs-reference-photo-fold>summary::-webkit-details-marker{display:none}
+.hs-focus .hs-reference-photo-fold>summary::after{content:"";position:absolute;right:19px;top:50%;width:9px;height:9px;border-bottom:1.5px solid #846526;border-right:1.5px solid #846526;transform:translateY(-65%) rotate(45deg)}
+.hs-focus .hs-reference-photo-fold[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
+.hs-focus .hs-reference-photo-fold>summary>span{min-width:0;flex:1}.hs-focus .hs-reference-photo-fold>summary small{font-weight:500;white-space:nowrap;color:#695127;font-size:.83rem}
+.hs-focus .hs-reference-photo-fold[open]>summary{border-bottom:1px solid #d9d4c9;background:#f8f6f1}
+.hs-focus .hs-reference-gallery-content{padding:clamp(15px,3vw,30px);min-width:0}
+.hs-focus .hs-reference-gallery-content>p{margin-top:0;line-height:1.5}
+.hs-focus .hs-reference-gallery-actions{margin-top:24px}
+.hs-focus .hs-reference-other-links{margin-top:25px;padding-top:18px;border-top:1px solid #d9d4c9}.hs-focus .hs-reference-other-links>p{font-weight:600;margin-bottom:8px}
+@media(max-width:520px){.hs-focus .hs-reference-photo-fold>summary{gap:7px;padding:12px 34px 12px 12px;font-size:.95rem}.hs-focus .hs-reference-photo-fold>summary::after{right:13px}.hs-focus .hs-reference-gallery-content{padding:12px}.hs-focus .hs-reference-photo-fold>summary small{font-size:.77rem}}
+@media(forced-colors:active){.hs-focus .hs-reference-photo-fold,.hs-focus .hs-reference-photo-fold[open]>summary{background:Canvas;color:CanvasText;border-color:ButtonText}.hs-focus .hs-reference-photo-fold>summary small{color:CanvasText}.hs-focus .hs-reference-photo-fold>summary::after{border-color:CanvasText}}
+
+/* Németh Tímea: larger original, naturally proportioned portrait. */
+.hs-focus .hs-contact-person{grid-template-columns:minmax(0,clamp(172px,26vw,264px)) minmax(0,1fr);gap:clamp(18px,3vw,28px);align-items:start}
+.hs-focus .hs-contact-person img{width:100%;height:auto;max-width:100%;object-fit:contain;display:block}
+@media(max-width:600px){.hs-focus .hs-contact-person{grid-template-columns:minmax(0,1fr);gap:16px}.hs-focus .hs-contact-person img{width:min(100%,272px);height:auto;justify-self:start}}
+.hs-menu .hs-menu-fold>summary:focus-visible,.hs-focus .hs-reference-photo-fold>summary:focus-visible{outline-offset:-3px}

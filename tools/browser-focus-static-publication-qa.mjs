@@ -79,6 +79,7 @@ try{
           return {header:rect.left>0&&rect.right<innerWidth,footer:getComputedStyle(f).backgroundColor,targets:links.every(a=>a.getBoundingClientRect().height>=43.5),contained:links.every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})};
         });
         assert.deepEqual(shell,{header:true,footer:'rgb(255, 255, 255)',targets:true,contained:true},JSON.stringify({path,width,shell}));
+        if(key==='contact'){const portrait=await page.locator('.hs-contact-person img').evaluate(n=>{const r=n.getBoundingClientRect(),t=n.nextElementSibling.getBoundingClientRect(),p=n.parentElement.getBoundingClientRect();return {w:r.width,h:r.height,source:n.getAttribute('src'),contained:r.left>=p.left-1&&r.right<=p.right+1,nonoverlap:r.right<=t.left+1||r.bottom<=t.top+1};});assert.ok(portrait.source.endsWith('/nemeth-timea.webp')&&portrait.w>=168&&Math.abs(portrait.h-portrait.w*790/821)<2&&portrait.contained&&portrait.nonoverlap,JSON.stringify({path,width,portrait}));}
 
         if(key==='about'&&(width===390||width===1440)){
           const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
@@ -194,8 +195,10 @@ try{
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
       assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
+      assert.equal(await menu.locator('details[data-menu-fold][open]').count(),0);
+      assert.equal(await menu.locator('details[data-menu-fold]>summary').count(),4);
       const geometry=await menu.evaluate(n=>({
-        overflow:n.scrollWidth>n.clientWidth+1,
+        overflow:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1,
         linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
         distinct:getComputedStyle(n.querySelector('.hs-menu-secondary')).backgroundColor!==getComputedStyle(n.querySelector('.hs-need-menu')).backgroundColor,
         focus:document.activeElement?.matches('[data-hs-menu-close]')
@@ -204,6 +207,12 @@ try{
       if(width===390||width===1440){
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
         if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+      }
+      for(const foldId of ['appearance','content','live','other']){
+        const fold=menu.locator('details[data-menu-fold="'+foldId+'"]');await fold.locator('summary').click();
+        assert.equal(await fold.evaluate(n=>n.open),true);assert.equal(await menu.locator('details[data-menu-fold][open]').count(),1);
+        assert.ok(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1),`Expanded menu must fit: ${lang}/${width}/${foldId}`);
+        assert.ok(await fold.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})));
       }
       await page.keyboard.press('Escape');
       assert.equal(await menu.evaluate(n=>n.open),false);
@@ -216,8 +225,30 @@ try{
     assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('[data-hs-menu-open]').click();
+    await page.locator('#hs-menu [data-menu-fold=other]>summary').click();
     await page.locator('#hs-menu [data-menu-destination="references"]').click();
     assert.equal(new URL(page.url()).pathname,cfg.routes.references[lang]);
+  }
+  for(const lang of ['hu','en','de']){
+    await page.setViewportSize({width:320,height:568});await page.goto(origin+cfg.routes.home[lang]);
+    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
+    for(const foldId of ['appearance','content','live','other']){const fold=menu.locator('[data-menu-fold="'+foldId+'"]');await fold.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await menu.locator('details[data-menu-fold][open]').count(),1);assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Short phone menu: ${lang}/${foldId}`);}
+    await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).overflowY),'visible');
+    await page.setViewportSize({width:390,height:844});
+    const hits=[];const observe=req=>hits.push(new URL(req.url()).pathname);page.on('request',observe);await page.goto(origin+cfg.routes.references[lang],{waitUntil:'load'});
+    const galleries=page.locator('[data-reference-gallery]');assert.equal(await galleries.count(),3);assert.equal(await page.locator('[data-reference-gallery][open]').count(),0);
+    assert.deepEqual(await galleries.evaluateAll(ns=>ns.map(n=>[n.dataset.referenceGallery,n.querySelectorAll('[data-portfolio-image]').length])),[['portrait',36],['brand',80],['event',27]]);
+    assert.equal(await page.locator('[data-reference-gallery] img:visible').count(),0);assert.ok(await galleries.locator('img').evaluateAll(ns=>ns.every(n=>n.loading==='lazy')));
+    await page.waitForLoadState('networkidle');
+    const galleryOnlyPaths=await page.evaluate(()=>{const paths=n=>[n.getAttribute('src'),...(n.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(' ')[0])].filter(Boolean);const all=[...document.images],inside=new Set(all.filter(n=>n.closest('[data-reference-gallery]')).flatMap(paths)),outside=new Set(all.filter(n=>!n.closest('[data-reference-gallery]')).flatMap(paths));return [...inside].filter(p=>!outside.has(p));});
+    assert.ok(galleryOnlyPaths.length>143);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
+    const sample=galleries.first().locator('img').first();
+    await galleries.first().locator('summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),15);await sample.scrollIntoViewIfNeeded();await sample.evaluate(n=>n.decode());assert.ok(await sample.evaluate(n=>n.naturalWidth>0));
+    await galleries.first().locator('.hs-more-portfolio>summary').click();assert.equal(await galleries.first().locator('[data-portfolio-image]:visible').count(),36);
+    await galleries.nth(1).locator('summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(1).locator('[data-portfolio-image]:visible').count(),15);
+    await galleries.nth(2).locator('summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(2).locator('[data-portfolio-image]:visible').count(),15);
+    assert.ok(await galleries.nth(2).locator('a[href="'+cfg.routes.event[lang]+'#portfolio"]').isVisible());
+    assert.ok(await page.locator('#wix-photo-galleries a[href="'+cfg.routes.private[lang]+'#artistic-portfolio"]').isVisible());assert.equal(await page.locator('[data-reference-gallery] [data-private-gallery]').count(),0);page.off('request',observe);
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto(origin+cfg.routes.home.hu);

@@ -44,13 +44,13 @@ try{
    await page.evaluate(async()=>{for(const image of document.images){if(image.loading==='lazy')image.loading='eager';}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
    const geometry=await page.evaluate(()=>({nonwhiteGraphics:[...document.querySelectorAll('[data-original-graphic],img[src*="focus-graphics/"]')].map(n=>n.outerHTML.slice(0,200)),overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll("main *, header *, footer *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==="string"?n.className:"",text:n.textContent.slice(0,80),right:Math.round(n.getBoundingClientRect().right)})):[],h1:document.querySelectorAll('h1').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.currentSrc),robots:document.querySelector('meta[name=robots]')?.content,photoImages:[...document.querySelectorAll('[data-portfolio-image] img')].map(i=>({id:i.closest('[data-portfolio-image]')?.dataset.portfolioImage||'',url:i.currentSrc,alt:i.alt,loading:i.getAttribute('loading')})),categoryImages:[...document.querySelectorAll('[data-category-visual] img')].map(i=>({id:i.closest('[data-category-visual]').dataset.categoryVisual,url:i.currentSrc,alt:i.alt})),referencePreviews:[...document.querySelectorAll('[data-reference-preview] img')].map(i=>i.currentSrc),streamPhotos:[...document.querySelectorAll('[data-stream-partner-photo] img')].map(i=>({id:i.closest('[data-stream-partner-photo]').dataset.streamPartnerPhoto,url:i.currentSrc,alt:i.alt}))}));
    const key=c.serviceGroups.find(k=>Object.values(c.routes[k]).includes(route));
-   const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const expected=galleryIds[galleryKey]||[];
+   const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const isReference=Object.values(c.routes.references).includes(route);const expected=isReference?Object.values(m.photographyFocus.referenceGalleryIds).flat():galleryIds[galleryKey]||[];
    const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>['photo','portfolio-partner-photo'].includes(v.kind)).map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome?[]:Object.values(c.routes.references).includes(route)?[c.editorialPhotos.referencesHero]:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
    assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluate(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&n.scrollWidth<=n.clientWidth+1;}),`Complete heritage, no header overlap: ${route} @ ${width}`);
    if(key==='production'){assert.equal(await page.locator('main img').count(),1);assert.equal(await page.locator('[data-production-illustration]').count(),1);assert.equal(await page.locator('[data-depth-card]').count(),5);}
    if(key==='stream')assert.equal(await page.locator('[data-depth-card]').count(),4);
-   if(expected.length>15)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
+   if(expected.length>15&&!isReference)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
      // Private artistic portfolio is intentionally closed on initial render;
      // measure the interactive button only after making its parent visible.
      const parents=[];for(let p=n.parentElement;p;p=p.parentElement){if(p instanceof HTMLDetailsElement&&!p.open){parents.push(p);p.open=true;}}
@@ -291,6 +291,7 @@ try{
    await page.setViewportSize({width,height:900});
    await page.goto(origin+prefix+c.routes.production.hu,{waitUntil:'load'});
    await page.locator('[data-hs-menu-open]').click();
+   await page.locator('#hs-menu [data-menu-fold=content]>summary').click();
    assert.ok(await page.locator('#hs-menu [aria-current=page]').evaluate(n=>parseFloat(getComputedStyle(n).paddingRight)>=50&&parseFloat(getComputedStyle(n,'::after').right)>=18&&n.scrollWidth<=n.clientWidth+1),`Active nav arrow lane: ${width}`);
    await page.screenshot({path:`audit/focus-screenshots/menu-active-${width}.png`});
    await page.keyboard.press('Escape');

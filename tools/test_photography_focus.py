@@ -38,6 +38,10 @@ assert rights['supplementalCount']==94 and len(rights['supplementalImages'])==94
 assert all(x['creator']['name'] in ('Bánhalmi Norbert','Deák András','Speier Vikó') and x['creditText']==x['creator']['name']+' / HIPStudio' and 'licence' in x['rightsScope'] and 'license' not in x for x in rights['supplementalImages'])
 assert F['supplementalPortfolioCount']==94
 gallery_ids=F['serviceGalleryIds']
+reference_gallery_ids=F['referenceGalleryIds']
+assert list(reference_gallery_ids)==['portrait','brand','event'] and [len(v) for v in reference_gallery_ids.values()]==[36,80,27]
+assert reference_gallery_ids=={k:[i for i in gallery_ids[k] if i!=C['editorialPhotos']['referencesHero']] for k in ('portrait','brand','event')}
+reference_ids=[id for ids in reference_gallery_ids.values() for id in ids];assert len(reference_ids)==len(set(reference_ids))==143
 for k,ids in gallery_ids.items():
     expected_extra={r['id'] for r in partner_by_id.values() if r['service']==k}
     hero=C['serviceHeroMedia'].get(k,{}).get('id')
@@ -336,11 +340,16 @@ for route in F['primaryRoutes']:
         assert C['positioning'][lang] not in main
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
+    menu_folds=[a for tag,a in p.tags if tag=='details' and 'data-menu-fold' in a]
+    assert [a['data-menu-fold'] for a in menu_folds]==[n['id'] for n in C['homeNeeds']]+['other'] and all(a['name']=='hs-menu-fold' and 'open' not in a for a in menu_folds)
+    menu_links={a['data-menu-destination']:a['href'] for tag,a in p.tags if tag=='a' and 'data-menu-destination' in a}
+    assert menu_links=={k:C['routes'][k][lang] for k in F['serviceGroups']+['home','references','partners','about','contact','trust']}
     hero_photos={k:v['id'] for k,v in C['serviceHeroMedia'].items() if v['kind'] in ('photo','portfolio-partner-photo')}
     home_photos=[v['id'] for v in C['homeServiceMedia'].values() if v['kind']=='photo']
     key=next((k for k in F['serviceGroups'] if route in C['routes'][k].values()),None)
     gallery_key='private' if route in C['routes']['private'].values() else key
     is_home=route in C['routes']['home'].values()
+    is_reference=route in C['routes']['references'].values()
     cta={'hu':'Meséljen az elképzeléseiről','en':'Tell us about your ideas','de':'Erzählen Sie uns von Ihren Ideen'}[lang]
     assert html.count(cta)==0,(route,'The service closes with a local direct-contact action, not repeated sales copy')
     editorial=C['editorialPhotos']
@@ -420,7 +429,7 @@ for route in F['primaryRoutes']:
                 continue
             if source in partner_paths:
                 i,v=partner_paths[source]
-                assert key==i['service'] and a.get('alt')==i['alt'][lang] and int(a['width'])==v['width'] and int(a['height'])==v['height']
+                assert (key==i['service'] or is_reference and i['id'] in reference_ids) and a.get('alt')==i['alt'][lang] and int(a['width'])==v['width'] and int(a['height'])==v['height']
                 assert a.get('srcset')==', '.join('/assets/focus-partner-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
                 assert (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
                 continue
@@ -430,7 +439,7 @@ for route in F['primaryRoutes']:
                 assert route in C['routes']['references'].values() and i['id'] in ('portrait-20','commercial-09') and source in REPLACEMENT_PATHS and a['loading']=='lazy' and a['decoding']=='async'
                 assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and ('Limpár' in a['alt'] or 'Far away but still close to the goal' in a['alt'])
                 continue
-            assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals) and a.get('alt')==i['alt'][lang]
+            assert (route in C['routes'][i['service']].values() or i['id'] in expected_visuals or is_reference and i['id'] in reference_ids) and a.get('alt')==i['alt'][lang]
             assert int(a['width'])==v['width'] and int(a['height'])==v['height'] and (a.get('loading')=='lazy' or a.get('fetchpriority')=='high' and i['id'] in expected_visuals) and a.get('decoding')=='async'
             assert a.get('srcset')==', '.join('/assets/focus-portfolio/'+x['file']+' '+str(x['width'])+'w' for x in i['variants'])
     assert re.findall(r'data-stream-partner-photo="([^"]+)"',html)==([C['serviceHeroMedia']['stream']['id'],*[r['id'] for r in STREAM_PHOTOS if r['id']!=C['serviceHeroMedia']['stream']['id']]] if key=='stream' else [])
@@ -441,10 +450,10 @@ for route in F['primaryRoutes']:
         scope_match=re.search(r'<div class="hs-service-scope" data-service-scope="'+key+r'">.*?</div>',html,re.S)
         assert scope_match and all(escape(item,quote=True) in scope_match[0] and item in service_node['description'] and item in (D/'llms.txt').read_text() for item in service['scope'][lang]),(key,lang)
         assert all(escape(cue,quote=True) in scope_match[0] for cue in C['serviceDecisionCues'][key][lang])
-    expected=gallery_ids.get(gallery_key,[])
+    expected=reference_ids if is_reference else gallery_ids.get(gallery_key,[])
     assert re.findall(r'data-portfolio-image="([^"]+)"',html)==expected,(route,'portfolio inventory')
     portfolio_nodes=[n for n in graph if n.get('@type')=='ImageObject' and any(d in n.get('contentUrl','') for d in ('/assets/focus-portfolio/','/assets/focus-partner-portfolio/'))]
-    expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected_visuals+expected
+    expected_nodes=expected_visuals if is_home else expected_visuals+expected
     assert len(portfolio_nodes)==len(expected_nodes)
     for n,id in zip(portfolio_nodes,expected_nodes):
         i=(by_id|partner_by_id)[id];v=i['variants'][-1 if key=='portrait' and id==hero_photos['portrait'] else 1]
@@ -462,7 +471,7 @@ for route in F['primaryRoutes']:
     assert not re.search(r'data-portfolio-image="[^"]+"[^>]*>\s*<img[^>]+>\s*<figcaption',html),route
     assert 'data-portfolio-status="archived-' not in html
     assert 'data-portfolio-status="no-verified-photos"' not in html
-    if expected:
+    if expected and not is_reference:
         assert ('class="hs-more-portfolio"' in html)==(len(expected)>15)
         first_gallery=re.search(r'<div class="hs-gallery" data-portfolio-gallery="[^"]+">(.*?)</div>',html,re.S).group(1)
         assert len(re.findall(r'data-portfolio-image=',first_gallery))==min(15,len(expected))
@@ -517,6 +526,14 @@ for route in F['primaryRoutes']:
         assert len([a for tag,a in p.tags if tag=='a' and a.get('href')==AWARD_VIDEO])==1
         assert 'data-wix-film-reference=' not in html and 'id="wix-film-catalogue"' not in html
         assert 'id="wix-photo-galleries"' in html
+        folds=[a for tag,a in p.tags if tag=='details' and 'data-reference-gallery' in a]
+        assert [a['data-reference-gallery'] for a in folds]==['portrait','brand','event'] and all('open' not in a and a['name']=='reference-photo-gallery' for a in folds)
+        assert len(re.findall(r'class="hs-more-portfolio"',html))==3
+        assert not any(i in reference_ids for i in gallery_ids['private'])
+        assert C['routes']['stream'][lang]+'#stream-partner-project' in html and C['routes']['private'][lang]+'#artistic-portfolio' in html
+        for dest,fragment in [('portrait','portfolio'),('brand','portfolio'),('event','portfolio'),('production','portfolio'),('stream','stream-partner-project'),('private','artistic-portfolio')]:
+            assert 'id="'+fragment+'"' in (D/C['routes'][dest][lang].strip('/')/'index.html').read_text()
+        assert all(len(re.findall(r'<div class="hs-gallery" data-portfolio-gallery="'+k+r'">(.*?)</div>',html,re.S))==2 for k in reference_gallery_ids)
         assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
         assert 'id="studio-history"' in html and 'data-archive-search' not in html and 'type="search"' not in html and 'data-reference-year-select' in html
         assert all('#'+id in html for id in ('wix-photo-galleries','public-reference-catalog','partner-references'))
