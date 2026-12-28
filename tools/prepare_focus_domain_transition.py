@@ -83,7 +83,7 @@ source_captures=json.loads((R/'content/focus-reference-source-captures.json').re
 assert len(source_captures)==59
 ref_improved=sum(x['captureKind'] not in ('original-archive-source-screenshot','partner-public-title-screenshot') for x in source_captures)
 partners=json.loads((R/'content/focus-partner-portfolio.json').read_text())
-assert F['supplementalPortfolioCount']==partners['sourceCount']==len(partners['images'])==61 and ref_improved>=53
+assert F['supplementalPortfolioCount']==partners['sourceCount']==len(partners['images'])==85 and ref_improved>=53
 (DST/'domain-transition.json').write_text(json.dumps({'supplementalPortfolioCount':F['supplementalPortfolioCount'],'referenceSourceAssetUpgrades':ref_improved,'status':'TEMPORARY_REVIEW_ONLY_NOINDEX','origin':ORIGIN,'primaryRoutes':45,'legacyStaticNotices':count,'externalArtHandoffs':counts['external_art_handoff'],'http301Activated':False,'publicationApproved':False,'indexingApproved':False,'contactEndpointConfigured':False,'analyticsConfigured':False},indent=2)+'\n')
 for p in DST.rglob('*.html'):
  s=p.read_text()

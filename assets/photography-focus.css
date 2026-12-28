@@ -744,3 +744,39 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
   html:lang(de) .hs-focus main:has(.hs-goal-hero) :is(.hs-goal-hero-grid,.hs-goal-hero-copy,.hs-goal-story>*,.hs-goal-grid>*,.hs-goal-link>div){min-inline-size:0;max-inline-size:100%}
   html:lang(de) .hs-focus main:has(.hs-goal-hero) :is(h1,h2,h3,p,.hs-goal-service,.hs-goal-undecided){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
 }
+
+/* Hero artwork and photographs are deliberately frameless; keep borders of
+   ordinary service cards, gallery controls, menu and buttons unchanged. */
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual,.hs-focus .hs-hero-layout figure.hs-hero-visual,.hs-focus .hs-hero-layout .hs-service-graphic,.hs-focus .hs-home-hero-art{border:0;box-shadow:none;padding:0;border-radius:0;background:transparent}
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual img,.hs-focus .hs-production-art img{border-radius:0}
+.hs-focus [data-service-stage=attention] [data-category-visual="bn-banhalmi-executive-portrait-07-vertical-balanced"] img{object-position:50% 20%!important}
+/* Local poster first; original YouTube player is requested only after consent. */
+.hs-focus .hs-video-hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:1/1;min-width:0;align-items:stretch}
+.hs-focus .hs-video-hero .hs-video-stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#26282a}
+.hs-focus .hs-video-hero .hs-video-trigger{position:relative;display:block;width:100%;height:100%;border:0;padding:0;margin:0;background:#26282a;color:#fff;cursor:pointer;text-align:center}
+.hs-focus .hs-video-hero .hs-video-trigger img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;max-height:none}
+.hs-focus .hs-video-hero .hs-video-play-pill{position:absolute;inset:auto 0 12px;width:max-content;max-width:calc(100% - 24px);margin:auto;padding:12px 20px;min-height:44px;background:#26282a;color:#fff;border-radius:26px;font-size:1rem;font-weight:650;line-height:1.2;box-shadow:0 2px 12px #0006;white-space:normal}
+.hs-focus .hs-video-hero .hs-video-caption{position:static;background:#fff;color:#26282a;padding:8px 0 0;font-size:.81rem;line-height:1.38;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}
+.hs-focus .hs-video-meta{font-weight:650}.hs-focus .hs-video-privacy{font-size:.82rem;color:#424446;display:block}
+.hs-focus .hs-video-watch{color:#634a19;text-decoration:underline;display:inline-block;min-height:24px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.hs-focus .hs-video-player{height:auto;aspect-ratio:16/9;min-width:0;width:100%;background:#151515}
+.hs-focus .hs-video-hero .hs-video-player{position:absolute;inset:0;height:100%;aspect-ratio:auto;display:grid;align-content:center}
+.hs-focus .hs-video-player iframe{border:0;width:100%;aspect-ratio:16/9;display:block}
+.hs-focus .hs-video-close{font:inherit;min-height:44px;padding:8px 12px;border:1px solid #aa905b;border-radius:26px;background:#fff;color:#26282a;width:max-content;max-width:100%;cursor:pointer}
+.hs-focus .hs-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:24px}
+.hs-focus .hs-video-card{min-width:0;background:#fff;padding:20px;border:1px solid #e6e2d9;border-radius:12px}
+.hs-focus .hs-video-card-details{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.hs-focus .hs-video-card h3{margin-top:0;overflow-wrap:anywhere}
+.hs-focus [data-hs-video] [hidden]{display:none!important}
+.hs-focus [data-hs-video] button:focus-visible,.hs-focus [data-hs-video] a:focus-visible{outline:2px solid #a48632;outline-offset:3px}
+@media(max-width:850px){.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero{width:min(calc(100% - 2*var(--hs-gutter)),500px);max-width:500px}}
+@media(max-width:600px){.hs-focus .hs-video-hero .hs-video-caption{font-size:.76rem;gap:3px}.hs-focus .hs-video-hero .hs-video-play-pill{padding:10px 14px;font-size:.9rem}.hs-focus .hs-video-grid{grid-template-columns:1fr}}
+/* The poster itself is exactly square; the disclosure and source link sit
+   outside that square, so the video and caption are never artificially cropped. */
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero{aspect-ratio:auto;display:block;overflow:visible}
+.hs-focus .hs-video-hero .hs-video-stage{aspect-ratio:1/1;height:auto}
+.hs-focus .hs-video-hero .hs-video-trigger{position:absolute;inset:0}
+/* Explicitly override the legacy dark figure-caption surface for the video
+   disclosure; information and fallback link must remain readable. */
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption{background:#fff;color:#26282a;padding:8px 0 0}
+.hs-focus [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption a{color:#634a19}

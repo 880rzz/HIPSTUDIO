@@ -32,15 +32,20 @@ rights=json.loads((D/'image-rights.json').read_text());assert rights['sourceReco
 assert M['base']+'/image-rights.json' in (D/'llms.txt').read_text()
 PARTNER_PORT=json.loads((R/'content/focus-partner-portfolio.json').read_text())
 partner_by_id={i['id']:i for i in PARTNER_PORT['images']}
-assert len(partner_by_id)==PARTNER_PORT['sourceCount']==61 and set(partner_by_id).isdisjoint(by_id)
-assert {k:sum(r['service']==k for r in partner_by_id.values()) for k in ('event','portrait','brand','production')}=={'event':24,'portrait':15,'brand':20,'production':2}
-assert rights['supplementalCount']==61 and len(rights['supplementalImages'])==61
-assert all(x['creator']['name'] in ('Bánhalmi Norbert','Deák András') and x['creditText']==x['creator']['name']+' / HIPStudio' and 'licence' in x['rightsScope'] and 'license' not in x for x in rights['supplementalImages'])
-assert F['supplementalPortfolioCount']==61
+assert len(partner_by_id)==PARTNER_PORT['sourceCount']==85 and set(partner_by_id).isdisjoint(by_id)
+assert {k:sum(r['service']==k for r in partner_by_id.values()) for k in ('event','portrait','brand','production')}=={'event':24,'portrait':39,'brand':20,'production':2}
+assert rights['supplementalCount']==85 and len(rights['supplementalImages'])==85
+assert all(x['creator']['name'] in ('Bánhalmi Norbert','Deák András','Speier Vikó') and x['creditText']==x['creator']['name']+' / HIPStudio' and 'licence' in x['rightsScope'] and 'license' not in x for x in rights['supplementalImages'])
+assert F['supplementalPortfolioCount']==85
 gallery_ids=F['serviceGalleryIds']
 for k,ids in gallery_ids.items():
     expected_extra={r['id'] for r in partner_by_id.values() if r['service']==k}
     hero=C['serviceHeroMedia'].get(k,{}).get('id')
+    if k=='portrait':
+        assert ids==PARTNER_PORT['portraitGallerySelection']['selectedIds'] and len(ids)==len(set(ids))==24 and hero not in ids
+        assert {partner_by_id[x]['creatorName'] for x in ids}=={'Speier Vikó','Bánhalmi Norbert'}
+        assert all(partner_by_id[x]['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-28' for x in ids)
+        continue
     if k=='production':
         assert ids==[] and set(F['productionPortfolioNotRenderedIds'])==set(PORT['categories'][k])|expected_extra and set(rights['productionPortfolioNotRenderedIds'])==set(F['productionPortfolioNotRenderedIds'])
         continue
@@ -49,7 +54,7 @@ for k,ids in gallery_ids.items():
     if expected_extra:assert ids[0] in by_id and ids[1] in partner_by_id and any(i in partner_by_id for i in ids[:15]) and any(i in by_id for i in ids[:15])
 partner_paths={}
 for i in partner_by_id.values():
-    assert i['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-27' and i['sourcePage'].startswith(('https://www.banhalmiphotography.com/','https://www.flickr.com/photos/deakandras/'))
+    assert i['rightsStatus'] in ('owner-confirmed-service-portfolio-use-2026-12-27','owner-confirmed-service-portfolio-use-2026-12-28') and i['sourcePage'].startswith(('https://www.banhalmiphotography.com/','https://www.flickr.com/photos/deakandras/','https://www.vikospeier.com/portrait-photography'))
     assert i['creditDisplay']=='metadata-only' and i['sourceRightsEvidence']
     for v in i['variants']:
         src='/assets/focus-partner-portfolio/'+v['file']
@@ -114,10 +119,37 @@ assert len(C['homeNeeds'])==3 and sorted(k for n in C['homeNeeds'] for k in n['s
 assert F['homeServiceMedia']==C['homeServiceMedia'] and F['serviceHeroMedia']==C['serviceHeroMedia']
 # Art direction contract: exact visually reviewed source selections, each service has a dedicated image.
 assert C['homeServiceMedia']=={k:{'kind':'pop-art-illustration','id':k} for k in F['serviceGroups']}
-assert C['serviceHeroMedia']=={'portrait':{'kind':'portfolio-partner-photo','id':'bn-banhalmi-executive-portrait-06-vertical-balanced-hero-square'},'brand':{'kind':'photo','id':'portfolio-41'},'event':{'kind':'portfolio-partner-photo','id':'bn-events-gallery-12-hero-square'},'production':{'kind':'original-illustration','id':'production'},'podcast':{'kind':'podcast-still','id':'bge-business-episode6'},'stream':{'kind':'partner-photo','id':'broadcast-event'}}
+assert C['serviceHeroMedia']=={'portrait':{'kind':'portfolio-partner-photo','id':'bn-banhalmi-executive-portrait-07-vertical-balanced'},'brand':{'kind':'photo','id':'portfolio-41'},'event':{'kind':'verified-video','id':'gnuMDSWR_tg'},'production':{'kind':'original-illustration','id':'production'},'podcast':{'kind':'podcast-still','id':'bge-business-episode6'},'stream':{'kind':'partner-photo','id':'broadcast-event'}}
 for key,v in C['serviceHeroMedia'].items():
     if v['kind'] in ('photo','portfolio-partner-photo'):assert (by_id|partner_by_id)[v['id']]['service']==key
 assert all(C['brandVoice']['slogan'][lang] in (D/'llms.txt').read_text() and C['brandVoice']['principle'][lang] in (D/'llms.txt').read_text() for lang in ('hu','en','de'))
+# Owner-selected hero and entirely renewed portrait gallery, exact verified provenance.
+new_portraits=[partner_by_id[x] for x in PARTNER_PORT['portraitGallerySelection']['selectedIds']]
+assert sum(r['creatorName']=='Speier Vikó' for r in new_portraits)==14 and sum(r['creatorName']=='Bánhalmi Norbert' for r in new_portraits)==10
+prior_portrait_brand=[r for r in partner_by_id.values() if r['service'] in ('portrait','brand') and r['id'] not in {x['id'] for x in new_portraits}]
+assert not {r['sourceSha256'] for r in new_portraits}&{r['sourceSha256'] for r in prior_portrait_brand}
+assert not {r['sourcePhotoUrl'] for r in new_portraits}&{r['sourcePhotoUrl'] for r in prior_portrait_brand}
+assert not {r['sourceSha256'] for r in new_portraits}&{r['originalSha256'] for r in PORT['images'] if r['service'] in ('portrait','brand')}
+hero_record=partner_by_id[C['serviceHeroMedia']['portrait']['id']]
+assert hero_record['variants'][-1]['file']=='bn-banhalmi-executive-portrait-07-vertical-balanced-939.webp'
+assert hero_record['sourceDimensions']==[939,1399] and hero_record['creditText']=='Bánhalmi Norbert / HIPStudio'
+VIDEOS=json.loads((R/'content/focus-service-videos.json').read_text())['records']
+assert [(r['id'],r['title'],r['durationSeconds'],r['datePublished']) for r in VIDEOS]==[('gnuMDSWR_tg','HIPStudio ShowReel',88,'2019-01-20'),('RVE_xd3w85k','Dell Partner Awards',215,'2020-11-18'),('KsIfME9_Euw','BP RG EB EVENT FILM 2017',247,'2020-11-18'),('KeLVKz1jmgg','WorldSkills Kazan 2019 Összefoglaló',229,'2020-05-27'),('5dO3g7lculM','BME  Audi TT based vehicle simulator system  PROMO',131,'2020-11-18'),('5aL6x-ghEpI','FDF image Movie 2017',285,'2019-01-20')]
+assert all(r['channelUrl']=='https://www.youtube.com/@wearehipstudio' and r['watchUrl']=='https://www.youtube.com/watch?v='+r['id'] for r in VIDEOS)
+poster=VIDEOS[0]['poster'];assert len(rights['verifiedVideoThumbnails'])==1 and rights['verifiedVideoThumbnails'][0]['creditText']=='HIPStudio'
+assert sha256((D/'assets/focus-service-videos'/poster['file']).read_bytes()).hexdigest()==poster['sha256']
+for lang in ('hu','en','de'):
+    for key in ('event','production'):
+        route=C['routes'][key][lang];html=(D/route.strip('/')/'index.html').read_text();nodes=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
+        expected=[r for r in VIDEOS if r['service']==key];assert re.findall(r'data-hs-video="([^"]+)"',html)==[r['id'] for r in expected]
+        assert '<iframe' not in html and 'autoplay=1' not in html
+        for r in expected:
+            n=next(n for n in nodes if n.get('@type')=='VideoObject' and n.get('url')==r['watchUrl'])
+            assert n['name']==r['title'] and n['uploadDate']==r['datePublished'] and n['duration']==r['duration'] and n['embedUrl']=='https://www.youtube-nocookie.com/embed/'+r['id']
+            assert r['watchUrl'] in html and r['watchUrl'] in (D/'llms.txt').read_text()
+    portrait=(D/C['routes']['portrait'][lang].strip('/')/'index.html').read_text()
+    assert 'src="/assets/focus-partner-portfolio/'+hero_record['variants'][-1]['file']+'"' in portrait
+    assert 'data-portfolio-image="'+hero_record['id']+'"' not in portrait
 FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
 assert len(FULL_REFERENCE_ASSETS)==319
 PUBLISHABLE={p for p,x in FULL_REFERENCE_ASSETS.items() if x['reuseDecision']['status']=='publish'}
@@ -232,7 +264,7 @@ for route in F['primaryRoutes']:
             target(route,value)
         if tag=='a' and 'href' in a:target(route,a['href'])
         if tag=='img':
-            decorative=((route in C['routes']['home'].values() and a.get('src')=='/assets/focus-home-illustrations/hero.svg' or route in C['routes']['production'].values() and a.get('src')=='/assets/focus-home-illustrations/production.svg') and a.get('alt')=='' and a.get('aria-hidden')=='true')
+            decorative=(a.get('src')=='/assets/focus-service-videos/hipstudio-showreel-poster.webp' or (route in C['routes']['home'].values() and a.get('src')=='/assets/focus-home-illustrations/hero.svg' or route in C['routes']['production'].values() and a.get('src')=='/assets/focus-home-illustrations/production.svg') and a.get('alt')=='' and a.get('aria-hidden')=='true')
             assert (a.get('alt') or decorative) and a.get('width') and a.get('height'),route
             for src in a.get('srcset','').split(','):
                 if src.strip():target(route,src.strip().split()[0])
@@ -311,6 +343,9 @@ for route in F['primaryRoutes']:
         if tag=='img':
             source=a.get('src','')
             assert not source.startswith('/assets/focus-graphics/'),route
+            if source=='/assets/focus-service-videos/hipstudio-showreel-poster.webp':
+                assert key=='event' and (a.get('width'),a.get('height'))==('512','512') and a.get('aria-hidden')=='true'
+                continue
             if source=='/assets/focus-home-illustrations/hero.svg':
                 assert is_home and a.get('alt')=='' and a.get('aria-hidden')=='true' and a.get('fetchpriority')=='high'
                 assert (a.get('width'),a.get('height'))==('640','420') and sha256((D/source.lstrip('/')).read_bytes()).digest()==sha256((R/source.lstrip('/')).read_bytes()).digest()
@@ -394,7 +429,7 @@ for route in F['primaryRoutes']:
     expected_nodes=expected_visuals if is_home or route in C['routes']['references'].values() else expected_visuals+expected
     assert len(portfolio_nodes)==len(expected_nodes)
     for n,id in zip(portfolio_nodes,expected_nodes):
-        i=(by_id|partner_by_id)[id];v=i['variants'][1]
+        i=(by_id|partner_by_id)[id];v=i['variants'][-1 if key=='portrait' and id==hero_photos['portrait'] else 1]
         asset_path='/assets/focus-partner-portfolio/' if id in partner_by_id else '/assets/focus-portfolio/'
         assert n['contentUrl']==M['base']+asset_path+v['file']
         if i['creatorName']=='Speier Vikó':assert n['creator']['@id']==viko['@id'] and n['creditText']=='Speier Vikó / HIPStudio'

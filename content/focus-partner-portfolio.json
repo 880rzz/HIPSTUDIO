@@ -1,6 +1,6 @@
 {
   "version": "2026-12-28-owner-approved-selected-partner-service-photos",
-  "sourceCount": 61,
+  "sourceCount": 85,
   "images": [
     {
       "id": "bn-events-gallery-02",
@@ -1549,7 +1549,6 @@
       "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
       "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
       "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-06-vertical-balanced.webp",
-      "heroOnly": true,
       "crop": "1:1 source crop"
     },
     {
@@ -2531,7 +2530,6 @@
       "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
       "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
       "sourceRepoPath": "assets/img/events/gallery/events-gallery-12.webp",
-      "heroOnly": true,
       "crop": "1:1 source crop"
     },
     {
@@ -2911,6 +2909,1147 @@
       "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
       "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
       "sourceRepoPath": "assets/img/events/gallery/vienna-adam-fellegi-haus-der-musik.webp"
+    },
+    {
+      "id": "viko-portrait-wix-679a1a674b6b4a03",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_679a1a674b6b4a03a6d58e27cdd90daa~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "2fe6f8b5f8ddf2de53e078781ff44cc3cff5f20bac243d2def585b8b4dc88eb5",
+      "sourceDimensions": [
+        5768,
+        3845
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Mosolygós férfi stúdióportréja fehér ingben",
+        "en": "Smiling male studio portrait in a white shirt",
+        "de": "Lächelndes Männerporträt im Studio mit weißem Hemd"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-679a1a674b6b4a03-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-679a1a674b6b4a03-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "56af440d9bd89bbce376ab825f19df6ac1d826afa321724d80f34bf28a1a3c5e"
+        },
+        {
+          "file": "viko-portrait-wix-679a1a674b6b4a03-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-679a1a674b6b4a03-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "ed468192c807c9eb7545d97d676fe99f8ccc4264cc408a182442009ba9d0c059"
+        },
+        {
+          "file": "viko-portrait-wix-679a1a674b6b4a03-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-679a1a674b6b4a03-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "f444b071aca36bc1a4f1d983b2e2c9d90e8d046aa1fdf8cc36e962dc98c78c4d"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist Viktoria Speier",
+      "sourceOriginalCredit": "Viktoria Speier"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-12-square-deep",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-12-square-deep.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "3aeaa815463635f43b9a2a79890d8861d50356064dc353acf9949f58ffaf7274",
+      "sourceDimensions": [
+        1400,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Sötét zakós női stúdióportré",
+        "en": "Woman’s studio portrait in a dark jacket",
+        "de": "Frauenporträt im Studio mit dunklem Blazer"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-12-square-deep-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-12-square-deep-480.webp",
+          "width": 480,
+          "height": 480,
+          "sha256": "27db9937fa32467c22bebc55deed034bf34bde6ade5e4f471bc544c5bc6a4ba4"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-12-square-deep-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-12-square-deep-800.webp",
+          "width": 800,
+          "height": 800,
+          "sha256": "42789d1e0f7ef3bb294bb732273df1bae8253e60b36fde4672d9238df1adeab0"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-12-square-deep-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-12-square-deep-1280.webp",
+          "width": 1280,
+          "height": 1280,
+          "sha256": "fc22fb9929b70fdb2bd894c7a51871415ee4902a4b501509d09dcaa0e695f1b6"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-12-square-deep.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-12-square-deep.webp"
+    },
+    {
+      "id": "viko-portrait-wix-47ab747796bd4612",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_47ab747796bd461288b455bfbdad63d6~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "3a973a26a9c2d21b3bdfbf7d5c9f08685ddd3a8eb87df058bd769cdea88169f3",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Férfiportré kék ingben, sötét háttérrel",
+        "en": "Male portrait in a blue shirt against a dark background",
+        "de": "Männerporträt in blauem Hemd vor dunklem Hintergrund"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-47ab747796bd4612-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-47ab747796bd4612-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "423cf70bfbc2aaae63a43e46e355e889bfd4cc24100ad90c0478dec4e9da1bdd"
+        },
+        {
+          "file": "viko-portrait-wix-47ab747796bd4612-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-47ab747796bd4612-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "f04bbbf1fa702b1f4695bfd5e0944d40b212a6bd71eccb1cbad9411a2847ce9c"
+        },
+        {
+          "file": "viko-portrait-wix-47ab747796bd4612-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-47ab747796bd4612-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "419c68400f007e5c8fad01a6294327e3ffb24b32b27ae24eca211b3cb52b4cc9"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-20-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-20-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "d8d812a7765153322d31dd979cd673d82637dd33bc55770216368f046c97c117",
+      "sourceDimensions": [
+        1050,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Férfiportré szabadtéri környezetben",
+        "en": "Male portrait in an outdoor setting",
+        "de": "Männerporträt im Freien"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-20-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-20-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 640,
+          "sha256": "6bebeedbad2c6b2706c54bd3aafaa80c82fae6dfa65323a7a63d5be180c3810f"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-20-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-20-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1067,
+          "sha256": "261ba9891071305fd223604f28679c553d884607ea43dbd543b480ff71a745fc"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-20-vertical-balanced-1050.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-20-vertical-balanced-1050.webp",
+          "width": 1050,
+          "height": 1400,
+          "sha256": "eb4368c541c2663fa3ed7eaf3e828bf8b38d53fc2cfeafc691e95593452262b2"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-20-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-20-vertical-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-20d6c33ba939455a",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_20d6c33ba939455a9692f6033f33dd81~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "b3f03479eec2e87975bd39830b924f1dccbf7227a379ebef78cc71777bab7435",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női portré meleg színekkel",
+        "en": "Warm-colour portrait of a woman",
+        "de": "Frauenporträt in warmen Farben"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-20d6c33ba939455a-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-20d6c33ba939455a-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "7c4e9bd4e4e86a561dc0b998dfddf66a69fdb21820994b5f49c2f66d877f17df"
+        },
+        {
+          "file": "viko-portrait-wix-20d6c33ba939455a-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-20d6c33ba939455a-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "e4e1d44d83a06281a6779efae160bce93690227aa6df9f66eab6aa418f41a533"
+        },
+        {
+          "file": "viko-portrait-wix-20d6c33ba939455a-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-20d6c33ba939455a-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "410c0369aad97b605646c82eec763043477a64f51ae654b1032872bc2bd05b48"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-31-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-31-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "ea435153648d6cf78a09e077e82dc7549262efe3f41bb509970d062d4f49e232",
+      "sourceDimensions": [
+        933,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Fekete-fehér férfiportré ingben és nyakkendőben",
+        "en": "Black-and-white male portrait in shirt and tie",
+        "de": "Schwarz-Weiß-Männerporträt in Hemd und Krawatte"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-31-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-31-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "7eabb446b8f493f2c5362ba5048514718b26fcbed983699e6cb056cba235a33d"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-31-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-31-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "598b5f3d3eae07d94a9343062ae84a029aab0c364f003ddb76a29fcbc38d176f"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-31-vertical-balanced-933.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-31-vertical-balanced-933.webp",
+          "width": 933,
+          "height": 1400,
+          "sha256": "0f445392fe7d139aac1ba86d4a7aa59b08f70f741f260fce3f570638eaf176e1"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-31-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-31-vertical-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-a5ea3ea19fc349c6",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_a5ea3ea19fc349c6a002e0e5603a516e~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "8fd8fc2dfe01fec28ca5338239beb41982d2c1645150308267aaa2a27bf8a877",
+      "sourceDimensions": [
+        4608,
+        3072
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Ülő nő természetes, meleg tónusú portréja",
+        "en": "Warm-toned seated portrait of a woman",
+        "de": "Warmtoniges Sitzporträt einer Frau"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-a5ea3ea19fc349c6-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a5ea3ea19fc349c6-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "a2b5d589e49c8ac759e395b49e5b88ec9a3c719933e1e70cfeb9d25acef054be"
+        },
+        {
+          "file": "viko-portrait-wix-a5ea3ea19fc349c6-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a5ea3ea19fc349c6-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "806911ca0455de4a764fbd2d3c09788bd4a1c23b50a3b682432331088b5d1436"
+        },
+        {
+          "file": "viko-portrait-wix-a5ea3ea19fc349c6-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a5ea3ea19fc349c6-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "8af05c342dddc46afd1dcee97311268febfe3424f542a7724198e1c070b56309"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-48-horizontal-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-48-horizontal-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "97e9807babe78447b3aac2fcf1631316442356531c1f4f9ec561c1c9bf1d6d39",
+      "sourceDimensions": [
+        1400,
+        933
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női portré ellenfényben",
+        "en": "Backlit portrait of a woman",
+        "de": "Frauenporträt im Gegenlicht"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-48-horizontal-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-48-horizontal-balanced-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "22b5c78f094590ee95477f32584c860012a7612bd5cda3e341886726bddaf54f"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-48-horizontal-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-48-horizontal-balanced-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "2e313b6f29b436a86b202d49f497390a14f48ae991c115f4982430d8bb057cf4"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-48-horizontal-balanced-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-48-horizontal-balanced-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "95d07523bd211de4ad40b0376b42a1216db468d99fabd7f6562314aa34a08290"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-48-horizontal-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-48-horizontal-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-a2b087f6906945c5",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_a2b087f6906945c5bd17c79205b97aee~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "ead09e3c8cc8ea12bd19f8cb9c30759519594392ac42a999a027cc7001bca26a",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Üzleti férfiportré modern épület előtt",
+        "en": "Business portrait of a man in front of a modern building",
+        "de": "Businessporträt eines Mannes vor einem modernen Gebäude"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-a2b087f6906945c5-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a2b087f6906945c5-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "366d96ee3df9065f1805b4631de7444fa6ed5388d5e3113edd3dd20732494fed"
+        },
+        {
+          "file": "viko-portrait-wix-a2b087f6906945c5-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a2b087f6906945c5-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "378485947574d994c086400e3f11805d1516eafcf1e401d52b793258cc417f8a"
+        },
+        {
+          "file": "viko-portrait-wix-a2b087f6906945c5-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-a2b087f6906945c5-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "3b8f9066f84a4757cced6bfafc9dd7d660eda9f77044a541ea87d6a9d5775862"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "viko-portrait-wix-6c91664b331f4aa0",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_6c91664b331f4aa0bd7cd54c1ae58af1~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "acd0f9cdcea212fd90bd88a4aba821ce50f794195ddfba1fa873929f1c1a549d",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Mosolygós nő belső térben",
+        "en": "Smiling woman in an interior",
+        "de": "Lächelnde Frau in einem Innenraum"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-6c91664b331f4aa0-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-6c91664b331f4aa0-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "3cf23d7c2e76ce04fc85a7c2045016c359b58dca6711b0ecbb0be4b5fe167a98"
+        },
+        {
+          "file": "viko-portrait-wix-6c91664b331f4aa0-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-6c91664b331f4aa0-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "fa304b4eae42f13bfca3e95b66d0fda7c7dca828a2cfe6a0898dc0a1bc1fe1fb"
+        },
+        {
+          "file": "viko-portrait-wix-6c91664b331f4aa0-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-6c91664b331f4aa0-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "5aa3b6df5b8c3e829ee82f45ea15ffafaf2aa229c00d0f876ca02e099d0e59d0"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-41-horizontal-deep",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-41-horizontal-deep.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "5c241aebedd8ef085922f89ebd60f3717f6e692be6dae11228e39f0595e9374c",
+      "sourceDimensions": [
+        1400,
+        933
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női portré kalappal",
+        "en": "Woman’s portrait with a hat",
+        "de": "Frauenporträt mit Hut"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-41-horizontal-deep-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-41-horizontal-deep-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "97373a03eb12671b9a15fad4ce897a718a2e6bc22b502ffe470a7573e0dd1802"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-41-horizontal-deep-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-41-horizontal-deep-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "c3934c7d82627c8db5de1e0654a23bc404599971cd0665e45cd2fca3000f06ac"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-41-horizontal-deep-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-41-horizontal-deep-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "9b51056b48aaaa6c17f2614262058b046f51d3f19bf96e980403911738652961"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-41-horizontal-deep.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-41-horizontal-deep.webp"
+    },
+    {
+      "id": "viko-portrait-wix-3ef6412a2d524690",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_3ef6412a2d524690bd5705d12f8e450c~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "7f649f12c541bd04895107ca97ea0adf5496fe42551400f3984852a8ec711b99",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Világos hátterű női stúdióportré",
+        "en": "Woman’s studio portrait against a light background",
+        "de": "Frauenporträt im Studio vor hellem Hintergrund"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-3ef6412a2d524690-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-3ef6412a2d524690-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "ca1846f89eed13949d66a31a61b8e5c3c23a7e719e743d621968b33a6933a40a"
+        },
+        {
+          "file": "viko-portrait-wix-3ef6412a2d524690-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-3ef6412a2d524690-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "3f3ad982c7b4290c364ea7209de565508c228cb0b656dd4da3657cac0a637a29"
+        },
+        {
+          "file": "viko-portrait-wix-3ef6412a2d524690-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-3ef6412a2d524690-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "2e8f4d226eec485ee1776e813b30c4bfc8547f6d7ad41b4dc63319fd83956c21"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-22-vertical-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-22-vertical-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "46fddf6ae46f29eb0050221ca40bd166be7dff894faf3e21793259c81e279c9f",
+      "sourceDimensions": [
+        846,
+        1268
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Városi férfiportré napszemüveggel",
+        "en": "Urban male portrait with sunglasses",
+        "de": "Urbanes Männerporträt mit Sonnenbrille"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-22-vertical-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-22-vertical-balanced-480.webp",
+          "width": 480,
+          "height": 719,
+          "sha256": "42c37b1a442f85979d544f07dbe6163ee3de9575d5bf90bb4568ee59200655a8"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-22-vertical-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-22-vertical-balanced-800.webp",
+          "width": 800,
+          "height": 1199,
+          "sha256": "213e03e693e2896d916bc6e12b8bfd6f10e381763b65f1cd71d179368145981a"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-22-vertical-balanced-846.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-22-vertical-balanced-846.webp",
+          "width": 846,
+          "height": 1268,
+          "sha256": "9d167f45dfa928357329391f43f2ddd84b6d5b3af67d48953624aca108bd9958"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-22-vertical-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-22-vertical-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-0d176960a7604c8f",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_0d176960a7604c8f9d419d686054dd9b~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "5ddb7115f383e773c15f1938f488a327fba16a304cd88af92341a7159768483a",
+      "sourceDimensions": [
+        3072,
+        4608
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női karakterportré színes hajjal",
+        "en": "Character portrait of a woman with coloured hair",
+        "de": "Charakterporträt einer Frau mit farbigem Haar"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-0d176960a7604c8f-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0d176960a7604c8f-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "ceda8ac2334212cd5a3b4f1e273c45d6864f6615b778624e53b4fce51925a45b"
+        },
+        {
+          "file": "viko-portrait-wix-0d176960a7604c8f-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0d176960a7604c8f-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "b218fa6fddc4373b6b86385700718086dc70fcc147f07aaa535088c6ffb0adea"
+        },
+        {
+          "file": "viko-portrait-wix-0d176960a7604c8f-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0d176960a7604c8f-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "ae965ea38a7da029e9ac62b8995fe27b3bf649933d688ba59b625ad0dcaf2e14"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-55-horizontal-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-55-horizontal-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "f645d72683c1b373f997e9b52d74b1779c1e051baa8ac7785ec2f700d3ea2667",
+      "sourceDimensions": [
+        1400,
+        933
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női profilportré napszemüveggel",
+        "en": "Woman’s profile portrait with sunglasses",
+        "de": "Profilporträt einer Frau mit Sonnenbrille"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-55-horizontal-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-55-horizontal-balanced-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "508de36d0bc080fa2bb5c108fad90547a225461c7fe7e9d19e3fba19f9357a06"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-55-horizontal-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-55-horizontal-balanced-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "cf87a7ea9a2dcd08733c88307c1df548df792a039433ef18735293b7dbcb2571"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-55-horizontal-balanced-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-55-horizontal-balanced-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "f796bf5dce83539d40e994108c1d41ca249029c5282ec1e60c393afc3e08f06f"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-55-horizontal-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-55-horizontal-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-d1e32d6fd9d641f1",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_d1e32d6fd9d641f18755fb15822b6e79~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "5da27c13906b5bc8d3fdb8817edcaad1b3c72bf470f185837965c9623df31958",
+      "sourceDimensions": [
+        4000,
+        6000
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Fekete-fehér ülő férfiportré",
+        "en": "Black-and-white seated male portrait",
+        "de": "Schwarz-Weiß-Sitzporträt eines Mannes"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-d1e32d6fd9d641f1-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-d1e32d6fd9d641f1-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "99410a4bbfbedfd8cdb6b092d51f05d9f2c9ebb75ab12e176455cc239621146b"
+        },
+        {
+          "file": "viko-portrait-wix-d1e32d6fd9d641f1-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-d1e32d6fd9d641f1-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "b2eab4fc6cebbd2de4b5fa9008a0b23a7765c73d442ab66e4965533dc4f9ee8d"
+        },
+        {
+          "file": "viko-portrait-wix-d1e32d6fd9d641f1-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-d1e32d6fd9d641f1-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "3261cd08000cec3513b0e8fea81c36ef6edb8969e0105f87c6961d5eca583f11"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist Viktoria Speier",
+      "sourceOriginalCredit": "Viktoria Speier"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-37-horizontal-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-37-horizontal-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "09d61c9ad27a98aa619d1c6b0a0e24fb67bbb27f3bad5a6fd4d522e1942dd591",
+      "sourceDimensions": [
+        1400,
+        933
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női karakterportré városi környezetben",
+        "en": "Woman’s character portrait in an urban setting",
+        "de": "Charakterporträt einer Frau in urbaner Umgebung"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-37-horizontal-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-37-horizontal-balanced-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "d356cb7c7f52ce2b87816f4618baa0d25b24ed334b4f6641c31eacd0f638ae25"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-37-horizontal-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-37-horizontal-balanced-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "5a8ed06c0d0c7096f22fbcb3992945f16a66dbdb2268a4360839c1b95857d0e3"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-37-horizontal-balanced-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-37-horizontal-balanced-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "75b64dd0c2e534dde6351af805ef35b867f6172180bea4c60bd142d7cd45620f"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-37-horizontal-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-37-horizontal-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-fac1969d51664f62",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_fac1969d51664f6298c24be690116d5b~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "90982d463c589a96ed71101769030a744223dadcee336e94a3af58a6bbfbbf4d",
+      "sourceDimensions": [
+        3456,
+        5184
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Mosolygós női portré kávézóban",
+        "en": "Smiling portrait of a woman in a café",
+        "de": "Lächelndes Frauenporträt in einem Café"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-fac1969d51664f62-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-fac1969d51664f62-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "34ceba5ff943c80dc656d89961ad494466ee4799ce767d639880df80ac997d1e"
+        },
+        {
+          "file": "viko-portrait-wix-fac1969d51664f62-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-fac1969d51664f62-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "b9df7421d5ef8141e83fe79e8f1b485196137289f2d60749cf59919c16568306"
+        },
+        {
+          "file": "viko-portrait-wix-fac1969d51664f62-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-fac1969d51664f62-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "91c0344960c46733c5e4be250760316af3e7163e635c464dd0f47c986f8b43f2"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist VIKO SPEIER, Copyright VIKO SPEIER",
+      "sourceOriginalCredit": "VIKO SPEIER"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-19-horizontal-balanced",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-19-horizontal-balanced.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "bab936ff55cc9e86168059bec53554cf379743fe01c8e3c691151612a80b7e1a",
+      "sourceDimensions": [
+        1400,
+        933
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Természetes fényű kültéri portré",
+        "en": "Outdoor portrait in natural light",
+        "de": "Outdoor-Porträt bei natürlichem Licht"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-19-horizontal-balanced-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-19-horizontal-balanced-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "62e045132efde7c429e1e1a1bf26fef52b8dd6372430bcbfc513012b99bd54d6"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-19-horizontal-balanced-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-19-horizontal-balanced-800.webp",
+          "width": 800,
+          "height": 533,
+          "sha256": "2f4d4c3ae1a714506953ef964cf711531817505371b4f214bf4c91c5e3230bef"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-19-horizontal-balanced-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-19-horizontal-balanced-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "sha256": "e2427c40db27667ab71adc6844b7125b765add560226f74f25fec3da17ddbf71"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-19-horizontal-balanced.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-19-horizontal-balanced.webp"
+    },
+    {
+      "id": "viko-portrait-wix-78785d22d39e43a8",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_78785d22d39e43a8af525f183eeb686d~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "ca3cfd0d3ebd63165fd1f1b3674729c5d5404677671fb97873f92f34cde7f871",
+      "sourceDimensions": [
+        667,
+        1000
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Fekete-fehér női portré kalappal",
+        "en": "Black-and-white portrait of a woman with a hat",
+        "de": "Schwarz-Weiß-Frauenporträt mit Hut"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-78785d22d39e43a8-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-78785d22d39e43a8-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "a3cea5f3b7594f6e905a2336ad40290cabd5871ecc2064304c8d3325421b989a"
+        },
+        {
+          "file": "viko-portrait-wix-78785d22d39e43a8-667.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-78785d22d39e43a8-667.webp",
+          "width": 667,
+          "height": 1000,
+          "sha256": "de8449200b32f79b088f6484ee224f2776ef20737379e5d300dd25fb8f839fac"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "viko-portrait-wix-f5332cded6f9466d",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_f5332cded6f9466d96bd38ed980b82f1~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "f53b65e0468fa3f3cf59abf7adfc0603ad2b0672e5a0370413046b7d3befe952",
+      "sourceDimensions": [
+        3072,
+        4608
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Szabadtéri női portré zöld zakóban",
+        "en": "Outdoor portrait of a woman in a green jacket",
+        "de": "Outdoor-Frauenporträt in grünem Blazer"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-f5332cded6f9466d-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-f5332cded6f9466d-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "5c21552210f9815187a0f16454af1023ab88b19725eebb97178a38c854e0b29b"
+        },
+        {
+          "file": "viko-portrait-wix-f5332cded6f9466d-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-f5332cded6f9466d-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "49c2b79884e3f2359ef617195fce0767f593eb284dc10b744f68fb2eb8ec1edb"
+        },
+        {
+          "file": "viko-portrait-wix-f5332cded6f9466d-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-f5332cded6f9466d-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "d959c4b6c0c9f50e512bd126f473246b7c1d2a4a482e7ee80ff007fad4291112"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "viko-portrait-wix-473cb502c4a94031",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_473cb502c4a94031aba76454d70d59ba~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "ae485b7dc91dd78547be009f6cafefc7d3d511fc8e9a112e2a2c8a3833d14eda",
+      "sourceDimensions": [
+        3072,
+        4608
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Kültéri férfiportré fényképezőgéppel",
+        "en": "Outdoor portrait of a man with a camera",
+        "de": "Outdoor-Männerporträt mit Kamera"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-473cb502c4a94031-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-473cb502c4a94031-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "ae1d80b91b8314b90a1a90930774a2164e076870616fc1ee432abb6e643bfafc"
+        },
+        {
+          "file": "viko-portrait-wix-473cb502c4a94031-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-473cb502c4a94031-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "035bf74e1596ef726fcb3d4a22e26ac38e4d50d3c17763618a2c0f497b116856"
+        },
+        {
+          "file": "viko-portrait-wix-473cb502c4a94031-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-473cb502c4a94031-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "576d0e539c13a2ade6c5e137805998f3c869f42f214578b4f0bba48007c3c10d"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "viko-portrait-wix-0ada081ba0f343ba",
+      "service": "portrait",
+      "sourcePage": "https://www.vikospeier.com/portrait-photography",
+      "sourcePhotoUrl": "https://static.wixstatic.com/media/94a708_0ada081ba0f343bab2dc24a6d0d0ee3f~mv2.jpg",
+      "sourceKind": "Viko-Wix-portrait",
+      "sourceSha256": "65ebfb88dcc8effdd2bddc49b08cb5a3339fad37a61f39f73f9a933b692298a4",
+      "sourceDimensions": [
+        3072,
+        4608
+      ],
+      "creatorName": "Speier Vikó",
+      "creditText": "Speier Vikó / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed portfolio reuse request; photographer attribution verified from original EXIF. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női portré természetes fényben",
+        "en": "Portrait of a woman in natural light",
+        "de": "Frauenporträt bei natürlichem Licht"
+      },
+      "variants": [
+        {
+          "file": "viko-portrait-wix-0ada081ba0f343ba-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0ada081ba0f343ba-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "e85f83ca322afaaf475a5d0733ba5cd3aa67d3209b62d70199217fb1aaeb2112"
+        },
+        {
+          "file": "viko-portrait-wix-0ada081ba0f343ba-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0ada081ba0f343ba-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "aeabce1fd05579997ab3ad41fab30fb581a91c2f0cffe872d103aa8fbca4d075"
+        },
+        {
+          "file": "viko-portrait-wix-0ada081ba0f343ba-1280.webp",
+          "sourcePath": "assets/focus-partner-portfolio/viko-portrait-wix-0ada081ba0f343ba-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "sha256": "569f962ee8879bbebf09b80e6083b64c2cd29958383e48e6ade3856b7470a97c"
+        }
+      ],
+      "sourceRightsEvidence": "Public named photographer portfolio page, exact original Wix media ID on portrait page; original EXIF Artist SPEIER VIKO, Copyright SPEIER VIKO",
+      "sourceOriginalCredit": "SPEIER VIKO"
+    },
+    {
+      "id": "bn-banhalmi-executive-portrait-08-vertical-light",
+      "service": "portrait",
+      "sourcePage": "https://www.banhalmiphotography.com/hu/portre/",
+      "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-08-vertical-light.webp",
+      "sourceKind": "BANHALMI",
+      "sourceSha256": "37616f3fbe712aa51f7f87a3ac9b87f2f160ca2f8d989543ed3711427f91cb4c",
+      "sourceDimensions": [
+        933,
+        1400
+      ],
+      "creatorName": "Bánhalmi Norbert",
+      "creditText": "Bánhalmi Norbert / HIPStudio",
+      "creditDisplay": "metadata-only",
+      "rightsStatus": "owner-confirmed-service-portfolio-use-2026-12-28",
+      "rightsScope": "Owner-confirmed HIPStudio service portfolio reuse; original image catalog attribution and source licence retained. No public reuse licence or specific commissioning claim.",
+      "alt": {
+        "hu": "Női karakterportré meleg tónusokkal és napszemüveggel",
+        "en": "Warm-toned woman’s character portrait with sunglasses",
+        "de": "Warmtoniges Charakterporträt einer Frau mit Sonnenbrille"
+      },
+      "variants": [
+        {
+          "file": "bn-banhalmi-executive-portrait-08-vertical-light-480.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-08-vertical-light-480.webp",
+          "width": 480,
+          "height": 720,
+          "sha256": "d4adbd760f6fb52b73c9cb527533838d63fe2be00103109a74a102bd057b672a"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-08-vertical-light-800.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-08-vertical-light-800.webp",
+          "width": 800,
+          "height": 1200,
+          "sha256": "a2af9364acadb9db448321202851152639bd9ea524ae658c0eeec0ebf6450dfe"
+        },
+        {
+          "file": "bn-banhalmi-executive-portrait-08-vertical-light-933.webp",
+          "sourcePath": "assets/focus-partner-portfolio/bn-banhalmi-executive-portrait-08-vertical-light-933.webp",
+          "width": 933,
+          "height": 1400,
+          "sha256": "c3c3bd93917ddc3819f0df24c234910ea297e2ee79cec3f4d2eca29ea5515344"
+        }
+      ],
+      "sourceRightsEvidence": "https://www.banhalmiphotography.com/assets/img/portraits/service-gallery/banhalmi-executive-portrait-08-vertical-light.webp#image",
+      "sourceOriginalCredit": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+      "sourceOriginalLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+      "sourceRepoPath": "assets/img/portraits/service-gallery/banhalmi-executive-portrait-08-vertical-light.webp"
     }
   ],
   "skippedCandidates": [
@@ -2923,5 +4062,34 @@
         ]
       ]
     }
-  ]
+  ],
+  "portraitGallerySelection": {
+    "selectedIds": [
+      "viko-portrait-wix-679a1a674b6b4a03",
+      "bn-banhalmi-executive-portrait-12-square-deep",
+      "viko-portrait-wix-47ab747796bd4612",
+      "bn-banhalmi-executive-portrait-20-vertical-balanced",
+      "viko-portrait-wix-20d6c33ba939455a",
+      "bn-banhalmi-executive-portrait-31-vertical-balanced",
+      "viko-portrait-wix-a5ea3ea19fc349c6",
+      "bn-banhalmi-executive-portrait-48-horizontal-balanced",
+      "viko-portrait-wix-a2b087f6906945c5",
+      "viko-portrait-wix-6c91664b331f4aa0",
+      "bn-banhalmi-executive-portrait-41-horizontal-deep",
+      "viko-portrait-wix-3ef6412a2d524690",
+      "bn-banhalmi-executive-portrait-22-vertical-balanced",
+      "viko-portrait-wix-0d176960a7604c8f",
+      "bn-banhalmi-executive-portrait-55-horizontal-balanced",
+      "viko-portrait-wix-d1e32d6fd9d641f1",
+      "bn-banhalmi-executive-portrait-37-horizontal-balanced",
+      "viko-portrait-wix-fac1969d51664f62",
+      "bn-banhalmi-executive-portrait-19-horizontal-balanced",
+      "bn-banhalmi-executive-portrait-08-vertical-light",
+      "viko-portrait-wix-78785d22d39e43a8",
+      "viko-portrait-wix-f5332cded6f9466d",
+      "viko-portrait-wix-473cb502c4a94031",
+      "viko-portrait-wix-0ada081ba0f343ba"
+    ],
+    "basis": "Owner-requested complete replacement 2026-12-28; only adult, credited, authorised portrait examples from the two named portfolios. Current portrait and brand identities compared by source identifiers, crop-aware perceptual review and visual review; old portrait source inventory retained but not displayed."
+  }
 }

@@ -100,6 +100,21 @@
     });
     reveal();
   }
+  // Explicit, local opt-in to a verified first-party external video player.
+  // No remote thumbnail, preconnect, autoplay or iframe on page load.
+  const approvedVideoIds=new Set(['gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI']);
+  document.querySelectorAll('[data-hs-video]').forEach(box=>{
+    const id=box.dataset.hsVideo,open=box.querySelector('[data-hs-video-open]'),player=box.querySelector('[data-hs-video-player]'),close=box.querySelector('[data-hs-video-close]'),status=box.querySelector('[data-hs-video-status]');
+    if(!approvedVideoIds.has(id)||!open||!player||!close||!status)return;
+    open.addEventListener('click',()=>{
+      if(document.body.dataset.hsMode!=='static-publication'){status.textContent=box.dataset.videoPreview;return;}
+      if(player.querySelector('iframe'))return;
+      const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';frame.title=box.dataset.videoTitle;
+      frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+      player.append(frame);player.hidden=false;open.hidden=true;close.hidden=false;status.textContent='';close.focus({preventScroll:true});
+    });
+    close.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;open.hidden=false;close.hidden=true;open.focus({preventScroll:true});});
+  });
   const form=document.querySelector('[data-hs-contact]');
   if (!form) return;
   const status=form.querySelector('[data-status]');
