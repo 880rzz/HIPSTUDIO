@@ -74,9 +74,10 @@ assert set(PARTNER_RECORDS).isdisjoint({i['id'] for i in PORTFOLIO['images']})
 partner_dest=D/'assets/focus-partner-portfolio'
 shutil.rmtree(partner_dest,ignore_errors=True);partner_dest.mkdir(parents=True,exist_ok=True)
 for record in PARTNER_RECORDS.values():
-    assert record['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-27'
-    assert record['creatorName'] in ('Bánhalmi Norbert','Deák András') and record['creditText']==record['creatorName']+' / HIPStudio'
-    assert record['service'] in ('portrait','brand','event','production') and record['sourcePage'].startswith(('https://www.banhalmiphotography.com/','https://www.flickr.com/photos/deakandras/'))
+    assert record['rightsStatus'] in ('owner-confirmed-service-portfolio-use-2026-12-27','owner-confirmed-service-portfolio-use-2026-12-28')
+    if record['rightsStatus'].endswith('2026-12-28'):assert record['id'] in PARTNER_PORTFOLIO['portraitGallerySelection']['selectedIds'] and record['service']=='portrait'
+    assert record['creatorName'] in ('Bánhalmi Norbert','Deák András','Speier Vikó') and record['creditText']==record['creatorName']+' / HIPStudio'
+    assert record['service'] in ('portrait','brand','event','production') and record['sourcePage'].startswith(('https://www.banhalmiphotography.com/','https://www.flickr.com/photos/deakandras/','https://www.vikospeier.com/portrait-photography'))
     assert record.get('sourceRightsEvidence') and record['sourceSha256'] and record['creditDisplay']=='metadata-only'
     assert len(record['variants'])>=2
     for v in record['variants']:
@@ -110,6 +111,17 @@ HOME_MEDIA=C['homeServiceMedia']
 HERO_PHOTOS={k:v['id'] for k,v in HERO_MEDIA.items() if v['kind'] in ('photo','portfolio-partner-photo')}
 for key,hero_id in HERO_PHOTOS.items():
     PORTFOLIO_BY_SERVICE[key]=[r for r in PORTFOLIO_BY_SERVICE[key] if r['id']!=hero_id]
+# Explicit owner replacement of portrait gallery: preserve source inventory, render only new vetted identities.
+portrait_selection=PARTNER_PORTFOLIO['portraitGallerySelection']['selectedIds']
+assert len(portrait_selection)==len(set(portrait_selection))==24 and HERO_PHOTOS['portrait'] not in portrait_selection
+portrait_records=[PARTNER_RECORDS[x] for x in portrait_selection]
+assert all(r['service']=='portrait' and r['rightsStatus']=='owner-confirmed-service-portfolio-use-2026-12-28' for r in portrait_records)
+assert {r['creatorName'] for r in portrait_records}=={'Speier Vikó','Bánhalmi Norbert'}
+assert len({r['sourceSha256'] for r in portrait_records})==24
+brand_records=[r for r in PORTFOLIO_BY_SERVICE['brand'] if r['id'] in PARTNER_RECORDS]
+assert not {r['sourceSha256'] for r in portrait_records}&{r['sourceSha256'] for r in brand_records}
+assert not {r['sourcePhotoUrl'] for r in portrait_records}&{r['sourcePhotoUrl'] for r in brand_records}
+PORTFOLIO_BY_SERVICE['portrait']=portrait_records
 assert list(HOME_MEDIA)==C['serviceGroups'] and all(v=={'kind':'pop-art-illustration','id':k} for k,v in HOME_MEDIA.items())
 assert list(HOME_JOURNEY['goals'])==C['serviceGroups']
 # Owner-approved original SVG illustration is restricted to the homepage. No photo-source or licence claim.
@@ -117,6 +129,18 @@ illustration_dir=D/'assets/focus-home-illustrations'
 illustration_dir.mkdir(parents=True,exist_ok=True)
 for filename in ('hero.svg','social.jpg','production.svg','production-social.jpg'):
     shutil.copyfile(R/'assets/focus-home-illustrations'/filename,illustration_dir/filename)
+VIDEO_DATA=json.loads((R/'content/focus-service-videos.json').read_text(encoding='utf-8'))
+SERVICE_VIDEOS={r['id']:r for r in VIDEO_DATA['records']}
+assert VIDEO_DATA['channelUrl']=='https://www.youtube.com/@wearehipstudio' and len(SERVICE_VIDEOS)==6
+assert set(SERVICE_VIDEOS)=={'gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI'}
+for video in SERVICE_VIDEOS.values():
+    assert re.fullmatch(r'[A-Za-z0-9_-]{11}',video['id']) and video['watchUrl']=='https://www.youtube.com/watch?v='+video['id']
+    assert video['channelUrl']==VIDEO_DATA['channelUrl'] and video['service'] in ('event','production')
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',video['datePublished']) and video['durationSeconds']>0
+    if 'poster' in video:
+        poster=video['poster'];src=R/'assets/focus-service-videos'/poster['file'];dest=D/'assets/focus-service-videos'/poster['file']
+        assert video['id']=='gnuMDSWR_tg' and poster['width']==poster['height']==512 and hashlib.sha256(src.read_bytes()).hexdigest()==poster['sha256']
+        dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
 for mapping in (HERO_MEDIA,):
     if list(mapping)!=C['serviceGroups']:raise SystemExit('Every approved service must have one dedicated visual')
     for key,media in mapping.items():
@@ -124,7 +148,8 @@ for mapping in (HERO_MEDIA,):
         if media['kind']=='partner-photo' and (key!='stream' or media['id'] not in ('broadcast-control','broadcast-event')):raise SystemExit('Technical partner photo outside streaming')
         if media['kind']=='podcast-still' and (key!='podcast' or media['id']!=PODCAST_STILL['id']):raise SystemExit('Podcast still outside podcast')
         if media['kind']=='original-illustration' and (key!='production' or media['id']!='production'):raise SystemExit('Unexpected design illustration')
-        if media['kind'] not in ('photo','portfolio-partner-photo','partner-photo','podcast-still','original-illustration'):raise SystemExit('Unapproved visual type')
+        if media['kind']=='verified-video' and (key!='event' or media['id']!='gnuMDSWR_tg'):raise SystemExit('Unapproved video hero')
+        if media['kind'] not in ('photo','portfolio-partner-photo','partner-photo','podcast-still','original-illustration','verified-video'):raise SystemExit('Unapproved visual type')
 REFERENCE_PREVIEWS=json.loads((R/'content/focus-reference-previews.json').read_text(encoding='utf-8'))
 for record in REFERENCE_PREVIEWS.values():
     src=R/'assets/focus-reference-previews'/record['file'];dest=D/'assets/focus-reference-previews'/record['file']
@@ -165,10 +190,11 @@ for name in ('photography-focus.css','photography-focus.js','hipstudio-analytics
     shutil.copyfile(R/'assets'/name,D/'assets'/name)
 
 rights_manifest={'@context':'https://schema.org','@type':'CollectionPage','name':'HIPStudio photograph provenance and credit','sourceRecords':194,'uniqueOriginals':177,'publishedOriginals':159,'withheldCount':18,'artHandoffWithheldIds':sorted(ART_HELD),'images':[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-portfolio/'+i['variants'][1]['file'],'creditText':i['creditText'],'sourceAliases':i['sourceAliases'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'originalSha256':i['originalSha256'],**({'creator':{'@type':'Person','name':i['creatorName']}} if i['creatorName'] else {})} for i in ACTIVE_PORTFOLIO]}
-rights_manifest['supplementalImages']=[{'@type':'ImageObject','contentUrl':BASE+portfolio_path(i)+i['variants'][1]['file'],'creator':{'@type':'Person','name':i['creatorName']},'creditText':i['creditText'],'sourcePage':i['sourcePage'],'sourcePhotoUrl':i['sourcePhotoUrl'],'sourceRightsEvidence':i['sourceRightsEvidence'],'sourceOriginalCredit':i['sourceOriginalCredit'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'sourceSha256':i['sourceSha256'],**({'sourceCollaborators':i['sourceCollaborators']} if i.get('sourceCollaborators') else {})} for i in PARTNER_RECORDS.values()]
+rights_manifest['supplementalImages']=[{'@type':'ImageObject','contentUrl':BASE+portfolio_path(i)+i['variants'][-1 if i['id']==HERO_PHOTOS.get('portrait') else 1]['file'],'creator':{'@type':'Person','name':i['creatorName']},'creditText':i['creditText'],'sourcePage':i['sourcePage'],'sourcePhotoUrl':i['sourcePhotoUrl'],'sourceRightsEvidence':i['sourceRightsEvidence'],'sourceOriginalCredit':i['sourceOriginalCredit'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'sourceSha256':i['sourceSha256'],**({'sourceCollaborators':i['sourceCollaborators']} if i.get('sourceCollaborators') else {})} for i in PARTNER_RECORDS.values()]
 rights_manifest['supplementalCount']=len(PARTNER_RECORDS)
+rights_manifest['verifiedVideoThumbnails']=[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-service-videos/'+r['poster']['file'],'creditText':r['poster']['creditText'],'sourcePhotoUrl':r['poster']['sourceUrl'],'sourceSha256':r['poster']['sourceSha256'],'rightsScope':r['poster']['rightsScope'],'subjectOf':{'@id':r['watchUrl']}} for r in SERVICE_VIDEOS.values() if 'poster' in r]
 rights_manifest['productionPortfolioNotRenderedIds']=PRODUCTION_UNPUBLISHED
-rights_manifest['productionPortfolioPublicationNote']='Historical source inventory retained; production service displays original graphics and textual references only.'
+rights_manifest['productionPortfolioPublicationNote']='Historical source inventory retained; production service displays original graphics, textual references and verified first-party film links; no production photos.'
 portrait=CONTACT_PROFILE
 rights_manifest['streamingPartnerImages']=[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-streaming-partner/'+r['variants'][1]['file'],'creditText':'HIPStudio','suppliedBy':'Deák András','creditRole':r['creditRole'],'rightsScope':r['publicationScope'],'sourceSha256':r['originalSha256']} for r in STREAM_PARTNER_PHOTOS]
 rights_manifest['teamPortraits']=[{'@type':'ImageObject','contentUrl':BASE+portrait['path'],'width':portrait['width'],'height':portrait['height'],'creditText':portrait['creditText'],'sourcePage':portrait['sourceUrl'],'sourcePdfSha256':portrait['sourcePdfSha256'],'sourceImageSha256':portrait['sourceImageSha256'],'sha256':portrait['sha256'],'rightsScope':portrait['rightsScope']}]
@@ -234,7 +260,7 @@ def footer(lang):
 def photo_credit(record,lang):
     return record['creditText']
 def category_photo(record_id,lang,hero=False):
-    record=PORTFOLIO_RECORDS[record_id];v=record['variants'][1]
+    record=PORTFOLIO_RECORDS[record_id];v=record['variants'][-1] if hero and record_id=='bn-banhalmi-executive-portrait-07-vertical-balanced' else record['variants'][1]
     src=portfolio_path(record)+v['file']
     srcset=', '.join(portfolio_path(record)+x['file']+' '+str(x['width'])+'w' for x in record['variants'])
     loading='fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
@@ -271,12 +297,32 @@ def service_visual(media,lang,hero=False):
     if media['kind'] in ('photo','portfolio-partner-photo'):return category_photo(media['id'],lang,hero)
     if media['kind']=='partner-photo':return stream_partner_photo(next(r for r in STREAM_PARTNER_PHOTOS if r['id']==media['id']),lang,hero)
     if media['kind']=='podcast-still':return podcast_still(lang,hero)
+    if media['kind']=='verified-video':return service_video(SERVICE_VIDEOS[media['id']],lang,hero)
     if media['kind']=='original-illustration':return '<figure class="hs-hero-visual hs-production-art" data-production-illustration="hero" aria-hidden="true"><img src="/assets/focus-home-illustrations/production.svg" width="640" height="640" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></figure>'
     raise SystemExit('Unknown service visual type')
+def video_note(lang):
+    return t(lang,'A YouTube-lejátszó csak az Ön kattintása után töltődik be; a YouTube ekkor hálózati és eszközadatokat kezelhet.','The YouTube player loads only after you click; YouTube may then process network and device information.','Der YouTube-Player lädt erst nach Ihrem Klick; YouTube kann dann Netzwerk- und Geräteinformationen verarbeiten.')
+def service_video(record,lang,hero=False):
+    L=lambda hu,en,de:t(lang,hu,en,de);vid=record['id'];title=e(record['title'])
+    load=L('Videó betöltése','Load video','Video laden');close=L('Videó bezárása','Close video','Video schließen');watch=L('Megtekintés a YouTube-on','Watch on YouTube','Auf YouTube ansehen');preview=L('Az előnézetben a videó az eredeti YouTube-oldalon nyitható meg.','In preview, open the video on its original YouTube page.','In der Vorschau öffnen Sie das Video auf der Originalseite bei YouTube.')
+    seconds=record['durationSeconds'];duration=f'{seconds//60}:{seconds%60:02d}'
+    poster=record.get('poster')
+    photo=(f'<img src="/assets/focus-service-videos/{e(poster["file"])}" width="{poster["width"]}" height="{poster["height"]}" alt="" aria-hidden="true" fetchpriority="high" decoding="async">' if hero else '')
+    attrs=f'data-hs-video="{e(vid)}" data-video-title="{title}" data-video-preview="{e(preview)}"'
+    trigger=f'<button type="button" class="{"hs-video-trigger" if hero else "hs-button hs-button--solid hs-video-card-trigger"}" data-hs-video-open aria-label="{e(load+": "+record["title"])}">{photo}<span class="hs-video-play-pill"><span aria-hidden="true">▶</span> {e(load)}</span></button>'
+    stage=f'<div class="hs-video-stage">{trigger}<div class="hs-video-player" data-hs-video-player hidden></div></div>'
+    note=f'<span class="hs-video-meta">{title} · {duration} · {e(record["datePublished"])}</span><span class="hs-video-privacy">{e(video_note(lang))}</span><a href="{e(record["watchUrl"])}" target="_blank" rel="noopener noreferrer" class="hs-video-watch">{e(watch)} ↗</a><button type="button" data-hs-video-close class="hs-video-close" hidden>{e(close)}</button><span data-hs-video-status role="status" aria-live="polite"></span>'
+    if hero:return f'<figure class="hs-hero-visual hs-video-hero" {attrs}>{stage}<figcaption class="hs-video-caption">{note}</figcaption></figure>'
+    return f'<article class="hs-video-card" {attrs}><h3>{title}</h3>{stage}<div class="hs-video-card-details">{note}</div></article>'
+def service_video_references(key,lang):
+    records=[r for r in SERVICE_VIDEOS.values() if r['service']==key and r['id']!='gnuMDSWR_tg']
+    if not records:return ''
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    return section(f'<h2>{L("Filmreferenciák a HIPStudio csatornájáról","Film references from HIPStudio’s channel","Filmreferenzen vom HIPStudio-Kanal")}</h2><p>{L("A filmek az eredeti HIPStudio YouTube-csatornán megjelent válogatott anyagok. A dátum a közzététel napja, nem feltétlenül az eseményé.","These are selected films published on HIPStudio’s original YouTube channel. Dates are publication dates, not necessarily event dates.","Dies sind ausgewählte Filme vom ursprünglichen HIPStudio-YouTube-Kanal. Die Daten beziehen sich auf die Veröffentlichung, nicht zwingend auf die Veranstaltung.")}</p><div class="hs-video-grid">{"".join(service_video(r,lang) for r in records)}</div>','soft',id='film-references')
 def hero_backdrop(key):
     """Original topic-specific decorative marks; no photography or evidence claims."""
     themes={
-      'portrait': '<circle cx="1060" cy="306" r="270" fill="#dec9a5"/><path d="M760 560c24-82 92-112 153-154-39-29-65-84-58-153 9-91 67-148 149-150 89-2 137 57 139 133l42 54-45 17v38c-4 38-41 64-91 56l-9 68c71 19 124 50 152 91"/><path d="M130 160v-86h162m975 86v-86h-162M130 466v86h162m975-86v86h-162"/><circle cx="1060" cy="306" r="243" stroke-dasharray="3 18"/>',
+      'portrait': '<circle cx="1060" cy="306" r="270" fill="#dec9a5"/><path d="M760 560c24-82 92-112 153-154-39-29-65-84-58-153 9-91 67-148 149-150 89-2 137 57 139 133l42 54-45 17v38c-4 38-41 64-91 56l-9 68c71 19 124 50 152 91"/><circle cx="1060" cy="306" r="243" stroke-dasharray="3 18"/>',
       'brand': '<path d="M105 435l366-305 326 172 383-199 152 91"/><path d="M180 110h290v310H180zM510 208h230v230H510zM795 85h420v420H795z"/><path fill="#dec9a5" d="M799 85h416v90H799zM185 387h281v33H185z"/><circle cx="1050" cy="302" r="145"/><path d="M526 269h179m-179 45h142m-142 45h174"/>',
       'event': '<path d="M160 65h1090v410H160zM360 65l180 350L740 65M980 65L756 415 1110 65"/><path fill="#dec9a5" d="M360 65L540 415 740 65ZM980 65L756 415 1110 65Z"/><path d="M120 562h1160m-1020-46c0-90 140-90 140 0m70 0c0-120 150-120 150 0m80 0c0-92 150-92 150 0m80 0c0-120 150-120 150 0"/><circle cx="330" cy="440" r="27"/><circle cx="545" cy="414" r="32"/><circle cx="825" cy="442" r="27"/><circle cx="1055" cy="414" r="32"/>',
       'production': '<path d="M185 165l1010-115 18 105L197 272zM197 272h1016v274H197zM197 318h1016"/><path fill="#dec9a5" d="M230 160l112-13-57 105-112 13zm235-28 112-13-57 105-112 13zm235-28 112-13-57 105-112 13zm235-27 112-13-57 105-112 13z"/><path d="M267 366h260v126H267zM790 368h315m-315 61h315m-315 61h190"/><path d="M350 382l97 47-97 47z"/>',
@@ -459,7 +505,7 @@ def service(key,lang):
         return f'<li id="service-reference-{e(rid)}"><h3>{e(r["title"])}</h3><p>{e(r["year"])} · {e(r["label"])}</p>{source}</li>'
     examples=''.join(evidence_example(rid) for rid in SERVICE_REFERENCES[key])
     proof+=section(f'<h2>{L("Kapcsolódó munkáink","Related work","Passende Referenzen")}</h2><ul class="hs-service-evidence" data-service-evidence="{key}">{examples}</ul>','compact')
-    media=portfolio_gallery(key,lang)
+    media=portfolio_gallery(key,lang)+service_video_references(key,lang)
     if key=='podcast':
         p=PODCAST_EVIDENCE
         media+=section(f'<div class="hs-split" id="{e(p["id"])}"><div><p class="hs-eyebrow">2023–2024</p><h2>{e(p["name"])}</h2></div><div><p>{e(p["description"][lang])}</p>{source_link(p["source"],L("A BGE hivatalos podcastoldala","Official BGE podcast page","Offizielle BGE-Podcastseite"))}<p>{source_link(TEAM["videoPartner"]["bgeSource"],"Gamos Videography · BGE Business Podcast")}</p>{a("#service-reference-team-work-gamos-milc-club","MILC Club Podcast","hs-text-link")}</div></div>','soft')
@@ -593,6 +639,7 @@ def privacy(lang):
       (L('Kapcsolatfelvétel','Contacting us','Kontaktaufnahme'),e(L('A megkeresés és ajánlatkérés megválaszolásához név, e-mail-cím és üzenet szükséges. A cég, telefon és a szolgáltatás megjelölése opcionális. Az előnézeti űrlap nem továbbít adatot. A közvetlen e-mailes megkeresés a szerződéskötést megelőző lépésekhez kapcsolódik (GDPR 6. cikk (1) b)); az arányos biztonsági célú adatkezelés jogalapja jogos érdek lehet (6. cikk (1) f)).','Name, email address and message are needed to reply to enquiries. Company, telephone and service selection are optional. The preview form does not transmit data. Direct email enquiries relate to pre-contractual steps (GDPR Art. 6(1)(b)); proportionate security processing may rely on legitimate interests (Art. 6(1)(f)).','Name, E-Mail-Adresse und Nachricht sind für die Beantwortung von Anfragen erforderlich; Unternehmen, Telefon und Leistungsauswahl sind freiwillig. Das Vorschauformular übermittelt keine Daten. Direkte E-Mail-Anfragen betreffen vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO); angemessene Sicherheitsverarbeitung kann auf berechtigten Interessen beruhen (Art. 6 Abs. 1 lit. f).'))),
       (L('Megőrzés és diszkréció','Retention and discretion','Speicherung und Diskretion'),e(L('A meglévő adatkezelési szabályzat szerint a szerződéssé nem váló megkereséseket az utolsó érdemi kapcsolat után 12 hónappal töröljük vagy anonimizáljuk. A szerződéses és számlázási adatokat a jogszabályban előírt ideig őrizzük meg. Ne küldjön intim, egészségügyi vagy más érzékeny személyes adatot a megkeresésben.','Under the existing privacy policy, enquiries not resulting in a contract are deleted or anonymised 12 months after the last meaningful contact. Contract and accounting data are retained as required by law. Please do not include intimate, health or other sensitive personal information in an enquiry.','Nach der bestehenden Datenschutzerklärung werden Anfragen ohne Vertragsabschluss 12 Monate nach dem letzten wesentlichen Kontakt gelöscht oder anonymisiert. Vertrags- und Abrechnungsdaten werden entsprechend den rechtlichen Anforderungen aufbewahrt. Senden Sie keine intimen, Gesundheits- oder anderen sensiblen personenbezogenen Daten.'))),
       (L('Adatfeldolgozók és analitika','Processors and analytics','Auftragsverarbeiter und Analyse'),e(L('A felülvizsgálati oldalt GitHub Pages szolgálja ki. A Google Workspace/Gmail a közvetlen levelezést kezeli; a tervezett űrlap-backend és opcionális Google Analytics csak ellenőrzött éles konfiguráció után aktiválható. Analitika az Ön külön hozzájárulásához kötött, az előnézetben nem fut. Az adatfeldolgozói szerződéseket és adattovábbítási mechanizmusokat élesítés előtt ellenőrizzük.','GitHub Pages hosts the review site. Google Workspace/Gmail handles direct email; the proposed form backend and optional Google Analytics require a verified production configuration before activation. Analytics requires separate consent and does not run in preview. Processor agreements and any transfer mechanisms must be checked before activation.','GitHub Pages hostet die Vorschau. Google Workspace/Gmail verarbeitet direkte E-Mails; das geplante Formular-Backend und optionale Google Analytics werden erst nach Prüfung der Produktivkonfiguration aktiviert. Analyse erfordert eine gesonderte Einwilligung und ist in der Vorschau deaktiviert. Verarbeitungsverträge und Übermittlungsmechanismen werden vor Aktivierung geprüft.'))),
+      (L('Külső videólejátszó','External video player','Externer Videoplayer'),e(video_note(lang))+f' <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">{L("Google adatvédelem","Google privacy policy","Google-Datenschutzerklärung")}</a>'),
       (L('Az Ön jogai','Your rights','Ihre Rechte'),e(L('Kérhet hozzáférést, helyesbítést, törlést, korlátozást és adathordozhatóságot a jogszabályi feltételek szerint, tiltakozhat a jogos érdeken alapuló kezelés ellen, illetve panaszt tehet a felügyeleti hatóságnál. Nincs kizárólag automatizált, joghatással járó döntés.','Subject to applicable conditions, you can request access, rectification, erasure, restriction and portability, object to legitimate-interest processing and lodge a complaint with the supervisory authority. There is no solely automated decision with legal effect.','Unter den gesetzlichen Voraussetzungen können Sie Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen, der Verarbeitung auf Grundlage berechtigter Interessen widersprechen und bei der Aufsichtsbehörde Beschwerde einlegen. Es gibt keine ausschließlich automatisierte Entscheidung mit Rechtswirkung.'))+' <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a> · '+ext(authority['website'],'NAIH')), (L('Tárhelyszolgáltató tájékoztatása','Hosting provider information','Information zum Hostinganbieter'), ext('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages',L('GitHub Pages – a biztonsági naplózás leírása','GitHub Pages – security logging information','GitHub Pages – Informationen zur Sicherheitsprotokollierung'))+' · '+ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',L('A GitHub adatvédelmi tájékoztatója','GitHub privacy statement','GitHub-Datenschutzerklärung')))]
     return hero('privacy',lang,'HIPStudio',labels('privacy',lang),L('A kapcsolatfelvétel során kezelt személyes adatok és az előnézet működése.','The personal data used for contact and how this preview works.','Personenbezogene Daten bei Kontaktaufnahme und Funktionsweise dieser Vorschau.'),compact=True)+section(''.join(f'<div class="hs-legal-item"><h2>{e(hd)}</h2><p>{txt}</p></div>' for hd,txt in parts)+a(h('contact',lang),labels('contact',lang),'hs-button'))
 def graph(key,lang,include_historical_team=False):
@@ -737,7 +784,7 @@ def graph(key,lang,include_historical_team=False):
     if portfolio:
         image_refs=[]
         for record in portfolio:
-            v=record['variants'][1];asset=BASE+portfolio_path(record)+v['file']
+            v=record['variants'][-1] if key=='portrait' and record['id']==HERO_PHOTOS.get('portrait') else record['variants'][1];asset=BASE+portfolio_path(record)+v['file']
             image_id=asset+'#image';image_refs.append({'@id':image_id})
             node={'@type':'ImageObject','@id':image_id,'contentUrl':asset,'width':v['width'],'height':v['height'],'caption':record['alt'][lang],'inLanguage':lang,'subjectOf':{'@type':'WebPage','url':record['sourcePage']},'creditText':record['creditText']}
             if record['creatorName']=='Speier Vikó':node['creator']={'@id':vid}
@@ -749,7 +796,18 @@ def graph(key,lang,include_historical_team=False):
             nodes.append(node)
         page['image']=image_refs
         if key in ('home','references'):page['primaryImageOfPage']=image_refs[0]
-        if key in HERO_PHOTOS:page['primaryImageOfPage']={'@id':BASE+portfolio_path(PORTFOLIO_RECORDS[HERO_PHOTOS[key]])+PORTFOLIO_RECORDS[HERO_PHOTOS[key]]['variants'][1]['file']+'#image'}
+        if key in HERO_PHOTOS:page['primaryImageOfPage']={'@id':BASE+portfolio_path(PORTFOLIO_RECORDS[HERO_PHOTOS[key]])+PORTFOLIO_RECORDS[HERO_PHOTOS[key]]['variants'][-1 if key=='portrait' else 1]['file']+'#image'}
+    if key in ('event','production'):
+        for r in SERVICE_VIDEOS.values():
+            if r['service']!=key:continue
+            poster=r.get('poster');thumb=BASE+'/assets/focus-service-videos/'+poster['file'] if poster else r['thumbnailUrl']
+            video_id=r['watchUrl']+'#video'
+            nodes.append({'@type':'VideoObject','@id':video_id,'name':r['title'],'description':t(lang,'A HIPStudio hivatalos YouTube-csatornáján közzétett film.','Film published on HIPStudio’s official YouTube channel.','Film auf dem offiziellen YouTube-Kanal von HIPStudio veröffentlicht.'),'thumbnailUrl':thumb,'uploadDate':r['datePublished'],'datePublished':r['datePublished'],'duration':r['duration'],'embedUrl':'https://www.youtube-nocookie.com/embed/'+r['id'],'url':r['watchUrl'],'publisher':{'@id':oid},'inLanguage':lang})
+            page.setdefault('mentions',[]).append({'@id':video_id})
+            if poster:
+                image_id=thumb+'#image'
+                nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':thumb,'width':poster['width'],'height':poster['height'],'creditText':poster['creditText'],'isBasedOn':poster['sourceUrl'],'subjectOf':{'@id':video_id},'description':poster['rightsScope']})
+                page.setdefault('image',[]).insert(0,{'@id':image_id});page['primaryImageOfPage']={'@id':image_id}
     if key=='home':
         illustration=BASE+'/assets/focus-home-illustrations/hero.svg';image_id=illustration+'#image'
         nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':illustration,'width':640,'height':420,'encodingFormat':'image/svg+xml','caption':t(lang,'Eredeti, dekoratív pop-art illusztráció; nem referenciafotó','Original decorative pop-art illustration; not a reference photograph','Originale dekorative Pop-Art-Illustration; kein Referenzfoto'),'inLanguage':lang})
@@ -787,6 +845,8 @@ def render(key,lang,body):
     if key in ("home","about","references"):alternates+=f'<link rel="describedby" type="application/ld+json" href="/entity-{lang}.json">'
     graphjson=json.dumps(graph(key,lang),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     ogimage=BASE+'/assets/focus-home-illustrations/social.jpg' if key=='home' else BASE+'/assets/focus-home-illustrations/production-social.jpg' if key=='production' else BASE+'/assets/focus-podcast-still/'+PODCAST_STILL['variants'][1]['file'] if key=='podcast' else BASE+'/assets/focus-streaming-partner/'+next(x for x in STREAM_PARTNER_PHOTOS if x['id']==HERO_MEDIA['stream']['id'])['variants'][1]['file'] if key=='stream' else BASE+portfolio_path(PORTFOLIO_RECORDS[HERO_PHOTOS.get(key,EDITORIAL['homeBackdrop'])])+PORTFOLIO_RECORDS[HERO_PHOTOS.get(key,EDITORIAL['homeBackdrop'])]['variants'][1]['file']
+    if key=='event':ogimage=BASE+'/assets/focus-service-videos/'+SERVICE_VIDEOS['gnuMDSWR_tg']['poster']['file']
+    if key=='portrait':ogimage=BASE+portfolio_path(PORTFOLIO_RECORDS[HERO_PHOTOS[key]])+PORTFOLIO_RECORDS[HERO_PHOTOS[key]]['variants'][-1]['file']
     html=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>{e(name)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{e(can)}">{alternates}<meta property="og:site_name" content="HIPStudio"><meta property="og:type" content="website"><meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(can)}"><meta property="og:image" content="{e(ogimage)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(name)}"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{e(ogimage)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/photography-focus.css"><script type="application/ld+json">{graphjson}</script><script defer src="/assets/photography-focus.js"></script><script defer src="/assets/hipstudio-analytics.js"></script></head><body class="hs-focus" data-hs-mode="review"><a href="#main" class="hs-skip">{e(t(lang,"Ugrás a tartalomhoz","Skip to content","Zum Inhalt springen"))}</a><div class="hs-review">{e(t(lang,"HIPStudio előnézet · nem publikált oldal","HIPStudio review · not published","HIPStudio-Vorschau · nicht veröffentlicht"))}</div>{header(key,lang)}<main id="main">{body}</main>{footer(lang)}</body></html>'
     p=D/h(key,lang).strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf-8')
     page={'key':'photography-'+key,'lang':lang,'path':h(key,lang),'canonical':can}
@@ -835,7 +895,7 @@ for p in D.rglob('index.html'):
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
 publish_reference_assets(D)
-allowed={'focus-partner-portfolio','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-reference-illustrations','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+allowed={'focus-partner-portfolio','focus-service-videos','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-reference-illustrations','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -859,6 +919,9 @@ for lang in LANGS:
 (D/'llms.txt').write_text('# HIPStudio creative production agency — review only, not for indexing\n\n'+desc('home','en')+'\n\n'+'\n'.join(C['heritage']['publicText'][lang] for lang in LANGS)+'\n\n'+STUDIO['description']['en']+' '+STUDIO['historyText']['en']+'\n\n'+ '\n'.join(C['positioning'][lang] for lang in LANGS)+'\n\n'+ '\n'.join(f'- {labels(k,lang)} ({lang}): {absolute(k,lang)} — {desc(k,lang)}' for lang in LANGS for k in PUBLIC)+'\n\n'+ '\n'.join(f'## {labels(k,lang)} ({lang})\n{DECISIONS[k]["problem"][lang]}\n{DECISIONS[k]["approach"][lang]}\n{DECISIONS[k]["audience"][lang]}\n{DECISIONS[k]["outcome"][lang]}\n{DECISIONS[k]["nextDetail"][lang]}\n{absolute(k,lang)}\n'+ '\n'.join(q+' '+ans for q,ans in SERVICES[k]['faq'][lang]) for k in GROUPS for lang in LANGS)+'\n',encoding='utf-8')
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Service area: Budapest base and nationwide Hungary\n'+'\n'.join(C['homeDecision']['market'][lang] for lang in LANGS)+'\n')
+    file.write('\n## Verified first-party film references (no player request until user activation)\n')
+    for r in SERVICE_VIDEOS.values():
+        file.write(r['title']+' | '+r['datePublished']+' | '+r['duration']+' | '+r['watchUrl']+' | '+r['channelUrl']+' | '+r['service']+'\n')
     file.write('\n## Image credit and rights provenance\n'+BASE+'/image-rights.json — owner-confirmed website migration; no general reuse licence.\n')
     file.write('\n## Shared Budapest studio: operator, independent partner tenants and separate Google profiles\n')
     for lang in LANGS:

@@ -10,10 +10,11 @@ const failures=[];let renders=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
-  const externalRequests=[];const approvedArtNavigations=[];
+  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];let allowVideoActivation=false;
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
+      if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&['/embed/gnuMDSWR_tg','/embed/RVE_xd3w85k','/embed/5dO3g7lculM'].includes(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
       if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
       externalRequests.push(u.href);return route.abort();}
     return route.continue();
@@ -69,6 +70,15 @@ try{
           if(axe.violations.length)failures.push({path,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
         }
         if(cfg.serviceGroups.includes(key)){
+          const photoFrame=page.locator('.hs-hero-layout figure.hs-hero-visual').first();
+          assert.equal(await photoFrame.evaluate(n=>getComputedStyle(n).borderTopWidth),'0px',`Frameless hero: ${path} @ ${width}`);
+          if(key==='event'){
+            const video=page.locator('[data-hs-video=gnuMDSWR_tg]');assert.equal(await video.count(),1);
+            assert.equal(await video.locator('iframe').count(),0,'No iframe before explicit click');
+            const poster=await video.locator('img').evaluate(n=>{const r=n.getBoundingClientRect();return {w:r.width,h:r.height};});
+            assert.ok(poster.w>0&&Math.abs(poster.w-poster.h)<2,JSON.stringify({path,width,poster}));
+          }
+
           const layout=await page.locator('[data-service-decision]').evaluateAll(folds=>{
             const order=folds.map(n=>[n.dataset.serviceDecision,n.open]);
             const expanded=[];
@@ -240,6 +250,15 @@ try{
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);
   assert.equal(externalRequests.length,0,JSON.stringify(externalRequests.slice(0,5)));
+  for(const [key,id] of [['event','gnuMDSWR_tg'],['event','RVE_xd3w85k'],['production','5dO3g7lculM']]){
+    await page.goto(origin+cfg.routes[key].hu);const block=page.locator('[data-hs-video="'+id+'"]');assert.equal(await block.count(),1);assert.equal(await block.locator('iframe').count(),0);assert.deepEqual(externalRequests,[]);
+    allowVideoActivation=true;const pre=approvedVideoNavigations.length;const playerUrl='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+    await Promise.all([page.waitForRequest(r=>r.url()===playerUrl),block.locator('[data-hs-video-open]').click()]);const iframe=block.locator('iframe');assert.equal(await iframe.count(),1);
+    assert.equal(await iframe.getAttribute('src'),playerUrl);assert.ok(!(await iframe.getAttribute('allow')).includes('autoplay'));
+    await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
+    await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
+  }
+  assert.equal(approvedVideoNavigations.length,3);assert.deepEqual(externalRequests,[]);
   assert.deepEqual(failures,[]);
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);
 }finally{await browser.close();}

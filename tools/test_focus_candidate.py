@@ -74,7 +74,7 @@ for item in photos['images']:
     if item['id'] in held:
         assert all(not (D/'assets/focus-portfolio'/v['file']).exists() for v in item['variants'])
 supp=json.loads((R/'content/focus-partner-portfolio.json').read_text())
-assert supp['sourceCount']==F['supplementalPortfolioCount']==61
+assert supp['sourceCount']==F['supplementalPortfolioCount']==85
 for item in supp['images']:
     for variant in item['variants']:
         assert hashlib.sha256((D/'assets/focus-partner-portfolio'/variant['file']).read_bytes()).hexdigest()==variant['sha256']

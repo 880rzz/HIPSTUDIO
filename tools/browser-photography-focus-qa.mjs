@@ -62,6 +62,8 @@ try{
 
    const photoGeometry=await page.locator('[data-category-visual] img,[data-podcast-still] img,[data-stream-partner-photo] img,[data-service-card] figure img,[data-portfolio-image] img').evaluateAll(imgs=>imgs.map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,closed:!!i.closest('details:not([open])'),square:!!i.closest('[data-service-stage=attention] figure.hs-hero-visual')};}));
    assert.ok(photoGeometry.filter(i=>!i.closed).every(i=>i.w>0&&i.h>0&&i.nw>0&&i.nh>0&&Math.abs(i.h-(i.square?i.w:i.w*i.nh/i.nw))<2),`Native photograph aspect ratio: ${route} @ ${width}`);
+   if(key==='event'){const v=page.locator('[data-hs-video=gnuMDSWR_tg]');assert.equal(await v.count(),1);assert.equal(await v.locator('iframe').count(),0);const r=await v.locator('img').boundingBox();assert.ok(r.width>0&&Math.abs(r.width-r.height)<2);}
+   if(key){assert.equal(await page.locator('.hs-hero-layout figure.hs-hero-visual').first().evaluate(n=>getComputedStyle(n).borderTopWidth),'0px');}
    if(isHome){
      assert.deepEqual(await page.locator('[data-home-stage]').evaluateAll(ns=>ns.map(n=>n.dataset.homeStage)),homeJourney.steps);
      assert.deepEqual(await page.locator('[data-home-line-art]').evaluateAll(ns=>ns.map(n=>n.dataset.homeLineArt)),['hero',...c.serviceGroups,'references']);

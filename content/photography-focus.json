@@ -1802,15 +1802,15 @@
   "serviceHeroMedia": {
     "portrait": {
       "kind": "portfolio-partner-photo",
-      "id": "bn-banhalmi-executive-portrait-06-vertical-balanced-hero-square"
+      "id": "bn-banhalmi-executive-portrait-07-vertical-balanced"
     },
     "brand": {
       "kind": "photo",
       "id": "portfolio-41"
     },
     "event": {
-      "kind": "portfolio-partner-photo",
-      "id": "bn-events-gallery-12-hero-square"
+      "kind": "verified-video",
+      "id": "gnuMDSWR_tg"
     },
     "production": {
       "kind": "original-illustration",
