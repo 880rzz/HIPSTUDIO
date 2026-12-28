@@ -14,14 +14,14 @@
       "de": "HIPStudio · Budapest · seit 2006"
     },
     "heading": {
-      "hu": "Fotó, film, podcast és élő közvetítés.",
-      "en": "Photography, film, podcasts and live broadcasts.",
-      "de": "Fotografie, Film, Podcasts und Liveübertragungen."
+      "hu": "Fotó, film, podcast és élő közvetítés Budapesten.",
+      "en": "Photography, film, podcasts and live streaming in Budapest.",
+      "de": "Fotografie, Film, Podcasts und Livestreaming in Budapest."
     },
     "lead": {
-      "hu": "2006 óta dolgozunk együtt fotósokkal, filmesekkel és más alkotókkal. Budapesten és Magyarországon készítünk portrékat, vállalati tartalmakat és rendezvényanyagokat. Egyetlen képhez és teljes produkcióhoz is fordulhat hozzánk.",
-      "en": "Since 2006 we have worked with photographers, filmmakers and other creatives. We make portraits, corporate content and event coverage in Budapest and across Hungary. You can come to us for a single image or a whole production.",
-      "de": "Seit 2006 arbeiten wir mit Fotografen, Filmschaffenden und anderen Kreativen zusammen. In Budapest und ganz Ungarn erstellen wir Porträts, Unternehmensinhalte und Veranstaltungsdokumentationen. Sie können sich für ein einzelnes Bild oder eine ganze Produktion an uns wenden."
+      "hu": "Más képre van szüksége egy cégvezetőnek, egy művésznek és egy rendezvény szervezőjének. 2006 óta dolgozunk együtt fotósokkal és filmesekkel. Az a fontos, hogy kinek szól az anyag, hol és mikor szeretné használni. Ennek megfelelően választjuk ki a szakembereket és az eszközöket. Budapestről Magyarország egész területén dolgozunk.",
+      "en": "A company director, an artist and an event organiser need different things. We have worked with photographers and filmmakers since 2006. We start by finding out who the material is for and where and when you intend to use it. That guides our choice of people and equipment. We work from Budapest throughout Hungary.",
+      "de": "Eine Führungskraft, ein Kunstschaffender und ein Veranstalter brauchen unterschiedliche Bilder. Seit 2006 arbeiten wir mit Fotografie- und Filmfachleuten zusammen. Zunächst klären wir, für wen das Material gedacht ist, wo und wann Sie es einsetzen möchten. Danach wählen wir die passenden Fachleute und die Technik. Von Budapest aus arbeiten wir in ganz Ungarn."
     },
     "action": {
       "hu": "Miben segíthetünk?",
@@ -42,9 +42,9 @@
   "goals": {
     "portrait": {
       "title": {
-        "hu": "Megmutatni, ki vagyok",
-        "en": "Show who I am",
-        "de": "Zeigen, wer ich bin"
+        "hu": "Önéletrajz, vezetői vagy személyes portré",
+        "en": "CV, executive or personal portrait",
+        "de": "Bewerbungs-, Executive- oder persönliches Porträt"
       },
       "description": {
         "hu": "Egy természetes arcképhez, üzleti bemutatkozáshoz vagy művészi portréhoz másképp közelítünk.",
@@ -55,9 +55,9 @@
     },
     "brand": {
       "title": {
-        "hu": "Ismertebbé tenni a márkámat",
-        "en": "Make my brand recognisable",
-        "de": "Meine Marke erkennbar machen"
+        "hu": "Képanyag márkához, vállalkozáshoz",
+        "en": "Images for a business or brand",
+        "de": "Bildmaterial für Unternehmen und Marke"
       },
       "description": {
         "hu": "Segítünk, hogy vállalkozása, terméke vagy alkotói munkája olyan képi világot kapjon, amellyel azonosulni tud.",
@@ -68,9 +68,9 @@
     },
     "event": {
       "title": {
-        "hu": "Megőrizni egy fontos eseményt",
-        "en": "Capture an important event",
-        "de": "Ein wichtiges Ereignis festhalten"
+        "hu": "Esemény dokumentálása",
+        "en": "Document an event",
+        "de": "Veranstaltung dokumentieren"
       },
       "description": {
         "hu": "Megőrizzük a céges, kulturális vagy családi esemény fontos és emberi pillanatait fotón és filmen.",
@@ -81,9 +81,9 @@
     },
     "production": {
       "title": {
-        "hu": "Megvalósítani egy ötletet",
-        "en": "Bring an idea to life",
-        "de": "Eine Idee verwirklichen"
+        "hu": "Fotó- és filmprodukció szervezése",
+        "en": "Plan a photo or film production",
+        "de": "Foto- oder Filmproduktion planen"
       },
       "description": {
         "hu": "Ha egy ötletből kész anyagot szeretne, szívesen segítünk a szervezéstől a fotókon és filmen át a közösségi tartalomig.",
@@ -94,9 +94,9 @@
     },
     "podcast": {
       "title": {
-        "hu": "Elmondani, ami fontos",
-        "en": "Tell a story that matters",
-        "de": "Erzählen, was wichtig ist"
+        "hu": "Beszélgetés hangban vagy filmen",
+        "en": "Record a conversation in audio or video",
+        "de": "Gespräch in Ton oder Bild aufnehmen"
       },
       "description": {
         "hu": "Ön a mondanivalóra figyelhet. Mi segítünk a hang- vagy videópodcast felvételében és elkészítésében.",
@@ -107,9 +107,9 @@
     },
     "stream": {
       "title": {
-        "hu": "Élőben eljutni a közönséghez",
-        "en": "Reach an audience live",
-        "de": "Das Publikum live erreichen"
+        "hu": "Élő adás távoli nézőknek",
+        "en": "Broadcast live to remote viewers",
+        "de": "Liveübertragung für Online-Publikum"
       },
       "description": {
         "hu": "Egy konferenciát, előadást vagy termékbemutatót azok is követhetnek, akik nem tudnak személyesen ott lenni.",

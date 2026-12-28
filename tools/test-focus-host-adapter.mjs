@@ -40,4 +40,4 @@ for(const row of plan.routes){
 for(const request of [new Request(origin+'/not-known'),new Request('https://other.invalid/kapcsolat'),new Request(origin+'/kapcsolat',{method:'POST'}),new Request(origin+'/service-page%2Fmuveszi-aktfotozas')]){
   assert.equal((await enabled(request)).status,200);
 }
-console.log('Host adapter PASS: all 38 routes, disabled pass-through, booking hold, exact WWW/apex HTTP301, query/no chain, unknown requests preserved. No deployed adapter or DNS.');
+console.log('Host adapter PASS: all 39 routes, disabled pass-through, booking hold, exact WWW/apex HTTP301, query/no chain, unknown requests preserved. No deployed adapter or DNS.');

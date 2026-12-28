@@ -3,15 +3,15 @@ import fs from 'node:fs/promises';
 import {legacyRedirectResponse,normalizedLegacyPath} from '../workers/hipstudio-legacy-redirects.mjs';
 const plan=JSON.parse(await fs.readFile('content/photography-focus-migrations.json','utf8'));
 const manifest=JSON.parse(await fs.readFile('dist-platform/platform-build.json','utf8'));
-const gsc=plan.sources.gscHistorical, extra=plan.sources.additionalWixInventory;
-assert.equal(gsc.length,34);assert.equal(extra.length,4);assert.equal(plan.routes.length,38);
-assert.deepEqual(new Set(plan.routes.map(r=>normalizedLegacyPath(r.from))),new Set([...gsc,...extra].map(normalizedLegacyPath)));
+const gsc=plan.sources.gscHistorical, extra=plan.sources.additionalWixInventory, post=plan.sources.postMigrationGscVerified;
+assert.equal(gsc.length,34);assert.equal(extra.length,4);assert.equal(plan.routes.length,39);assert.deepEqual(post,['/aktfotozas']);
+assert.deepEqual(new Set(plan.routes.map(r=>normalizedLegacyPath(r.from))),new Set([...gsc,...extra,...post].map(normalizedLegacyPath)));
 assert.equal(plan.status,'REVIEW_NOT_ACTIVE');
 const sitemap=plan.sources.liveSitemapPaths;assert.equal(sitemap.length,29);
 const sitemapSet=new Set(sitemap.map(normalizedLegacyPath));
 assert.equal(sitemapSet.size,29);
 assert.ok([...sitemapSet].every(p=>plan.routes.some(r=>normalizedLegacyPath(r.from)===p)));
-assert.equal(plan.routes.filter(r=>!sitemapSet.has(normalizedLegacyPath(r.from))).length,9);
+assert.equal(plan.routes.filter(r=>!sitemapSet.has(normalizedLegacyPath(r.from))).length,10);
 assert.equal(plan.sources.liveSitemapChildren.reduce((n,x)=>n+x.count,0),29);
 const origin=plan.canonicalOrigin,review={activationApproved:true,bookingVerified:true},q='?utm_source=legacy&test=%C3%B6&x=1&x=2';
 for(const row of plan.routes){
@@ -41,6 +41,7 @@ for(const row of bookingRows){
 }
 for(const legacy of ['/catering','/webdesign','/gyerekiatora'])assert.equal(plan.routes.find(r=>r.from===legacy).relation,'related');
 assert.equal(plan.routes.filter(r=>r.kind==='identity').length,1);
+assert.deepEqual(plan.routes.find(r=>r.from==='/aktfotozas').to,'/hu/privat-portre-es-muveszi-fotozas/');
 assert.equal(plan.routes.find(r=>r.kind==='identity').from,'/hu/');
 assert.equal(legacyRedirectResponse(new Request(origin+'/unknown-not-mapped'),plan,review),null);
 assert.equal(legacyRedirectResponse(new Request(origin+'/fotozas-arak-idopontfoglalas'),plan,{activationApproved:true}),null,'Booking hold must fail closed until verified');
@@ -49,4 +50,4 @@ assert.equal(legacyRedirectResponse(new Request(origin+'/service-page%2Fmuveszi-
 assert.equal(legacyRedirectResponse(new Request('https://not-hipstudio.example/kapcsolat'),plan,review),null);
 assert.equal(legacyRedirectResponse(new Request(origin+'/kapcsolat',{method:'POST'}),plan,review),null);
 assert.equal(legacyRedirectResponse(new Request(origin+'/kapcsolat#old-heading'),plan,review).headers.get('Location'),origin+'/hu/kapcsolat/','Location must not overwrite incoming fragments');
-console.log('Migration plan PASS: 38 GSC/Wix URLs, 37 guarded HTTP 301 candidates + 1 identity, final primary routes, encoded/trailing-slash and query/loop/unknown-path safety. No activation.');
+console.log('Migration plan PASS: 39 GSC/Wix URLs, 38 guarded HTTP 301 candidates + 1 identity, final primary routes, encoded/trailing-slash and query/loop/unknown-path safety. No activation.');

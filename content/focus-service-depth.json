@@ -2,19 +2,19 @@
   "production": {
     "hu": [
       {
-        "title": "Nem több reklámra van szükség. Hanem jobb kapcsolatokra.",
-        "body": "Egy jó kép vagy film nem attól értékes, hogy sokan látják. Attól, hogy az, akinek szól, megérti, miért fontos számára. A produkciós munka nálunk ezért nem a kamerával kezdődik, hanem azzal, hogy megértjük, mit szeretne elmondani, és kinek."
+        "title": "A fotó- és filmprodukció megszervezése és elkészítése.",
+        "body": "Van, amikor a fotózás és a forgatás csak egy része a munkának. Szükség lehet helyszínre, szereplőkre, stílustanácsadásra, sminkre, fodrászra vagy utómunkára is. Átbeszéljük, mire van szüksége, mi áll már rendelkezésére, és a keret alapján állítjuk össze a megvalósítás tervét."
       },
       {
         "title": "Ismerős valamelyik helyzet?",
         "cards": [
           [
-            "Sokan látják a márkáját, de kevesen értik, miért válasszák Önt.",
-            "Közösen tisztázzuk a célközönséget és az üzenetet, majd ebből készítünk kép- és filmtartalmat."
+            "Egy terméket vagy szolgáltatást érthetően szeretne megmutatni.",
+            "A célközönséget és az üzenetet tisztázzuk; ezek alapján készül a képi terv."
           ],
           [
-            "Jó a termék vagy a szolgáltatás, de nehezen mutatható meg.",
-            "Használat közben, valós környezetben, vagy egy érthető történeten keresztül mutatjuk be. Az eszközt a mondanivalóhoz választjuk."
+            "A termék működését nehéz megmutatni.",
+            "Valós használati helyzetet, környezetet vagy megfelelő történetet keresünk."
           ],
           [
             "Minden felület más tartalmat igényel, és a márka szétesik.",
@@ -45,19 +45,19 @@
     ],
     "en": [
       {
-        "title": "You may not need more advertising. You may need better relationships.",
-        "body": "The value of an image or film is not simply how many people see it, but whether the people it is meant for understand why it matters to them. For us, production starts not with a camera, but with what you want to say and whom you want to reach."
+        "title": "Planning and delivering photography and film productions.",
+        "body": "Sometimes the shoot is only one part of the work. You may also need a location, cast, styling, hair and makeup or post-production. We discuss what you need, what is already in place and then plan the production around the available budget."
       },
       {
         "title": "Does any of this sound familiar?",
         "cards": [
           [
-            "People see your brand but may not understand why they should choose you.",
-            "We clarify the audience and message with you, then produce images and films around them."
+            "You want to explain a product or service clearly.",
+            "We agree the audience and message, then plan the visuals."
           ],
           [
-            "Your product or service is good, but difficult to show.",
-            "We show it in use, in an appropriate setting or through a clear story. The medium serves the message."
+            "A product is difficult to show in use.",
+            "We look for an appropriate real-life setting or clear story."
           ],
           [
             "Every channel needs different content, and the brand starts to lose coherence.",
@@ -88,19 +88,19 @@
     ],
     "de": [
       {
-        "title": "Sie brauchen vielleicht nicht mehr Werbung. Sondern bessere Beziehungen.",
-        "body": "Der Wert eines Bildes oder Films hängt nicht allein davon ab, wie viele Menschen ihn sehen. Entscheidend ist, ob diejenigen, für die er gedacht ist, verstehen, weshalb er für sie wichtig ist. Unsere Produktionsarbeit beginnt deshalb nicht mit der Kamera, sondern mit Ihrer Botschaft und den Menschen, die Sie erreichen möchten."
+        "title": "Foto- und Filmproduktionen organisieren und umsetzen.",
+        "body": "Manchmal ist das Shooting oder der Dreh nur ein Teil der Arbeit. Vielleicht braucht es auch eine Location, Mitwirkende, Styling, Maske, Frisur oder Nachbearbeitung. Wir klären, was Sie brauchen und was bereits vorhanden ist, und planen die Umsetzung passend zum Budget."
       },
       {
         "title": "Kennen Sie eine dieser Situationen?",
         "cards": [
           [
-            "Viele Menschen sehen Ihre Marke, verstehen aber nicht, warum sie sich für Sie entscheiden sollten.",
-            "Gemeinsam klären wir Zielgruppe und Botschaft und erstellen darauf abgestimmte Bilder und Filme."
+            "Sie möchten ein Produkt oder eine Leistung verständlich zeigen.",
+            "Wir klären Zielgruppe und Botschaft und planen danach die Bilder."
           ],
           [
-            "Ihr Produkt oder Ihre Dienstleistung ist gut, lässt sich aber schwer vermitteln.",
-            "Wir zeigen die Anwendung, ein passendes Umfeld oder eine verständliche Geschichte. Das Medium richtet sich nach der Botschaft."
+            "Ein Produkt lässt sich schwer in der Anwendung zeigen.",
+            "Wir suchen einen passenden realen Einsatzort oder eine verständliche Geschichte."
           ],
           [
             "Jeder Kanal benötigt andere Inhalte, und die Marke verliert ihren Zusammenhang.",
@@ -133,8 +133,8 @@
   "stream": {
     "hu": [
       {
-        "title": "Aki nincs a teremben, annak is érthető legyen, ami ott történik.",
-        "body": "Egy élő adás nem pusztán a helyszíni kamera képe. A távoli nézőnek hallania kell a kérdéseket, látnia kell az előadást és követnie a történéseket. A rendezvény vagy termékbemutató céljához igazítjuk a képet, hangot, prezentációt és az adás menetét."
+        "title": "Élő közvetítés azoknak is, akik nem tudnak a helyszínen lenni.",
+        "body": "Először megbeszéljük, milyen programról van szó, hol nézik az adást és mit kell látniuk, hallaniuk a távoli nézőknek. Egy vagy több kamera, előadói hang és prezentáció a feladattól függ. Azt is előre tisztázzuk, hogy az adás után szüksége lesz-e külön felvételre."
       },
       {
         "title": "Mire szeretné használni az élő adást?",
@@ -172,8 +172,8 @@
     ],
     "en": [
       {
-        "title": "People who cannot be in the room should still understand what is happening there.",
-        "body": "A live broadcast is more than the view from a camera at the venue. Remote viewers need to hear the questions, see the presentation and follow the programme. We adapt pictures, sound, presentation and running order to the purpose of the event or product demonstration."
+        "title": "Live streaming for people who cannot attend in person.",
+        "body": "We start by discussing the programme, where the broadcast will be watched and what remote viewers need to see and hear. The event determines whether one or more cameras, speaker audio and presentation feeds are needed. We also clarify in advance if you need a separate recording after the broadcast."
       },
       {
         "title": "What do you want to achieve with the live broadcast?",
@@ -211,8 +211,8 @@
     ],
     "de": [
       {
-        "title": "Auch wer nicht im Saal ist, soll verstehen, was dort passiert.",
-        "body": "Eine Live-Übertragung ist mehr als das Bild einer Kamera vor Ort. Online-Zuschauer sollen Fragen hören, Präsentationen sehen und dem Ablauf folgen können. Bild, Ton, Präsentation und Regie richten wir am Ziel der Veranstaltung oder Produktpräsentation aus."
+        "title": "Livestreaming für Menschen, die nicht persönlich vor Ort sein können.",
+        "body": "Zunächst besprechen wir das Programm, auf welcher Plattform das Publikum zusieht und was die Zusehenden aus der Ferne sehen und hören müssen. Je nach Veranstaltung planen wir eine oder mehrere Kameras, Vortragston und Präsentationen. Vorab klären wir auch, ob Sie nach der Übertragung eine gesonderte Aufzeichnung benötigen."
       },
       {
         "title": "Was möchten Sie mit der Live-Übertragung erreichen?",

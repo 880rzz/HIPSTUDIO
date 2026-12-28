@@ -25,7 +25,7 @@ def expected_static_targets(root):
     assert len(primary)==45 and all(r.startswith('/') and r.endswith('/') for r in primary)
     migration=read('photography-focus-migrations.json')['routes']
     legacy={unquote(row['from']).rstrip('/')+'/' for row in migration if row['from']!='/' and row['relation']!='identity'}
-    assert len(migration)==38 and len(legacy)==36 and primary.isdisjoint(legacy)
+    assert len(migration)==39 and len(legacy)==37 and primary.isdisjoint(legacy)
     owners=read('focus-reference-owner-replacements.json')['records']
     owner_paths={r['path']:r['sha256'] for r in owners}
     assert len(owner_paths)==len(owners) and all(path.startswith('/assets/focus-reference-owner-photos/') and path.endswith('.webp') for path in owner_paths)
@@ -40,7 +40,7 @@ def expected_static_targets(root):
     source_digests={**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics}
     assert len(source_digests)==len(owner_paths)+1+len(variants)+2
     paths=primary|legacy|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==106+len(owner_paths)+len(partner_paths)+len(production_graphics)
+    assert len(paths)==107+len(owner_paths)+len(partner_paths)+len(production_graphics)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

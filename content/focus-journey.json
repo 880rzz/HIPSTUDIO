@@ -279,6 +279,18 @@
         "en": "In your first enquiry we only ask for data needed to understand your idea. Please do not send sensitive or intimate data. You can read about the controller, retention, processors and your rights in the privacy notice; the proposal names the contracting party for each assignment.",
         "de": "Bei Ihrer ersten Anfrage erfragen wir nur Daten, die wir benötigen, um Ihre Idee zu verstehen. Bitte senden Sie keine sensiblen oder intimen Daten. Informationen zu Verantwortlichem, Speicherfrist, Dienstleistern und Ihren Rechten finden Sie in den Datenschutzhinweisen; das Angebot nennt den jeweiligen Vertragspartner."
       }
+    },
+    {
+      "title": {
+        "hu": "AI a honlap szerkesztésében",
+        "en": "AI in website editing",
+        "de": "KI bei der Website-Redaktion"
+      },
+      "body": {
+        "hu": "A honlap szövegének szerkesztésében és saját dekoratív grafikáinak elkészítésében AI-eszközöket is használunk. A publikálás előtt emberi ellenőrzés szükséges. A dekoratív grafika nem referenciafotó; ügyfélképek felhasználásáról és esetleges AI-munkáról az adott feladat megállapodása rendelkezik.",
+        "en": "AI tools assist editing website copy and creating original decorative graphics. Human review is required before publication. Decorative graphics are not photographic references; use of client material and any AI work are governed by the individual project agreement.",
+        "de": "KI-Werkzeuge unterstützen die Website-Redaktion und die Erstellung eigener dekorativer Grafiken. Vor Veröffentlichung ist eine menschliche Prüfung erforderlich. Dekorative Grafiken sind keine Referenzfotos; die Nutzung von Kundenmaterial und etwaige KI-Arbeit richten sich nach der jeweiligen Projektvereinbarung."
+      }
     }
   ]
 }
