@@ -694,7 +694,7 @@ for art in ('hero.svg','production.svg'):
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
-    assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
+    assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home and 'class="hs-brand hs-header-wordmark"' in home and '<div class="hs-brand-lockup hs-header-details">' in home
     header_text={'hu':'20+ éve töretlenül a piacon','en':'In business for 20+ years without interruption','de':'Seit über 20 Jahren ununterbrochen am Markt'}[lang]
     footer_text={'hu':'Alapítva 2006','en':'Founded 2006','de':'Gegründet 2006'}[lang]
     assert home.count('<small class="hs-brand-heritage">'+header_text+'</small>')==2
