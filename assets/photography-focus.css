@@ -1306,3 +1306,33 @@ body.hs-focus{font-size:clamp(1rem,.12vw + .97rem,1.05rem);line-height:1.7;lette
 .hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible{outline-color:#fff}
 @media(max-width:850px){.hs-focus .hs-goal-hero .hs-home-film-layer{position:relative;inset:auto;aspect-ratio:16/9;height:auto;z-index:1}.hs-focus .hs-goal-hero .hs-home-film-layer video{position:absolute;inset:0}.hs-focus .hs-goal-hero .hs-home-film-layer::after{display:none}.hs-focus .hs-goal-hero .hs-home-hero-art{z-index:0;opacity:.14}.hs-focus .hs-goal-hero .hs-goal-hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-block:clamp(30px,5vw,56px);pointer-events:auto}.hs-focus .hs-goal-hero .hs-goal-hero-copy{grid-column:1;grid-row:1;pointer-events:auto}.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){color:var(--hs-ink)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-eyebrow{color:var(--hs-muted)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a{border-color:var(--hs-ink)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible{outline-color:var(--hs-ink)}}
 @media(forced-colors:active){.hs-focus .hs-goal-hero .hs-home-film-layer::after{display:none}.hs-focus .hs-goal-hero .hs-goal-hero-copy{background:Canvas;color:CanvasText}.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){color:CanvasText}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible,.hs-focus .hs-goal-hero .hs-home-film-layer video:focus-visible{outline-color:Highlight}}
+
+/* Mobile navigation is a single-column accordion centered in the available
+   space. Desktop is still the unfenced four-group directory. One shared set of
+   destinations and a single scrollable nav region avoid duplicate links. */
+.hs-menu .hs-menu-navigation{display:contents}
+.hs-menu .hs-menu-disclosure{display:none}
+.hs-menu .hs-menu-navigation>.hs-menu-heading{display:none}
+.hs-menu[data-layout=accordion] .hs-menu-inner{height:100%;min-height:100%;gap:0;justify-content:flex-start}
+.hs-menu[data-layout=accordion] .hs-menu-top{flex:0 0 auto}
+.hs-menu[data-layout=accordion] .hs-menu-navigation{display:flex;flex-direction:column;flex:1 1 0;min-height:0;min-width:0;width:min(100%,520px);margin-inline:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;gap:8px;padding:12px 2px}
+.hs-menu[data-layout=accordion] .hs-menu-grid,.hs-menu[data-layout=accordion] .hs-menu-other-nav{display:flex;flex-direction:column;flex:0 0 auto;min-width:0;gap:8px;align-items:stretch}
+.hs-menu[data-layout=accordion] .hs-menu-grid{margin-block-start:auto}
+.hs-menu[data-layout=accordion] .hs-menu-other-nav{margin-block-end:auto}
+.hs-menu[data-layout=accordion] .hs-menu-pane-switch,.hs-menu[data-layout=accordion] .hs-menu-desktop-title{display:none}
+.hs-menu[data-layout=accordion] .hs-menu-panel{flex:0 0 auto}
+.hs-menu[data-layout=accordion] .hs-menu-panel>.hs-menu-heading,.hs-menu[data-layout=accordion] .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{display:block;margin:0;padding:0;border-bottom:1px solid #d5d7d9;background:none;box-shadow:none}
+.hs-menu[data-layout=accordion] .hs-menu-panel:has(a[aria-current])>.hs-menu-heading{border-bottom-color:var(--hs-accent)}
+.hs-menu[data-layout=accordion] .hs-menu-disclosure{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:0;background:transparent;color:var(--hs-ink);text-align:left;font:500 clamp(.96rem,3.8vw,1.08rem)/1.3 var(--hs-font);letter-spacing:-.012em;cursor:pointer}
+.hs-menu[data-layout=accordion] .hs-menu-disclosure-indicator{position:relative;display:block;width:9px;height:9px;flex:0 0 9px;margin-inline:4px 3px;border-right:1.5px solid var(--hs-accent);border-bottom:1.5px solid var(--hs-accent);transform:rotate(45deg) translateY(-2px)}
+.hs-menu[data-layout=accordion] .hs-menu-disclosure[aria-expanded=true] .hs-menu-disclosure-indicator{transform:rotate(225deg) translateY(-2px)}
+.hs-menu[data-layout=accordion] .hs-menu-disclosure:focus-visible{outline:2px solid var(--hs-accent);outline-offset:-2px}
+.hs-menu[data-layout=accordion] .hs-menu-panel-links,.hs-menu[data-layout=accordion] .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;padding:3px 0 5px 10px;gap:1px;background:none}
+.hs-menu[data-layout=accordion] .hs-menu-panel-links[hidden]{display:none!important}
+.hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link,.hs-menu[data-layout=accordion] .hs-menu-secondary.hs-menu-panel .hs-menu-link{min-height:44px;padding-block:8px;padding-inline:12px 44px}
+.hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link strong{font:400 clamp(.91rem,3.5vw,1.03rem)/1.35 var(--hs-font)}
+.hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link span{display:none}
+.hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link::after{right:18px}
+.hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link[aria-current]{padding-inline:12px 50px}
+@media(max-height:500px){.hs-menu[data-layout=accordion] .hs-menu-navigation{gap:4px;padding-block:6px}.hs-menu[data-layout=accordion] .hs-menu-grid,.hs-menu[data-layout=accordion] .hs-menu-other-nav{gap:4px}.hs-menu[data-layout=accordion] .hs-menu-disclosure{min-height:44px;padding-block:7px}}
+@media(forced-colors:active){.hs-menu[data-layout=accordion] .hs-menu-disclosure{background:Canvas;color:CanvasText}.hs-menu[data-layout=accordion] .hs-menu-disclosure-indicator{border-color:ButtonText}.hs-menu[data-layout=accordion] .hs-menu-disclosure:focus-visible{outline-color:Highlight}}
