@@ -14,7 +14,7 @@ m=json.loads((D/'platform-build.json').read_text());source=json.loads((S/'platfo
 f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRoutes'])
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
-assert f['publicationScope']==('static_google_hosted_contact_link' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
+assert f['publicationScope']==('static_google_hosted_contact_embed_on_request' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
 assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']==google_contact.mode(DIRECT_GOOGLE) and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 if DIRECT_GOOGLE:
     q=m['quoteRequest'];assert q['externalGoogleFormLink'] and not q['inlineWebFormPublished'] and q['externalGoogleFormVisitorCopy']=='localized_after_internal_acceptance' and not q['externalGoogleFormVisitorCopyDeliveryGuaranteed'] and q['externalGoogleFormLanguages']==['hu','en','de'] and q['externalGoogleFormNoCustomerDatabase']
@@ -55,7 +55,13 @@ for route in primary:
         a=google_links[0];u=urlsplit(a['href']);from urllib.parse import parse_qs
         q=parse_qs(u.query);assert set(q)<={'lang','service','goal'} and q['lang']==[route.split('/')[1]]
         assert u._replace(query='').geturl()==google_contact.config()['endpoint'] and a['target']=='_blank' and a['referrerpolicy']=='no-referrer' and set(a['rel'].split())=={'noopener','noreferrer'}
-        if contact_route:assert set(q)=={'lang'} and 'data-google-contact-primary' in a and 'data-hs-manual-fallback' in html
+        if contact_route:
+            assert set(q)=={'lang'} and 'data-google-contact-primary' in a and 'data-hs-manual-fallback' in html
+            launch=[a for k,a in tags if k=='button' and 'data-google-contact-embed-open' in a]
+            embed=[a for k,a in tags if k=='div' and 'data-google-contact-embed-panel' in a]
+            assert len(launch)==len(embed)==1 and 'hidden' in launch[0] and 'hidden' in embed[0]
+            assert launch[0]['aria-controls']==embed[0]['id'] and launch[0]['aria-expanded']=='false'
+            assert m['quoteRequest']['externalGoogleFormEmbeddedOnRequest'] is True
         else:
             service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values())
             assert q['service']==[service] and q['goal']==[google_contact.SERVICE_GOALS[service]]
