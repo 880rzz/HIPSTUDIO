@@ -229,6 +229,27 @@ try{
     await page.locator('#hs-menu [data-menu-destination="references"]').click();
     assert.equal(new URL(page.url()).pathname,cfg.routes.references[lang]);
   }
+  // All four categories and their twelve existing destinations remain reachable
+  // in short landscape windows without vertically scrolling the menu. The
+  // active summary is the return control, with an explicit localized hint.
+  for(const lang of ['hu','en','de']){
+    for(const viewport of [{width:568,height:320},{width:667,height:375},{width:844,height:390},{width:1024,height:400},{width:1440,height:430}]){
+      await page.setViewportSize(viewport);await page.goto(origin+cfg.routes.home[lang]);
+      const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
+      const summaries=menu.locator('details[data-menu-fold]>summary');
+      assert.equal(await summaries.filter({visible:true}).count(),4);
+      assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Landscape overview: ${lang}/${JSON.stringify(viewport)}`);
+      for(const foldId of ['appearance','content','live','other']){
+        const fold=menu.locator('[data-menu-fold="'+foldId+'"]'),summary=fold.locator('summary');await summary.focus();await page.keyboard.press('Enter');
+        assert.equal(await fold.evaluate(n=>n.open),true);assert.equal(await summaries.filter({visible:true}).count(),1);
+        assert.ok(await fold.locator('.hs-menu-back').isVisible());
+        assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Landscape expanded: ${lang}/${JSON.stringify(viewport)}/${foldId}`);
+        assert.ok(await fold.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})));
+        await summary.focus();await page.keyboard.press('Enter');assert.equal(await fold.evaluate(n=>n.open),false);assert.equal(await summaries.filter({visible:true}).count(),4);
+      }
+      await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).overflowY),'visible');
+    }
+  }
   for(const lang of ['hu','en','de']){
     await page.setViewportSize({width:320,height:568});await page.goto(origin+cfg.routes.home[lang]);
     const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
