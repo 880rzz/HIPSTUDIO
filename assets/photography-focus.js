@@ -128,43 +128,77 @@
   const submit=form.querySelector('[type=submit]');
   const endpoint=form.dataset.endpoint || '';
   const locale=form.dataset.language;
-  const allowed=new Set(['portrait','brand','streaming','podcast','event','production','other']);
+  const allowed=new Set(['','portrait','brand','streaming','podcast','event','production','other']);
+  const allowedGoals=new Set(['','goal-portrait','goal-brand','goal-event','goal-production','goal-podcast','goal-stream','goal-other']);
   const copy={
-    hu:{review:'Az űrlap az előnézetben nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.',sending:'Küldés…',sent:'Köszönjük. A megkeresést rögzítettük és a visszaigazolást továbbítottuk.',pending:'A megkeresést rögzítettük, de az e-mailes visszaigazolás még függőben van. Ne küldje el újra.',manual:'A kézbesítés eredménye nem ellenőrizhető. Kérjük, ne küldje el újra; írjon közvetlenül vagy hívjon bennünket.',error:'A küldést nem sikerült igazolni. Az adatai megmaradtak. Próbálkozzon újra, vagy írjon közvetlenül e-mailt.'},
-    en:{review:'This preview does not send the form. Please email or call us directly.',sending:'Sending…',sent:'Thank you. Your enquiry has been recorded and the confirmation sent.',pending:'Your enquiry is recorded, but email confirmation is still pending. Please do not resend it.',manual:'Delivery could not be confirmed. Please do not submit again; email or call us directly.',error:'Delivery could not be verified. Your entries are retained. Try again or email us directly.'},
-    de:{review:'In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.',sending:'Wird gesendet…',sent:'Vielen Dank. Ihre Anfrage wurde erfasst und die Bestätigung versendet.',pending:'Ihre Anfrage wurde erfasst, die E-Mail-Bestätigung steht noch aus. Bitte senden Sie sie nicht erneut.',manual:'Die Zustellung konnte nicht bestätigt werden. Bitte senden Sie die Anfrage nicht erneut; schreiben Sie uns direkt oder rufen Sie an.',error:'Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Versuchen Sie es erneut oder schreiben Sie uns direkt.'}
+    hu:{review:'Az űrlap az előnézetben nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.',verify:'Biztonsági ellenőrzés indítása',checking:'A biztonsági ellenőrzés folyamatban van.',ready:'Az ellenőrzés sikerült. Elküldheti a megkeresést.',sending:'Küldés…',sent:'Köszönjük. Megkeresését továbbítottuk a HIPStudio csapatának.',manual:'A küldés eredményét nem tudtuk megerősíteni. Kérjük, ne küldje el újra; érdeklődjön e-mailben vagy telefonon.',unavailable:'A megkeresést nem küldtük el. Az adatai megmaradtak; próbálja később, vagy írjon közvetlenül.',challenge:'A biztonsági ellenőrzés sikertelen. Kérjük, próbálja újra az ellenőrzést.',rate:'Túl sok próbálkozás. Kérjük, várjon, vagy lépjen kapcsolatba közvetlenül.',invalid:'Az adatok ellenőrzése sikertelen. Kérjük, ellenőrizze a mezőket.',fallback:'E-mailben lépek kapcsolatba',notice:'Az ellenőrzés elindításakor a Cloudflare biztonsági szolgáltatása töltődik be. Beküldéskor a Google Apps Script a megkeresést a HIPStudio két üzleti postafiókjába továbbítja; nem készül külön ügyfél-adatbázis vagy automatikus visszaigazolás.'},
+    en:{review:'This preview does not send the form. Please email or call us directly.',verify:'Start security verification',checking:'Security verification is in progress.',ready:'Verification completed. You can send your enquiry.',sending:'Sending…',sent:'Thank you. Your enquiry has been sent to the HIPStudio team.',manual:'We could not confirm submission. Please do not resend; contact us by email or phone.',unavailable:'Your enquiry was not sent. Your entries are retained; try again later or contact us directly.',challenge:'Security verification failed. Please retry the verification.',rate:'Too many attempts. Please wait or contact us directly.',invalid:'Validation failed. Please check the fields.',fallback:'Contact us by email',notice:'Starting verification loads the Cloudflare security service. When you submit, Google Apps Script forwards the enquiry to two HIPStudio business inboxes; no separate customer database or automatic acknowledgement is created.'},
+    de:{review:'In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.',verify:'Sicherheitsprüfung starten',checking:'Die Sicherheitsprüfung läuft.',ready:'Die Prüfung war erfolgreich. Sie können Ihre Anfrage senden.',sending:'Wird gesendet…',sent:'Vielen Dank. Ihre Anfrage wurde an das HIPStudio-Team gesendet.',manual:'Wir konnten den Versand nicht bestätigen. Bitte senden Sie die Anfrage nicht erneut; kontaktieren Sie uns per E-Mail oder Telefon.',unavailable:'Ihre Anfrage wurde nicht gesendet. Ihre Angaben bleiben erhalten; versuchen Sie es später oder kontaktieren Sie uns direkt.',challenge:'Die Sicherheitsprüfung ist fehlgeschlagen. Bitte wiederholen Sie die Prüfung.',rate:'Zu viele Versuche. Bitte warten Sie oder kontaktieren Sie uns direkt.',invalid:'Die Prüfung der Angaben ist fehlgeschlagen. Bitte überprüfen Sie die Felder.',fallback:'Per E-Mail Kontakt aufnehmen',notice:'Beim Start der Sicherheitsprüfung wird der Sicherheitsdienst von Cloudflare geladen. Beim Absenden leitet Google Apps Script die Anfrage an zwei geschäftliche HIPStudio-Postfächer weiter; es gibt keine separate Kundendatenbank oder automatische Bestätigung.'}
   }[locale];
   const qs=new URLSearchParams(location.search);
   const legacy={photo:'other',broadcast:'streaming',video:'production',business:'other'};
   const preset=legacy[qs.get('service')]||qs.get('service');
   if(allowed.has(preset))form.elements.service.value=preset;
-  const goalPreset=qs.get('goal'); if(goalPreset&&[...form.elements.goal.options].some(o=>o.value===goalPreset))form.elements.goal.value=goalPreset;
-  let requestId='',pending=false,accepted=false;
-  const enabled=endpoint.startsWith('https://') && form.dataset.mode==='production';
-  submit.disabled=!enabled;
-  if(!enabled)status.textContent=copy.review;
+  const goalPreset=qs.get('goal'); if(goalPreset&&allowedGoals.has(goalPreset))form.elements.goal.value=goalPreset;
+  let validEndpoint=false;
+  try{const u=new URL(endpoint);validEndpoint=u.protocol==='https:'&&u.hostname.endsWith('.workers.dev')&&u.pathname==='/contact'&&!u.username&&!u.password&&!u.search&&!u.hash&&!u.port;}catch{}
+  const sitekey=form.dataset.sitekey||'';
+  const enabled=validEndpoint&&!!sitekey&&form.dataset.mode==='production';
+  submit.disabled=true;
+  if(!enabled){status.textContent=copy.review;form.addEventListener('submit',e=>e.preventDefault());return;}
+  let requestId='',pending=false,terminal=false,token='',widget=null,loading=null;
+  const verification=document.createElement('div'), challenge=document.createElement('div');
+  const notice=document.createElement('p');notice.textContent=copy.notice;
+  const verify=document.createElement('button');verify.type='button';verify.className='hs-button';verify.textContent=copy.verify;verify.setAttribute('data-hs-verify','');
+  challenge.setAttribute('data-hs-turnstile','');
+  const fallback=document.createElement('a');fallback.href='mailto:info@hipstudio.hu,banhalmi.norbert@hipstudio.hu';fallback.className='hs-button';fallback.textContent=copy.fallback;fallback.setAttribute('data-hs-manual-fallback','');
+  verification.append(notice,verify,challenge,fallback);submit.before(verification);
+  status.textContent=copy.verify;
+  const clearChallenge=()=>{token='';submit.disabled=true;verify.disabled=terminal||pending;};
+  function loadTurnstile(){
+    if(window.turnstile?.render)return Promise.resolve(window.turnstile);
+    if(loading)return loading;
+    loading=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;
+      script.onload=()=>window.turnstile?.render?resolve(window.turnstile):(script.remove(),reject(Error('challenge')));
+      script.onerror=()=>{script.remove();reject(Error('challenge'));};
+      document.head.append(script);
+    }).catch(e=>{loading=null;throw e;});
+    return loading;
+  }
+  verify.addEventListener('click',async()=>{
+    if(terminal||pending||verify.disabled)return;
+    verify.disabled=true;clearChallenge();verify.disabled=true;status.textContent=copy.checking;
+    try{
+      const api=await loadTurnstile();
+      const completed=value=>{if(terminal||pending)return;token=typeof value==='string'?value:'';submit.disabled=!token;verify.disabled=false;status.textContent=token?copy.ready:copy.challenge;};
+      const failed=()=>{if(terminal||pending)return;clearChallenge();status.textContent=copy.challenge;};
+      if(widget!=null){api.reset(widget);return;}
+      widget=api.render(challenge,{sitekey,size:window.matchMedia('(max-width: 380px)').matches?'compact':'flexible',action:'hipstudio_contact',callback:completed,'expired-callback':failed,'error-callback':failed,'timeout-callback':failed});
+    }catch{clearChallenge();status.textContent=copy.challenge;}
+  });
+  form.addEventListener('input',()=>{if(!pending&&!terminal)requestId='';});
+  form.addEventListener('change',()=>{if(!pending&&!terminal)requestId='';});
   form.addEventListener('submit',async event=>{
     event.preventDefault();
-    if(!enabled){status.textContent=copy.review;return;}
-    if(pending||accepted||!form.reportValidity())return;
-    const fd=new FormData(form);
-    const service=String(fd.get('service')||'');
-    if(service&&!allowed.has(service))return;
-    if(fd.get('website'))return;
-    if(!requestId){if(!globalThis.crypto?.randomUUID){status.textContent=copy.error;return;}requestId=crypto.randomUUID();}
-    const goal=form.elements.goal.selectedOptions[0]; const goalText=goal?.value?goal.textContent.trim():''; const brief=String(fd.get('message')||'').trim();
-    const payload={payload_version:'hipstudio-contact-v1',request_id:requestId,language:locale,name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),company:String(fd.get('company')||'').trim(),phone:String(fd.get('phone')||'').trim(),service,message:goalText?goalText+'\n\n'+brief:brief,privacy_acknowledged:fd.get('privacy_acknowledged')==='on',website:''};
-    pending=true;submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent=copy.sending;
+    if(pending||terminal||!token||!form.reportValidity())return;
+    const fd=new FormData(form),service=String(fd.get('service')||''),goal=String(fd.get('goal')||'');
+    if(!allowed.has(service)||!allowedGoals.has(goal)||fd.get('website')){status.textContent=copy.invalid;return;}
+    if(!requestId){if(!globalThis.crypto?.randomUUID){status.textContent=copy.unavailable;return;}requestId=crypto.randomUUID();}
+    const payload={payload_version:'hipstudio-contact-v1',request_id:requestId,language:locale,name:String(fd.get('name')||'').trim(),email:String(fd.get('email')||'').trim(),company:String(fd.get('company')||'').trim(),phone:String(fd.get('phone')||'').trim(),service,goal,message:String(fd.get('message')||'').trim(),privacy_acknowledged:fd.get('privacy_acknowledged')==='on',website:'','cf-turnstile-response':token};
+    pending=true;token='';submit.disabled=true;verify.disabled=true;form.setAttribute('aria-busy','true');status.textContent=copy.sending;
+    const frozen=[...form.querySelectorAll('input,select,textarea')].filter(n=>!n.disabled);frozen.forEach(n=>n.disabled=true);
     try{
-      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),credentials:'omit'});
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(45000)});
       if(response.type==='opaque')throw Error('delivery');
       const result=await response.json();
-      if(result.error==='pending_manual_check'){accepted=true;status.textContent=copy.manual;return;}
-      if(!response.ok)throw Error('delivery');
-      if(result.ok!==true||result.requestId!==requestId||!['sent','pending'].includes(result.notification))throw Error('unverified');
-      accepted=true;status.textContent=result.notification==='sent'?copy.sent:copy.pending;
-      form.reset();
-    }catch{status.textContent=copy.error;}
-    finally{pending=false;form.removeAttribute('aria-busy');submit.disabled=accepted;}
+      if(response.ok&&result.ok===true&&result.requestId===requestId.toLowerCase()&&result.notification==='sent'){terminal=true;status.textContent=copy.sent;form.reset();return;}
+      if(result.ok===false&&response.status===400&&result.error==='challenge_failed'){status.textContent=copy.challenge;return;}
+      if(result.ok===false&&response.status===429&&result.error==='rate_limited'){status.textContent=copy.rate;return;}
+      if(result.ok===false&&response.status===503&&result.error==='unavailable'){status.textContent=copy.unavailable;return;}
+      if(result.ok===false&&[400,413,415].includes(response.status)&&['submission_rejected','invalid_payload'].includes(result.error)){status.textContent=copy.invalid;return;}
+      terminal=true;status.textContent=copy.manual;
+    }catch{terminal=true;status.textContent=copy.manual;}
+    finally{frozen.forEach(n=>n.disabled=false);pending=false;form.removeAttribute('aria-busy');clearChallenge();}
   });
 })();

@@ -155,6 +155,9 @@ for l in ('hu','en','de'):
 public_m=json.loads((D/'static-publication.json').read_text())
 assert public_m['primaryRoutes']==45 and public_m['contactMode']=='email_phone' and not any(public_m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
 assert public_m['fullBackendAndEdgeRelease']=='separate_gate_remains_closed'
+contact_release=json.loads((R/'content/focus-contact-automatic.json').read_text())
+assert contact_release['productionEnabled'] is False and contact_release['endpoint'] is None and contact_release['sitekey'] is None
+assert set(contact_release['privacyAddendum'])=={'hu','en','de'} and all(not contact_release[k] for k in ('backendHealthVerified','testDeliveryVerified','privacyProcessorReviewApproved'))
 for path,hash0 in public_m['sha256'].items():
     fpath=D/path.lstrip('/')
     if fpath.is_dir():fpath=fpath/'index.html'

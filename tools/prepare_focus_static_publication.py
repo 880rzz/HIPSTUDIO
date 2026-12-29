@@ -13,6 +13,9 @@ R=Path(__file__).resolve().parents[1]
 SRC=R/'dist-platform'; DST=R/'dist-focus-static-publication'
 ORIGIN='https://www.hipstudio.hu'
 P=R/'content/focus-static-publication.json'
+# The isolated automatic-contact candidate cannot activate this manual publication path.
+contact_release=json.loads((R/'content/focus-contact-automatic.json').read_text())
+assert contact_release['productionEnabled'] is False and contact_release['endpoint'] is None and contact_release['sitekey'] is None, 'Automatic contact requires its own approved release; static mail composer remains active.'
 A=json.loads(P.read_text())
 assert A=={"version":"hipstudio-static-publication-v1","approvalDate":"2026-12-27","ownerApprovedScope":"indexable_gitHub_pages_email_phone_only","canonicalOrigin":ORIGIN,"contactMode":"email_phone","webFormEnabled":False,"analyticsEnabled":False,"serverRedirectsEnabled":False,"equivalentLegacyMode":"immediate_html_meta_refresh","relatedLegacyMode":"noindex_manual_relevant_link","fullBackendAndEdgeRelease":"separate_gate_remains_closed"},'Missing or different owner-approved static publication scope.'
 for key in ('QUOTE_FORM_ENDPOINT','HIP_CONTACT_ENDPOINT','HIP_CONTACT_BACKEND','HIP_CONTACT_SIGNING_KEY','HIP_CONTACT_ENABLED','PRODUCTION_CUTOVER_APPROVED','PLATFORM_PUBLICATION_APPROVED','HIPSTUDIO_LEGACY_REDIRECT_ENABLED'):
