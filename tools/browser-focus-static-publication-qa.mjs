@@ -417,7 +417,7 @@ try{
     allowChannelActivation=false;assert.equal(new URL(page.url()).pathname,cfg.routes.production[lang]);assert.deepEqual(externalRequests,[]);
   }
   // Verify genuine browser-owned controls, including narrow-screen overflow
-  // controls, with user pointer activation (never video.play() or mute scripts).
+  // controls. Native pointer pause/unmute remain the only visitor controls.
   const heroFilmAsset=JSON.parse(await readFile('content/focus-home-hero-film.json','utf8'));
   const mediaCDP=await context.newCDPSession(page);
   async function nativeControlNodes(){
@@ -433,14 +433,20 @@ try{
   }
   for(const lang of ['hu','en','de']){
     for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568}]){
-      await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
+      await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.goto(origin+cfg.routes.home[lang],{waitUntil:'domcontentloaded'});
+      const autoFilm=page.locator('#hs-home-film');
+      await page.waitForFunction(()=>{const v=document.querySelector('#hs-home-film');return v.readyState>=2&&!v.paused&&v.currentTime>0;},{},{timeout:20000});
+      assert.equal(await autoFilm.evaluate(v=>v.controls&&v.muted&&v.playsInline),true,'Normal-motion film must start silently with native controls');
+      await clickNativeControl(autoFilm,'play');await page.waitForFunction(()=>document.querySelector('#hs-home-film').paused);
+      await page.emulateMedia({reducedMotion:'reduce'});
       const requests=[];const track=r=>{if(new URL(r.url()).pathname===heroFilmAsset.video.path)requests.push(r.url());};
       page.on('request',track);
       try{
         await page.goto(origin+cfg.routes.home[lang],{waitUntil:'load'});const film=page.locator('#hs-home-film');
         assert.equal(await film.count(),1);assert.equal(await film.getAttribute('src'),heroFilmAsset.video.path);assert.equal(await film.getAttribute('preload'),'none');assert.equal(await film.getAttribute('autoplay'),null);assert.equal(await film.evaluate(v=>v.controls&&v.muted&&v.paused),true);assert.deepEqual(requests,[]);
         assert.equal(await film.getAttribute('poster'),heroFilmAsset.poster.path);assert.equal(await page.locator('[data-hs-home-film-play],[data-hs-home-film-sound]').count(),0);
-        const layout=await film.evaluate(v=>{const r=v.getBoundingClientRect(),c=v.closest('.hs-goal-hero-grid').querySelector('.hs-goal-hero-copy').getBoundingClientRect();return {ratio:r.width/r.height,fit:getComputedStyle(v).objectFit,left:r.right<=c.left+1,below:r.top>=c.bottom-1,contained:r.left>=0&&r.right<=innerWidth+1}});assert.ok(Math.abs(layout.ratio-16/9)<.02&&layout.fit==='contain'&&layout.contained&&(viewport.width>850?layout.left:layout.below),JSON.stringify({lang,viewport,layout}));
+        const layout=await film.evaluate(v=>{const r=v.getBoundingClientRect(),hero=v.closest('.hs-goal-hero').getBoundingClientRect(),c=v.closest('.hs-goal-hero').querySelector('.hs-goal-hero-copy').getBoundingClientRect();return {ratio:r.width/r.height,fit:getComputedStyle(v).objectFit,fullWidth:Math.abs(r.left-hero.left)<1.5&&Math.abs(r.right-hero.right)<1.5,fullHeight:Math.abs(r.top-hero.top)<1.5&&Math.abs(r.bottom-hero.bottom)<1.5,above:r.bottom<=c.top+1,copyClear:c.top>=r.top&&c.bottom<=r.bottom-78&&c.right<=r.right+1,contained:r.left>=0&&r.right<=innerWidth+1}});assert.ok(layout.fit==='cover'&&layout.contained&&layout.fullWidth&&(viewport.width>850?layout.fullHeight&&layout.copyClear:layout.above&&Math.abs(layout.ratio-16/9)<.03),JSON.stringify({lang,viewport,layout}));
         const response=await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname===heroFilmAsset.video.path),clickNativeControl(film,'play')]);assert.equal(response[0].url(),origin+heroFilmAsset.video.path);
         await page.waitForFunction(()=>{const v=document.querySelector('#hs-home-film');return v.readyState>=2&&!v.paused&&v.currentTime>0;},{},{timeout:20000});
         assert.equal(await film.evaluate(v=>v.muted),true);await clickNativeControl(film,'mute');await page.waitForFunction(()=>!document.querySelector('#hs-home-film').muted);await clickNativeControl(film,'mute');await page.waitForFunction(()=>document.querySelector('#hs-home-film').muted);

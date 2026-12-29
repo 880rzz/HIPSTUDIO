@@ -1,5 +1,15 @@
 /* HIPStudio photography review shell. No external runtime requests in review. */
 (() => {
+  // The owner film can start automatically only as muted inline playback.
+  // Keep the native play/pause and sound controls, and respect reduced motion
+  // and explicit data-saving preferences. No external media or automatic sound.
+  const homeFilm = document.querySelector('#hs-home-film[data-hs-start-muted]');
+  if (homeFilm && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      navigator.connection?.saveData !== true && !document.hidden) {
+    homeFilm.muted = true;
+    const pending = homeFilm.play();
+    if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+  }
   const menu = document.querySelector('#hs-menu');
   const toggle = document.querySelector('[data-hs-menu-open]');
   if (menu && toggle) {
