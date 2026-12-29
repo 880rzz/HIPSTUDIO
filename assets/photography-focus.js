@@ -14,19 +14,57 @@
   const toggle = document.querySelector('[data-hs-menu-open]');
   if (menu && toggle) {
     const panes=[...menu.querySelectorAll('[data-hs-menu-pane]')];
-    // Every destination is visible in the ordinary menu. Only exceptionally
-    // short/narrow windows use two accessible, compact navigation panes.
+    const disclosures=[...menu.querySelectorAll('[data-hs-menu-disclosure]')];
+    const mobileMenu=matchMedia('(max-width: 850px)');
+    const navigation=menu.querySelector('.hs-menu-navigation');
+    let openGroup=null;
     const setPane=pane=>{
       menu.dataset.pane=pane;
       panes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hsMenuPane===pane)));
     };
     panes.forEach(button=>button.addEventListener('click',()=>setPane(button.dataset.hsMenuPane)));
-    // Measure the real localized layout, including zoom, font metrics and
-    // viewport height. Both writes occur before paint; no ResizeObserver loop.
+    function setAccordion(group){
+      openGroup=group;
+      for(const button of disclosures){
+        const selected=button.dataset.hsMenuDisclosure===group;
+        button.setAttribute('aria-expanded',String(selected));
+        const links=document.getElementById(button.getAttribute('aria-controls'));
+        if(links)links.hidden=!selected;
+      }
+    }
+    function expandDesktop(){
+      for(const button of disclosures){
+        button.setAttribute('aria-expanded','true');
+        const links=document.getElementById(button.getAttribute('aria-controls'));
+        if(links)links.hidden=false;
+      }
+    }
+    disclosures.forEach(button=>button.addEventListener('click',()=>{
+      if(menu.dataset.layout!=='accordion')return;
+      setAccordion(openGroup===button.dataset.hsMenuDisclosure?null:button.dataset.hsMenuDisclosure);
+      if(openGroup)button.scrollIntoView({block:'nearest'});
+      else if(navigation)navigation.scrollTop=0;
+    }));
+    // On a phone the four main rows form a centered accordion. Desktop keeps
+    // the expanded directory and its existing compact-height safety fallback.
     let fitFrame=0;
     function fitMenu(){
       if(!menu.open)return;
       const focused=document.activeElement;
+      const focusedGroup=focused?.closest('[data-menu-group]')?.dataset.menuGroup||null;
+      const previousLayout=menu.dataset.layout;
+      if(mobileMenu.matches){
+        menu.dataset.layout='accordion';
+        menu.dataset.compact='false';
+        if(previousLayout!=='accordion'){
+          const retain=focused?.matches('[data-menu-destination]')?focusedGroup:null;
+          setAccordion(retain);
+          if(retain)focused?.focus({preventScroll:true});
+        }
+        return;
+      }
+      menu.dataset.layout='expanded';
+      expandDesktop();
       const focusedPane=focused?.closest('#hs-menu-other')?'other':focused?.closest('#hs-menu-services')?'services':null;
       const previousPane=menu.dataset.pane||'services';
       menu.dataset.compact='false';
@@ -34,6 +72,9 @@
       menu.dataset.compact=String(compact);
       if(compact)setPane(focusedPane||previousPane);
       else if(focused?.matches('[data-hs-menu-pane]'))menu.querySelector((previousPane==='other'?'#hs-menu-other':'#hs-menu-services')+' a[data-menu-destination]')?.focus({preventScroll:true});
+      if(previousLayout==='accordion'&&focused?.matches('[data-hs-menu-disclosure]')){
+        focused.closest('[data-menu-group]')?.querySelector('[data-menu-destination]')?.focus({preventScroll:true});
+      }
       menu.scrollTop=0;
     }
     function scheduleFit(){
@@ -41,10 +82,11 @@
       fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitMenu();});
     }
     window.addEventListener('resize',scheduleFit,{passive:true});
+    mobileMenu.addEventListener?.('change',scheduleFit);
     document.fonts?.ready.then(scheduleFit);
     toggle.addEventListener('click', () => {
       if (typeof menu.showModal !== 'function') { const home = toggle.closest('header')?.querySelector('.hs-brand'); if (home) location.href = home.href + '#services'; return; }
-      setPane("services"); menu.showModal(); fitMenu(); toggle.setAttribute('aria-expanded','true');
+      setPane("services"); delete menu.dataset.layout; openGroup=null; expandDesktop(); menu.showModal(); fitMenu(); if(navigation)navigation.scrollTop=0; toggle.setAttribute('aria-expanded','true');
       menu.querySelector('[data-hs-menu-close]')?.focus();
     });
     menu.querySelector('[data-hs-menu-close]')?.addEventListener('click', () => menu.close());

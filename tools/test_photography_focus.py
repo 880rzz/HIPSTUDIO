@@ -380,6 +380,9 @@ for route in F['primaryRoutes']:
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
     menu_groups=[a for tag,a in p.tags if tag=='section' and 'data-menu-group' in a]
     assert [a['data-menu-group'] for a in menu_groups]==[n['id'] for n in C['homeNeeds']]+['other'] and all(a['aria-labelledby']=='hs-menu-group-'+a['data-menu-group'] for a in menu_groups)
+    disclosures=[a for tag,a in p.tags if tag=='button' and 'data-hs-menu-disclosure' in a]
+    assert [(a['data-hs-menu-disclosure'],a['aria-controls'],a['aria-expanded']) for a in disclosures]==[(g['data-menu-group'],'hs-menu-links-'+g['data-menu-group'],'true') for g in menu_groups]
+    assert all(any(a.get('id')=='hs-menu-links-'+g['data-menu-group'] for tag,a in p.tags if tag=='div') for g in menu_groups)
     panes=[a for tag,a in p.tags if tag=='button' and 'data-hs-menu-pane' in a]
     assert [(a['data-hs-menu-pane'],a['aria-controls'],a['aria-pressed']) for a in panes]==[('services','hs-menu-services','true'),('other','hs-menu-other','false')]
     menu_links={a['data-menu-destination']:a['href'] for tag,a in p.tags if tag=='a' and 'data-menu-destination' in a}

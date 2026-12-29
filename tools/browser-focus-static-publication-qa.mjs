@@ -89,7 +89,7 @@ try{
           assert.equal(await review.locator('iframe,script').count(),0);
           assert.ok(await review.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1;}));
           const proofArt=await page.locator('.hs-goal-reference-art').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {w:r.width,h:r.height,artW:a.width,artH:a.height,contained:a.right<=r.right+1&&a.left>=r.left-1};});
-          assert.ok(proofArt.artW>0&&proofArt.artH>0&&proofArt.contained,JSON.stringify({path,width,proofArt}));
+          assert.ok(proofArt.artW>0&&proofArt.artH>0&&proofArt.contained&&(width>600||(Math.abs(proofArt.artW-proofArt.w)<2&&Math.abs(proofArt.artW/proofArt.artH-1.25)<.02)),JSON.stringify({path,width,proofArt}));
         }
         const shell=await page.evaluate(()=>{
           const head=document.querySelector('.hs-header .hs-wrap'), f=document.querySelector('.hs-footer');
@@ -147,6 +147,7 @@ try{
           assert.ok(gaps>=-1&&gaps<4,JSON.stringify({path,width,gaps}));
           const gallery=page.locator('.hs-gallery[data-portfolio-gallery]').first();
           if(await gallery.count())assert.equal(await gallery.evaluate(el=>Number(getComputedStyle(el).columnCount)),width>1100?3:width>700?2:1);
+          if(width<=600){const artFit=await page.locator('.hs-service-approach').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {width:r.width,artWidth:a.width,artHeight:a.height,contained:a.left>=r.left-1&&a.right<=r.right+1};});assert.ok(artFit.contained&&Math.abs(artFit.width-artFit.artWidth)<2&&Math.abs(artFit.artWidth/artFit.artHeight-1.25)<.02,JSON.stringify({path,width,artFit}));}
           const heroId=cfg.serviceHeroMedia[key].id;
           assert.equal(await page.locator('[data-portfolio-image="'+heroId+'"]').count(),0);
           assert.equal(await page.locator('[data-hs-direct-contact] .hs-direct-panel a').last().getAttribute('href'),'#request');
@@ -238,8 +239,15 @@ try{
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
       assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
       assert.equal(await menu.locator('[data-menu-group]>.hs-menu-heading:visible').count(),4);
-      assert.equal(await menu.locator('[data-menu-destination]:visible').count(),12);
+      const mobileNavigation=width<=850;
+      if(mobileNavigation)await page.waitForFunction(()=>{const n=document.querySelector('#hs-menu .hs-menu-navigation');return getComputedStyle(n).display==='flex'&&n.clientHeight>0;});
+      assert.equal(await menu.getAttribute('data-layout'),mobileNavigation?'accordion':'expanded');
+      assert.equal(await menu.locator('[data-menu-destination]:visible').count(),mobileNavigation?0:12);
+      assert.equal(await menu.locator('[data-hs-menu-disclosure]:visible').count(),mobileNavigation?4:0);
       assert.equal(await menu.locator('.hs-menu-pane-switch').isVisible(),false);
+      if(mobileNavigation){
+        const centered=await menu.locator('.hs-menu-navigation').evaluate(n=>{const r=n.getBoundingClientRect(),groups=[...n.querySelectorAll('[data-hs-menu-disclosure]')].map(b=>b.getBoundingClientRect());return {center:Math.abs((groups[0].top-r.top)-(r.bottom-groups.at(-1).bottom))<4,rows:groups.every((g,i)=>g.height>=43.5&&g.left>=r.left&&g.right<=r.right+1&&(!i||g.top>=groups[i-1].bottom))};});assert.ok(centered.center&&centered.rows,JSON.stringify({lang,width,centered}));
+      }
       const geometry=await menu.evaluate(n=>({
         overflow:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1,
         linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
@@ -253,7 +261,13 @@ try{
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
         if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
       }
-      assert.ok(await menu.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})),`Every destination initially visible and touch-sized: ${lang}/${width}`);
+      if(mobileNavigation){
+        const groups=menu.locator('[data-hs-menu-disclosure]');
+        for(let i=0;i<4;i++){const control=groups.nth(i);await control.focus();await page.keyboard.press('Enter');assert.equal(await control.getAttribute('aria-expanded'),'true');assert.equal(await menu.locator('[data-hs-menu-disclosure][aria-expanded=true]').count(),1);const links=menu.locator('[data-menu-destination]:visible');assert.equal(await links.count(),i===3?6:2);assert.ok(await links.evaluateAll(ns=>ns.every((a,j)=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&(!j||r.top>=ns[j-1].getBoundingClientRect().bottom-1);}))); }
+        const production=menu.locator('[data-menu-destination="production"]');await production.locator('xpath=ancestor::section[@data-menu-group]').locator('[data-hs-menu-disclosure]').click();
+      }else{
+        assert.ok(await menu.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})),`Every desktop destination initially visible and touch-sized: ${lang}/${width}`);
+      }
       await menu.locator('[data-menu-destination="production"]').focus();assert.ok(await menu.locator('[data-menu-destination="production"]').evaluate(n=>document.activeElement===n));
       await page.keyboard.press('Escape');
       assert.equal(await menu.evaluate(n=>n.open),false);
@@ -282,10 +296,15 @@ try{
     assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('[data-hs-menu-open]').click();
-    await page.locator('#hs-menu [data-menu-destination="references"]').click();
+    const refs=page.locator('#hs-menu [data-menu-destination="references"]');
+    if(!(await refs.isVisible()))await page.locator('#hs-menu [data-hs-menu-disclosure="other"]').click();
+    await refs.click();
     assert.equal(new URL(page.url()).pathname,cfg.routes.references[lang]);
   }
-  // Ordinary compact and landscape menus expose all destinations immediately.
+  // Phone portrait and landscape use the centered single-column accordion.
+  // Very short displays scroll only the navigation pane; every link remains
+  // reachable and touch-sized, while the top bar and all main rows are available.
+  // Desktop retains its established expanded layout/fit-based compact fallback.
   // Only short narrow windows use the explicit two-pane, keyboard-operable
   // choice so 44px targets remain reachable without a scrolling overlay.
   for(const lang of ['hu','en','de']){
@@ -294,6 +313,21 @@ try{
       await page.setViewportSize(viewport);await page.goto(origin+cfg.routes.home[lang]);
       const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
       const tiny=await menu.evaluate(n=>n.dataset.compact==='true'),links=menu.locator('[data-menu-destination]:visible');
+      if(viewport.width<=850){
+        await page.waitForFunction(()=>{const n=document.querySelector('#hs-menu .hs-menu-navigation');return getComputedStyle(n).display==='flex'&&n.clientHeight>0;});
+        assert.equal(await menu.getAttribute('data-layout'),'accordion');assert.equal(tiny,false);assert.equal(await links.count(),0);
+        const controls=menu.locator('[data-hs-menu-disclosure]:visible');assert.equal(await controls.count(),4);
+        const nav=menu.locator('.hs-menu-navigation');assert.ok(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1));
+        assert.ok(await controls.evaluateAll(ns=>ns.every((a,j)=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&(!j||r.top>=ns[j-1].getBoundingClientRect().bottom-1);})));
+        for(let i=0;i<4;i++){
+          const control=controls.nth(i);await control.scrollIntoViewIfNeeded();await control.focus();await page.keyboard.press('Enter');
+          assert.equal(await control.getAttribute('aria-expanded'),'true');assert.equal(await menu.locator('[data-hs-menu-disclosure][aria-expanded=true]').count(),1);assert.equal(await links.count(),i===3?6:2);
+          assert.ok(await nav.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+          for(let j=0;j<await links.count();j++){const link=links.nth(j);await link.scrollIntoViewIfNeeded();assert.ok(await link.evaluate(a=>{const r=a.getBoundingClientRect(),s=a.closest('.hs-menu-navigation').getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=s.top-1&&r.bottom<=s.bottom+1;}));}
+        }
+        await controls.last().scrollIntoViewIfNeeded();await controls.last().click();assert.equal(await links.count(),0);
+        await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);continue;
+      }
       const fits=()=>menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1);
       const touchFits=()=>links.evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;}));
       const wouldOverflow=await menu.evaluate(n=>{const mode=n.dataset.compact;n.dataset.compact='false';const overflow=n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1;n.dataset.compact=mode;return overflow;});
@@ -313,16 +347,16 @@ try{
     // siblings or a vertical scrollbar at the smallest supported touch viewport.
     await page.setViewportSize({width:320,height:320});await page.goto(origin+cfg.routes.trust[lang]);
     await page.locator('[data-hs-menu-open]').click();const trustMenu=page.locator('#hs-menu');
-    await trustMenu.locator('[data-hs-menu-pane=other]').click();
+    await trustMenu.locator('[data-hs-menu-disclosure=other]').click();
     assert.ok(await trustMenu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1));
     assert.equal(await trustMenu.locator('[data-menu-destination=trust]').getAttribute('aria-current'),'page');
     assert.ok(await trustMenu.locator('[data-menu-destination]:visible').evaluateAll(ns=>ns.length===6&&ns.every(a=>a.getBoundingClientRect().height>=43.5)));
     await page.keyboard.press('Escape');
-    await page.setViewportSize({width:667,height:375});await page.goto(origin+cfg.routes.home[lang]);
+    await page.setViewportSize({width:1024,height:900});await page.goto(origin+cfg.routes.home[lang]);
     const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu'),reference=menu.locator('[data-menu-destination="references"]');await reference.focus();
-    await page.setViewportSize({width:320,height:320});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='true');
-    assert.equal(await menu.locator('[data-hs-menu-pane=other]').getAttribute('aria-pressed'),'true');assert.ok(await reference.evaluate(n=>document.activeElement===n&&n.getBoundingClientRect().height>=44));
-    await page.setViewportSize({width:667,height:375});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='false');
+    await page.setViewportSize({width:320,height:568});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.layout==='accordion');
+    assert.equal(await menu.locator('[data-hs-menu-disclosure=other]').getAttribute('aria-expanded'),'true');assert.ok(await reference.evaluate(n=>document.activeElement===n&&n.getBoundingClientRect().height>=44));
+    await page.setViewportSize({width:1024,height:900});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.layout==='expanded');
     assert.equal(await menu.locator('[data-menu-destination]:visible').count(),12);assert.ok(await reference.evaluate(n=>document.activeElement===n));
     await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
   }
