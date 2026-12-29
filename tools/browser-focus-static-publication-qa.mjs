@@ -89,7 +89,7 @@ try{
           assert.equal(await review.locator('iframe,script').count(),0);
           assert.ok(await review.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+1;}));
           const proofArt=await page.locator('.hs-goal-reference-art').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {w:r.width,h:r.height,artW:a.width,artH:a.height,contained:a.right<=r.right+1&&a.left>=r.left-1};});
-          assert.ok(proofArt.artW>0&&proofArt.artH>0&&proofArt.contained,JSON.stringify({path,width,proofArt}));
+          assert.ok(proofArt.artW>0&&proofArt.artH>0&&proofArt.contained&&(width>600||(Math.abs(proofArt.artW-proofArt.w)<2&&Math.abs(proofArt.artW/proofArt.artH-1.25)<.02)),JSON.stringify({path,width,proofArt}));
         }
         const shell=await page.evaluate(()=>{
           const head=document.querySelector('.hs-header .hs-wrap'), f=document.querySelector('.hs-footer');
@@ -147,6 +147,7 @@ try{
           assert.ok(gaps>=-1&&gaps<4,JSON.stringify({path,width,gaps}));
           const gallery=page.locator('.hs-gallery[data-portfolio-gallery]').first();
           if(await gallery.count())assert.equal(await gallery.evaluate(el=>Number(getComputedStyle(el).columnCount)),width>1100?3:width>700?2:1);
+          if(width<=600){const artFit=await page.locator('.hs-service-approach').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {width:r.width,artWidth:a.width,artHeight:a.height,contained:a.left>=r.left-1&&a.right<=r.right+1};});assert.ok(artFit.contained&&Math.abs(artFit.width-artFit.artWidth)<2&&Math.abs(artFit.artWidth/artFit.artHeight-1.25)<.02,JSON.stringify({path,width,artFit}));}
           const heroId=cfg.serviceHeroMedia[key].id;
           assert.equal(await page.locator('[data-portfolio-image="'+heroId+'"]').count(),0);
           assert.equal(await page.locator('[data-hs-direct-contact] .hs-direct-panel a').last().getAttribute('href'),'#request');

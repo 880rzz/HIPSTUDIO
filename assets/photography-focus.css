@@ -1336,3 +1336,13 @@ body.hs-focus{font-size:clamp(1rem,.12vw + .97rem,1.05rem);line-height:1.7;lette
 .hs-menu[data-layout=accordion] .hs-menu-panel .hs-menu-link[aria-current]{padding-inline:12px 50px}
 @media(max-height:500px){.hs-menu[data-layout=accordion] .hs-menu-navigation{gap:4px;padding-block:6px}.hs-menu[data-layout=accordion] .hs-menu-grid,.hs-menu[data-layout=accordion] .hs-menu-other-nav{gap:4px}.hs-menu[data-layout=accordion] .hs-menu-disclosure{min-height:44px;padding-block:7px}}
 @media(forced-colors:active){.hs-menu[data-layout=accordion] .hs-menu-disclosure{background:Canvas;color:CanvasText}.hs-menu[data-layout=accordion] .hs-menu-disclosure-indicator{border-color:ButtonText}.hs-menu[data-layout=accordion] .hs-menu-disclosure:focus-visible{outline-color:Highlight}}
+
+/* A standalone editorial illustration on a phone should occupy the available
+   content width rather than sit as a small thumbnail in an otherwise empty
+   row. Card icons stay compact; authentic photo/video dimensions are untouched. */
+@media(max-width:600px){
+  .hs-focus main .hs-goal-reference-art{grid-template-columns:minmax(0,1fr);justify-items:center;width:100%;margin-bottom:0}
+  .hs-focus main .hs-goal-reference-art .hs-pop-art{width:100%;max-width:none;justify-self:center;height:auto;aspect-ratio:5/4}
+  .hs-focus main .hs-service-approach{grid-template-columns:minmax(0,1fr);gap:clamp(20px,5vw,32px)}
+  .hs-focus main .hs-service-approach .hs-pop-art{width:100%;max-width:none;justify-self:center;height:auto;aspect-ratio:5/4}
+}
