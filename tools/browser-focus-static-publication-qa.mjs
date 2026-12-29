@@ -10,11 +10,13 @@ const failures=[];let renders=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
-  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];let allowVideoActivation=false;
+  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;
+  const filmChannel='https://www.youtube.com/@wearehipstudio';
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
-      if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&['/embed/gnuMDSWR_tg','/embed/RVE_xd3w85k','/embed/5dO3g7lculM'].includes(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
+      if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&['/embed/gnuMDSWR_tg', '/embed/RVE_xd3w85k', '/embed/5dO3g7lculM', '/embed/GooCO3eKhGY', '/embed/wsXrV4Qk3Gg', '/embed/KctuwhkvE38', '/embed/v_ZXeTURNFc', '/embed/oIPHuW3RRTk', '/embed/JYCrX-lnQ0Y'].includes(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
+      if(allowChannelActivation&&route.request().isNavigationRequest()&&u.href===filmChannel){approvedChannelNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Official channel target fixture</title><h1>HIPStudio</h1>'});}
       if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
       externalRequests.push(u.href);return route.abort();}
     return route.continue();
@@ -88,6 +90,13 @@ try{
         if(cfg.serviceGroups.includes(key)){
           const photoFrame=page.locator('.hs-hero-layout figure.hs-hero-visual').first();
           assert.equal(await photoFrame.evaluate(n=>getComputedStyle(n).borderTopWidth),'0px',`Frameless hero: ${path} @ ${width}`);
+          if(key==='event'||key==='production'){
+            const cards=page.locator('[data-hs-video]');assert.equal(await cards.count(),key==='event'?4:8);
+            assert.equal(await page.locator('[data-hs-video] iframe').count(),0);
+            const meta=await page.locator('.hs-video-meta').allTextContents();
+            assert.equal(meta.length,key==='event'?4:8);
+            assert.ok(meta.every(m=>!(/\b\d{4}-\d{2}-\d{2}\b/.test(m))));
+          }
           if(key==='event'){
             const video=page.locator('[data-hs-video=gnuMDSWR_tg]');assert.equal(await video.count(),1);
             assert.equal(await video.locator('iframe').count(),0,'No iframe before explicit click');
@@ -109,8 +118,11 @@ try{
           assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
           assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
           assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)),cfg.routes.references[lang]));
-          assert.equal(await page.locator('.hs-hero-copy a[href="'+cfg.routes.references[lang]+'"]').count(),1);
-          assert.equal(await page.locator('.hs-section-nav a[href="'+cfg.routes.references[lang]+'"]').count(),1);
+          const referenceTarget=key==='production'?filmChannel:cfg.routes.references[lang];
+          for(const selector of ['.hs-hero-copy','.hs-section-nav']){
+            const link=page.locator(selector+' a[href="'+referenceTarget+'"]');assert.equal(await link.count(),1);
+            if(key==='production'){assert.equal(await link.getAttribute('target'),'_blank');assert.deepEqual((await link.getAttribute('rel')).split(' ').sort(),['noopener','noreferrer']);assert.ok((await link.textContent()).includes('YouTube'));assert.equal(await page.locator(selector+' a[href="'+cfg.routes.references[lang]+'"]').count(),0);}
+          }
           assert.equal(await page.locator('.hs-service-contact-info').count(),0);
           const hero=await page.locator('[data-service-stage=attention] figure.hs-hero-visual img').evaluate(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,fit:getComputedStyle(i).objectFit}});
           assert.ok(Math.abs(hero.w-hero.h)<2&&hero.fit==='cover',JSON.stringify({path,width,hero}));
@@ -195,8 +207,9 @@ try{
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
       assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
-      assert.equal(await menu.locator('details[data-menu-fold][open]').count(),0);
-      assert.equal(await menu.locator('details[data-menu-fold]>summary').count(),4);
+      assert.equal(await menu.locator('[data-menu-group]>.hs-menu-heading:visible').count(),4);
+      assert.equal(await menu.locator('[data-menu-destination]:visible').count(),12);
+      assert.equal(await menu.locator('.hs-menu-pane-switch').isVisible(),false);
       const geometry=await menu.evaluate(n=>({
         overflow:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1,
         linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
@@ -208,12 +221,8 @@ try{
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
         if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
       }
-      for(const foldId of ['appearance','content','live','other']){
-        const fold=menu.locator('details[data-menu-fold="'+foldId+'"]');await fold.locator('summary').click();
-        assert.equal(await fold.evaluate(n=>n.open),true);assert.equal(await menu.locator('details[data-menu-fold][open]').count(),1);
-        assert.ok(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1),`Expanded menu must fit: ${lang}/${width}/${foldId}`);
-        assert.ok(await fold.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})));
-      }
+      assert.ok(await menu.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})),`Every destination initially visible and touch-sized: ${lang}/${width}`);
+      await menu.locator('[data-menu-destination="production"]').focus();assert.ok(await menu.locator('[data-menu-destination="production"]').evaluate(n=>document.activeElement===n));
       await page.keyboard.press('Escape');
       assert.equal(await menu.evaluate(n=>n.open),false);
       assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
@@ -225,44 +234,52 @@ try{
     assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('[data-hs-menu-open]').click();
-    await page.locator('#hs-menu [data-menu-fold=other]>summary').click();
     await page.locator('#hs-menu [data-menu-destination="references"]').click();
     assert.equal(new URL(page.url()).pathname,cfg.routes.references[lang]);
   }
-  // All four categories and their twelve existing destinations remain reachable
-  // in short landscape windows without vertically scrolling the menu. The
-  // active summary is the return control, with an explicit localized hint.
+  // Ordinary compact and landscape menus expose all destinations immediately.
+  // Only short narrow windows use the explicit two-pane, keyboard-operable
+  // choice so 44px targets remain reachable without a scrolling overlay.
   for(const lang of ['hu','en','de']){
-    for(const viewport of [{width:568,height:320},{width:667,height:375},{width:844,height:390},{width:1024,height:400},{width:1440,height:430}]){
+    const viewports=[{width:320,height:568,compact:false},{width:667,height:375,compact:false},{width:844,height:390,compact:false},{width:1024,height:400,compact:false},{width:1440,height:430,compact:false},{width:568,height:320,compact:true},{width:320,height:320,compact:true},{width:580,height:320,compact:true},{width:579,height:401,compact:true},{width:600,height:320,compact:true},{width:580,height:400,compact:false},{width:640,height:360,compact:false}];
+    for(const {compact:expectedCompact,...viewport} of viewports){
       await page.setViewportSize(viewport);await page.goto(origin+cfg.routes.home[lang]);
       const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
-      const summaries=menu.locator('details[data-menu-fold]>summary');
-      assert.equal(await summaries.filter({visible:true}).count(),4);
-      assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Landscape overview: ${lang}/${JSON.stringify(viewport)}`);
-      for(const foldId of ['appearance','content','live','other']){
-        const fold=menu.locator('[data-menu-fold="'+foldId+'"]'),summary=fold.locator('summary');await summary.focus();await page.keyboard.press('Enter');
-        assert.equal(await fold.evaluate(n=>n.open),true);assert.equal(await summaries.filter({visible:true}).count(),1);
-        assert.ok(await fold.locator('.hs-menu-back').isVisible());
-        assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Landscape expanded: ${lang}/${JSON.stringify(viewport)}/${foldId}`);
-        assert.ok(await fold.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})));
-        await summary.focus();await page.keyboard.press('Enter');assert.equal(await fold.evaluate(n=>n.open),false);assert.equal(await summaries.filter({visible:true}).count(),4);
+      const tiny=await menu.evaluate(n=>n.dataset.compact==='true'),links=menu.locator('[data-menu-destination]:visible');
+      const fits=()=>menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1);
+      const touchFits=()=>links.evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;}));
+      const wouldOverflow=await menu.evaluate(n=>{const mode=n.dataset.compact;n.dataset.compact='false';const overflow=n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1;n.dataset.compact=mode;return overflow;});
+      assert.equal(tiny,wouldOverflow,`Fit-based menu mode: ${lang}/${JSON.stringify(viewport)}; nominal compact=${expectedCompact}`);
+      if(viewport.width===320&&viewport.height===568||viewport.width===667&&viewport.height===375)assert.equal(tiny,false,'Normal compact mobile and landscape retain all links');
+      assert.equal(await menu.locator('.hs-menu-pane-switch').isVisible(),tiny);
+      assert.equal(await links.count(),tiny?6:12);
+      assert.ok(await fits(),`Initial menu: ${lang}/${JSON.stringify(viewport)}`);assert.ok(await touchFits());
+      if(tiny){
+        const other=menu.locator('[data-hs-menu-pane=other]');await other.focus();await page.keyboard.press('Enter');
+        assert.equal(await other.getAttribute('aria-pressed'),'true');assert.equal(await links.count(),6);assert.ok(await menu.locator('[data-menu-destination="references"]').isVisible());assert.ok(await fits());assert.ok(await touchFits());
+        const services=menu.locator('[data-hs-menu-pane=services]');await services.focus();await page.keyboard.press('Enter');assert.equal(await services.getAttribute('aria-pressed'),'true');assert.equal(await links.count(),6);assert.ok(await menu.locator('[data-menu-destination="production"]').isVisible());assert.ok(await fits());assert.ok(await touchFits());
       }
       await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).overflowY),'visible');
     }
+    await page.setViewportSize({width:667,height:375});await page.goto(origin+cfg.routes.home[lang]);
+    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu'),reference=menu.locator('[data-menu-destination="references"]');await reference.focus();
+    await page.setViewportSize({width:580,height:320});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='true');
+    assert.equal(await menu.locator('[data-hs-menu-pane=other]').getAttribute('aria-pressed'),'true');assert.ok(await reference.evaluate(n=>document.activeElement===n&&n.getBoundingClientRect().height>=44));
+    await page.setViewportSize({width:667,height:375});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='false');
+    assert.equal(await menu.locator('[data-menu-destination]:visible').count(),12);assert.ok(await reference.evaluate(n=>document.activeElement===n));
+    await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
   }
   for(const lang of ['hu','en','de']){
-    await page.setViewportSize({width:320,height:568});await page.goto(origin+cfg.routes.home[lang]);
-    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
-    for(const foldId of ['appearance','content','live','other']){const fold=menu.locator('[data-menu-fold="'+foldId+'"]');await fold.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await menu.locator('details[data-menu-fold][open]').count(),1);assert.ok(await menu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1),`Short phone menu: ${lang}/${foldId}`);}
-    await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).overflowY),'visible');
     await page.setViewportSize({width:390,height:844});
     const hits=[];const observe=req=>hits.push(new URL(req.url()).pathname);page.on('request',observe);await page.goto(origin+cfg.routes.references[lang],{waitUntil:'load'});
     const galleries=page.locator('[data-reference-gallery]');assert.equal(await galleries.count(),3);assert.equal(await page.locator('[data-reference-gallery][open]').count(),0);
-    assert.deepEqual(await galleries.evaluateAll(ns=>ns.map(n=>[n.dataset.referenceGallery,n.querySelectorAll('[data-portfolio-image]').length])),[['portrait',36],['brand',80],['event',27]]);
+    assert.deepEqual(await galleries.evaluateAll(ns=>ns.map(n=>[n.dataset.referenceGallery,n.querySelectorAll('[data-portfolio-image]').length])),[['portrait',36],['brand',80],['event',28]]);
+    assert.equal(await page.locator('main .hs-hero img').count(),0,'Reference hero uses decorative line art only');
+    assert.equal(await page.locator('[data-reference-gallery=event] [data-portfolio-image=commercial-11]').count(),1,'Former hero photograph is retained in the event accordion');
     assert.equal(await page.locator('[data-reference-gallery] img:visible').count(),0);assert.ok(await galleries.locator('img').evaluateAll(ns=>ns.every(n=>n.loading==='lazy')));
     await page.waitForLoadState('networkidle');
     const galleryOnlyPaths=await page.evaluate(()=>{const paths=n=>[n.getAttribute('src'),...(n.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(' ')[0])].filter(Boolean);const all=[...document.images],inside=new Set(all.filter(n=>n.closest('[data-reference-gallery]')).flatMap(paths)),outside=new Set(all.filter(n=>!n.closest('[data-reference-gallery]')).flatMap(paths));return [...inside].filter(p=>!outside.has(p));});
-    assert.ok(galleryOnlyPaths.length>143);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
+    assert.ok(galleryOnlyPaths.length>144);assert.deepEqual(hits.filter(p=>galleryOnlyPaths.includes(p)),[],`No gallery-exclusive image is requested while collapsed: ${lang}`);
     const sample=galleries.first().locator('img').first();
     await galleries.first().locator(':scope > summary').click();
     await page.waitForFunction(()=>{const n=document.querySelector('[data-reference-gallery=portrait]');return n.open&&[...n.querySelectorAll('.hs-reference-gallery-content>.hs-gallery>figure')].every(f=>{const r=f.getBoundingClientRect();return r.width>0&&r.height>0;});});
@@ -323,7 +340,7 @@ try{
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);
   assert.equal(externalRequests.length,0,JSON.stringify(externalRequests.slice(0,5)));
-  for(const [key,id] of [['event','gnuMDSWR_tg'],['event','RVE_xd3w85k'],['production','5dO3g7lculM']]){
+  for(const [key,id] of [['event', 'gnuMDSWR_tg'], ['event', 'RVE_xd3w85k'], ['production', '5dO3g7lculM'], ['production', 'GooCO3eKhGY'], ['production', 'wsXrV4Qk3Gg'], ['production', 'KctuwhkvE38'], ['production', 'v_ZXeTURNFc'], ['production', 'oIPHuW3RRTk'], ['production', 'JYCrX-lnQ0Y']]){
     await page.goto(origin+cfg.routes[key].hu);const block=page.locator('[data-hs-video="'+id+'"]');assert.equal(await block.count(),1);assert.equal(await block.locator('iframe').count(),0);assert.deepEqual(externalRequests,[]);
     allowVideoActivation=true;const pre=approvedVideoNavigations.length;const playerUrl='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
     await Promise.all([page.waitForRequest(r=>r.url()===playerUrl),block.locator('[data-hs-video-open]').click()]);const iframe=block.locator('iframe');assert.equal(await iframe.count(),1);
@@ -331,7 +348,18 @@ try{
     await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
     await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
   }
-  assert.equal(approvedVideoNavigations.length,3);assert.deepEqual(externalRequests,[]);
+  assert.equal(approvedVideoNavigations.length,9);assert.deepEqual(externalRequests,[]);
+  for(const lang of ['hu','en','de']){
+    await page.goto(origin+cfg.routes.production[lang]);allowChannelActivation=true;
+    for(const selector of ['.hs-hero-copy','.hs-section-nav']){
+      const link=page.locator(selector+' a[href="'+filmChannel+'"]');const count=approvedChannelNavigations.length;
+      const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+      await popup.waitForLoadState('domcontentloaded');assert.equal(popup.url(),filmChannel);assert.equal(await popup.title(),'Official channel target fixture');
+      assert.equal(approvedChannelNavigations.length,count+1);await popup.close();
+    }
+    allowChannelActivation=false;assert.equal(new URL(page.url()).pathname,cfg.routes.production[lang]);assert.deepEqual(externalRequests,[]);
+  }
+  assert.equal(approvedChannelNavigations.length,6);
   assert.deepEqual(failures,[]);
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);
 }finally{await browser.close();}

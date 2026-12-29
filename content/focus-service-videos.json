@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28",
+  "version": "2026-12-29",
   "channelUrl": "https://www.youtube.com/@wearehipstudio",
   "records": [
     {
@@ -105,6 +105,90 @@
       "referenceId": "reference-film-5aL6x-ghEpI",
       "datePublished": "2019-01-20",
       "thumbnailUrl": "https://i.ytimg.com/vi/5aL6x-ghEpI/hqdefault.jpg"
+    },
+    {
+      "id": "GooCO3eKhGY",
+      "title": "KőrösPack csomagológép",
+      "service": "production",
+      "durationSeconds": 149,
+      "duration": "PT2M29S",
+      "watchUrl": "https://www.youtube.com/watch?v=GooCO3eKhGY",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official oEmbed, metadata verified 2026-12-29; publication date from official watch-page metadata (calendar date only, not event date or exact upload time). Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": null,
+      "datePublished": "2019-01-20",
+      "thumbnailUrl": "https://i.ytimg.com/vi/GooCO3eKhGY/hqdefault.jpg"
+    },
+    {
+      "id": "wsXrV4Qk3Gg",
+      "title": "Daalarna Hallstatt Werk Video full version",
+      "service": "production",
+      "durationSeconds": 199,
+      "duration": "PT3M19S",
+      "watchUrl": "https://www.youtube.com/watch?v=wsXrV4Qk3Gg",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official oEmbed, metadata verified 2026-12-29; publication date from official watch-page metadata (calendar date only, not event date or exact upload time). Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": null,
+      "datePublished": "2019-01-20",
+      "thumbnailUrl": "https://i.ytimg.com/vi/wsXrV4Qk3Gg/hqdefault.jpg"
+    },
+    {
+      "id": "KctuwhkvE38",
+      "title": "Raktár BáR | Bazilika, Hercegprímás u. 12.",
+      "service": "production",
+      "durationSeconds": 42,
+      "duration": "PT0M42S",
+      "watchUrl": "https://www.youtube.com/watch?v=KctuwhkvE38",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official oEmbed, metadata verified 2026-12-29; publication date from official watch-page metadata (calendar date only, not event date or exact upload time). Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": "reference-film-KctuwhkvE38",
+      "datePublished": "2020-11-18",
+      "thumbnailUrl": "https://i.ytimg.com/vi/KctuwhkvE38/hqdefault.jpg"
+    },
+    {
+      "id": "v_ZXeTURNFc",
+      "title": "Apollo Tennis Team Short Film",
+      "service": "production",
+      "durationSeconds": 141,
+      "duration": "PT2M21S",
+      "watchUrl": "https://www.youtube.com/watch?v=v_ZXeTURNFc",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official watch-page metadata verified 2026-12-29; existing archive reference ID and exact watch URL retained rather than a duplicate upload. Publication date is a calendar date, not event date or exact upload time. Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": "reference-film-v_ZXeTURNFc",
+      "datePublished": "2020-11-18",
+      "thumbnailUrl": "https://i.ytimg.com/vi/v_ZXeTURNFc/hqdefault.jpg"
+    },
+    {
+      "id": "oIPHuW3RRTk",
+      "title": "B - 3 Racing Official trailer",
+      "service": "production",
+      "durationSeconds": 130,
+      "duration": "PT2M10S",
+      "watchUrl": "https://www.youtube.com/watch?v=oIPHuW3RRTk",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official oEmbed, metadata verified 2026-12-29; publication date from official watch-page metadata (calendar date only, not event date or exact upload time). Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": "reference-film-oIPHuW3RRTk",
+      "datePublished": "2020-11-18",
+      "thumbnailUrl": "https://i.ytimg.com/vi/oIPHuW3RRTk/hqdefault.jpg"
+    },
+    {
+      "id": "JYCrX-lnQ0Y",
+      "title": "HUMORTECHNIKUM PROMO  2013",
+      "service": "production",
+      "durationSeconds": 36,
+      "duration": "PT0M36S",
+      "watchUrl": "https://www.youtube.com/watch?v=JYCrX-lnQ0Y",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "source": "Official HIPStudio YouTube channel video listing and official oEmbed, metadata verified 2026-12-29; publication date from official watch-page metadata (calendar date only, not event date or exact upload time). Player availability not independently verified. No moving media or audio copied.",
+      "referenceId": "reference-film-JYCrX-lnQ0Y",
+      "datePublished": "2020-11-18",
+      "thumbnailUrl": "https://i.ytimg.com/vi/JYCrX-lnQ0Y/hqdefault.jpg"
     }
   ]
 }

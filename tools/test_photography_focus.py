@@ -39,9 +39,9 @@ assert all(x['creator']['name'] in ('Bánhalmi Norbert','Deák András','Speier 
 assert F['supplementalPortfolioCount']==94
 gallery_ids=F['serviceGalleryIds']
 reference_gallery_ids=F['referenceGalleryIds']
-assert list(reference_gallery_ids)==['portrait','brand','event'] and [len(v) for v in reference_gallery_ids.values()]==[36,80,27]
-assert reference_gallery_ids=={k:[i for i in gallery_ids[k] if i!=C['editorialPhotos']['referencesHero']] for k in ('portrait','brand','event')}
-reference_ids=[id for ids in reference_gallery_ids.values() for id in ids];assert len(reference_ids)==len(set(reference_ids))==143
+assert list(reference_gallery_ids)==['portrait','brand','event'] and [len(v) for v in reference_gallery_ids.values()]==[36,80,28]
+assert reference_gallery_ids=={k:gallery_ids[k] for k in ('portrait','brand','event')} and 'commercial-11' in reference_gallery_ids['event']
+reference_ids=[id for ids in reference_gallery_ids.values() for id in ids];assert len(reference_ids)==len(set(reference_ids))==144
 for k,ids in gallery_ids.items():
     expected_extra={r['id'] for r in partner_by_id.values() if r['service']==k}
     hero=C['serviceHeroMedia'].get(k,{}).get('id')
@@ -156,7 +156,7 @@ hero_record=partner_by_id[C['serviceHeroMedia']['portrait']['id']]
 assert hero_record['variants'][-1]['file']=='bn-banhalmi-executive-portrait-07-vertical-balanced-939.webp'
 assert hero_record['sourceDimensions']==[939,1399] and hero_record['creditText']=='Bánhalmi Norbert / HIPStudio'
 VIDEOS=json.loads((R/'content/focus-service-videos.json').read_text())['records']
-assert [(r['id'],r['title'],r['durationSeconds'],r['datePublished']) for r in VIDEOS]==[('gnuMDSWR_tg','HIPStudio ShowReel',88,'2019-01-20'),('RVE_xd3w85k','Dell Partner Awards',215,'2020-11-18'),('KsIfME9_Euw','BP RG EB EVENT FILM 2017',247,'2020-11-18'),('KeLVKz1jmgg','WorldSkills Kazan 2019 Összefoglaló',229,'2020-05-27'),('5dO3g7lculM','BME  Audi TT based vehicle simulator system  PROMO',131,'2020-11-18'),('5aL6x-ghEpI','FDF image Movie 2017',285,'2019-01-20')]
+assert [(r['id'],r['title'],r['durationSeconds'],r['datePublished']) for r in VIDEOS]==[('gnuMDSWR_tg','HIPStudio ShowReel',88,'2019-01-20'),('RVE_xd3w85k','Dell Partner Awards',215,'2020-11-18'),('KsIfME9_Euw','BP RG EB EVENT FILM 2017',247,'2020-11-18'),('KeLVKz1jmgg','WorldSkills Kazan 2019 Összefoglaló',229,'2020-05-27'),('5dO3g7lculM','BME  Audi TT based vehicle simulator system  PROMO',131,'2020-11-18'),('5aL6x-ghEpI','FDF image Movie 2017',285,'2019-01-20'),('GooCO3eKhGY', 'KőrösPack csomagológép', 149, '2019-01-20'),('wsXrV4Qk3Gg', 'Daalarna Hallstatt Werk Video full version', 199, '2019-01-20'),('KctuwhkvE38', 'Raktár BáR | Bazilika, Hercegprímás u. 12.', 42, '2020-11-18'),('v_ZXeTURNFc', 'Apollo Tennis Team Short Film', 141, '2020-11-18'),('oIPHuW3RRTk', 'B - 3 Racing Official trailer', 130, '2020-11-18'),('JYCrX-lnQ0Y', 'HUMORTECHNIKUM PROMO  2013', 36, '2020-11-18')]
 assert all(r['channelUrl']=='https://www.youtube.com/@wearehipstudio' and r['watchUrl']=='https://www.youtube.com/watch?v='+r['id'] for r in VIDEOS)
 poster=VIDEOS[0]['poster'];assert len(rights['verifiedVideoThumbnails'])==1 and rights['verifiedVideoThumbnails'][0]['creditText']=='HIPStudio'
 assert sha256((D/'assets/focus-service-videos'/poster['file']).read_bytes()).hexdigest()==poster['sha256']
@@ -165,6 +165,13 @@ for lang in ('hu','en','de'):
         route=C['routes'][key][lang];html=(D/route.strip('/')/'index.html').read_text();nodes=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
         expected=[r for r in VIDEOS if r['service']==key];assert re.findall(r'data-hs-video="([^"]+)"',html)==[r['id'] for r in expected]
         assert '<iframe' not in html and 'autoplay=1' not in html
+        assert len(expected)==(4 if key=='event' else 8)
+        visible_meta=re.findall(r'<span class="hs-video-meta">([^<]+)</span>',html)
+        assert len(visible_meta)==len(expected)
+        assert all(not re.search(r'\b\d{4}-\d{2}-\d{2}\b',m) for m in visible_meta)
+        assert all(record['datePublished'] not in meta for record,meta in zip(expected,visible_meta))
+        assert not any(x in html for x in ('A dátum a közzététel napja','Dates are publication dates','Die Daten beziehen sich auf die Veröffentlichung'))
+        assert {n['url'] for n in nodes if n.get('@type')=='VideoObject'}=={r['watchUrl'] for r in expected}
         for r in expected:
             n=next(n for n in nodes if n.get('@type')=='VideoObject' and n.get('url')==r['watchUrl'])
             assert n['name']==r['title'] and n['uploadDate']==r['datePublished'] and n['duration']==r['duration'] and n['embedUrl']=='https://www.youtube-nocookie.com/embed/'+r['id']
@@ -300,7 +307,17 @@ for route in F['primaryRoutes']:
     assert 'vatID' not in org
     if route in {'/hu/impresszum/','/en/legal-notice/','/de/impressum/'}:
         assert org['taxID']==C['operator']['taxNumber']=='14513938-1-42' and '14513938-1-42' in html and C['operator']['taxVerification']['source'] in html
-    else:assert 'taxID' not in org
+        legal_lang=route.strip('/').split('/')[0]
+        partnership=re.search(r'<section[^>]*id="professional-partnerships"[^>]*>(.*?)</section>',html,re.S).group(1)
+        assert '<a ' not in partnership and '<img' not in partnership and '<iframe' not in partnership
+        names={'hu':('Tóth László Rudolf','Deák András','Speier Vikó','Bánhalmi Norbert','Szabó-Gamos Attila'),'en':('László Rudolf Tóth','András Deák','Vikó Speier','Norbert Bánhalmi','Attila Szabó-Gamos'),'de':('László Rudolf Tóth','András Deák','Vikó Speier','Norbert Bánhalmi','Attila Szabó-Gamos')}
+        assert all(n in partnership for n in names[legal_lang])
+        assert all(n in partnership for n in ('BANHALMI Photography','VIPACH Budapest','OM SYSTEM','Hipstudió Kft.'))
+        legal_bounds={'hu':('Szakmai partnerségek','jogilag elkülönül','nem jelent közös tulajdont, munkaviszonyt vagy közös adatkezelést','ajánlatban, szerződésben és számlán'),'en':('Professional partnerships','legally separate','does not in itself imply common ownership, employment or joint controllership','proposal, contract and invoice'),'de':('Fachliche Partnerschaften','rechtlich','weder gemeinsame Eigentumsverhältnisse noch ein Arbeitsverhältnis oder eine gemeinsame datenschutzrechtliche Verantwortlichkeit','Angebot, Vertrag und auf der Rechnung')}
+        assert all(x in partnership for x in legal_bounds[legal_lang])
+    else:
+        assert 'taxID' not in org
+        assert 'id="professional-partnerships"' not in html
     lang=route.strip('/').split('/')[0]
     studio=next(x for x in graph if x.get('@id')=='https://www.hipstudio.hu/#budapest-studio')
     assert studio['description']==C['studioRelationship']['description'][lang]
@@ -344,8 +361,10 @@ for route in F['primaryRoutes']:
         assert C['positioning'][lang] not in main
     assert 'data-hs-menu-open' in html and 'id="hs-menu"' in html
     assert set(re.findall(r'data-menu-destination="([^"]+)"',html))==set(F['serviceGroups'])|{'home','references','partners','about','contact','trust'},route
-    menu_folds=[a for tag,a in p.tags if tag=='details' and 'data-menu-fold' in a]
-    assert [a['data-menu-fold'] for a in menu_folds]==[n['id'] for n in C['homeNeeds']]+['other'] and all(a['name']=='hs-menu-fold' and 'open' not in a for a in menu_folds)
+    menu_groups=[a for tag,a in p.tags if tag=='section' and 'data-menu-group' in a]
+    assert [a['data-menu-group'] for a in menu_groups]==[n['id'] for n in C['homeNeeds']]+['other'] and all(a['aria-labelledby']=='hs-menu-group-'+a['data-menu-group'] for a in menu_groups)
+    panes=[a for tag,a in p.tags if tag=='button' and 'data-hs-menu-pane' in a]
+    assert [(a['data-hs-menu-pane'],a['aria-controls'],a['aria-pressed']) for a in panes]==[('services','hs-menu-services','true'),('other','hs-menu-other','false')]
     menu_links={a['data-menu-destination']:a['href'] for tag,a in p.tags if tag=='a' and 'data-menu-destination' in a}
     assert menu_links=={k:C['routes'][k][lang] for k in F['serviceGroups']+['home','references','partners','about','contact','trust']}
     hero_photos={k:v['id'] for k,v in C['serviceHeroMedia'].items() if v['kind'] in ('photo','portfolio-partner-photo')}
@@ -357,7 +376,7 @@ for route in F['primaryRoutes']:
     cta={'hu':'Meséljen az elképzeléseiről','en':'Tell us about your ideas','de':'Erzählen Sie uns von Ihren Ideen'}[lang]
     assert html.count(cta)==0,(route,'The service closes with a local direct-contact action, not repeated sales copy')
     editorial=C['editorialPhotos']
-    expected_visuals=[] if is_home else [editorial['referencesHero']] if route in C['routes']['references'].values() else [hero_photos[key]] if key in hero_photos else []
+    expected_visuals=[] if is_home or is_reference else [hero_photos[key]] if key in hero_photos else []
     if key=='podcast':
         record=C['podcastEvidence']; assert record['source'] in html and record['description'][lang] in html
         assert any(n.get('@type')=='CreativeWork' and n.get('name')==record['name'] and n.get('citation')==record['source'] and n.get('description')==record['description'][lang] for n in graph)
@@ -534,7 +553,7 @@ for route in F['primaryRoutes']:
         assert [a['data-reference-gallery'] for a in folds]==['portrait','brand','event'] and all('open' not in a and a['name']=='reference-photo-gallery' for a in folds)
         assert len(re.findall(r'class="hs-more-portfolio"',html))==3
         placeholders=[a for tag,a in p.tags if tag=='figure' and 'data-portfolio-image' in a]
-        assert len(placeholders)==143
+        assert len(placeholders)==144
         for a in placeholders:
             v=(by_id|partner_by_id)[a['data-portfolio-image']]['variants'][1]
             assert a['style']==f'--hs-reference-photo-ratio:{v["width"]}/{v["height"]}'
@@ -602,7 +621,14 @@ for route in F['primaryRoutes']:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
         assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','process','request'))
-        assert html.count('href="'+C['routes']['references'][lang]+'"')>=2 and 'hs-service-contact-info' not in html
+        assert 'hs-service-contact-info' not in html
+        if key=='production':
+            channel_links=[attrs for tag,attrs in bp.tags if tag=='a' and attrs.get('href')=='https://www.youtube.com/@wearehipstudio']
+            assert len(channel_links)==2 and all(x.get('target')=='_blank' and set(x.get('rel','').split())=={'noopener','noreferrer'} for x in channel_links)
+            assert not any(tag=='a' and attrs.get('href')==C['routes']['references'][lang] for tag,attrs in bp.tags)
+        else:
+            assert html.count('href="'+C['routes']['references'][lang]+'"')>=2
+            assert not any(tag=='a' and attrs.get('href')=='https://www.youtube.com/@wearehipstudio' for tag,attrs in bp.tags)
         assert 'id="evidence"' in html
     for key, decision in C['buyerDecisions'].items():
         if route in C['routes'][key].values():
