@@ -1,0 +1,14 @@
+{
+  "version": "hipstudio-direct-google-form-link-v2",
+  "endpoint": "https://script.google.com/macros/s/AKfycbwSsk3nCcWN6Xlrgncq9yDBq6kNdYW1ttAVL9bryyeM7dyD8nC8V-C03Gw8z1yxcG58cg/exec",
+  "backendVersion": "10.4",
+  "backendSourceSha256": "e4111ce9f4337e75482af0c93fa0880f874c3e5bfba08497e708f064aed93d13",
+  "backendHealthVerified": true,
+  "ownerPublicationApproved": true,
+  "dualRecipientSendVerified": true,
+  "ownerAliasDestinationConfirmed": true,
+  "infoInboxReceiptIndependentlyVerified": false,
+  "privacyNoticeReviewed": true,
+  "visitorCopySentVerified": true,
+  "visitorCopyInboxVerified": true
+}

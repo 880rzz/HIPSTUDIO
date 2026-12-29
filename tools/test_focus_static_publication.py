@@ -6,14 +6,19 @@ from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 from xml.etree import ElementTree as ET
 import hashlib,json,re
+import focus_google_contact as google_contact
+DIRECT_GOOGLE=google_contact.enabled()
 R=Path(__file__).resolve().parents[1];D=R/'dist-focus-static-publication';S=R/'dist-platform';ORIGIN='https://www.hipstudio.hu'
 approval=json.loads((R/'content/focus-static-publication.json').read_text())
 m=json.loads((D/'platform-build.json').read_text());source=json.loads((S/'platform-build.json').read_text())
 f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRoutes'])
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
-assert f['publicationScope']=='static_email_phone_only' and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
-assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']=='email_phone' and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
+assert f['publicationScope']==('static_google_hosted_contact_link' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
+assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']==google_contact.mode(DIRECT_GOOGLE) and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
+if DIRECT_GOOGLE:
+    q=m['quoteRequest'];assert q['externalGoogleFormLink'] and not q['inlineWebFormPublished'] and q['externalGoogleFormVisitorCopy']=='localized_after_internal_acceptance' and not q['externalGoogleFormVisitorCopyDeliveryGuaranteed'] and q['externalGoogleFormLanguages']==['hu','en','de'] and q['externalGoogleFormNoCustomerDatabase']
+    assert all(google_contact.COPY[l]['contact'] in (D/'llms.txt').read_text() for l in google_contact.LANGS)
 assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
 assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
 assert (D/'robots.txt').read_text()=='User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n'
@@ -43,6 +48,18 @@ for route in primary:
     assert not any(k in ('form','iframe') for k,a in tags)
     contact_route=route in catalog['routes']['contact'].values()
     assert ('data-hs-mailto' in html)==contact_route
+
+    google_links=[a for k,a in tags if k=='a' and 'data-hs-google-contact' in a]
+    assert len(google_links)==(1 if DIRECT_GOOGLE and (contact_route or route in service_routes) else 0),(route,'unexpected Google link')
+    if google_links:
+        a=google_links[0];u=urlsplit(a['href']);from urllib.parse import parse_qs
+        q=parse_qs(u.query);assert set(q)<={'lang','service','goal'} and q['lang']==[route.split('/')[1]]
+        assert u._replace(query='').geturl()==google_contact.config()['endpoint'] and a['target']=='_blank' and a['referrerpolicy']=='no-referrer' and set(a['rel'].split())=={'noopener','noreferrer'}
+        if contact_route:assert set(q)=={'lang'} and 'data-google-contact-primary' in a and 'data-hs-manual-fallback' in html
+        else:
+            service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values())
+            assert q['service']==[service] and q['goal']==[google_contact.SERVICE_GOALS[service]]
+            assert 'hs-google-external-note' in html
     if contact_route:
         assert 'name="goal"' in html and 'name="service"' in html and 'data-hs-prepare-mail disabled' in html and 'Németh Tímea' in html
         assert '/assets/focus-team-portraits/nemeth-timea.webp' in html
@@ -82,7 +99,9 @@ for route in primary:
         file=(D/path.lstrip('/'))
         assert file.is_file() or (file/'index.html').is_file(),(route,v)
     if route in trust|privacy:
-        assert 'no online' in html or 'nincs online' in html or 'nem használ online' in html or 'kein Online-Kontaktformular' in html,route
+        if DIRECT_GOOGLE:
+            l=route.split('/')[1];assert 'Google Apps Script' in html and ('másolat' in html or 'copy' in html or 'Kopie' in html) and ('15 perc' in html or '15 minutes' in html or '15 Minuten' in html or route in trust),route
+        else:assert 'no online' in html or 'nincs online' in html or 'nem használ online' in html or 'kein Online-Kontaktformular' in html,route
 # Sitemaps include exactly the human canonical pages, plus safe photo discovery.
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml','i':'http://www.google.com/schemas/sitemap-image/1.1'}
 root=ET.parse(D/'sitemap.xml').getroot()
@@ -153,7 +172,7 @@ assert (D/'ai.txt').read_text().startswith('HIPStudio public static website')
 for l in ('hu','en','de'):
     r=json.loads((D/f'routes-{l}.json').read_text());assert r['status']=='public_indexable_static' and len(r['routes'])==15
 public_m=json.loads((D/'static-publication.json').read_text())
-assert public_m['primaryRoutes']==45 and public_m['contactMode']=='email_phone' and not any(public_m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
+assert public_m['primaryRoutes']==45 and public_m['contactMode']==google_contact.mode(DIRECT_GOOGLE) and not any(public_m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
 assert public_m['fullBackendAndEdgeRelease']=='separate_gate_remains_closed'
 contact_release=json.loads((R/'content/focus-contact-automatic.json').read_text())
 assert contact_release['productionEnabled'] is False and contact_release['endpoint'] is None and contact_release['sitekey'] is None

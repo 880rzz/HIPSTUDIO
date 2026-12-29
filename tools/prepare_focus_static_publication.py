@@ -8,6 +8,8 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 import hashlib, json, os, re, shutil, subprocess
+import focus_google_contact as google_contact
+DIRECT_GOOGLE=google_contact.enabled()
 
 R=Path(__file__).resolve().parents[1]
 SRC=R/'dist-platform'; DST=R/'dist-focus-static-publication'
@@ -48,6 +50,8 @@ trust_desc={
     'hu':'Hogyan kezeljük a forrásokat, képek jogait és az adatokat? Emberi ellenőrzés, diszkréció, AI-használat és a honlap működése.',
     'en':'How we handle sources, image rights and data: human review, discretion, AI use and how this website works.',
     'de':'Umgang mit Quellen, Bildrechten und Daten: menschliche Kontrolle, Diskretion, KI-Nutzung und Funktionsweise dieser Website.'}
+if DIRECT_GOOGLE:
+    trust_body={l:google_contact.COPY[l]["trust"] for l in langs}
 replacements={}
 for l in langs:
     replacements[journey['trust'][0]['title'][l]]=trust_title[l]
@@ -64,6 +68,23 @@ replacements.update({
  'GitHub Pages hosts the review site. Google Workspace/Gmail handles direct email; the proposed form backend and optional Google Analytics require a verified production configuration before activation. Analytics requires separate consent and does not run in preview. Processor agreements and any transfer mechanisms must be checked before activation.':'GitHub Pages provides the static hosting. Enquiries use your email application or telephone; this website does not transmit form data or run Google Analytics. The privacy practices of the email provider are also relevant to direct correspondence. GitHub states that Pages records and stores visitor IP addresses for security. HIPStudio does not run its own visitor analytics. GitHub’s privacy information explains its technical processing and retention criteria; contact the controller for precise contractual information about processors and possible international transfers. An online form or analytics service will only be activated after separate verification.',
  'GitHub Pages hostet die Vorschau. Google Workspace/Gmail verarbeitet direkte E-Mails; das geplante Formular-Backend und optionale Google Analytics werden erst nach Prüfung der Produktivkonfiguration aktiviert. Analyse erfordert eine gesonderte Einwilligung und ist in der Vorschau deaktiviert. Verarbeitungsverträge und Übermittlungsmechanismen werden vor Aktivierung geprüft.':'GitHub Pages stellt das statische Hosting bereit. Anfragen erfolgen über Ihr E-Mail-Programm oder telefonisch; die Website übermittelt keine Formulardaten und verwendet kein Google Analytics. Bei direkter Korrespondenz gelten auch die Datenschutzpraktiken des E-Mail-Anbieters. GitHub gibt an, dass Pages die IP-Adressen der Besucher zu Sicherheitszwecken protokolliert und speichert. HIPStudio betreibt keine eigene Besucheranalyse. Die Datenschutzerklärung von GitHub erläutert die technische Verarbeitung und Speicherkriterien; genaue vertragliche Informationen zu Auftragsverarbeitern und möglichen internationalen Übermittlungen erhalten Sie beim Verantwortlichen. Ein Online-Formular oder Analyse-Dienst wird erst nach gesonderter Prüfung aktiviert.'
 })
+if DIRECT_GOOGLE:
+    # Preserve the static transport statement while describing the separate form accurately.
+    for l,old in {
+        'hu':'A weboldalon nincs online adatküldő űrlap. A kapcsolatfelvételi felület helyben készít e-mailt, amelyet Ön küld el.',
+        'en':'The website has no online data-submitting form. The contact panel prepares an email locally for you to send.',
+        'de':'Die Website enthält kein Online-Kontaktformular mit automatischer Datenübermittlung. Die Kontaktoberfläche bereitet lokal eine E-Mail vor, die Sie selbst versenden.'
+    }.items():replacements[old]=google_contact.COPY[l]['contact']
+    for l,old in {
+        'hu':'A cég, telefon és a szolgáltatás megjelölése opcionális.',
+        'en':'Company, telephone and service selection are optional.',
+        'de':'Unternehmen, Telefon und Leistungsauswahl sind freiwillig.'
+    }.items():replacements[old]={'hu':'A cég és telefon opcionális. A kézi e-mailben a szolgáltatás megjelölése is opcionális.','en':'Company and telephone are optional. Service selection is also optional when preparing manual email.','de':'Unternehmen und Telefon sind freiwillig. Bei der manuellen E-Mail ist auch die Leistungsauswahl freiwillig.'}[l]
+    # The previously reviewed processor sentences are each a separate replacement.
+    for old,new in list(replacements.items()):
+        for l,prefix in {'hu':'A honlap statikus tárhelyszolgáltatója a GitHub Pages.','en':'GitHub Pages provides the static hosting.','de':'GitHub Pages stellt das statische Hosting bereit.'}.items():
+            if new.startswith(prefix):replacements[old]=google_contact.COPY[l]['processor']
+    # Preserve existing legal and machine text. The new form notice describes actual data flow.
 def replace_plain(s):
     for old,new in replacements.items():s=s.replace(old,new)
     return s
@@ -132,10 +153,20 @@ for route in primary:
             fields=fields.replace('maxlength="4000"','maxlength="1500"')
             fields=re.sub(r'<button\b[^>]*type="submit"[^>]*>.*?</button>',f'<button class="hs-button hs-button--solid" type="button" data-hs-prepare-mail disabled>{escape(copy[1])}</button><a class="hs-button" data-hs-mail-draft hidden>{escape(copy[2])}</a>',fields,count=1,flags=re.S)
             fields=re.sub(r'<p data-status[^>]*>.*?</p>',f'<p data-status role="status" aria-live="polite">{escape(copy[0])}</p>',fields,count=1,flags=re.S)
-            return fields.replace('</form>','</div>')
+            fields=fields.replace('</form>','</div>')
+            return google_contact.contact_wrap(fields,lang) if DIRECT_GOOGLE else fields
         s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',compose,s,count=1,flags=re.S)
         assert n==1 and 'data-hs-contact' not in s and 'data-hs-mailto' in s
     s=replace_html(s)
+    if DIRECT_GOOGLE and route in service_routes:
+        service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in routes[k].values())
+        s=google_contact.service_link(s,lang,service)
+    if DIRECT_GOOGLE and route in M['privacy']['routes'].values():
+        # A visible provider link accompanies the processor paragraph, not a loaded frame.
+        processor=escape(google_contact.COPY[lang]['processor'],quote=True)
+        label={'hu':'Google adatvédelmi tájékoztató','en':'Google privacy policy','de':'Google-Datenschutzerklärung'}[lang]
+        assert s.count(processor)==1
+        s=s.replace(processor,processor+f' <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{escape(label)}</a>',1)
     assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
     assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
     assert s.count('</body>')==1
@@ -177,7 +208,10 @@ email_composer=r"""
     });
   }
 """
-js=js.split(marker,1)[0].replace('HIPStudio photography review shell. No external runtime requests in review.','HIPStudio static publication: local menu, reference archive and manual email composer.')+email_composer+'})();\n'
+js=js.split(marker,1)[0].replace('HIPStudio photography review shell. No external runtime requests in review.','HIPStudio static publication: local menu, reference archive and manual email composer.')+email_composer+(google_contact.JS if DIRECT_GOOGLE else '')+'})();\n'
+if DIRECT_GOOGLE:
+    stylesheet=DST/'assets/photography-focus.css'
+    stylesheet.write_text(stylesheet.read_text()+google_contact.CSS)
 assert 'fetch(' not in js and 'FormData' not in js and 'data-hs-contact' not in js
 runtime.write_text(js)
 
@@ -265,7 +299,16 @@ ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előn
 ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
 write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301','canonicalOrigin':ORIGIN,'counts':counts,'routes':published_rows,'futureFullEdgeRedirects':'not activated; separate gate remains closed'})
 M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
-M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']='email_phone';M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True;M['quoteRequest']['manualEmailRecipients']=['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
+M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']=google_contact.mode(DIRECT_GOOGLE);M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True;M['quoteRequest']['manualEmailRecipients']=['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
+if DIRECT_GOOGLE:
+    F['publicationScope']='static_google_hosted_contact_link'
+    M['quoteRequest']['externalGoogleFormLink']=True
+    M['quoteRequest']['inlineWebFormPublished']=False
+    M['quoteRequest']['externalGoogleFormVisitorCopy']='localized_after_internal_acceptance'
+    M['quoteRequest']['externalGoogleFormVisitorCopyDeliveryGuaranteed']=False
+    M['quoteRequest']['externalGoogleFormLanguages']=list(langs)
+    M['quoteRequest']['externalGoogleFormNoCustomerDatabase']=True
+    llms.write_text(llms.read_text()+'\n## Contact and privacy / Kapcsolat / Kontakt\n'+ '\n'.join(f'- {l}: {ORIGIN+routes["contact"][l]} — {google_contact.COPY[l]["contact"]}' for l in langs)+'\n')
 for legacy in M['photographyFocusLegacy']:
     legacy['status']='public_noindex_legacy_notice_not_server_redirect'
 write_json(DST/'platform-build.json',M)
@@ -286,6 +329,6 @@ archive_sources=json.loads((R/'content/focus-wix-local-sources.json').read_text(
 for record in archive_sources:
     for path in record['paths'].values():files[path]=path.lstrip('/')
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
-write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':'email_phone','contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
+write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_GOOGLE_FORM_LINK' if DIRECT_GOOGLE else 'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':google_contact.mode(DIRECT_GOOGLE),'contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()
-print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; no active form/analytics or HTTP 301.')
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; '+('external Google contact link with localized visitor copy; ' if DIRECT_GOOGLE else '')+'no inline form, analytics or HTTP 301.')

@@ -54,11 +54,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib,json,os
+          import hashlib,json,os,sys
+          sys.path.insert(0,'tools')
+          import focus_google_contact as google_contact
           from pathlib import Path
           p=Path('dist-focus-static-publication/static-publication.json')
           m=json.loads(p.read_bytes())
-          assert m['sourceCommit']==os.environ['GITHUB_SHA'] and m['contactMode']=='email_phone'
+          assert m['sourceCommit']==os.environ['GITHUB_SHA'] and m['contactMode']==google_contact.mode(google_contact.enabled())
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('sha256='+hashlib.sha256(p.read_bytes()).hexdigest()+'\nsource_commit='+m['sourceCommit']+'\n')
           PY
@@ -74,13 +76,16 @@ jobs:
             -H "Authorization: Bearer ${GH_TOKEN}" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" -o /tmp/hipstudio-pages-static.json
           python3 - <<'PY'
-          import json,os
+          import json,os,sys
+          sys.path.insert(0,'tools')
+          import focus_google_contact as google_contact
           from pathlib import Path
           cname=(json.load(open('/tmp/hipstudio-pages-static.json')).get('cname') or '').strip()
           assert cname=='www.hipstudio.hu','Static publication blocked: unexpected custom domain'
           a=json.loads(Path('content/focus-static-publication.json').read_text())
           assert a['ownerApprovedScope']=='indexable_gitHub_pages_email_phone_only'
           assert a['webFormEnabled'] is False and a['analyticsEnabled'] is False and a['serverRedirectsEnabled'] is False
+          google_contact.config() # separate explicit owner/delivery/privacy gate, never enables inline backend
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('allowed=true\n')
           PY
       - uses: actions/configure-pages@v5
