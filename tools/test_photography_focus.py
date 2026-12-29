@@ -717,8 +717,8 @@ for lang in ('hu','en','de'):
     assert home.count('class="hs-pop-art"')==7 and 'data-home-line-art="references"' in home
     assert home.count('<img')==1 and 'alt="" aria-hidden="true"' in home
     film=json.loads((R/'content/focus-home-hero-film.json').read_text()); tag=re.search(r'<video id="hs-home-film"[^>]+>',home).group()
-    assert all(film[k]['path'] in tag for k in ('video','poster')) and 'preload="none"' in tag and ' muted playsinline' in tag and ' autoplay' not in tag and not re.search(r'\ssrc=',tag)
-    assert all(control in home for control in ('data-hs-home-film-play','data-hs-home-film-sound','data-hs-home-film-status'))
+    assert all(film[k]['path'] in tag for k in ('video','poster')) and 'preload="none"' in tag and ' muted playsinline' in tag and ' controls ' in tag and ' autoplay' not in tag and f'src="{film["video"]["path"]}"' in tag
+    assert all(control not in home for control in ('data-hs-home-film-play','data-hs-home-film-sound','data-hs-home-film-status'))
     inventory=json.loads((R/'audit/source-inventory.json').read_text());source=next(x for x in inventory['pages'] if x['url']==film['sourcePage'])
     assert inventory['capturedAt']==film['sourcePageCapturedAt'] and source['sha256']==film['sourcePageCaptureSha256'] and source['images'][0]['src'].startswith(film['poster']['sourceImageUrl']+'/')
     rights=json.loads((D/'image-rights.json').read_text())['homeHeroFilm'];assert rights['video']==film['video'] and rights['poster']==film['poster'] and rights['creditText']=='HIPStudio' and rights['sourceAudioPacketSha256']==film['video']['audioPacketSha256'] and rights['sourcePageCaptureSha256']==film['sourcePageCaptureSha256']

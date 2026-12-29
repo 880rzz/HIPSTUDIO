@@ -144,36 +144,12 @@
     });
     close.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;open.hidden=false;close.hidden=true;open.focus({preventScroll:true});});
   });
-  // The exact local homepage film has no src at load. Only a visitor action
-  // requests movie bytes. Default mute and explicit sound control also respect
-  // reduced-motion and data-saving preferences without automatic playback.
+  // The homepage film uses the browser's own playback, sound and fullscreen
+  // controls. Native preload=none avoids eager media transfer; the document
+  // never starts playback or unmutes a visitor's video on its own.
   const heroFilm=document.querySelector('[data-hs-home-film] video');
-  const heroPlay=document.querySelector('[data-hs-home-film-play]');
-  const heroSound=document.querySelector('[data-hs-home-film-sound]');
-  const heroStatus=document.querySelector('[data-hs-home-film-status]');
-  if(heroFilm&&heroPlay&&heroSound&&heroStatus){
-    let target;
-    try{target=new URL(heroFilm.dataset.hsHomeFilmSrc,location.href);}catch{}
-    if(target&&target.origin===location.origin&&!target.search&&!target.hash&&!target.username&&!target.password&&/^(?:\/HIPSTUDIO)?\/assets\/focus-home-hero-film\/hipstudio-home-hero\.mp4$/.test(target.pathname)){
-      heroFilm.muted=true;heroFilm.defaultMuted=true;heroPlay.hidden=false;
-      const syncPlayback=()=>{heroPlay.textContent=heroFilm.paused?heroPlay.dataset.playLabel:heroPlay.dataset.pauseLabel;};
-      const syncSound=()=>{heroSound.setAttribute('aria-pressed',String(!heroFilm.muted));heroSound.textContent=heroFilm.muted?heroSound.dataset.soundOn:heroSound.dataset.soundOff;};
-      const showError=()=>{heroStatus.textContent=heroStatus.dataset.errorLabel;heroStatus.hidden=false;heroPlay.disabled=false;syncPlayback();};
-      heroPlay.addEventListener('click',async()=>{
-        heroStatus.hidden=true;heroStatus.textContent='';
-        if(!heroFilm.paused){heroFilm.pause();syncPlayback();return;}
-        if(!heroFilm.getAttribute('src')){heroFilm.muted=true;heroFilm.src=target.href;}
-        if(heroFilm.ended)heroFilm.currentTime=0;
-        heroPlay.disabled=true;
-        try{await heroFilm.play();heroSound.hidden=false;syncSound();syncPlayback();}catch{showError();}
-        finally{heroPlay.disabled=false;}
-      });
-      heroSound.addEventListener('click',()=>{heroFilm.muted=!heroFilm.muted;syncSound();});
-      for(const type of ['play','pause','ended'])heroFilm.addEventListener(type,syncPlayback);
-      heroFilm.addEventListener('volumechange',syncSound);
-      heroFilm.addEventListener('error',showError);
-      document.addEventListener('visibilitychange',()=>{if(document.hidden){heroFilm.pause();heroFilm.muted=true;syncSound();}});
-    }
+  if(heroFilm){
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){heroFilm.pause();heroFilm.muted=true;}});
   }
   const form=document.querySelector('[data-hs-contact]');
   if (!form) return;
