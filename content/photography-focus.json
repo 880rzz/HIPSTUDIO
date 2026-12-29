@@ -1984,14 +1984,26 @@
         "wikidata": "https://www.wikidata.org/wiki/Q138426506"
       }
     },
+    "vikoPerson": {
+      "id": "https://www.vikospeier.com/#person",
+      "legacyAlias": "https://www.banhalmiphotography.com/speier-viko/#person",
+      "websiteId": "https://www.vikospeier.com/#website",
+      "websiteUrl": "https://www.vikospeier.com/",
+      "source": "https://www.vikospeier.com/",
+      "crossSource": "https://www.banhalmiphotography.com/speier-viko/",
+      "verifiedDate": "2026-12-29"
+    },
     "art": {
       "id": "https://www.banhalmi.art/#website",
       "url": "https://www.banhalmi.art/"
     },
     "vipach": {
-      "id": "https://www.vipach.at/#organization",
+      "id": "https://vipach.at/#organization",
       "wikidata": "https://www.wikidata.org/wiki/Q138416887",
-      "url": "https://www.vipach.at/"
+      "legacyAlias": "https://www.vipach.at/#organization",
+      "url": "https://vipach.at/",
+      "source": "https://vipach.at/",
+      "verifiedDate": "2026-12-29"
     },
     "pathway": {
       "title": {

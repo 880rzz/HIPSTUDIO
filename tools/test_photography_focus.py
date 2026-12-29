@@ -321,17 +321,21 @@ for route in F['primaryRoutes']:
     assert 'foundingDate' not in org and 'founder' not in org and eco['hipBrand']['wikidata'] not in org.get('sameAs',[])
     assert by_node[eco['banhalmiBusiness']['viennaStudio']['id']]['sameAs']==['https://www.wikidata.org/wiki/Q138426506']
     assert 'https://www.wikidata.org/wiki/Q138830452' in studio['sameAs']
-    assert by_node[eco['vipach']['id']]['sameAs']==['https://www.wikidata.org/wiki/Q138416887']
+    vip=by_node[eco['vipach']['id']];assert vip['@id']=='https://vipach.at/#organization' and vip['sameAs']==['https://www.wikidata.org/wiki/Q138416887','https://www.vipach.at/#organization'] and vip['url']=='https://vipach.at/'
+    assert by_node[eco['vikoPerson']['websiteId']]['@type']=='WebSite' and by_node[eco['vikoPerson']['websiteId']]['about']=={'@id':'https://www.vikospeier.com/#person'}
+    assert not any(n.get('@id') in ('https://www.banhalmiphotography.com/speier-viko/#person','https://www.vipach.at/#organization','https://www.vikospeier.com/') for n in graph)
+    assert not re.search(r'"@id"\s*:\s*"(?:https://www.banhalmiphotography.com/speier-viko/#person|https://www.vipach.at/#organization)"',json.dumps(graph))
     assert by_node[eco['art']['id']]['url']=='https://www.banhalmi.art/'
     assert by_node[PARTNER['personId']]['url']==PARTNER['profileUrl']
     if route in C['routes']['about'].values():
         from html import escape
         assert escape(eco['pathway']['body'][lang],quote=True) in html and escape(eco['ambassadors']['body'][lang],quote=True) in html
-        amb=by_node[M['base']+route+'#om-system-ambassadors'];assert amb['citation']=='https://www.milcclub.com/ambassadors' and {x['@id'] for x in amb['about']}=={'https://www.banhalmi.art/#about','https://www.banhalmiphotography.com/speier-viko/#person','https://gamosvideo.com/#person'}
+        amb=by_node[M['base']+route+'#om-system-ambassadors'];assert amb['citation']=='https://www.milcclub.com/ambassadors' and {x['@id'] for x in amb['about']}=={'https://www.banhalmi.art/#about','https://www.vikospeier.com/#person','https://gamosvideo.com/#person'}
 
     assert {x['name'] for x in org['areaServed']}=={'Budapest','Hungary'}
-    viko=next(x for x in graph if x.get('@id')=='https://www.banhalmiphotography.com/speier-viko/#person')
-    assert viko['jobTitle']==C['studioRelationship']['role'][lang]
+    viko=by_node['https://www.vikospeier.com/#person'];assert viko['@type']=='Person' and viko['jobTitle']==C['studioRelationship']['role'][lang]
+    assert 'https://www.banhalmiphotography.com/speier-viko/#person' in viko['sameAs'] and 'https://www.vikospeier.com/#website' not in viko['sameAs'] and 'https://www.vikospeier.com/' not in viko['sameAs']
+    assert viko['affiliation']=={'@id':'https://www.vikospeier.com/#business'} and viko['workLocation']=={'@id':studio['@id']}
     if route in C['routes']['about'].values():
         # The relationship remains machine-readable (asserted above); the public
         # narrative is the team history, not a corporate co-location explanation.
@@ -690,6 +694,18 @@ for old in M['photographyFocusLegacy']:
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
 assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
+for name in ('entity.json','entity-hu.json','entity-en.json','entity-de.json'):
+    graph_doc=json.loads((D/name).read_text())['@graph']
+    node_map={n.get('@id'):n for n in graph_doc}
+    v=node_map['https://www.vikospeier.com/#person'];w=node_map['https://www.vikospeier.com/#website'];o=node_map['https://vipach.at/#organization']
+    assert v['@type']=='Person' and 'https://www.banhalmiphotography.com/speier-viko/#person' in v['sameAs']
+    assert w['@type']=='WebSite' and w['about']=={'@id':v['@id']} and w['url']=='https://www.vikospeier.com/'
+    assert o['@type']=='Organization' and o['sameAs']==['https://www.wikidata.org/wiki/Q138416887','https://www.vipach.at/#organization']
+    assert not re.search(r'"@id"\s*:\s*"(?:https://www.banhalmiphotography.com/speier-viko/#person|https://www.vipach.at/#organization)"',json.dumps(graph_doc))
+    assert node_map['https://www.hipstudio.hu/#brand-history']['temporalCoverage']=='2006-02-27'
+    assert 'foundingDate' not in node_map['https://www.hipstudio.hu/#organization']
+llm_entities=(D/'llms.txt').read_text()
+assert all(x in llm_entities for x in ('https://www.vikospeier.com/#person','https://www.vikospeier.com/#website','https://www.banhalmiphotography.com/speier-viko/#person','https://vipach.at/#organization','https://www.vipach.at/#organization','brand launch 2006-02-27, not legal incorporation'))
 print('HIPStudio six-service focus static PASS: 45 primary routes, all legacy route notices retained, photo-only design and exact curated portfolio allowlist, exact legal entity, canonical/hreflang, noindex, fail-closed contact and analytics.')
 
 # All archived source cards retained; overlap records are nested under the original HIPStudio history.
@@ -763,7 +779,7 @@ for lang in ('hu','en','de'):
     orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
     assert len(orgs)==4 and len({x['@id'] for x in orgs})==4
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka',None}
-    assert [x['@id'] for x in orgs if 'location' not in x]==['https://www.vipach.at/#organization']
+    assert [x['@id'] for x in orgs if 'location' not in x]==['https://vipach.at/#organization']
     assert all({'@id':'https://www.hipstudio.hu/#budapest-studio'} in (x['location'] if isinstance(x['location'],list) else [x['location']]) for x in orgs if 'location' in x)
     assert not any('employee' in x for x in orgs)
     assert all('provider' not in e['item'] for e in itemlist['itemListElement'])

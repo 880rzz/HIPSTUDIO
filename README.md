@@ -5,13 +5,13 @@ This repository contains two deliberately separated static review builds:
 1. **HIPStudio baseline** — the reviewed HU/EN/DE migration of the existing HIPStudio site and its verified service/history layer.
 2. **HIPStudio unified platform** — the review-only master platform that connects Business / Operations, HIPStudio Creative and Flúgos Experiences in one customer journey without inventing legal ownership or regulated-service responsibility relationships.
 
-No deployment, DNS change, Wix deletion or production indexing is automated by this repository.
+The separately approved photography-focused static publication is deployed through GitHub Pages at `https://www.hipstudio.hu/`: 45 canonical HU/EN/DE pages, manual email/phone contact only. The baseline and unified platform review builds remain non-indexable. Automated form submission, analytics, full backend/edge release, DNS changes and Wix retirement are separate gates; none is enabled by the static publication workflow.
 
 ## Master-brand decision
 
 **HIPStudio is the approved master brand. `https://www.hipstudio.hu` is the approved master domain for the unified architecture.**
 
-The repository provenance records support the HIPStudio founding date **2006-02-27**, so the 2026 platform may use a verified 20-year heritage claim.
+The repository provenance records support the HIPStudio **brand launch on 2006-02-27**, so the 2026 platform may use the 20-year brand heritage claim. This is not a claim about the current legal entity’s incorporation date or ownership.
 
 Core consolidation narrative:
 

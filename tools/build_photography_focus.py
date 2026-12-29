@@ -700,18 +700,19 @@ def graph(key,lang,include_historical_team=False):
         page['about']={'@id':absolute('portrait',lang)+'#service'}
     elif key!='home':trail.append({'@type':'ListItem','position':2,'name':labels(key,lang),'item':url})
     nid="https://www.banhalmi.art/#about"
-    vid="https://www.banhalmiphotography.com/speier-viko/#person"
+    eco=C['ecosystemEvidence'];viko_spec=eco['vikoPerson']
+    vid=viko_spec['id']
     bid="https://www.banhalmiphotography.com/#organization"
     vsid="https://www.vikospeier.com/#business"
     norbert={'@type':'Person','@id':nid,'name':'Bánhalmi Norbert','url':'https://www.banhalmi.art/','sameAs':['https://www.wikidata.org/wiki/Q56391118'],'workLocation':{'@id':sid},'affiliation':{'@id':bid}}
-    viko={'@type':'Person','@id':vid,'name':'Speier Vikó','alternateName':'Vikó Speier','jobTitle':STUDIO['role'][lang],'url':'https://www.vikospeier.com/about','sameAs':['https://www.vikospeier.com/about','https://www.linkedin.com/in/vikospeier/'],'workLocation':{'@id':sid},'affiliation':{'@id':vsid}}
+    viko={'@type':'Person','@id':vid,'name':'Speier Vikó','alternateName':'Vikó Speier','jobTitle':STUDIO['role'][lang],'url':'https://www.vikospeier.com/about','sameAs':[viko_spec['legacyAlias'],'https://www.vikospeier.com/about','https://www.linkedin.com/in/vikospeier/'],'workLocation':{'@id':sid},'affiliation':{'@id':vsid}}
     banhalmi={'@type':'Organization','@id':bid,'name':'BANHALMI Photography','legalName':'Banhalmi Norbert e.U.','url':'https://www.banhalmiphotography.com/','sameAs':['https://www.wikidata.org/wiki/Q138425941'],'location':{'@id':sid},'founder':{'@id':nid}}
     vbusiness={'@type':'Organization','@id':vsid,'name':'VIKÓ SPEIER Professional Photographer','legalName':STUDIO['operatorBusiness'],'description':STUDIO['role'][lang],'url':'https://www.vikospeier.com/','location':{'@id':sid}}
     org['description']=desc('home',lang)+' '+C['homeDecision']['market'][lang]+' '+C['heritage']['publicText'][lang]+' '+C['positioning'][lang]+' '+STUDIO['tenantDescription'][lang]
     org['areaServed']=[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}]
     if key=='legal':org['taxID']=C['operator']['taxNumber']
     banhalmi['description']=t(lang,'Elsősorban Bécsben működő, személyes vizuális pozicionálásra épülő fotográfiai márka, önálló vállalkozás.','Independent photography brand focused on personal visual positioning, primarily based in Vienna.','Eigenständige Fotomarke mit Schwerpunkt persönliche visuelle Positionierung, vorwiegend in Wien tätig.')+' '+STUDIO['tenantDescription'][lang]
-    eco=C['ecosystemEvidence'];brand_spec=eco['hipBrand'];bn_spec=eco['banhalmiBusiness'];vienna_spec=bn_spec['viennaStudio']
+    brand_spec=eco['hipBrand'];bn_spec=eco['banhalmiBusiness'];vienna_spec=bn_spec['viennaStudio']
     brand={'@type':'Brand','@id':brand_spec['id'],'name':'HIPStudio','url':DOMAIN+'/','sameAs':[brand_spec['wikidata']],'description':C['heritage']['publicText'][lang]+' '+t(lang,'A márkát Bánhalmi Norbert indította; ez nem állítás a jelenlegi Kft. alapítási dátumáról vagy tulajdonosáról.','The brand was launched by Norbert Bánhalmi; this is not a claim about the current company’s incorporation date or ownership.','Die Marke wurde von Norbert Bánhalmi ins Leben gerufen; dies ist keine Aussage zum Gründungsdatum oder zur Eigentümerschaft der heutigen Gesellschaft.')}
     org['brand']={'@id':brand['@id']}
     history={'@type':'CreativeWork','@id':DOMAIN+'/#brand-history','name':t(lang,'A HIPStudio márka indulása','HIPStudio brand launch','Gründung der Marke HIPStudio'),'about':{'@id':brand['@id']},'mentions':{'@id':nid},'temporalCoverage':brand_spec['inception'],'description':brand['description']}
@@ -722,7 +723,8 @@ def graph(key,lang,include_historical_team=False):
     banhalmi['foundingDate']=bn_spec['founded']
     norbert['workLocation']=[{'@id':vienna['@id']},{'@id':sid}]
     art={'@type':'WebSite','@id':eco['art']['id'],'name':'BANHALMI ART','url':eco['art']['url'],'about':{'@id':nid},'description':t(lang,'Bánhalmi Norbert önálló művészeti életművének weboldala.','Website of Norbert Bánhalmi’s independent artistic oeuvre.','Website des eigenständigen künstlerischen Werks von Norbert Bánhalmi.')}
-    vipach={'@type':'Organization','@id':eco['vipach']['id'],'name':'VIPACH','url':eco['vipach']['url'],'sameAs':[eco['vipach']['wikidata']],'description':eco['pathway']['body'][lang]}
+    vsite={'@type':'WebSite','@id':viko_spec['websiteId'],'name':'VIKÓ SPEIER','url':viko_spec['websiteUrl'],'about':{'@id':vid}}
+    vipach={'@type':'Organization','@id':eco['vipach']['id'],'name':'VIPACH','url':eco['vipach']['url'],'sameAs':[eco['vipach']['wikidata'],eco['vipach']['legacyAlias']],'description':eco['pathway']['body'][lang]}
     deak_id=STREAM_EXPERIENCE['partner']['personId']
     deak={'@type':'Person','@id':deak_id,'name':'Deák András','url':STREAM_EXPERIENCE['partner']['profileUrl'],'sameAs':[STREAM_EXPERIENCE['partner']['profileUrl']]}
 
@@ -731,11 +733,10 @@ def graph(key,lang,include_historical_team=False):
     studio['subjectOf']=[{'@type':'WebPage','url':'https://www.hipstudio.hu/'},{'@type':'WebPage','url':'https://www.banhalmiphotography.com/impressum/'},{'@type':'WebPage','url':'https://www.vikospeier.com/contact'}]
     studio['sameAs']=STUDIO['physicalPlaceAliases']
     studio['additionalProperty']={'@type':'PropertyValue','propertyID':'studioOperatorHistory','name':t(lang,'Korábbi stúdióüzemeltetők','Studio operator history','Studiobetreiber in der Vergangenheit'),'value':STUDIO['historyText'][lang]}
-    viko['sameAs'].append('https://www.vikospeier.com/#person')
     business_by_id={oid:org,bid:banhalmi,vsid:vbusiness}
     for profile in STUDIO['separateBusinessProfiles']:
         business_by_id[profile['entity']]['subjectOf']={'@type':'WebPage','name':profile['name']+' Google Business Profile','url':profile['url'],'identifier':{'@type':'PropertyValue','propertyID':'Google Place ID','value':profile['googlePlaceId']}}
-    nodes=[org,brand,history,studio,vienna,web,page,norbert,viko,banhalmi,vbusiness,art,vipach,manager,deak,{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':trail}]
+    nodes=[org,brand,history,studio,vienna,web,page,norbert,viko,banhalmi,vbusiness,vsite,art,vipach,manager,deak,{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':trail}]
     if key in SERVICES:
         s=SERVICES[key];service={'@type':'Service','@id':url+'#service','name':s['name'][lang],'description':DECISIONS[key]['problem'][lang]+' '+DECISIONS[key]['approach'][lang]+' '+DECISIONS[key]['outcome'][lang]+' '+ '; '.join(s['scope'][lang]),'provider':{'@id':oid},'serviceType':s['name'][lang],'audience':{'@type':'Audience','audienceType':DECISIONS[key]['audience'][lang]},'areaServed':[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}],'url':url,'serviceOutput':{'@type':'Thing','name':DECISIONS[key]['outcome'][lang]}};page['mainEntity']={'@id':service['@id']};nodes.append(service)
         if key=='stream':
@@ -985,7 +986,9 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
         file.write(C['ecosystemEvidence']['ambassadors']['title'][lang]+': '+C['ecosystemEvidence']['ambassadors']['body'][lang]+' '+C['ecosystemEvidence']['ambassadors']['source']+'\n')
         for k in GROUPS:
             file.write(labels(k,lang)+' — '+absolute(k,lang)+'\n'+'\n'.join(SERVICES[k]['scope'][lang]+C['serviceDecisionCues'][k][lang])+'\n')
-    file.write('Distinct identities: HIPStudio brand https://www.wikidata.org/wiki/Q138482177; Bánhalmi Norbert https://www.wikidata.org/wiki/Q56391118; Austrian BANHALMI Photography business https://www.wikidata.org/wiki/Q138425941 founded 2023; BANHALMI ART https://www.banhalmi.art/; VIPACH https://www.wikidata.org/wiki/Q138416887; Vienna studio https://www.wikidata.org/wiki/Q138426506; Budapest studio https://www.wikidata.org/wiki/Q138830452.\n')
+    # Exact canonical person/website/organization IDs verified against their own public JSON-LD.
+    eco=C['ecosystemEvidence'];viko_spec=eco['vikoPerson'];vipach_spec=eco['vipach']
+    file.write('Distinct identities: HIPStudio brand https://www.wikidata.org/wiki/Q138482177 (brand launch 2006-02-27, not legal incorporation); Bánhalmi Norbert https://www.wikidata.org/wiki/Q56391118; Austrian BANHALMI Photography business https://www.wikidata.org/wiki/Q138425941 founded 2023; BANHALMI ART https://www.banhalmi.art/; Vikó Speier Person '+viko_spec['id']+' (precise former identifier '+viko_spec['legacyAlias']+'); her distinct WebSite '+viko_spec['websiteId']+' and independent business https://www.vikospeier.com/#business; VIPACH Organization '+vipach_spec['id']+' (former identifier '+vipach_spec['legacyAlias']+', Wikidata '+vipach_spec['wikidata']+'); Vienna studio https://www.wikidata.org/wiki/Q138426506; Budapest studio https://www.wikidata.org/wiki/Q138830452.\n')
     file.write('\n## Past and present independent professional partners (owner clarified 2026-12-28) — the roster does not establish individual current engagement, employment, ownership or assignment\n'+', '.join(TEAM_PEOPLE[pid]['name'] for pid in PROFESSIONAL_PARTNERS)+'\n'+absolute('about','hu')+'#current-partners\n')
     file.write('\n## Private portraits, glamour and boudoir — secondary to portrait photography\n')
     file.write('Artistic nude photography: independent BANHALMI ART Ébredés project, not a HIPStudio service or booking page. '+ ' '.join(ART_TARGETS.values())+'\n')
