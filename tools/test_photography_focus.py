@@ -744,13 +744,15 @@ for lang,category in C['brandCategory'].items():
     assert json.loads((D/f'routes-{lang}.json').read_text())['organizationCategory']==category
     rows=json.loads((D/f'routes-{lang}.json').read_text())['routes'];assert len(rows)==15
     for row in rows:
-        key=row['key'];html=(D/urlsplit(row['canonical']).path.strip('/')/'index.html').read_text()
+        key=row['key'];assert row['canonical'].startswith(M['base']+'/')
+        path=row['canonical'][len(M['base']):];assert path in F['primaryRoutes']
+        html=(D/path.strip('/')/'index.html').read_text()
         assert html.count(f'class="hs-brand-category">{escape(category,quote=True)}</small>')==2,(key,lang)
         assert html.count('class="hs-brand-heritage"')==2
         assert (f'class="hs-goal-category">{escape(category,quote=True)}</p>' in html)==(key=='home')
         graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))['@graph']
-        org=next(n for n in graph if n.get('@id')==M['base']+'/#organization')
-        site=next(n for n in graph if n.get('@id')==M['base']+'/#website')
+        org=next(n for n in graph if n.get('@id')==C['domain']+'/#organization')
+        site=next(n for n in graph if n.get('@id')==C['domain']+'/#website')
         assert category.casefold() in org['description'].casefold() and site['description']==category
         assert org['legalName']=='Hipstudió Kft.' and org['@type']=='Organization'
 
