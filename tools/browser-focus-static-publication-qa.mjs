@@ -11,7 +11,7 @@ const failures=[];let renders=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
-  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;let allowGoogleActivation=false;const approvedGoogleNavigations=[];const googleCfg=JSON.parse(await readFile('content/focus-contact-google-link.json','utf8'));
+  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;const approvedGoogleNavigations=[];const googleCfg=JSON.parse(await readFile('content/focus-contact-google-link.json','utf8'));
   const filmChannel='https://www.youtube.com/@wearehipstudio';
   const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
   const approvedPlayerPaths=new Set(filmVideos.map(record=>'/embed/'+record.id));
@@ -19,9 +19,12 @@ try{
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
-      if(allowGoogleActivation&&route.request().isNavigationRequest()&&u.origin+u.pathname===googleCfg.endpoint){
+      if(route.request().isNavigationRequest()&&u.origin+u.pathname===googleCfg.endpoint){
+        const parent=route.request().frame().parentFrame(),top=parent&&new URL(parent.url()),lang=u.searchParams.get('lang');
+        if(!top||top.origin!==origin||top.pathname!==cfg.routes.contact[lang]||!/^[a-f0-9]{32}$/.test(u.searchParams.get('embed')||'')||[...u.searchParams.keys()].some(k=>!['lang','service','goal','embed'].includes(k))){externalRequests.push(u.href);return route.abort();}
         approvedGoogleNavigations.push({url:u.href,referrer:route.request().headers().referer});const channel=u.searchParams.get('embed');
-        const fixture=channel?`<!doctype html><title>Local mock embedded Google contact</title><main hidden inert><label>Mock name<input name="name"></label></main><script>const channel=${JSON.stringify(channel)};const origin=${JSON.stringify(origin)};let active=false;addEventListener('message',e=>{if(active||e.source!==top||e.origin!==origin||e.data?.hipstudioEmbed!=='accept'||e.data.channel!==channel)return;active=true;document.querySelector('main').hidden=false;document.querySelector('main').inert=false;top.postMessage({hipstudioEmbed:'height',channel,height:640},origin)});top.postMessage({hipstudioEmbed:'hello',channel:'wrong'},origin);top.postMessage({hipstudioEmbed:'hello',channel},origin);</script>`:'<!doctype html><title>Local mock of Google contact</title><h1>External form</h1>';return route.fulfill({contentType:'text/html',body:fixture});}
+        const fixture=`<!doctype html><title>Local mock embedded Google contact</title><main hidden inert><label>Mock name<input name="name"></label></main><script>const channel=${JSON.stringify(channel)};const origin=${JSON.stringify(origin)};let active=false;addEventListener('message',e=>{if(active||e.source!==top||e.origin!==origin||e.data?.hipstudioEmbed!=='accept'||e.data.channel!==channel)return;active=true;document.querySelector('main').hidden=false;document.querySelector('main').inert=false;top.postMessage({hipstudioEmbed:'height',channel,height:640},origin)});top.postMessage({hipstudioEmbed:'hello',channel:'wrong'},origin);top.postMessage({hipstudioEmbed:'hello',channel},origin);</script>`;return route.fulfill({contentType:'text/html',body:fixture});}
+
 
       if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&approvedPlayerPaths.has(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
       if(allowChannelActivation&&route.request().isNavigationRequest()&&u.href===filmChannel){approvedChannelNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Official channel target fixture</title><h1>HIPStudio</h1>'});}
@@ -136,7 +139,14 @@ try{
           assert.deepEqual(layout.order,[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
           assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
           assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
-          assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)),cfg.routes.references[lang]));
+          const service=key==='stream'?'streaming':key;
+          const goal='goal-'+key;
+          const contactHref=cfg.routes.contact[lang]+'?service='+service+'&goal='+goal;
+          const contactLinks=page.locator('main a[data-hs-google-contact]');
+          assert.equal(await contactLinks.count(),googleCfg.ownerPublicationApproved?1:0);
+          if(googleCfg.ownerPublicationApproved){assert.equal(await contactLinks.getAttribute('href'),contactHref);assert.equal(await contactLinks.getAttribute('target'),null);}
+          const disallowed=await page.locator('main a[href]').evaluateAll((anchors,{ref,contactHref,approved})=>anchors.filter(a=>!(a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)||(approved&&a.hasAttribute('data-hs-google-contact')&&a.getAttribute('href')===contactHref&&a.origin===location.origin&&!a.target))).map(a=>a.getAttribute('href')),{ref:cfg.routes.references[lang],contactHref,approved:googleCfg.ownerPublicationApproved});
+          assert.deepEqual(disallowed,[],`Unexpected service navigation: ${path} @ ${width}`);
           const referenceTarget=key==='production'?filmChannel:cfg.routes.references[lang];
           for(const selector of ['.hs-hero-copy','.hs-section-nav']){
             const link=page.locator(selector+' a[href="'+referenceTarget+'"]');assert.equal(await link.count(),1);
@@ -170,14 +180,17 @@ try{
         if(key==='contact'){
           const composer=page.locator('[data-hs-mailto]');
           assert.equal(await composer.count(),1);
-          const google=page.locator('[data-google-contact-primary]');
+          const panel=page.locator('[data-google-contact-embed-panel]');
           const manual=page.locator('[data-hs-manual-fallback]');
-          if(await google.count()){
-            assert.equal(await google.count(),1);
-            assert.ok(await google.isVisible());
-            const u=new URL(await google.getAttribute('href'));
-            assert.equal(u.origin,'https://script.google.com');assert.equal(u.searchParams.get('lang'),lang);
-            assert.equal(await google.getAttribute('target'),'_blank');assert.equal(await google.getAttribute('referrerpolicy'),'no-referrer');
+          if(await panel.count()){
+            assert.equal(await panel.count(),1);
+            assert.ok(await panel.isVisible());
+            await page.waitForFunction(()=>document.querySelector('[data-google-contact-embed-panel] iframe')?.style.height==='640px');
+            const frame=panel.locator('iframe');assert.equal(await frame.count(),1);
+            const u=new URL(await frame.getAttribute('src'));assert.equal(u.origin+u.pathname,googleCfg.endpoint);assert.equal(u.searchParams.get('lang'),lang);
+            assert.match(u.searchParams.get('embed'),/^[a-f0-9]{32}$/);
+            assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
+            assert.equal(await page.locator('[data-google-contact-embed-open],[data-google-contact-primary],a[href^="https://script.google.com/"]').count(),0);
             assert.equal(await manual.getAttribute('open'),null);assert.equal(await composer.isVisible(),false);
             await manual.locator('summary').click();assert.ok(await composer.isVisible());
           }
@@ -278,28 +291,16 @@ try{
     await page.setViewportSize({width:390,height:844});
     if(googleCfg.ownerPublicationApproved){
       const params='?service=brand&goal=goal-brand&name=LOCAL_PRIVATE&email=LOCAL_PRIVATE&message=LOCAL_PRIVATE';
+      const before=approvedGoogleNavigations.length,tabsBefore=context.pages().length;
       await page.goto(origin+cfg.routes.contact[lang]+params);
-      const link=page.locator('[data-google-contact-primary]');
-      const target=new URL(await link.getAttribute('href'));
-      assert.equal(target.origin+target.pathname,googleCfg.endpoint);
-      assert.deepEqual(Object.fromEntries(target.searchParams),{lang,service:'brand',goal:'goal-brand'});
-      assert.equal(await page.locator('[data-hs-manual-fallback]').getAttribute('open'),null);
-      assert.equal(approvedGoogleNavigations.length,2*['hu','en','de'].indexOf(lang),'No Google contact navigation before click');
-      assert.equal(await page.locator('[data-google-contact-embed-panel] iframe').count(),0);
-      assert.ok(await page.locator('[data-google-contact-embed-open]').isVisible());
-      allowGoogleActivation=true;
-      const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
-      await popup.waitForLoadState('domcontentloaded');assert.equal(await popup.locator('h1').innerText(),'External form');
-      assert.deepEqual(approvedGoogleNavigations.at(-1),{url:target.href,referrer:undefined});
-      await popup.close();
-      const before=approvedGoogleNavigations.length;
-      await page.locator('[data-google-contact-embed-open]').click();
       const frame=page.locator('[data-google-contact-embed-panel] iframe');
       await page.waitForFunction(()=>document.querySelector('[data-google-contact-embed-panel] iframe')?.style.height==='640px');
       assert.equal(await frame.count(),1);
       const embedded=new URL(await frame.getAttribute('src'));const channel=embedded.searchParams.get('embed');
       assert.match(channel,/^[a-f0-9]{32}$/);
-      embedded.searchParams.delete('embed');assert.equal(embedded.href,target.href);
+      embedded.searchParams.delete('embed');
+      assert.equal(embedded.origin+embedded.pathname,googleCfg.endpoint);
+      assert.deepEqual(Object.fromEntries(embedded.searchParams),{lang,service:'brand',goal:'goal-brand'});
       assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
       assert.equal(await frame.getAttribute('sandbox'),'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
       assert.equal(approvedGoogleNavigations.length,before+1);
@@ -307,10 +308,20 @@ try{
       assert.ok(await frame.isVisible());
       assert.equal(await page.locator('.hs-direct-contact').isVisible(),false);
       assert.ok(await page.frameLocator('[data-google-contact-embed-panel] iframe').locator('input[name=name]').isVisible());
-      assert.ok(await page.locator('[data-google-contact-embed-open]').isDisabled());
-      assert.equal(await frame.count(),1);
-      allowGoogleActivation=false;
+      assert.equal(await page.locator('[data-google-contact-embed-open],[data-google-contact-primary],a[href^="https://script.google.com/"]').count(),0);
+      assert.equal(context.pages().length,tabsBefore);
       assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
+      // Service links now open the same local contact page with safe preselection, never a new tab.
+      await page.goto(origin+cfg.routes.brand[lang]);
+      const link=page.locator('[data-hs-google-contact]');assert.equal(await link.count(),1);
+      assert.equal(await link.getAttribute('target'),null);
+      const expected=cfg.routes.contact[lang]+'?service=brand&goal=goal-brand';
+      assert.equal(await link.getAttribute('href'),expected);
+      const beforeService=approvedGoogleNavigations.length;
+      await link.click();await page.waitForURL(origin+expected);
+      await page.waitForFunction(()=>document.querySelector('[data-google-contact-embed-panel] iframe')?.style.height==='640px');
+      assert.equal(approvedGoogleNavigations.length,beforeService+1);assert.equal(context.pages().length,tabsBefore);
+
     }
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('.hs-direct-trigger').click();

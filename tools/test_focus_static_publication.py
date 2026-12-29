@@ -14,10 +14,10 @@ m=json.loads((D/'platform-build.json').read_text());source=json.loads((S/'platfo
 f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRoutes'])
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
-assert f['publicationScope']==('static_google_hosted_contact_embed_on_request' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
+assert f['publicationScope']==('static_google_hosted_contact_embed_on_contact_load' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
 assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']==google_contact.mode(DIRECT_GOOGLE) and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 if DIRECT_GOOGLE:
-    q=m['quoteRequest'];assert q['externalGoogleFormLink'] and not q['inlineWebFormPublished'] and q['externalGoogleFormVisitorCopy']=='localized_after_internal_acceptance' and not q['externalGoogleFormVisitorCopyDeliveryGuaranteed'] and q['externalGoogleFormLanguages']==['hu','en','de'] and q['externalGoogleFormNoCustomerDatabase']
+    q=m['quoteRequest'];assert not q['externalGoogleFormLink'] and q['externalGoogleFormEmbeddedOnContactLoad'] and not q['inlineWebFormPublished'] and q['externalGoogleFormVisitorCopy']=='localized_after_internal_acceptance' and not q['externalGoogleFormVisitorCopyDeliveryGuaranteed'] and q['externalGoogleFormLanguages']==['hu','en','de'] and q['externalGoogleFormNoCustomerDatabase']
     assert all(google_contact.COPY[l]['contact'] in (D/'llms.txt').read_text() for l in google_contact.LANGS)
 assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
 assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
@@ -50,22 +50,25 @@ for route in primary:
     assert ('data-hs-mailto' in html)==contact_route
 
     google_links=[a for k,a in tags if k=='a' and 'data-hs-google-contact' in a]
-    assert len(google_links)==(1 if DIRECT_GOOGLE and (contact_route or route in service_routes) else 0),(route,'unexpected Google link')
+    embed=[a for k,a in tags if k=='div' and 'data-google-contact-embed-panel' in a]
+    assert len(google_links)==(1 if DIRECT_GOOGLE and route in service_routes else 0),(route,'unexpected contact link')
+    assert len(embed)==(1 if DIRECT_GOOGLE and contact_route else 0),(route,'unexpected contact embed')
+    assert not any(k=='a' and urlsplit(a.get('href','')).netloc=='script.google.com' for k,a in tags),(route,'standalone Google form link')
+    assert not any('data-google-contact-embed-open' in a or 'data-google-contact-primary' in a for k,a in tags)
+    if embed:
+        from urllib.parse import parse_qs
+        a=embed[0];u=urlsplit(a['data-src']);q=parse_qs(u.query)
+        assert u._replace(query='').geturl()==google_contact.config()['endpoint']
+        assert q=={'lang':[route.split('/')[1]]}
+        assert 'hidden' not in a and a['id']=='hs-google-form-frame' and 'data-hs-manual-fallback' in html
+        assert m['quoteRequest']['externalGoogleFormEmbeddedOnContactLoad'] is True
     if google_links:
-        a=google_links[0];u=urlsplit(a['href']);from urllib.parse import parse_qs
-        q=parse_qs(u.query);assert set(q)<={'lang','service','goal'} and q['lang']==[route.split('/')[1]]
-        assert u._replace(query='').geturl()==google_contact.config()['endpoint'] and a['target']=='_blank' and a['referrerpolicy']=='no-referrer' and set(a['rel'].split())=={'noopener','noreferrer'}
-        if contact_route:
-            assert set(q)=={'lang'} and 'data-google-contact-primary' in a and 'data-hs-manual-fallback' in html
-            launch=[a for k,a in tags if k=='button' and 'data-google-contact-embed-open' in a]
-            embed=[a for k,a in tags if k=='div' and 'data-google-contact-embed-panel' in a]
-            assert len(launch)==len(embed)==1 and 'hidden' in launch[0] and 'hidden' in embed[0]
-            assert launch[0]['aria-controls']==embed[0]['id'] and launch[0]['aria-expanded']=='false'
-            assert m['quoteRequest']['externalGoogleFormEmbeddedOnRequest'] is True
-        else:
-            service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values())
-            assert q['service']==[service] and q['goal']==[google_contact.SERVICE_GOALS[service]]
-            assert 'hs-google-external-note' in html
+        from urllib.parse import parse_qs
+        a=google_links[0];u=urlsplit(a['href']);q=parse_qs(u.query);lang=route.split('/')[1]
+        service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values())
+        assert not u.netloc and not u.scheme and u.path==catalog['routes']['contact'][lang] and 'target' not in a
+        assert q=={'service':[service],'goal':[google_contact.SERVICE_GOALS[service]]}
+        assert 'hs-google-external-note' in html
     if contact_route:
         assert 'name="goal"' in html and 'name="service"' in html and 'data-hs-prepare-mail disabled' in html and 'Németh Tímea' in html
         assert '/assets/focus-team-portraits/nemeth-timea.webp' in html
@@ -77,7 +80,7 @@ for route in primary:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith(('#','mailto:','tel:')) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
+            assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith(('#','mailto:','tel:')) or ('data-hs-google-contact' in attrs and urlsplit(href).path==catalog['routes']['contact'][route.split('/')[1]] and not urlsplit(href).netloc and not urlsplit(href).scheme) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
         assert '#request' in parser.values('a','href') and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
         dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S).group(0)
