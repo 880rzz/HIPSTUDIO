@@ -12,10 +12,13 @@ try{
   const page=await context.newPage();
   const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;
   const filmChannel='https://www.youtube.com/@wearehipstudio';
+  const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
+  const approvedPlayerPaths=new Set(filmVideos.map(record=>'/embed/'+record.id));
+  assert.equal(approvedPlayerPaths.size,12);
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
-      if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&['/embed/gnuMDSWR_tg', '/embed/RVE_xd3w85k', '/embed/5dO3g7lculM', '/embed/GooCO3eKhGY', '/embed/wsXrV4Qk3Gg', '/embed/KctuwhkvE38', '/embed/v_ZXeTURNFc', '/embed/oIPHuW3RRTk', '/embed/JYCrX-lnQ0Y'].includes(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
+      if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&approvedPlayerPaths.has(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
       if(allowChannelActivation&&route.request().isNavigationRequest()&&u.href===filmChannel){approvedChannelNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Official channel target fixture</title><h1>HIPStudio</h1>'});}
       if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
       externalRequests.push(u.href);return route.abort();}
@@ -340,7 +343,7 @@ try{
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);
   assert.equal(externalRequests.length,0,JSON.stringify(externalRequests.slice(0,5)));
-  for(const [key,id] of [['event', 'gnuMDSWR_tg'], ['event', 'RVE_xd3w85k'], ['production', '5dO3g7lculM'], ['production', 'GooCO3eKhGY'], ['production', 'wsXrV4Qk3Gg'], ['production', 'KctuwhkvE38'], ['production', 'v_ZXeTURNFc'], ['production', 'oIPHuW3RRTk'], ['production', 'JYCrX-lnQ0Y']]){
+  for(const {service:key,id} of filmVideos){
     await page.goto(origin+cfg.routes[key].hu);const block=page.locator('[data-hs-video="'+id+'"]');assert.equal(await block.count(),1);assert.equal(await block.locator('iframe').count(),0);assert.deepEqual(externalRequests,[]);
     allowVideoActivation=true;const pre=approvedVideoNavigations.length;const playerUrl='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
     await Promise.all([page.waitForRequest(r=>r.url()===playerUrl),block.locator('[data-hs-video-open]').click()]);const iframe=block.locator('iframe');assert.equal(await iframe.count(),1);
@@ -348,7 +351,7 @@ try{
     await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
     await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
   }
-  assert.equal(approvedVideoNavigations.length,9);assert.deepEqual(externalRequests,[]);
+  assert.equal(approvedVideoNavigations.length,12);assert.deepEqual(externalRequests,[]);
   for(const lang of ['hu','en','de']){
     await page.goto(origin+cfg.routes.production[lang]);allowChannelActivation=true;
     for(const selector of ['.hs-hero-copy','.hs-section-nav']){

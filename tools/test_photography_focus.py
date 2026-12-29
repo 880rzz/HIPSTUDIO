@@ -158,6 +158,12 @@ assert hero_record['sourceDimensions']==[939,1399] and hero_record['creditText']
 VIDEOS=json.loads((R/'content/focus-service-videos.json').read_text())['records']
 assert [(r['id'],r['title'],r['durationSeconds'],r['datePublished']) for r in VIDEOS]==[('gnuMDSWR_tg','HIPStudio ShowReel',88,'2019-01-20'),('RVE_xd3w85k','Dell Partner Awards',215,'2020-11-18'),('KsIfME9_Euw','BP RG EB EVENT FILM 2017',247,'2020-11-18'),('KeLVKz1jmgg','WorldSkills Kazan 2019 Összefoglaló',229,'2020-05-27'),('5dO3g7lculM','BME  Audi TT based vehicle simulator system  PROMO',131,'2020-11-18'),('5aL6x-ghEpI','FDF image Movie 2017',285,'2019-01-20'),('GooCO3eKhGY', 'KőrösPack csomagológép', 149, '2019-01-20'),('wsXrV4Qk3Gg', 'Daalarna Hallstatt Werk Video full version', 199, '2019-01-20'),('KctuwhkvE38', 'Raktár BáR | Bazilika, Hercegprímás u. 12.', 42, '2020-11-18'),('v_ZXeTURNFc', 'Apollo Tennis Team Short Film', 141, '2020-11-18'),('oIPHuW3RRTk', 'B - 3 Racing Official trailer', 130, '2020-11-18'),('JYCrX-lnQ0Y', 'HUMORTECHNIKUM PROMO  2013', 36, '2020-11-18')]
 assert all(r['channelUrl']=='https://www.youtube.com/@wearehipstudio' and r['watchUrl']=='https://www.youtube.com/watch?v='+r['id'] for r in VIDEOS)
+# Source and generated runtime must have the exact same explicit closed allowlist.
+expected_runtime_allowlist="const approvedVideoIds=new Set(["+','.join(repr(r['id']) for r in VIDEOS)+"]);"
+for js in (R/'assets/photography-focus.js',D/'assets/photography-focus.js'):
+    runtime=js.read_text();assert runtime.count(expected_runtime_allowlist)==1 and runtime.count('const approvedVideoIds=new Set(')==1
+    assert 'if(!approvedVideoIds.has(id)||!open||!player||!close||!status)return;' in runtime
+
 poster=VIDEOS[0]['poster'];assert len(rights['verifiedVideoThumbnails'])==1 and rights['verifiedVideoThumbnails'][0]['creditText']=='HIPStudio'
 assert sha256((D/'assets/focus-service-videos'/poster['file']).read_bytes()).hexdigest()==poster['sha256']
 for lang in ('hu','en','de'):
