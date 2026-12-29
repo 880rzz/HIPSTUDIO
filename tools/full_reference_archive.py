@@ -84,7 +84,7 @@ def reference_metadata(path,lang):
     if name and not creator:m['creator']={'@type':'Person','name':name}
     # Publication screenshots are documentary source extracts, not HIPStudio photographs.
     credit=(name+' / HIPStudio' if name else 'HIPStudio') if kind!='source-headline-excerpt' else original
-    return {**v,'kind':kind,'sourceUrl':v['reuseDecision']['source'],'sourceImageUrl':v['from'],'creditText':credit,'originalCredit':original,'basis':v['reuseDecision']['basis'],'metadata':m}
+    return {**v,'kind':kind,'sourceUrl':v['reuseDecision']['source'],'sourceImageUrl':v.get('originalSourceImageUrl',v['from']),'creditText':credit,'originalCredit':original,'basis':v['reuseDecision']['basis'],'metadata':m}
 
 def reference_rights_manifest(base):
     result=[]
@@ -204,6 +204,7 @@ def public_reference_record(r,lang):
     return {**{k:v for k,v in r.items() if k not in ('image','alt')},'imageStatus':'source-link-only','imageSource':r['original']}
 
 assert all(d['sourceRevision']==MANIFEST['sourceRevision'] and d['language']==l for l,d in DOCS.items())
+assert all(d.get('supplementRevision')==MANIFEST.get('supplementRevision') for d in DOCS.values())
 
 def e(x):return escape(str(x),quote=True)
 def t(lang,hu,en,de):return {'hu':hu,'en':en,'de':de}[lang]
@@ -279,4 +280,4 @@ def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id,base):
     return {'@type':'ItemList','@id':page_url+'#partner-evidence','name':t(lang,'Csapatunk referenciái','Our team’s references','Referenzen unseres Teams'),'numberOfItems':len(values),'itemListElement':values}
 
 def machine_archive(lang):
-    d=DOCS[lang];return {'sourceRevision':d['sourceRevision'],'source':d['source'],'inLanguage':lang,'count':d['count'],'recordCount':len(d['records']),'references':[public_reference_record(r,lang) for r in d['records']]}
+    d=DOCS[lang];return {'sourceRevision':d['sourceRevision'],**({'supplementRevision':d['supplementRevision']} if d.get('supplementRevision') else {}),'source':d['source'],'inLanguage':lang,'count':d['count'],'recordCount':len(d['records']),'references':[public_reference_record(r,lang) for r in d['records']]}

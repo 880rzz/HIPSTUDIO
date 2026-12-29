@@ -240,21 +240,27 @@ try{
      assert.equal(await card.isVisible(),true);
      await card.locator('.hs-evidence-links > summary').first().click();
      assert.equal(await card.locator('.hs-source-links a').first().isVisible(),true);
-     assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),312);
+     assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),315);
      const illustrated=await page.locator('#partner-references img[src*="focus-reference-archive/"]').count();
      const sourceOnly=await page.locator('#partner-references [data-reference-image-withheld]').count();
      const archived=JSON.parse(gunzipSync(await fs.readFile(`content/full-reference-${lang}.json.gz`)).toString());
      const raw=archived.wiki+archived.years.map(y=>y.html).join('');
      const originalPaths=[...raw.matchAll(/<img\b[^>]*\bsrc="(\/assets\/focus-reference-archive\/[^"]+)"/g)].map(x=>x[1]);
-     assert.equal(originalPaths.length,332);
+     assert.equal(originalPaths.length,335);
      const expectedOwners=originalPaths.filter(x=>refOwners.has(x)).length;
      const expectedCaptures=originalPaths.filter(x=>refSourceCaptures.has(x)).length;
      assert.equal(illustrated,originalPaths.filter(x=>refSourceArchives.has(x)).length);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
      assert.equal(await page.locator('#partner-references img[data-reference-source-capture]').count(),expectedCaptures);
      assert.equal(await page.locator('#partner-references img[data-owner-reference-photo]').count(),expectedOwners);
+     for(const id of ['reference-entry-4eab2048814de4c0757b','reference-entry-00e97cb1ea8312999b35','reference-entry-f858aac2ecfc92645bc8']){
+       const partnerCard=page.locator('#'+id);assert.equal(await partnerCard.count(),1);
+       assert.equal(await partnerCard.getAttribute('data-team-origin'),'viko');
+       assert.equal(await partnerCard.locator('img[src*="/focus-reference-archive/"]').count(),1);
+       assert.equal(await partnerCard.locator('a[href*="banhalmiphotography.com"]').count(),1);
+     }
      const fallbackPics=page.locator('#partner-references img[data-reference-illustration]');
      assert.equal(await fallbackPics.count(),10);
-     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners+10,332);
+     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners+10,335);
      for(const r of refIllustrations.values()){
        const img=page.locator('#'+r.referenceId+' img[data-reference-illustration]');
        assert.equal(await img.count(),1);

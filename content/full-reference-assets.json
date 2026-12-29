@@ -5478,6 +5478,91 @@
         "source": "https://wrrc.dance/competitions/calendar/calendar-details/?id=3471",
         "visibleCreditRequired": true
       }
+    },
+    {
+      "path": "/assets/focus-reference-archive/d37ebe7d69d5-viko-kun-glamour.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-kun-glamour.webp",
+      "sourcePath": "/assets/img/references/media/viko-kun-glamour.webp",
+      "sha256": "d37ebe7d69d5d5afdcc2c3662533f558d762043cb472470e6e53e9c582c53af7",
+      "width": 1100,
+      "height": 632,
+      "scope": "Exact credited publication photograph supplied by our independent photographer partner for the project reference; no additional licence or corporate commission asserted.",
+      "credit": "Speier Vikó",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.vikospeier.com/#person",
+          "name": "Speier Vikó"
+        },
+        "creditText": "Speier Vikó"
+      },
+      "originalSourceImageUrl": "https://image.glamour.hu/1/4g9k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8yMzgyMzc4Y2FhYTQyMmFmMjY0OGUxNzI0YTVlOTQzMC5wbmeRlQLNBEwAwsPeAAGhMAE",
+      "sourceImageSha256": "0df1c1a227a6d0021981421b1863e8cb7443afeb498ba2c79c3a599aa071cc66",
+      "reuseDecision": {
+        "status": "publish",
+        "kind": "owner-team-photo",
+        "basis": "Exact source image credited to the independent photographer Speier Vikó (also published as Speier Viktória), supplied for this specific partner reference; source attribution retained and no new public licence granted.",
+        "source": "https://www.glamour.hu/eletmod/kun-zoltan-alvasszakerto-jo-alvas/de4sj6r",
+        "visibleCreditRequired": true
+      },
+      "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"
+    },
+    {
+      "path": "/assets/focus-reference-archive/01f087ade50e-viko-sarkozi.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-sarkozi.webp",
+      "sourcePath": "/assets/img/references/media/viko-sarkozi.webp",
+      "sha256": "01f087ade50e17e5525ccd1caad7f8cf13dd7850b93ac589d39ea7fe7908d2b3",
+      "width": 1200,
+      "height": 1153,
+      "scope": "Exact credited publication photograph supplied by our independent photographer partner for the project reference; no additional licence or corporate commission asserted.",
+      "credit": "Speier Vikó",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.vikospeier.com/#person",
+          "name": "Speier Vikó"
+        },
+        "creditText": "Speier Vikó"
+      },
+      "originalSourceImageUrl": "https://admin.turizmus.com/userfiles/myResource/articles/20261202/sarkozi-csilla2.jpg",
+      "sourceImageSha256": "d1e73f51cdea4e7b72f001bf10fe0e827d732e36a47683c811cab9e674ff0770",
+      "reuseDecision": {
+        "status": "publish",
+        "kind": "owner-team-photo",
+        "basis": "Exact source image credited to the independent photographer Speier Vikó (also published as Speier Viktória), supplied for this specific partner reference; source attribution retained and no new public licence granted.",
+        "source": "https://www.turizmus.com/cikk/utazas/sarkozi-csilla-nemcsak-a-feladatok-hanem-a-mogottuk-allo-emberek-is-fontosak-szamomra",
+        "visibleCreditRequired": true
+      },
+      "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"
+    },
+    {
+      "path": "/assets/focus-reference-archive/2607204d08a8-viko-veron-andras.webp",
+      "from": "https://www.banhalmiphotography.com/assets/img/references/media/viko-veron-andras.webp",
+      "sourcePath": "/assets/img/references/media/viko-veron-andras.webp",
+      "sha256": "2607204d08a809772d3c1df1048494778a9983f0e31482ee6a25dd7840bd6e7a",
+      "width": 850,
+      "height": 580,
+      "scope": "Exact credited publication photograph supplied by our independent photographer partner for the project reference; no additional licence or corporate commission asserted.",
+      "credit": "Speier Viktória",
+      "sourceImageMetadata": {
+        "creator": {
+          "@type": "Person",
+          "@id": "https://www.vikospeier.com/#person",
+          "name": "Speier Vikó"
+        },
+        "creditText": "Speier Viktória"
+      },
+      "originalSourceImageUrl": "https://kepmas.hu/sites/default/files/styles/article/public/media/image/2022/12/13/veronandras.jpg?itok=R4RAD59L",
+      "sourceImageSha256": "9d55e7c99e6064f2aaaf48a13ad113a3bd99431447435161c16d80867f46fe42",
+      "reuseDecision": {
+        "status": "publish",
+        "kind": "owner-team-photo",
+        "basis": "Exact source image credited to the independent photographer Speier Vikó (also published as Speier Viktória), supplied for this specific partner reference; source attribution retained and no new public licence granted.",
+        "source": "https://kepmas.hu/hu/veron-es-andras-tokes-veron-kristek-andras-dicseretek-album-lackfi-janos",
+        "visibleCreditRequired": true
+      },
+      "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"
     }
-  ]
+  ],
+  "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"
 }

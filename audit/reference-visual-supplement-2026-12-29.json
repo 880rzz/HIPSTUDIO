@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-29",
+  "reviewScope": "Three new credited independent-partner project photographs in all localized reference timelines; two additional publisher sources for the existing Leadership record. Historical 2026-12-28 original review retained unchanged.",
+  "sourceRevision": "ad848e724c62f9a347f7950e99edc854a9981525",
+  "counts": {
+    "added-credited-publication-photo": 3,
+    "updated-source-only": 1
+  },
+  "records": [
+    {
+      "referenceId": "reference-entry-751e90eefc7c7f2ec58d",
+      "sourceLinks": [
+        "https://bizalmikor.hu/eloado-gangel-peter/",
+        "https://hu.linkedin.com/in/vikospeier",
+        "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-751e90eefc7c7f2ec58d",
+        "https://www.linkedin.com/posts/silvia-sulciova_megtart%C3%B3-er%C5%91k-bizalom-activity-7454039068788629504-_oTd",
+        "https://www.artisbusiness.hu/hu/hireink/ertekkozosseg-az-uzlet-es-muveszet-metszespontjaban-3571/",
+        "https://www.artisbusiness.hu/hu/hireink/az-uzlet-is-muveszet-nem-csupan-teljesitmeny-interju-sulciova-silvia-3525/",
+        "https://seeandsolveconsulting.com/leadership-is-art-do-it-smart/"
+      ],
+      "change": "two additional independently credited publisher and organizer sources, unchanged image and project."
+    },
+    {
+      "referenceId": "reference-entry-4eab2048814de4c0757b",
+      "primary": true,
+      "title": "Kun Zoltán · GLAMOUR és Forbes előadói portré",
+      "originalArchivePath": "/assets/focus-reference-archive/d37ebe7d69d5-viko-kun-glamour.webp",
+      "currentPath": "/assets/focus-reference-archive/d37ebe7d69d5-viko-kun-glamour.webp",
+      "currentKind": "owner-team-photo",
+      "status": "added-credited-publication-photo",
+      "reason": "Exact source-published photo and individual photographer credit verified; independent partner work, no corporate commission or public licence asserted.",
+      "sourcePage": "https://www.glamour.hu/eletmod/kun-zoltan-alvasszakerto-jo-alvas/de4sj6r",
+      "sourceLinks": [
+        "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-4eab2048814de4c0757b",
+        "https://www.glamour.hu/eletmod/kun-zoltan-alvasszakerto-jo-alvas/de4sj6r",
+        "https://esemeny.forbes.hu/health-summit-2026/"
+      ],
+      "sourceRevision": "ad848e724c62f9a347f7950e99edc854a9981525",
+      "sourcePhotoUrl": "https://image.glamour.hu/1/4g9k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8yMzgyMzc4Y2FhYTQyMmFmMjY0OGUxNzI0YTVlOTQzMC5wbmeRlQLNBEwAwsPeAAGhMAE",
+      "sourceSha256": "0df1c1a227a6d0021981421b1863e8cb7443afeb498ba2c79c3a599aa071cc66"
+    },
+    {
+      "referenceId": "reference-entry-00e97cb1ea8312999b35",
+      "primary": true,
+      "title": "Sárközi Csilla · Turizmus.com portré",
+      "originalArchivePath": "/assets/focus-reference-archive/01f087ade50e-viko-sarkozi.webp",
+      "currentPath": "/assets/focus-reference-archive/01f087ade50e-viko-sarkozi.webp",
+      "currentKind": "owner-team-photo",
+      "status": "added-credited-publication-photo",
+      "reason": "Exact source-published photo and individual photographer credit verified; independent partner work, no corporate commission or public licence asserted.",
+      "sourcePage": "https://www.turizmus.com/cikk/utazas/sarkozi-csilla-nemcsak-a-feladatok-hanem-a-mogottuk-allo-emberek-is-fontosak-szamomra",
+      "sourceLinks": [
+        "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-00e97cb1ea8312999b35",
+        "https://www.turizmus.com/cikk/utazas/sarkozi-csilla-nemcsak-a-feladatok-hanem-a-mogottuk-allo-emberek-is-fontosak-szamomra"
+      ],
+      "sourceRevision": "ad848e724c62f9a347f7950e99edc854a9981525",
+      "sourcePhotoUrl": "https://admin.turizmus.com/userfiles/myResource/articles/20261202/sarkozi-csilla2.jpg",
+      "sourceSha256": "d1e73f51cdea4e7b72f001bf10fe0e827d732e36a47683c811cab9e674ff0770"
+    },
+    {
+      "referenceId": "reference-entry-f858aac2ecfc92645bc8",
+      "primary": true,
+      "title": "Veron&András · Képmás művészportré",
+      "originalArchivePath": "/assets/focus-reference-archive/2607204d08a8-viko-veron-andras.webp",
+      "currentPath": "/assets/focus-reference-archive/2607204d08a8-viko-veron-andras.webp",
+      "currentKind": "owner-team-photo",
+      "status": "added-credited-publication-photo",
+      "reason": "Exact source-published photo and individual photographer credit verified; independent partner work, no corporate commission or public licence asserted.",
+      "sourcePage": "https://kepmas.hu/hu/veron-es-andras-tokes-veron-kristek-andras-dicseretek-album-lackfi-janos",
+      "sourceLinks": [
+        "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-f858aac2ecfc92645bc8",
+        "https://kepmas.hu/hu/veron-es-andras-tokes-veron-kristek-andras-dicseretek-album-lackfi-janos"
+      ],
+      "sourceRevision": "ad848e724c62f9a347f7950e99edc854a9981525",
+      "sourcePhotoUrl": "https://kepmas.hu/sites/default/files/styles/article/public/media/image/2022/12/13/veronandras.jpg?itok=R4RAD59L",
+      "sourceSha256": "9d55e7c99e6064f2aaaf48a13ad113a3bd99431447435161c16d80867f46fe42"
+    }
+  ]
+}
