@@ -1,0 +1,37 @@
+{
+  "version": "hipstudio-automatic-contact-v101",
+  "productionEnabled": false,
+  "endpoint": null,
+  "sitekey": null,
+  "backendHealthVerified": false,
+  "testDeliveryVerified": false,
+  "privacyProcessorReviewApproved": false,
+  "currentProductionMode": "email_phone",
+  "productionGate": "separate_gate_remains_closed",
+  "privacyAddendum": {
+    "hu": {
+      "title": "Az automatikus kapcsolatfelvétel működése",
+      "body": "A Hipstudió Kft. az Ön által megadott adatokat a megkeresés megválaszolására kezeli. A Cloudflare biztonsági ellenőrzése és átjárója, valamint a Google Apps Script és levelezési szolgáltatása továbbítja a megkeresést a HIPStudio két üzleti postafiókjába. A biztonsági ellenőrzés IP-címet és eszköz-, illetve hálózati adatokat kezelhet. A rendszer a küldést igazoló azonosítót, az időleges, kulccsal álnevesített hálózati azonosítót és névtelen mennyiségi számlálókat a visszaélések, valamint az ismételt küldés megelőzésére használja. Az egyedi küldési azonosító állapota 30 percig, a rövid időszakos számlálók 10 perces ablakban, a napi számláló UTC éjfélig érvényes; az időzített takarítás névleges időköze 15 perc. Az üzenet tartalma nem kerül külön ügyfél-adatbázisba, táblázatba vagy AI-rendszerbe. A megkereséseket a levelezésben az ügy intézéséhez szükséges ideig, illetve a vonatkozó megőrzési kötelezettségek szerint kezeljük. A rendszer nem küld automatikus visszaigazolást az érdeklődőnek. Az adatfeldolgozók egyezményeire és esetleges nemzetközi adattovábbításra vonatkozó részleteket élesítés előtt ellenőrizni kell."
+    },
+    "en": {
+      "title": "How automatic enquiries work",
+      "body": "Hipstudió Kft. processes the information you provide to respond to your enquiry. Cloudflare’s security verification and gateway, together with Google Apps Script and mail services, forward the enquiry to two HIPStudio business inboxes. Security verification may process IP address and device or network information. To prevent abuse and duplicate submissions, the system uses a request identifier, a temporary keyed pseudonymous network identifier and anonymous volume counters. The individual submission state expires after 30 minutes, short-window counters use a 10-minute window and the daily counter expires at UTC midnight; scheduled cleanup has a nominal interval of 15 minutes. Message content is not stored in a separate customer database, spreadsheet or AI system. Enquiries are retained in the mailboxes as needed to handle the enquiry and meet applicable retention obligations. The system does not send an automatic acknowledgement to the enquirer. Processor agreements and any international transfers must be reviewed before activation."
+    },
+    "de": {
+      "title": "So funktioniert die automatische Kontaktaufnahme",
+      "body": "Die Hipstudió Kft. verarbeitet die von Ihnen angegebenen Daten zur Beantwortung Ihrer Anfrage. Die Sicherheitsprüfung und das Gateway von Cloudflare sowie Google Apps Script und der E-Mail-Dienst leiten die Anfrage an zwei geschäftliche Postfächer von HIPStudio weiter. Die Sicherheitsprüfung kann IP-Adressen sowie Geräte- und Netzwerkdaten verarbeiten. Zur Vermeidung von Missbrauch und Mehrfachsendungen nutzt das System eine Anfragekennung, eine vorübergehende schlüsselbasierte pseudonymisierte Netzwerkkennung und anonyme Mengenzähler. Der Status einer einzelnen Anfrage läuft nach 30 Minuten ab, Kurzzeitzähler verwenden ein 10-Minuten-Fenster und der Tageszähler läuft um Mitternacht UTC ab; die geplante Bereinigung erfolgt nominell alle 15 Minuten. Der Nachrichteninhalt wird nicht in einer separaten Kundendatenbank, Tabelle oder einem KI-System gespeichert. Anfragen werden in den E-Mail-Postfächern so lange wie für ihre Bearbeitung und geltende Aufbewahrungspflichten nötig verarbeitet. Das System sendet keine automatische Bestätigung an die anfragende Person. Auftragsverarbeitungsverträge und mögliche internationale Übermittlungen sind vor der Aktivierung zu prüfen."
+    }
+  },
+  "providerPrivacyLinks": [
+    "https://www.cloudflare.com/privacypolicy/",
+    "https://policies.google.com/privacy"
+  ],
+  "activationRequires": [
+    "explicit owner approval of the contact-only release",
+    "verified deployed gateway endpoint and free dedicated apex/www Turnstile sitekey",
+    "authorized real test delivery at both exact fixed business inboxes",
+    "native Apps Script send-only authorization and successful preflight",
+    "processor and international transfer review",
+    "separate publication pipeline retaining current manual fallback and existing static/edge guards"
+  ]
+}
