@@ -1,14 +1,14 @@
 {
-  "version": "2026-12-27-team-history-v1",
+  "version": "2026-12-29-founder-confirmed-chronology-v2",
   "headline": {
     "hu": "Hogyan lettünk HIPStudio?",
     "en": "How HIPStudio came to be",
     "de": "Wie HIPStudio entstand"
   },
   "lead": {
-    "hu": "Négy fotós kezdett együtt dolgozni 2005-ben. Egy évvel később lett a közös munkából HIPStudio. A fotózás mellé idővel filmek, közvetítések és teljes produkciók kerültek.",
-    "en": "Four photographers began working together in 2005. A year later that collaboration became HIPStudio. Over time, film, live broadcasts and full productions joined photography.",
-    "de": "2005 begannen vier Fotografen zusammenzuarbeiten. Ein Jahr später entstand daraus HIPStudio. Mit der Zeit kamen zum Fotografieren Filme, Liveübertragungen und ganze Produktionen hinzu."
+    "hu": "Történetünk 2002-ig nyúlik vissza, egy katonai médiastúdióig. A civil HIPStudio 2006-ban indult fotósügynökségként. Azóta a fotózás mellé film, hang, élő közvetítés és teljes produkciók kerültek.",
+    "en": "Our story goes back to 2002 and a military media studio. The civilian HIPStudio launched as a photography agency in 2006. Since then, film, sound, live broadcasts and full productions have joined photography.",
+    "de": "Unsere Geschichte reicht bis 2002 und zu einem militärischen Medienstudio zurück. Das zivile HIPStudio startete 2006 als Fotoagentur. Seitdem kamen Film, Ton, Liveübertragungen und ganze Produktionen hinzu."
   },
   "sections": [
     {
@@ -19,11 +19,12 @@
         "de": "Die Anfänge"
       },
       "body": {
-        "hu": "2005-ben négy fotósként kezdtünk együtt dolgozni. Az esti események fotóit másnap reggel már az interneten lehetett látni. A névjegyünket is úgy készítettük, hogy túlélje a mosást, ha egy buli után a zsebben maradt. 2006. február 27-én ebből született meg a HIPStudio.",
-        "en": "Four of us began working together in 2005. Photos from evening events were online the next morning. We even made our business cards washable in case they stayed in a pocket after a party. HIPStudio grew out of this on 27 February 2006.",
-        "de": "2005 begannen wir zu viert zu fotografieren. Die Fotos der Abendveranstaltungen waren am nächsten Morgen online. Selbst unsere Visitenkarten mussten eine Wäsche überstehen, falls sie nach einer Party in der Tasche blieben. Daraus entstand am 27. Februar 2006 HIPStudio."
+        "hu": "Bánhalmi Norbert alapítói visszaemlékezése szerint 2002-ben Szabó Pállal a Magyar Honvédség Híradó és Informatikai Parancsnokságának médiastúdióját hozták létre. Ez a szakmai előzmény, nem a mai civil vállalkozás alapítási dátuma. 2006. február 27-én indult el a civil HIPStudio márka, amikor Tóth László Rudolf, Szőcs Réka és Farkas Ádám is a bővülő csapat tagja lett. Az esti események fotóit másnap reggel már az interneten lehetett látni. A névjegyünket is úgy készítettük, hogy túlélje a mosást, ha egy buli után a zsebben maradt.",
+        "en": "According to founder Norbert Bánhalmi’s recollection, he and Pál Szabó established a media studio for the Hungarian Defence Forces’ Communications and Information Technology Command in 2002. This was the professional precursor, not the founding date of today’s civilian company. The civilian HIPStudio brand launched on 27 February 2006, with László Rudolf Tóth, Réka Szőcs and Ádám Farkas joining the growing team. Photos from evening events were online the next morning. We even made our business cards washable in case they stayed in a pocket after a party.",
+        "de": "Nach der Erinnerung des Gründers Norbert Bánhalmi gründeten er und Pál Szabó 2002 ein Medienstudio des Fernmelde- und Informatikkommandos der Ungarischen Streitkräfte. Dies war der fachliche Vorläufer, nicht das Gründungsdatum des heutigen zivilen Unternehmens. Am 27. Februar 2006 startete die zivile Marke HIPStudio; László Rudolf Tóth, Réka Szőcs und Ádám Farkas kamen zum wachsenden Team hinzu. Die Fotos der Abendveranstaltungen waren am nächsten Morgen online. Selbst unsere Visitenkarten mussten eine Wäsche überstehen, falls sie nach einer Party in der Tasche blieben."
       },
       "sources": [
+        "founder-account-2026",
         "zarido-1",
         "flugos-team",
         "company-history"
@@ -277,6 +278,21 @@
       "id": "company-production",
       "url": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=5",
       "label": "HIPStudio · korabeli produkciós bemutató"
+    },
+    {
+      "id": "founder-account-2026",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói visszaemlékezése, 2026. december 29.",
+        "en": "Founder Norbert Bánhalmi’s recollection, 29 December 2026",
+        "de": "Erinnerung des Gründers Norbert Bánhalmi, 29. Dezember 2026"
+      },
+      "kind": "first-party founder account",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "hip-archive-2016",
+      "url": "https://web.archive.org/web/20160626101343/http://www.hipstudio.hu/kapcsolat",
+      "label": "HIPStudio · 2016-os archivált kapcsolat / archived contact page"
     }
   ],
   "interview": {
@@ -290,8 +306,115 @@
     ]
   },
   "sourceIntro": {
-    "hu": "A kezdetek és az alkotói szemlélet hátteréről a Záridő Magazin 2021-es, háromrészes életútinterjúja is mesél. A csapat történetét a korabeli projektforrásokkal együtt mutatjuk be.",
-    "en": "The three-part 2021 career interview by Záridő Magazin tells the story behind our beginnings and creative outlook. We present the team’s history alongside contemporary project sources.",
-    "de": "Das dreiteilige Lebensweg-Interview des Záridő Magazin aus dem Jahr 2021 erzählt von den Anfängen und der kreativen Sichtweise. Die Geschichte des Teams stellen wir zusammen mit zeitgenössischen Projektquellen dar."
+    "hu": "A katonai előzmény és a csatlakozási évek Bánhalmi Norbert 2026. december 29-i alapítói visszaemlékezésén alapulnak. A Záridő Magazin 2021-es, háromrészes életútinterjúja az alkotói szemléletet és a későbbi munkák hátterét mutatja be. A korabeli projektforrások a saját szerepek és referenciák megértését segítik.",
+    "en": "The military precursor and joining years are based on founder Norbert Bánhalmi’s recollection of 29 December 2026. The three-part 2021 career interview by Záridő Magazin describes the creative outlook and the background to later work. Contemporary project sources help explain the individual roles and references.",
+    "de": "Der militärische Vorläufer und die Jahre des Hinzukommens beruhen auf der Erinnerung des Gründers Norbert Bánhalmi vom 29. Dezember 2026. Das dreiteilige Lebensweg-Interview des Záridő Magazin aus dem Jahr 2021 vermittelt die kreative Sichtweise und Hintergründe späterer Arbeiten. Zeitgenössische Projektquellen helfen, die einzelnen Rollen und Referenzen einzuordnen."
+  },
+  "timeline": {
+    "heading": {
+      "hu": "Akik formálták a csapatot",
+      "en": "People who shaped our team",
+      "de": "Menschen, die unser Team prägten"
+    },
+    "source": {
+      "hu": "Az alábbi időpontokat az alapító visszaemlékezése rögzíti. A felsorolás a meghatározó csapattagokat mutatja be, nem teljes névsor és nem jelenlegi munkaviszonyokat sorol fel.",
+      "en": "The dates below are from the founder’s recollection. These are key team members who shaped the history, not a complete roster or a statement of current employment.",
+      "de": "Die folgenden Zeitangaben beruhen auf der Erinnerung des Gründers. Genannt werden prägende Teammitglieder, keine vollständige Liste und keine heutigen Arbeitsverhältnisse."
+    },
+    "entries": [
+      {
+        "year": 2002,
+        "names": [
+          "Bánhalmi Norbert",
+          "Szabó Pál"
+        ],
+        "description": {
+          "hu": "A Magyar Honvédség Híradó és Informatikai Parancsnokságának médiastúdiója – szakmai előzmény.",
+          "en": "Media studio of the Hungarian Defence Forces’ Communications and Information Technology Command – professional precursor.",
+          "de": "Medienstudio des Fernmelde- und Informatikkommandos der Ungarischen Streitkräfte – fachlicher Vorläufer."
+        }
+      },
+      {
+        "year": 2006,
+        "names": [
+          "Tóth László Rudolf",
+          "Szőcs Réka",
+          "Farkas Ádám"
+        ],
+        "description": {
+          "hu": "A civil HIPStudio fotósügynökség indulása és a csapat bővülése.",
+          "en": "Launch of the civilian HIPStudio photography agency and expansion of the team.",
+          "de": "Start der zivilen Fotoagentur HIPStudio und Erweiterung des Teams."
+        }
+      },
+      {
+        "year": 2007,
+        "names": [
+          "Elek Anett"
+        ],
+        "description": {
+          "hu": "Csatlakozott a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kam zum Team hinzu."
+        }
+      },
+      {
+        "year": 2008,
+        "names": [
+          "Flórián Péter",
+          "Németh Tímea"
+        ],
+        "description": {
+          "hu": "Csatlakoztak a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kamen zum Team hinzu."
+        }
+      },
+      {
+        "year": 2012,
+        "names": [
+          "Horváth Ádám"
+        ],
+        "description": {
+          "hu": "Csatlakozott a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kam zum Team hinzu."
+        }
+      },
+      {
+        "year": 2017,
+        "names": [
+          "Deák András"
+        ],
+        "description": {
+          "hu": "Csatlakozott a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kam zum Team hinzu."
+        }
+      },
+      {
+        "year": 2018,
+        "names": [
+          "Speier Vikó"
+        ],
+        "description": {
+          "hu": "Csatlakozott a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kam zum Team hinzu."
+        }
+      },
+      {
+        "year": 2020,
+        "names": [
+          "Szabó-Gamos Attila"
+        ],
+        "description": {
+          "hu": "Csatlakozott a csapathoz.",
+          "en": "Joined the team.",
+          "de": "Kam zum Team hinzu."
+        }
+      }
+    ],
+    "corroboratingSource": "hip-archive-2016"
   }
 }

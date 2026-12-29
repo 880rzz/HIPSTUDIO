@@ -1033,3 +1033,68 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
 @media(max-width:579px){.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{grid-auto-rows:auto}}
 @media(max-width:380px) and (min-height:501px) and (max-height:650px){.hs-menu .hs-menu-inner{padding-block:8px;gap:7px}.hs-menu .hs-menu-grid{gap:6px}.hs-menu .hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{font-size:.88rem;padding-bottom:3px}}
 @media(max-height:430px){.hs-menu .hs-menu-inner{padding-block:4px 6px;gap:3px}.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{grid-auto-rows:auto}}
+
+/* Editorial text insets: preserve full-bleed imagery and the open menu, while
+   keeping real copy, captions and controls away from their lines and surfaces. */
+.hs-focus{--hs-text-inset:clamp(12px,1.8vw,22px)}
+.hs-focus main .hs-goal-link{padding-inline:var(--hs-text-inset)}
+.hs-focus main .hs-editorial-card>div{min-width:0;padding:0 var(--hs-text-inset) 16px}
+.hs-focus main .hs-partner-card,.hs-focus main .hs-story-chapter,.hs-focus main .hs-legal-item{padding-inline:var(--hs-text-inset)}
+.hs-focus main .hs-story-chapter{padding-bottom:var(--hs-text-inset)}
+.hs-focus main .hs-historical-logo{min-width:0;padding:14px}
+.hs-focus main .hs-historical-logo figcaption{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.hs-focus main .hs-gallery[data-portfolio-gallery] figcaption,.hs-focus main .hs-category-photo figcaption,.hs-focus main .hs-reference-preview figcaption{padding:10px 12px 12px;overflow-wrap:anywhere}
+.hs-focus main #partner-references .reference-card-media figcaption{padding:2px 10px 8px}
+.hs-focus main #partner-references .reference-card{padding:var(--hs-text-inset)}
+.hs-focus main :is(.hs-service-decision,.hs-reference-year)>summary,.hs-focus main #partner-references .public-reference-group>summary,.hs-focus main .hs-faq summary{padding-inline:var(--hs-text-inset)}
+.hs-focus main .hs-service-decision-body{padding-inline:var(--hs-text-inset)}
+.hs-focus main .hs-faq details p,.hs-focus main .hs-disclosure{padding-inline:var(--hs-text-inset)}
+.hs-focus main .hs-service-decision-body :is(.hs-production-steps,.hs-scenario-grid) article{padding-inline:10px}
+.hs-focus main .hs-contact-manual{padding:clamp(16px,2.4vw,24px);min-width:0}
+.hs-focus main .hs-contact-manual>summary{min-height:44px;padding-block:4px;overflow-wrap:anywhere}
+.hs-focus main .hs-video-card-details,.hs-focus main .hs-reference-gallery-content{min-width:0}
+.hs-focus main [data-service-stage=attention] .hs-hero-layout figure.hs-hero-visual.hs-video-hero figcaption.hs-video-caption{padding:12px 10px 8px}
+.hs-direct-panel{padding-inline:clamp(18px,3vw,26px)}
+@media(max-width:520px){.hs-focus main .hs-editorial-card>div{padding-inline:12px}.hs-focus main #partner-references .reference-card{padding:12px}.hs-focus main .hs-story-chapter{padding-inline:12px}.hs-focus main .hs-service-decision-body{padding-inline:12px}.hs-focus main .hs-historical-logo{padding:12px}}
+
+/* Contact profiles name the independent specialists, not an employee roster.
+   Missing portrait rights never produce a fake or empty image block. */
+.hs-focus .hs-contact-partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);margin-top:clamp(22px,3.8vw,42px);align-items:start}
+.hs-focus .hs-contact-partner{min-width:0;padding:var(--hs-text-inset);border-top:1px solid #d5c9b3;background:linear-gradient(145deg,#fff,#f8f6f1);border-radius:0 0 10px 10px}
+.hs-focus .hs-contact-partner figure{width:100%;margin:0 0 14px;min-width:0}
+.hs-focus .hs-contact-partner figure img{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:10px}
+.hs-focus .hs-contact-partner figcaption{font-size:.78rem;color:var(--hs-muted);line-height:1.5;padding:6px 6px 0}
+.hs-focus .hs-contact-partner-copy{padding:4px 2px 6px;min-width:0}
+.hs-focus .hs-contact-partner h3{margin:0 0 8px;line-height:1.28;overflow-wrap:break-word}
+.hs-focus .hs-contact-partner .hs-contact-role{color:#67501f;font-size:.86rem;font-weight:650;line-height:1.45;margin:0 0 10px}
+.hs-focus .hs-contact-partner p:last-child{font-size:.94rem;line-height:1.68;margin:0;overflow-wrap:break-word}
+@media(max-width:850px){.hs-focus .hs-contact-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hs-focus .hs-contact-partner-grid{grid-template-columns:minmax(0,1fr);gap:18px}.hs-focus .hs-contact-partner figure{max-width:300px}.hs-focus .hs-contact-partner{padding:16px}}
+@media(forced-colors:active){.hs-focus .hs-contact-partner{background:Canvas;color:CanvasText;border-color:CanvasText}.hs-focus .hs-contact-partner .hs-contact-role{color:CanvasText}}
+
+/* The historical timeline is readable at any width and is explicitly sourced. */
+.hs-focus .hs-team-timeline{list-style:none;padding:0;margin:clamp(22px,4vw,48px) 0;max-width:900px}
+.hs-focus .hs-team-timeline li{display:grid;grid-template-columns:clamp(56px,8vw,95px) minmax(0,1fr);gap:clamp(12px,3vw,34px);padding:clamp(16px,2.4vw,25px) var(--hs-text-inset);border-top:1px solid var(--hs-line);min-width:0}
+.hs-focus .hs-team-timeline time{color:var(--hs-gold);font-size:clamp(1.05rem,2vw,1.5rem);font-weight:550;font-variant-numeric:tabular-nums;line-height:1.35}
+.hs-focus .hs-team-timeline h3{margin:0 0 7px;font-size:clamp(1rem,1.55vw,1.25rem);line-height:1.35;overflow-wrap:break-word}
+.hs-focus .hs-team-timeline p{margin:0;font-size:.95rem;line-height:1.55}
+.hs-focus .hs-team-timeline-source,.hs-focus .hs-story-source-note{font-size:.86rem;color:var(--hs-muted);line-height:1.6}
+@media(max-width:520px){.hs-focus .hs-team-timeline li{grid-template-columns:54px minmax(0,1fr);gap:12px;padding:14px 12px}}
+.hs-focus .hs-contact-partner .hs-contact-ambassador{font-size:.84rem;line-height:1.45;font-weight:600;color:#67501f;margin:-2px 0 12px}
+@media(forced-colors:active){.hs-focus .hs-contact-partner .hs-contact-ambassador{color:CanvasText}}
+/* Five profiles form two balanced desktop rows; narrow layouts stay unchanged. */
+@media(min-width:851px){
+ .hs-focus .hs-contact-partner-grid{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+ .hs-focus .hs-contact-partner{grid-column:span 2}
+ .hs-focus .hs-contact-partner:nth-child(4){grid-column:2/span 2}
+ .hs-focus .hs-contact-partner:nth-child(5){grid-column:4/span 2}
+}
+
+/* The homepage foreground sits at the right edge; its existing artwork still
+   spans the entire hero, with the quieter fade behind the readable copy. */
+.hs-focus .hs-goal-hero .hs-goal-hero-copy{justify-self:end;width:min(64%,720px);max-width:100%;text-align:right}
+.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){margin-inline-start:auto;margin-inline-end:0}
+.hs-focus .hs-goal-hero .hs-actions{justify-content:flex-end}
+.hs-focus .hs-goal-hero .hs-home-hero-art{mask-image:linear-gradient(270deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.08) 36%,rgba(0,0,0,.24) 53%,#000 82%)}
+@media(max-width:850px){.hs-focus .hs-goal-hero .hs-goal-hero-copy{width:min(80%,720px)}.hs-focus .hs-goal-hero .hs-home-hero-art{mask-image:linear-gradient(270deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.16) 52%,rgba(0,0,0,.7) 100%)}}
+@media(max-width:600px){.hs-focus .hs-goal-hero .hs-goal-hero-copy{width:100%;min-width:0}.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){overflow-wrap:anywhere;hyphens:auto}.hs-focus .hs-goal-hero .hs-home-hero-art{mask-image:linear-gradient(195deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.21) 52%,rgba(0,0,0,.55) 100%)}}

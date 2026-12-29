@@ -1,0 +1,160 @@
+{
+  "verifiedDate": "2026-12-29",
+  "heading": {
+    "hu": "Szakmai partnereink",
+    "en": "Our professional partners",
+    "de": "Unsere Fachpartner"
+  },
+  "intro": {
+    "hu": "A civil HIPStudio 2006-ban fotósügynökségként indult. Ma a fotográfia, a film, a hang és az élő közvetítés különböző területein dolgozó önálló szakembereket fogunk össze. Az Ön feladatához megfelelő csapatot állítunk össze, a tényleges közreműködőket és a szerződő felet az egyeztetéskor nevezzük meg.",
+    "en": "The civilian HIPStudio launched as a photography agency in 2006. Today we bring together independent professionals across photography, film, sound and live broadcasts. We assemble a team suited to your assignment and identify the actual contributors and contracting party during the consultation.",
+    "de": "Das zivile HIPStudio startete 2006 als Fotoagentur. Heute verbinden wir selbstständige Fachleute aus Fotografie, Film, Ton und Liveübertragung. Für Ihre Aufgabe stellen wir das passende Team zusammen und benennen im Gespräch die tatsächlich Beteiligten und den Vertragspartner."
+  },
+  "records": [
+    {
+      "id": "deak-andras",
+      "bio": {
+        "hu": "Rendezvény-, portré- és kreatív fotográfiával dolgozik. Hangmérnökként is dolgozik, és az élő közvetítésekhez technikai szaktudást hoz.",
+        "en": "He works across event, portrait and creative photography. He also works as a sound engineer and brings technical expertise to live broadcasts.",
+        "de": "Er arbeitet in der Event-, Porträt- und kreativen Fotografie. Er ist auch als Tontechniker tätig und bringt technisches Know-how in Liveübertragungen ein."
+      },
+      "bioSource": "https://www.flickr.com/people/dandrasphoto/",
+      "image": {
+        "path": "/assets/focus-team-portraits/deak-andras.webp",
+        "width": 300,
+        "height": 300,
+        "sha256": "cb2b8feb4b41b29fc5d601966543b187e838c4e08e2f8f3b20ad07349fe9e1a4",
+        "sourceImageSha256": "21f7301660e5bf24ba7e97dd4887bf4e17a43b2b850b6b392eb6078934b19253",
+        "sourceUrl": "https://www.flickr.com/people/dandrasphoto/",
+        "sourcePhotoUrl": "https://live.staticflickr.com/3713/buddyicons/124236236@N02_r.jpg?1401460911",
+        "creditText": "HIPStudio",
+        "rightsScope": "The exact photograph linked from the subject’s named Flickr profile avatar. Owner explicitly approved this specific portrait for reuse on the HIPStudio contact page on 2026-12-29. Photographer unverified. Website use only, no public reuse license or ownership claim.",
+        "metadataRemoved": true
+      },
+      "role": {
+        "hu": "Fotó és livestream",
+        "en": "Photography & livestream",
+        "de": "Fotografie und Livestream"
+      },
+      "omSystemAmbassador": false
+    },
+    {
+      "id": "speier-viko",
+      "image": {
+        "path": "/assets/focus-team-portraits/speier-viko.webp",
+        "width": 800,
+        "height": 698,
+        "sha256": "9a81d6618df6a48d1297a39af4b1c943ae4e764809ec9ce66972cf65ed1b5e24",
+        "sourceImageSha256": "a24717ecb0d6eca5d9cbeafccf904cb27865892c1a591df3201404cb9861140d",
+        "sourceUrl": "https://www.banhalmiphotography.com/speier-viko/",
+        "sourcePhotoUrl": "https://www.banhalmiphotography.com/assets/img/team/speier-viko-profile-800.webp",
+        "creditText": "Bánhalmi Norbert / HIPStudio",
+        "creatorName": "Bánhalmi Norbert",
+        "sourceCopyright": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "sourceLicense": "https://www.banhalmiphotography.com/terms-conditions/",
+        "rightsScope": "Named BANHALMI Photography profile portrait with explicit creator and copyright in source JSON-LD. Owner authorized targeted HIPStudio website reuse; retain original rights conditions, no general reuse license.",
+        "metadataRemoved": true,
+        "sourceCanonicalPhotoUrl": "https://www.banhalmiphotography.com/assets/img/team/speier-viko-profile-1200.webp",
+        "sourceCanonicalPhotoSha256": "ff7385bfafa545c7078ed1a0cd4a32daed8290be791b5d4510231b27c5f5d06b"
+      },
+      "bio": {
+        "hu": "Üzleti, személyes márkaépítő és divatportrékat készít. A kommunikációs stratégia tapasztalatait a képi megvalósításban hasznosítja, és önálló vállalkozóként üzemelteti a budapesti stúdiót.",
+        "en": "She creates business, personal-brand and fashion portraits. She brings her communication-strategy experience to visual production and operates the Budapest studio through her independent business.",
+        "de": "Sie fotografiert Business- und Personal-Branding-Porträts sowie Mode. Ihre Erfahrung in der Kommunikationsstrategie verbindet sie mit der visuellen Umsetzung und betreibt das Budapester Studio als selbstständige Unternehmerin."
+      },
+      "bioSource": "https://www.vikospeier.com/about",
+      "role": {
+        "hu": "Fotó és produkció",
+        "en": "Photography & production",
+        "de": "Fotografie und Produktion"
+      },
+      "omSystemAmbassador": true
+    },
+    {
+      "id": "banhalmi-norbert",
+      "image": {
+        "path": "/assets/focus-team-portraits/banhalmi-norbert.webp",
+        "width": 800,
+        "height": 770,
+        "sha256": "d1723fff7ddcc67bfdd7cd1096f309a3dc564897dee8add8b58b0c8351a0be0a",
+        "sourceImageSha256": "7ec57c6da20535f8022fa3e2f28c8ec4662645ae9806bfe86c50f08504e51220",
+        "sourceUrl": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=6",
+        "creditText": "HIPStudio",
+        "rightsScope": "Named portrait from the HIPStudio company profile. Owner authorized company archive reuse and requested the partner portrait; photographer unverified. Website use only, no general reuse license.",
+        "metadataRemoved": true,
+        "sourcePdfSha256": "1f839c9932752706afd880c103dffee58451198f56b1b8433ac6c5fc7426c4e0"
+      },
+      "bio": {
+        "hu": "1999 óta fotográfusként dolgozik, 2006-ban alapította a HIPStudio márkát. Vezetői portrékkal, vizuális márkaépítéssel és rendezvényfotográfiával foglalkozik; a közös produkciókban önálló vállalkozásával is közreműködik.",
+        "en": "A photographer since 1999, he founded the HIPStudio brand in 2006. His work includes executive portraits, visual branding and event photography; he also contributes to joint productions through his independent business.",
+        "de": "Seit 1999 ist er als Fotograf tätig; 2006 gründete er die Marke HIPStudio. Er arbeitet mit Führungskräfteporträts, visueller Markenkommunikation und Eventfotografie und wirkt auch über sein eigenständiges Unternehmen an gemeinsamen Produktionen mit."
+      },
+      "bioSource": "https://www.banhalmiphotography.com/",
+      "role": {
+        "hu": "Fotó és stratégia",
+        "en": "Photography & strategy",
+        "de": "Fotografie und Strategie"
+      },
+      "omSystemAmbassador": true
+    },
+    {
+      "id": "toth-laszlo-rudolf",
+      "image": {
+        "path": "/assets/focus-team-portraits/toth-laszlo-rudolf.webp",
+        "width": 500,
+        "height": 500,
+        "sha256": "a66f70bcd02bbfa6aeda26a277234770c39b4ccab49975d6f88f5616d3c4017b",
+        "sourceImageSha256": "147f81c76c2bd00fd976d95a25104a232ff8116e5de47c3c3e38270b7d9632b4",
+        "sourceUrl": "https://web.archive.org/web/20160626101343/http://www.hipstudio.hu/kapcsolat",
+        "creditText": "HIPStudio",
+        "rightsScope": "Named portrait from the 2016 HIPStudio first-party archived contact page. Owner expressly requested old HIPStudio archive portraits for the partner profile; photographer unverified. Historical portrait, not a current position claim. Website use only, no general reuse license.",
+        "metadataRemoved": true,
+        "sourcePhotoUrl": "https://web.archive.org/web/20160530040218id_/http://www.hipstudio.hu/team/laci.jpg",
+        "historicalLabel": {
+          "hu": "Archív portré, 2016",
+          "en": "Archive portrait, 2016",
+          "de": "Archivporträt, 2016"
+        }
+      },
+      "bio": {
+        "hu": "A magazinok számára készült autófotói és a kreatív produkciók werkanyagai mutatják meg a szakmai látásmódját. Autós magazinreferenciái között BMW- és Ford-tesztek is találhatók, a HIPStudio fotóskreditjével.",
+        "en": "His editorial automotive photographs and behind-the-scenes production work show his professional perspective. His car magazine references include BMW and Ford reviews published with HIPStudio photography credits.",
+        "de": "Seine redaktionellen Autofotografien und Making-of-Arbeiten zeigen seine professionelle Sichtweise. Zu seinen Magazinreferenzen zählen BMW- und Ford-Tests, die mit HIPStudio-Fotonachweisen veröffentlicht wurden."
+      },
+      "bioSource": "https://piacesprofit.hu/cikkek/teszt/ford-mustang-5-0-v8-convertible-magasrol-tesz-az-eloirasokra.html",
+      "role": {
+        "hu": "Fotó és videó",
+        "en": "Photography & video",
+        "de": "Fotografie und Video"
+      },
+      "omSystemAmbassador": false
+    },
+    {
+      "id": "szabo-gamos-attila",
+      "image": {
+        "path": "/assets/focus-team-portraits/szabo-gamos-attila.webp",
+        "width": 800,
+        "height": 800,
+        "sha256": "14c2beae6b026905ee3dd877b81efef3cacdcad590668dcff63099a366cc7bab",
+        "sourceImageSha256": "be475258774e26205fca7a33eda3965b4ca0c15c16f9f8b6e7cb55b588d0b54c",
+        "sourceUrl": "https://www.milcclub.com/ambassadors",
+        "sourcePhotoUrl": "https://static.wixstatic.com/media/b0aee1_e07e3f6666614c69ad02d079c74a4241~mv2.jpg",
+        "creditText": "HIPStudio",
+        "rightsScope": "The exact named portrait from the official Hungarian OM SYSTEM ambassador profile on MILC Club. Owner explicitly approved this specific portrait for reuse on the HIPStudio contact page on 2026-12-29. Photographer unverified. Website use only, no public reuse license or ownership claim.",
+        "metadataRemoved": true
+      },
+      "role": {
+        "hu": "Podcast és film",
+        "en": "Podcast & film",
+        "de": "Podcast und Film"
+      },
+      "omSystemAmbassador": true
+    }
+  ],
+  "ambassadorLabel": {
+    "hu": "OM SYSTEM márkanagykövet",
+    "en": "OM SYSTEM brand ambassador",
+    "de": "OM SYSTEM Markenbotschafter"
+  },
+  "ambassadorSource": "https://www.milcclub.com/ambassadors"
+}

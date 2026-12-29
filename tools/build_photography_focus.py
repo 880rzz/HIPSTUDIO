@@ -35,6 +35,31 @@ TEAM=json.loads((R/'content/focus-team.json').read_text(encoding='utf-8'))
 TEAM_PEOPLE={x['id']:x for x in TEAM['people']+[TEAM['videoPartner']]}
 PROFESSIONAL_PARTNERS=TEAM['professionalPartners']
 assert PROFESSIONAL_PARTNERS==['toth-laszlo-rudolf','deak-andras','speier-viko','banhalmi-norbert','szabo-gamos-attila'] and set(PROFESSIONAL_PARTNERS)<=set(TEAM_PEOPLE)
+CONTACT_PARTNERS=json.loads((R/'content/focus-contact-partners.json').read_text(encoding='utf-8'))
+assert [r['id'] for r in CONTACT_PARTNERS['records']]==['deak-andras','speier-viko','banhalmi-norbert','toth-laszlo-rudolf','szabo-gamos-attila']
+assert set(r['id'] for r in CONTACT_PARTNERS['records'])==set(PROFESSIONAL_PARTNERS)
+
+def contact_partner_bio(record,lang):
+    return record.get('bio',TEAM_PEOPLE[record['id']]['bio'])[lang]
+
+def contact_partner_role(record,lang):
+    return record['role'][lang]
+
+def contact_partner_ambassador(record,lang):
+    return CONTACT_PARTNERS['ambassadorLabel'][lang] if record['omSystemAmbassador'] else ''
+
+def contact_partner_description(record,lang):
+    return ' · '.join(x for x in (contact_partner_role(record,lang),contact_partner_ambassador(record,lang)) if x)+'. '+contact_partner_bio(record,lang)
+
+
+def contact_partner_image(record):
+    picture=record['image']
+    node={'@type':'ImageObject','contentUrl':BASE+picture['path'],'width':picture['width'],'height':picture['height'],'creditText':picture['creditText'],'isBasedOn':picture['sourceUrl']}
+    if picture.get('creatorName'):node['creator']={'@type':'Person','name':picture['creatorName'],**({'@id':'https://www.banhalmi.art/#about'} if picture['creatorName']=='Bánhalmi Norbert' else {})}
+    if picture.get('sourceLicense'):node['license']=picture['sourceLicense']
+    if picture.get('sourceCopyright'):node['copyrightNotice']=picture['sourceCopyright']
+    return node
+
 PODCAST_STILL=PODCAST_EVIDENCE['still']
 for v in PODCAST_STILL['variants']:
     src=R/'assets/focus-podcast-still'/v['file'];dest=D/'assets/focus-podcast-still'/v['file']
@@ -221,6 +246,15 @@ rights_manifest['teamPortraits']=[{'@type':'ImageObject','contentUrl':BASE+portr
 profile_src=R/portrait['path'].lstrip('/')
 assert hashlib.sha256(profile_src.read_bytes()).hexdigest()==portrait['sha256']
 profile_dest=D/portrait['path'].lstrip('/');profile_dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(profile_src,profile_dest)
+for record in CONTACT_PARTNERS['records']:
+    if 'image' not in record:continue
+    picture=record['image'];src=R/picture['path'].lstrip('/');dest=D/picture['path'].lstrip('/')
+    assert picture['path'].startswith('/assets/focus-team-portraits/') and picture['path'].endswith('.webp')
+    assert picture['metadataRemoved'] is True and hashlib.sha256(src.read_bytes()).hexdigest()==picture['sha256']
+    assert picture['creditText']==(picture['creatorName']+' / HIPStudio' if picture.get('creatorName') else 'HIPStudio')
+    dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
+    rights_manifest['teamPortraits'].append({**contact_partner_image(record),'sourcePage':picture['sourceUrl'],'sourceImageSha256':picture['sourceImageSha256'],'sha256':picture['sha256'],'rightsScope':picture['rightsScope'],**{k:picture[k] for k in ('sourcePhotoUrl','sourcePdfSha256','sourceCopyright','sourceLicense','sourceCanonicalPhotoUrl','sourceCanonicalPhotoSha256') if k in picture}})
+
 rights_manifest['referenceImages']=reference_rights_manifest(BASE)
 rights_manifest['referenceImageCount']=len(rights_manifest['referenceImages'])
 (D/'image-rights.json').write_text(json.dumps(rights_manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -640,6 +674,7 @@ def about(lang):
     def source_link(sid):
         x=srcs[sid]
         if 'anchor' in x:return a(h('references',lang)+'#'+x['anchor'],x['label'],'hs-text-link')
+        if 'url' not in x:return f'<span class="hs-story-source-note">{e(x["label"][lang])}</span>'
         return ext(x['url'],x['label'])
     def linked_body(part):
         body=part['body'][lang];mapping={item['label'][lang]:item['anchor'] for item in part.get('referenceLinks',[])}
@@ -655,6 +690,10 @@ def about(lang):
         sections.append(f'<article class="hs-story-chapter" data-story-chapter="{e(part["id"])}"><p class="hs-index" aria-hidden="true">{n:02}</p><div><h2>{e(part["heading"][lang])}</h2><p>{linked_body(part)}</p>{refs}</div></article>')
     out=hero('about',lang,'HIPStudio · 2006',story['headline'][lang],story['lead'][lang],compact=True)
     out+=section(f'<div class="hs-story-chapters">{"".join(sections)}</div>','soft',id='founding-team')
+    chronology=story['timeline']
+    sequence=''.join(f'<li data-team-year="{row["year"]}"><time datetime="{row["year"]}">{row["year"]}</time><div><h3>{e(" · ".join(row["names"]))}</h3><p>{e(row["description"][lang])}</p></div></li>' for row in chronology['entries'])
+    out+=section(f'<h2 id="team-timeline-heading">{e(chronology["heading"][lang])}</h2><p>{e(chronology["source"][lang])}</p><ol class="hs-team-timeline" aria-labelledby="team-timeline-heading">{sequence}</ol><p class="hs-team-timeline-source">{e(L("A 2016-os archivált HIPStudio kapcsolat oldal például Tóth László Rudolf korabeli szerepét dokumentálja, nem a teljes idővonalat.","The archived HIPStudio contact page from 2016, for example, documents László Rudolf Tóth’s role at that time, not the entire timeline.","Die archivierte HIPStudio-Kontaktseite aus 2016 dokumentiert beispielsweise László Rudolf Tóths damalige Rolle, nicht die gesamte Zeitleiste."))} {source_link(chronology["corroboratingSource"])}</p>','compact',id='team-timeline')
+
     out+=section(professional_partners(lang),'compact',id='current-partners')
     eco=C['ecosystemEvidence'];pathway=eco['pathway'];amb=eco['ambassadors']
     out+=section(f'<h2>{e(pathway["title"][lang])}</h2><p>{e(pathway["body"][lang])}</p><h3>{e(amb["title"][lang])}</h3><p>{e(amb["body"][lang])}</p><p>{ext(amb["source"],L("Az OM SYSTEM magyarországi nagyköveti listája","OM SYSTEM Hungary ambassador listing","OM SYSTEM Botschafterliste Ungarn"))}</p>','compact',id='professional-pathway')
@@ -664,6 +703,17 @@ def about(lang):
     out+=section(f'<div class="hs-split"><div><h2>{L("A történet forrásai","Sources behind the story","Quellen zur Geschichte")}</h2><p>{e(story["sourceIntro"][lang])}</p></div><div class="hs-story-sources">{ext(interview["playlist"],L("A háromrészes Záridő-sorozat","The three-part Záridő series","Die dreiteilige Záridő-Serie"))}{videolinks}</div></div>','compact',id='story-sources')
     out+=section(f'<div class="hs-actions">{a(h("references",lang),labels("references",lang)+" →","hs-text-link")}{a(h("contact",lang),labels("contact",lang),"hs-button hs-button--solid")}</div>','compact')
     return out
+def contact_partners(lang):
+    cards=[]
+    for record in CONTACT_PARTNERS['records']:
+        person=TEAM_PEOPLE[record['id']];picture=record.get('image');visual=''
+        if picture:
+            caption=f'<figcaption>{e(picture["historicalLabel"][lang])}</figcaption>' if 'historicalLabel' in picture else ''
+            visual=f'<figure><img src="{e(picture["path"])}" width="{picture["width"]}" height="{picture["height"]}" alt="{e(person["name"])}" loading="lazy" decoding="async">{caption}</figure>'
+        ambassador=f'<p class="hs-contact-ambassador">{e(contact_partner_ambassador(record,lang))}</p>' if record['omSystemAmbassador'] else ''
+        cards.append(f'<article class="hs-contact-partner" data-contact-partner="{e(record["id"])}" role="listitem">{visual}<div class="hs-contact-partner-copy"><h3>{e(person["name"])}</h3><p class="hs-contact-role">{e(contact_partner_role(record,lang))}</p>{ambassador}<p>{e(contact_partner_bio(record,lang))}</p></div></article>')
+    history=a(h('about',lang)+'#team-timeline',t(lang,'A csapat története','Our team history','Unsere Teamgeschichte'),'hs-text-link')
+    return section(f'<h2 id="contact-partners-heading">{e(CONTACT_PARTNERS["heading"][lang])}</h2><p>{e(CONTACT_PARTNERS["intro"][lang])}</p><p>{history}</p><div class="hs-contact-partner-grid" role="list" aria-labelledby="contact-partners-heading">{"".join(cards)}</div>','soft',id='contact-partners')
 def contact(lang):
     options=[('','—')]+[(SERVICE_PRESET[k],labels(k,lang)) for k in GROUPS]+[('other',t(lang,'Még nem tudom, melyik szolgáltatásra van szükségem','I am not sure which service I need','Ich weiß noch nicht, welche Leistung ich brauche'))]
     select=''.join(f'<option value="{e(v)}">{e(n)}</option>' for v,n in options)
@@ -683,7 +733,7 @@ def contact(lang):
 <button class="hs-button hs-button--solid" type="submit" disabled>{L("Üzenet küldése","Send enquiry","Anfrage senden")}</button><p data-status role="status" aria-live="polite">{L("Az előnézetben az űrlap nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.","This preview does not send the form. Please email or call us directly.","In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.")}</p></form>'''
     profile=CONTACT_PROFILE
     profile_card=f'<div class="hs-contact-person"><img src="{e(profile["path"])}" width="{profile["width"]}" height="{profile["height"]}" alt="{e(profile["name"])}" loading="lazy" decoding="async"><div><h2>{e(profile["name"])}</h2><p class="hs-contact-role">{e(profile["role"][lang])}</p><p>{e(profile["bio"][lang])}</p></div></div>'
-    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Írja meg, milyen feladaton dolgozik, mi a célja, hol és mikorra van szüksége az anyagra. Ezek alapján egyeztetünk a részletekről.","Tell us about your assignment, its purpose, location and deadline. We will discuss the details from there.","Schreiben Sie uns, worum es bei Ihrer Aufgabe geht, was das Ziel ist, wo und bis wann Sie das Material benötigen. Anschließend besprechen wir die Details."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Megkeresés","Enquiry","Anfrage")}</h2>{form}</div><div>{profile_card}<h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')
+    return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Írja meg, milyen feladaton dolgozik, mi a célja, hol és mikorra van szüksége az anyagra. Ezek alapján egyeztetünk a részletekről.","Tell us about your assignment, its purpose, location and deadline. We will discuss the details from there.","Schreiben Sie uns, worum es bei Ihrer Aufgabe geht, was das Ziel ist, wo und bis wann Sie das Material benötigen. Anschließend besprechen wir die Details."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Megkeresés","Enquiry","Anfrage")}</h2>{form}</div><div>{profile_card}<h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p><a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a><br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>')+contact_partners(lang)
 def trust(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
     return hero('trust',lang,'HIPStudio',labels('trust',lang),L('A bizalomra minden munkánk során nagy hangsúlyt fektetünk. Fontos, hogy Ön is lássa, hogyan dolgozunk, hogyan gondoskodunk az adatairól és ki felel a döntésekért.','We place great importance on trust in every project. We want you to know how we work, how we look after your data and who is responsible for decisions.','Bei jedem Auftrag legen wir großen Wert auf Vertrauen. Sie sollen wissen, wie wir arbeiten, wie wir mit Ihren Daten umgehen und wer die Entscheidungen verantwortet.'),compact=True)+section(''.join(f'<div class="hs-legal-item"><h2>{e(part["title"][lang])}</h2><p>{e(part["body"][lang])}</p></div>' for part in J['trust'])+f'<div class="hs-actions">{a(PRIVACY[lang],labels("privacy",lang),"hs-button")}{a(h("legal",lang),labels("legal",lang)+" →","hs-text-link")}{a(h("contact",lang),labels("contact",lang)+" →","hs-text-link")}</div>')
@@ -770,6 +820,21 @@ def graph(key,lang,include_historical_team=False):
         page.setdefault('mentions',[]).extend({'@id':absolute('references',lang)+'#'+rid} for rid in SERVICE_REFERENCES[key])
     if key in ('home','about','references','partners'):
         page['mentions']=[{'@id':bid},{'@id':vsid},{'@id':nid},{'@id':vid}]
+    if key=='contact':
+        contact_ids={'toth-laszlo-rudolf':DOMAIN+'/#toth-laszlo-rudolf','deak-andras':'https://www.deakandras.com/#person','speier-viko':vid,'banhalmi-norbert':nid,'szabo-gamos-attila':'https://gamosvideo.com/#person'}
+        existing={n.get('@id'):n for n in nodes};partner_items=[]
+        for i,record in enumerate(CONTACT_PARTNERS['records'],1):
+            person=TEAM_PEOPLE[record['id']];pid=contact_ids[record['id']];n=existing.get(pid)
+            if n is None:
+                n={'@type':'Person','@id':pid,'name':person['name']};nodes.append(n)
+            # Do not replace canonical identities, employer or ownership relationships.
+            n.setdefault('jobTitle',contact_partner_role(record,lang));n.setdefault('description',contact_partner_bio(record,lang))
+            if 'image' in record:n['image']=contact_partner_image(record)
+            partner_items.append({'@type':'ListItem','position':i,'name':person['name'],'description':contact_partner_description(record,lang),'item':{'@id':pid}})
+        list_id=url+'#contact-partners'
+        nodes.append({'@type':'ItemList','@id':list_id,'name':CONTACT_PARTNERS['heading'][lang],'description':CONTACT_PARTNERS['intro'][lang],'itemListElement':partner_items})
+        page.setdefault('mentions',[]).append({'@id':list_id})
+        ambassador_id=url+'#contact-om-system-ambassadors';nodes.append({'@type':'CreativeWork','@id':ambassador_id,'name':CONTACT_PARTNERS['ambassadorLabel'][lang],'about':[{'@id':contact_ids[r['id']]} for r in CONTACT_PARTNERS['records'] if r['omSystemAmbassador']],'citation':CONTACT_PARTNERS['ambassadorSource']});page['mentions'].append({'@id':ambassador_id})
     if key in ('home','about'):
         current_ids={'toth-laszlo-rudolf':DOMAIN+'/#toth-laszlo-rudolf','deak-andras':'https://www.deakandras.com/#person','speier-viko':vid,'banhalmi-norbert':nid,'szabo-gamos-attila':'https://gamosvideo.com/#person'}
         node_ids={n.get('@id') for n in nodes}
@@ -897,6 +962,11 @@ def graph(key,lang,include_historical_team=False):
     if key=='about':
         page['mainEntity']={'@id':oid}
         page['citation']=[{'@type':'CreativeWork','url':x['url'],'name':x['label']} for x in ABOUT_STORY['sources'] if 'url' in x]
+        chronology=ABOUT_STORY['timeline'];timeline_id=url+'#team-timeline';account_id=url+'#founder-account-2026';account=next(x for x in ABOUT_STORY['sources'] if x['id']=='founder-account-2026')
+        nodes.append({'@type':'CreativeWork','@id':account_id,'name':account['label'][lang],'dateCreated':account['date'],'creator':{'@id':nid},'about':{'@id':brand['@id']},'description':chronology['source'][lang],'inLanguage':lang})
+        nodes.append({'@type':'ItemList','@id':timeline_id,'name':chronology['heading'][lang],'description':chronology['source'][lang],'itemListOrder':'https://schema.org/ItemListOrderAscending','itemListElement':[{'@type':'ListItem','position':i,'name':str(row['year'])+' · '+' · '.join(row['names']),'description':row['description'][lang]} for i,row in enumerate(chronology['entries'],1)]})
+        page['citation'].append({'@id':account_id});page.setdefault('mentions',[]).append({'@id':timeline_id})
+
         page['subjectOf']={'@type':'CreativeWork','url':ABOUT_STORY['interview']['playlist'],'name':'Záridő Magazin – A művész az üzlet mögött (2021)'}
     return {'@context':'https://schema.org','@graph':nodes}
 def render(key,lang,body):
@@ -1005,6 +1075,12 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     eco=C['ecosystemEvidence'];viko_spec=eco['vikoPerson'];vipach_spec=eco['vipach']
     file.write('Distinct identities: HIPStudio brand https://www.wikidata.org/wiki/Q138482177 (brand launch 2006-02-27, not legal incorporation); Bánhalmi Norbert https://www.wikidata.org/wiki/Q56391118; Austrian BANHALMI Photography business https://www.wikidata.org/wiki/Q138425941 founded 2023; BANHALMI ART https://www.banhalmi.art/; Vikó Speier Person '+viko_spec['id']+' (precise former identifier '+viko_spec['legacyAlias']+'); her distinct WebSite '+viko_spec['websiteId']+' and independent business https://www.vikospeier.com/#business; VIPACH Organization '+vipach_spec['id']+' (former identifier '+vipach_spec['legacyAlias']+', Wikidata '+vipach_spec['wikidata']+'); Vienna studio https://www.wikidata.org/wiki/Q138426506; Budapest studio https://www.wikidata.org/wiki/Q138830452.\n')
     file.write('\n## Past and present independent professional partners (owner clarified 2026-12-28) — the roster does not establish individual current engagement, employment, ownership or assignment\n'+', '.join(TEAM_PEOPLE[pid]['name'] for pid in PROFESSIONAL_PARTNERS)+'\n'+absolute('about','hu')+'#current-partners\n')
+    file.write('\n## Contact: independent professional partner profiles\n')
+    for lang in LANGS:
+        file.write(absolute('contact',lang)+'#contact-partners\n'+CONTACT_PARTNERS['intro'][lang]+'\n')
+        for record in CONTACT_PARTNERS['records']:
+            person=TEAM_PEOPLE[record['id']]
+            file.write(person['name']+' — '+contact_partner_description(record,lang)+'\n')
     file.write('\n## Private portraits, glamour and boudoir — secondary to portrait photography\n')
     file.write('Artistic nude photography: independent BANHALMI ART Ébredés project, not a HIPStudio service or booking page. '+ ' '.join(ART_TARGETS.values())+'\n')
     for lang in LANGS:
@@ -1054,9 +1130,11 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
         file.write(ABOUT_STORY['headline'][lang]+' '+ABOUT_STORY['lead'][lang]+' '+absolute('about',lang)+'\n')
         for part in ABOUT_STORY['sections']:file.write(part['heading'][lang]+': '+part['body'][lang]+'\n')
         file.write(ABOUT_STORY['sourceIntro'][lang]+' '+ABOUT_STORY['interview']['playlist']+'\n')
+        chronology=ABOUT_STORY['timeline'];file.write(chronology['heading'][lang]+' — '+absolute('about',lang)+'#team-timeline\n'+chronology['source'][lang]+'\n')
+        for row in chronology['entries']:file.write(str(row['year'])+' · '+' · '.join(row['names'])+': '+row['description'][lang]+'\n')
     for source in ABOUT_STORY['sources']:
         if 'url' in source:file.write('- '+source['label']+': '+source['url']+'\n')
-    file.write('\n## The founding team and individually attributed project evidence\n')
+    file.write('\n## Historical team members and individually attributed project evidence\n')
     for lang in LANGS:
         file.write(TEAM['title'][lang]+': '+TEAM['intro'][lang]+' '+BASE+'/entity-'+lang+'.json#founding-team\n')
         for p in TEAM['people']+[TEAM['videoPartner']]:file.write('- '+p['name']+' — '+p['role'][lang]+': '+p['bio'][lang]+' '+p['source']+' '+p['facebook']+'\n')

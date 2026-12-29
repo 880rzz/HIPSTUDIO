@@ -428,6 +428,14 @@ for route in F['primaryRoutes']:
                 assert (int(a['width']),int(a['height']))==(profile['width'],profile['height'])
                 assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==profile['sha256']
                 continue
+            if source.startswith('/assets/focus-team-portraits/'):
+                team_profiles=json.loads((R/'content/focus-contact-partners.json').read_text())['records']
+                record=next(r for r in team_profiles if r.get('image',{}).get('path')==source);profile=record['image']
+                names={r['id']:r['name'] for r in json.loads((R/'content/focus-team.json').read_text())['people']+[json.loads((R/'content/focus-team.json').read_text())['videoPartner']]}
+                assert route in C['routes']['contact'].values() and a.get('alt')==names[record['id']]
+                assert (int(a['width']),int(a['height']))==(profile['width'],profile['height']) and a.get('loading')=='lazy'
+                assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==profile['sha256'] and profile['metadataRemoved'] is True
+                continue
             if source in LOGO_PATHS:
                 logo=LOGO_PATHS[source]
                 assert route in C['routes']['partners'].values() and a.get('alt')==logo['name'] and int(a['width'])==logo['width'] and int(a['height'])==logo['height']
@@ -883,6 +891,15 @@ for lang in ('hu','en','de'):
             assert 'id="'+link['anchor']+'"' in refs
         assert part['body'][lang] in (D/'llms.txt').read_text()
     assert 'id="story-sources"' in about and all(u in about for u in story['interview']['videos']+[story['interview']['playlist']])
+    chronology=story['timeline'];timeline=re.search(r'<ol class="hs-team-timeline".*?</ol>',about,re.S).group(0)
+    assert [int(x) for x in re.findall(r'data-team-year="(\d+)"',timeline)]==[2002,2006,2007,2008,2012,2017,2018,2020]
+    for row in chronology['entries']:
+        assert all(escape(name) in timeline for name in row['names']) and escape(row['description'][lang],quote=True) in timeline and row['description'][lang] in (D/'llms.txt').read_text()
+    assert 'Szőcs Réka' in timeline and 'Farkas Ádám' in timeline and 'Szabó Pál' in timeline and '2005' not in story['lead'][lang]
+    story_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',about,re.S)[1])['@graph'];timeline_node=next(n for n in story_graph if n.get('@id','').endswith('#team-timeline'));account=next(n for n in story_graph if n.get('@id','').endswith('#founder-account-2026'))
+    assert timeline_node['description']==chronology['source'][lang] and len(timeline_node['itemListElement'])==8 and account['creator']=={'@id':'https://www.banhalmi.art/#about'} and account['dateCreated']=='2026-12-29'
+    for row,item in zip(chronology['entries'],timeline_node['itemListElement']):assert item['name']==str(row['year'])+' · '+' · '.join(row['names']) and item['description']==row['description'][lang]
+
     visible_about=re.search(r'<main id="main">(.*?)</main>',about,re.S)[1]
     assert all(x not in visible_about for x in ('Három önálló vállalkozás, közös budapesti stúdió','Three independent businesses, one Budapest studio','Drei selbstständige Unternehmen, ein Budapester Studio'))
     partner=(D/C['routes']['partners'][lang].strip('/')/'index.html').read_text()
@@ -893,6 +910,25 @@ for lang in ('hu','en','de'):
     profile=json.loads((R/'content/focus-contact-profile.json').read_text())
     assert profile['name'] in visible_contact and escape(profile['bio'][lang],quote=True) in visible_contact
     assert rights['teamPortraits'][0]['creditText']=='HIPStudio' and 'creator' not in rights['teamPortraits'][0]
+    contact_profiles=json.loads((R/'content/focus-contact-partners.json').read_text());contact_records=contact_profiles['records'];assert [r['id'] for r in contact_records]==['deak-andras','speier-viko','banhalmi-norbert','toth-laszlo-rudolf','szabo-gamos-attila']
+    contact_html=re.search(r'<section[^>]*id="contact-partners".*?</section>',visible_contact,re.S).group(0)
+    assert visible_contact.index('class="hs-contact-person"')<visible_contact.index('id="contact-partners"')
+    assert re.findall(r'data-contact-partner="([^"]+)"',contact_html)==[r['id'] for r in contact_records]
+    assert contact_profiles['heading'][lang] in contact_html and escape(contact_profiles['intro'][lang],quote=True) in contact_html and re.findall(r'<a\b[^>]*href="([^"]+)"',contact_html)==[C['routes']['about'][lang]+'#team-timeline']
+    people={r['id']:r for r in team['people']+[team['videoPartner']]};actual_portraits=rights['teamPortraits'][1:]
+    assert len(actual_portraits)==sum('image' in r for r in contact_records)
+    contact_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',contact,re.S)[1])['@graph'];contact_list=next(n for n in contact_graph if n.get('@id','').endswith('#contact-partners'));assert contact_list['name']==contact_profiles['heading'][lang] and len(contact_list['itemListElement'])==5
+    assert contact_html.count('class="hs-contact-ambassador"')==3 and {r['id'] for r in contact_records if r['omSystemAmbassador']}=={'speier-viko','banhalmi-norbert','szabo-gamos-attila'}
+    contact_amb=next(n for n in contact_graph if n.get('@id','').endswith('#contact-om-system-ambassadors'));assert contact_amb['citation']==contact_profiles['ambassadorSource'] and {x['@id'] for x in contact_amb['about']}=={'https://www.banhalmi.art/#about','https://www.vikospeier.com/#person','https://gamosvideo.com/#person'}
+    for record,item in zip(contact_records,contact_list['itemListElement']):
+        person=people[record['id']];bio=record.get('bio',person['bio'])[lang];assert escape(person['name']) in contact_html and escape(record['role'][lang],quote=True) in contact_html and escape(bio,quote=True) in contact_html
+        node=next(n for n in contact_graph if n.get('@id')==item['item']['@id']);assert node['name']==person['name'] and item['name']==person['name'] and item['description']==' · '.join(x for x in (record['role'][lang],contact_profiles['ambassadorLabel'][lang] if record['omSystemAmbassador'] else '') if x)+'. '+bio and 'worksFor' not in node and 'employee' not in node
+        if 'image' in record:
+            img=record['image'];mr=next(x for x in actual_portraits if x['contentUrl'].endswith(img['path']));assert node['image']['contentUrl'].endswith(img['path']) and img['path'] in contact_html and mr['sha256']==img['sha256'] and mr['creditText']==img['creditText'] and mr['sourceImageSha256']==img['sourceImageSha256'] and (('creator' in mr)==('creatorName' in img))
+            assert mr['creditText']==(img['creatorName']+' / HIPStudio' if img.get('creatorName') else 'HIPStudio')
+            if 'historicalLabel' in img:assert escape(img['historicalLabel'][lang]) in contact_html
+        else:assert record['id']+'.webp' not in contact_html
+
     assert all(x not in visible_contact for x in ('Stúdióüzemeltető:','Studio operator:','Studiobetreiberin:'))
     # No public roster, biographies or profile list; the actual founder and current operators remain.
     for html in (home,about):
@@ -928,7 +964,7 @@ for lang in ('hu','en','de'):
         assert all(u in refs or (source_target(u,lang,M['base']) or '') in refs for _,u in w['links'])
     for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
     assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
-print('Team and attribution PASS: 10 founding team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
+print('Team and attribution PASS: 10 historical team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
 print('Partner reference PASS: 315 primary/328 total records × 3 languages, 322 audited asset records with publication gate, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
