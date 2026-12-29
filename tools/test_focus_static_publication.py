@@ -210,7 +210,7 @@ for path in primary:
     home=path in json.loads((R/'content/photography-focus.json').read_text())['routes']['home'].values()
     if home:
         tag=re.search(r'<video id="hs-home-film"[^>]+>',html).group()
-        assert 'preload="none"' in tag and ' muted playsinline' in tag and ' autoplay' not in tag and not re.search(r'\ssrc=',tag)
-        assert all(home_film[k]['path'] in tag for k in ('video','poster'))
+        assert 'preload="none"' in tag and ' muted playsinline' in tag and ' controls ' in tag and ' autoplay' not in tag and f'src="{home_film["video"]["path"]}"' in tag
+        assert all(home_film[k]['path'] in tag for k in ('video','poster')) and all(control not in html for control in ('data-hs-home-film-play','data-hs-home-film-sound','data-hs-home-film-status'))
     else:assert 'data-hs-home-film' not in html
 print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 15 equivalent redirects, 19 related notices, 7 explicit ART handoffs, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')

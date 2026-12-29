@@ -97,7 +97,7 @@ try{
  for(const lang of ['hu','en','de']){
    await page.setViewportSize({width:390,height:844});await page.goto(origin+prefix+c.routes.home[lang],{waitUntil:'load'});
    const palette=await page.evaluate(()=>({header:getComputedStyle(document.querySelector('.hs-header')).backgroundColor,hero:getComputedStyle(document.querySelector('.hs-goal-hero')).backgroundColor,ink:getComputedStyle(document.querySelector('.hs-goal-hero')).color,footer:getComputedStyle(document.querySelector('.hs-footer')).backgroundColor}));
-   assert.equal(palette.header,'rgb(255, 255, 255)');
+   assert.equal(palette.header,'rgb(17, 19, 21)');
    assert.equal(palette.hero,'rgb(255, 255, 255)');
    assert.equal(palette.ink,'rgb(38, 40, 42)');
    assert.equal(palette.footer,'rgb(255, 255, 255)');

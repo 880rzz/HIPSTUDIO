@@ -33,7 +33,7 @@ try{
       const hip=mark.querySelector('.hs-wordmark-hip');
       const studio=hip.nextElementSibling;
       const normalize=color=>{const sample=document.createElement('span');sample.style.color=color;mark.appendChild(sample);const rgb=getComputedStyle(sample).color;sample.remove();return rgb;};
-      return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold-wordmark)'),ink:getComputedStyle(studio).color===normalize('var(--hs-ink)')};
+      return {text:mark.textContent,hip:hip.textContent,studio:studio.textContent,gold:getComputedStyle(hip).color===normalize('var(--hs-gold-wordmark)'),ink:getComputedStyle(studio).color===normalize(mark.closest('.hs-header')?'#fff':'var(--hs-ink)')};
     }),{text:'HIPStudio',hip:'HIP',studio:'Studio',gold:true,ink:true});
   }
   const targets=['home','about','portrait','brand','event','production','podcast','stream','references','contact','trust','private','partners','legal','privacy'];
@@ -49,6 +49,7 @@ try{
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('main *, header *, footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==='string'?n.className:'',right:Math.round(n.getBoundingClientRect().right)})):[],robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        const inverse=await page.locator('.hs-header').evaluate(n=>({outer:getComputedStyle(n).backgroundColor,inner:getComputedStyle(n.querySelector('.hs-wrap')).backgroundColor,copy:getComputedStyle(n.querySelector('.hs-brand-category')).color,language:getComputedStyle(n.querySelector('.hs-langs a')).color,button:getComputedStyle(n.querySelector('.hs-menu-open')).backgroundColor,buttonText:getComputedStyle(n.querySelector('.hs-menu-open')).color}));assert.deepEqual(inverse,{outer:'rgb(17, 19, 21)',inner:'rgb(17, 19, 21)',copy:'rgb(255, 255, 255)',language:'rgb(255, 255, 255)',button:'rgb(255, 255, 255)',buttonText:'rgb(17, 19, 21)'});
         const typography=await page.evaluate(()=>{const b=getComputedStyle(document.body),h=getComputedStyle(document.querySelector('main h1')),logo=getComputedStyle(document.querySelector('.hs-header .hs-wordmark')),root=getComputedStyle(document.documentElement);return {body:b.fontFamily,heading:h.fontFamily,logo:logo.fontFamily,weight:Number(h.fontWeight),accent:root.getPropertyValue('--hs-accent').trim(),sectionCount:document.querySelectorAll('main>section').length};});assert.ok(typography.body.includes('-apple-system')&&typography.body.includes('system-ui')&&typography.heading.includes('-apple-system')&&typography.logo.includes('-apple-system')&&typography.weight>=500&&typography.accent==='#a28652'&&typography.sectionCount>=1,JSON.stringify({path,width,typography}));
         assert.equal(await page.locator('.hs-header .hs-brand-category').innerText(),cfg.brandCategory[lang]);
         assert.ok(await page.locator('.hs-header .hs-brand-lockup').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.parentElement.querySelector('.hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&r.left>=0;}));
@@ -95,7 +96,7 @@ try{
           return {header:rect.left>0&&rect.right<innerWidth,footer:getComputedStyle(f).backgroundColor,targets:links.every(a=>a.getBoundingClientRect().height>=43.5),contained:links.every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})};
         });
         assert.deepEqual(shell,{header:true,footer:'rgb(255, 255, 255)',targets:true,contained:true},JSON.stringify({path,width,shell}));
-        if(key==='contact'){const roster=page.locator('[data-contact-partner]');assert.deepEqual(await roster.evaluateAll(ns=>ns.map(n=>n.dataset.contactPartner)),contactPartners.map(r=>r.id));assert.equal(await roster.locator('img').count(),contactPartners.filter(r=>r.image).length);assert.ok(await roster.evaluateAll(ns=>ns.every(n=>{const r=n.getBoundingClientRect(),copy=n.querySelector('.hs-contact-partner-copy').getBoundingClientRect(),img=n.querySelector('img');return r.left>=0&&r.right<=innerWidth+1&&copy.left-r.left>=11&&r.right-copy.right>=11&&(!img||getComputedStyle(img).borderRadius==='10px'&&img.getBoundingClientRect().bottom<=copy.top+1)})));if(width>850){const balance=await roster.evaluateAll(ns=>{const r=ns.map(n=>n.getBoundingClientRect());const g=ns[0].parentElement.getBoundingClientRect();return {center:Math.abs((r[3].left+r[4].right)/2-(g.left+g.right)/2)<2,rows:[Math.abs(r[0].height-r[1].height)<2&&Math.abs(r[1].height-r[2].height)<2,Math.abs(r[3].height-r[4].height)<2]}});assert.ok(balance.center&&balance.rows.every(Boolean),JSON.stringify({path,width,balance}));}const portrait=await page.locator('.hs-contact-person img').evaluate(n=>{const r=n.getBoundingClientRect(),t=n.nextElementSibling.getBoundingClientRect(),p=n.parentElement.getBoundingClientRect();return {w:r.width,h:r.height,source:n.getAttribute('src'),contained:r.left>=p.left-1&&r.right<=p.right+1,nonoverlap:r.right<=t.left+1||r.bottom<=t.top+1};});assert.ok(portrait.source.endsWith('/nemeth-timea.webp')&&portrait.w>=168&&Math.abs(portrait.h-portrait.w*790/821)<2&&portrait.contained&&portrait.nonoverlap,JSON.stringify({path,width,portrait}));}
+        if(key==='contact'){const roster=page.locator('[data-contact-partner]');assert.deepEqual(await roster.evaluateAll(ns=>ns.map(n=>n.dataset.contactPartner)),contactPartners.map(r=>r.id));assert.equal(await roster.locator('img').count(),contactPartners.filter(r=>r.image).length);assert.ok(await roster.evaluateAll(ns=>ns.every(n=>{const r=n.getBoundingClientRect(),copy=n.querySelector('.hs-contact-partner-copy').getBoundingClientRect(),img=n.querySelector('img');return r.left>=0&&r.right<=innerWidth+1&&copy.left-r.left>=11&&r.right-copy.right>=11&&(!img||getComputedStyle(img).borderRadius==='10px'&&getComputedStyle(img).filter==='grayscale(1)'&&Math.abs((img.getBoundingClientRect().left+img.getBoundingClientRect().right)/2-(r.left+r.right)/2)<2&&img.getBoundingClientRect().bottom<=copy.top+1)})));if(width>850){const balance=await roster.evaluateAll(ns=>{const r=ns.map(n=>n.getBoundingClientRect());const g=ns[0].parentElement.getBoundingClientRect();return {center:Math.abs((r[3].left+r[4].right)/2-(g.left+g.right)/2)<2,rows:[Math.abs(r[0].height-r[1].height)<2&&Math.abs(r[1].height-r[2].height)<2,Math.abs(r[3].height-r[4].height)<2]}});assert.ok(balance.center&&balance.rows.every(Boolean),JSON.stringify({path,width,balance}));}const portrait=await page.locator('.hs-contact-person img').evaluate(n=>{const r=n.getBoundingClientRect(),t=n.nextElementSibling.getBoundingClientRect(),p=n.parentElement.getBoundingClientRect();return {w:r.width,h:r.height,source:n.getAttribute('src'),contained:r.left>=p.left-1&&r.right<=p.right+1,nonoverlap:r.right<=t.left+1||r.bottom<=t.top+1,center:Math.abs((r.left+r.right)/2-(p.left+p.right)/2)<2,monochrome:getComputedStyle(n).filter==='grayscale(1)',radius:getComputedStyle(n).borderRadius};});assert.ok(portrait.source.endsWith('/nemeth-timea.webp')&&portrait.w>=168&&Math.abs(portrait.h-portrait.w*790/821)<2&&portrait.contained&&portrait.nonoverlap&&portrait.center&&portrait.monochrome&&portrait.radius==='10px',JSON.stringify({path,width,portrait}));}
 
         if(key==='about'){const chronology=page.locator('[data-team-year]');assert.deepEqual(await chronology.evaluateAll(ns=>ns.map(n=>Number(n.dataset.teamYear))),[2002,2006,2007,2008,2012,2017,2018,2020]);assert.ok(await chronology.evaluateAll(ns=>ns.every(n=>{const r=n.getBoundingClientRect(),y=n.querySelector('time').getBoundingClientRect(),t=n.querySelector('div').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&y.right<=t.left+1&&t.right<=r.right-11;})));}
         if(key==='about'&&(width===390||width===1440)){
@@ -413,27 +414,39 @@ try{
     }
     allowChannelActivation=false;assert.equal(new URL(page.url()).pathname,cfg.routes.production[lang]);assert.deepEqual(externalRequests,[]);
   }
-  // The exact local hero film is never requested before explicit activation.
+  // Verify genuine browser-owned controls, including narrow-screen overflow
+  // controls, with user pointer activation (never video.play() or mute scripts).
   const heroFilmAsset=JSON.parse(await readFile('content/focus-home-hero-film.json','utf8'));
+  const mediaCDP=await context.newCDPSession(page);
+  async function nativeControlNodes(){
+    const {root}=await mediaCDP.send('DOM.getDocument',{depth:-1,pierce:true});const candidates=[];
+    function walk(node){const a=Object.fromEntries(Array.from({length:(node.attributes||[]).length/2},(_,i)=>[node.attributes[2*i],node.attributes[2*i+1]]));if(a.pseudo&&/play-button|mute-button|overflow-button|overflow-menu-list-item/.test(a.pseudo))candidates.push({nodeId:node.nodeId,a});for(const child of [...(node.children||[]),...(node.shadowRoots||[])])walk(child);}
+    walk(root);const boxes=[];for(const n of candidates){try{const {model}=await mediaCDP.send('DOM.getBoxModel',{nodeId:n.nodeId});if(model.width>0&&model.height>0)boxes.push({...n,x:model.border[0]+model.width/2,y:model.border[1]+model.height/2,w:model.width,h:model.height});}catch{}}return boxes;
+  }
+  async function clickNativeControl(film,kind){
+    await film.scrollIntoViewIfNeeded();const box=await film.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height-25);
+    let nodes=await nativeControlNodes();let target=nodes.find(n=>n.a.pseudo===`-webkit-media-controls-${kind}-button`&&n.a.disabled===undefined);
+    if(!target&&kind==='mute'){const more=nodes.find(n=>n.a.pseudo==='-internal-media-controls-overflow-button'&&n.a.disabled===undefined);assert.ok(more,'Native overflow controls must remain reachable');await page.mouse.click(more.x,more.y);nodes=await nativeControlNodes();target=nodes.find(n=>n.a.pseudo==='-internal-media-controls-overflow-menu-list-item'&&/mute|sound/i.test(n.a['aria-label']||''));}
+    assert.ok(target,`Native ${kind} control has a visible hit box`);await page.mouse.click(target.x,target.y);
+  }
   for(const lang of ['hu','en','de']){
-    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+    for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568}]){
       await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
       const requests=[];const track=r=>{if(new URL(r.url()).pathname===heroFilmAsset.video.path)requests.push(r.url());};
       page.on('request',track);
       try{
-        await page.goto(origin+cfg.routes.home[lang],{waitUntil:'load'});
-        const film=page.locator('#hs-home-film'),play=page.locator('[data-hs-home-film-play]'),sound=page.locator('[data-hs-home-film-sound]');
-        assert.equal(await film.count(),1);assert.equal(await film.getAttribute('src'),null);assert.equal(await film.getAttribute('preload'),'none');assert.equal(await film.getAttribute('autoplay'),null);assert.equal(await sound.isVisible(),false);assert.equal(await film.evaluate(v=>v.muted),true);assert.deepEqual(requests,[]);
-        assert.equal(await film.getAttribute('poster'),heroFilmAsset.poster.path);
-        const response=await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname===heroFilmAsset.video.path),play.click()]);
-        assert.equal(response[0].url(),origin+heroFilmAsset.video.path);
+        await page.goto(origin+cfg.routes.home[lang],{waitUntil:'load'});const film=page.locator('#hs-home-film');
+        assert.equal(await film.count(),1);assert.equal(await film.getAttribute('src'),heroFilmAsset.video.path);assert.equal(await film.getAttribute('preload'),'none');assert.equal(await film.getAttribute('autoplay'),null);assert.equal(await film.evaluate(v=>v.controls&&v.muted&&v.paused),true);assert.deepEqual(requests,[]);
+        assert.equal(await film.getAttribute('poster'),heroFilmAsset.poster.path);assert.equal(await page.locator('[data-hs-home-film-play],[data-hs-home-film-sound]').count(),0);
+        const layout=await film.evaluate(v=>{const r=v.getBoundingClientRect(),c=v.closest('.hs-goal-hero-grid').querySelector('.hs-goal-hero-copy').getBoundingClientRect();return {ratio:r.width/r.height,fit:getComputedStyle(v).objectFit,left:r.right<=c.left+1,below:r.top>=c.bottom-1,contained:r.left>=0&&r.right<=innerWidth+1}});assert.ok(Math.abs(layout.ratio-16/9)<.02&&layout.fit==='contain'&&layout.contained&&(viewport.width>850?layout.left:layout.below),JSON.stringify({lang,viewport,layout}));
+        const response=await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname===heroFilmAsset.video.path),clickNativeControl(film,'play')]);assert.equal(response[0].url(),origin+heroFilmAsset.video.path);
         await page.waitForFunction(()=>{const v=document.querySelector('#hs-home-film');return v.readyState>=2&&!v.paused&&v.currentTime>0;},{},{timeout:20000});
-        assert.equal(await film.evaluate(v=>v.muted),true);assert.equal(await sound.getAttribute('aria-pressed'),'false');await sound.click();assert.equal(await film.evaluate(v=>v.muted),false);assert.equal(await sound.getAttribute('aria-pressed'),'true');await sound.click();assert.equal(await film.evaluate(v=>v.muted),true);
-        await play.click();await page.waitForFunction(()=>document.querySelector('#hs-home-film').paused);assert.equal(await play.textContent(),await play.getAttribute('data-play-label'));assert.ok(requests.length>0);
+        assert.equal(await film.evaluate(v=>v.muted),true);await clickNativeControl(film,'mute');await page.waitForFunction(()=>!document.querySelector('#hs-home-film').muted);await clickNativeControl(film,'mute');await page.waitForFunction(()=>document.querySelector('#hs-home-film').muted);
+        await clickNativeControl(film,'play');await page.waitForFunction(()=>document.querySelector('#hs-home-film').paused);assert.ok(requests.length>0);
       }finally{page.off('request',track);}
     }
   }
-  await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
+  await mediaCDP.detach();await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
   assert.equal(approvedChannelNavigations.length,6);
   assert.deepEqual(failures,[]);
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);
