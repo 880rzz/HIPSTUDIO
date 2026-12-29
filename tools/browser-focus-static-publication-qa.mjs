@@ -10,7 +10,7 @@ const failures=[];let renders=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
-  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;
+  const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;let allowGoogleActivation=false;const approvedGoogleNavigations=[];const googleCfg=JSON.parse(await readFile('content/focus-contact-google-link.json','utf8'));
   const filmChannel='https://www.youtube.com/@wearehipstudio';
   const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
   const approvedPlayerPaths=new Set(filmVideos.map(record=>'/embed/'+record.id));
@@ -18,6 +18,9 @@ try{
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
+      if(allowGoogleActivation&&route.request().isNavigationRequest()&&u.origin+u.pathname===googleCfg.endpoint){
+        approvedGoogleNavigations.push({url:u.href,referrer:route.request().headers().referer});return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of Google contact</title><h1>External form</h1>'});}
+
       if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&approvedPlayerPaths.has(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
       if(allowChannelActivation&&route.request().isNavigationRequest()&&u.href===filmChannel){approvedChannelNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Official channel target fixture</title><h1>HIPStudio</h1>'});}
       if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
@@ -153,6 +156,17 @@ try{
         if(key==='contact'){
           const composer=page.locator('[data-hs-mailto]');
           assert.equal(await composer.count(),1);
+          const google=page.locator('[data-google-contact-primary]');
+          const manual=page.locator('[data-hs-manual-fallback]');
+          if(await google.count()){
+            assert.equal(await google.count(),1);
+            assert.ok(await google.isVisible());
+            const u=new URL(await google.getAttribute('href'));
+            assert.equal(u.origin,'https://script.google.com');assert.equal(u.searchParams.get('lang'),lang);
+            assert.equal(await google.getAttribute('target'),'_blank');assert.equal(await google.getAttribute('referrerpolicy'),'no-referrer');
+            assert.equal(await manual.getAttribute('open'),null);assert.equal(await composer.isVisible(),false);
+            await manual.locator('summary').click();assert.ok(await composer.isVisible());
+          }
           await composer.locator('[name=service]').selectOption('portrait');
           await composer.locator('[name=goal]').selectOption('goal-portrait');
           assert.equal(await composer.locator('[name=service]').inputValue(),'portrait');
@@ -231,6 +245,22 @@ try{
       assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);
     }
     await page.setViewportSize({width:390,height:844});
+    if(googleCfg.ownerPublicationApproved){
+      const params='?service=brand&goal=goal-brand&name=LOCAL_PRIVATE&email=LOCAL_PRIVATE&message=LOCAL_PRIVATE';
+      await page.goto(origin+cfg.routes.contact[lang]+params);
+      const link=page.locator('[data-google-contact-primary]');
+      const target=new URL(await link.getAttribute('href'));
+      assert.equal(target.origin+target.pathname,googleCfg.endpoint);
+      assert.deepEqual(Object.fromEntries(target.searchParams),{lang,service:'brand',goal:'goal-brand'});
+      assert.equal(await page.locator('[data-hs-manual-fallback]').getAttribute('open'),null);
+      assert.equal(approvedGoogleNavigations.length,['hu','en','de'].indexOf(lang),'No Google contact navigation before click');
+      allowGoogleActivation=true;
+      const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+      await popup.waitForLoadState('domcontentloaded');assert.equal(await popup.locator('h1').innerText(),'External form');
+      assert.deepEqual(approvedGoogleNavigations.at(-1),{url:target.href,referrer:undefined});
+      await popup.close();allowGoogleActivation=false;
+      assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
+    }
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('.hs-direct-trigger').click();
     await page.locator('.hs-direct-panel a').last().click();
