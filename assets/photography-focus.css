@@ -1224,10 +1224,10 @@ body.hs-focus{font:400 1.0625rem/1.58 var(--hs-font);font-optical-sizing:auto;le
 /* Original portrait files and rights remain untouched: the monochrome
    treatment is a consistent presentation-only contact-page style. */
 .hs-focus .hs-contact-person{grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(16px,2.4vw,25px)}
-.hs-focus .hs-contact-person img{width:min(100%,272px);height:auto;justify-self:center;filter:grayscale(1);border-radius:10px}
+.hs-focus .hs-contact-person img{width:min(100%,272px);height:auto;aspect-ratio:1;object-fit:cover;object-position:center;justify-self:center;filter:grayscale(1);border-radius:50%}
 .hs-focus .hs-contact-person>div{width:100%;min-width:0}
 .hs-focus .hs-contact-partner figure{width:min(100%,300px);margin:0 auto 14px}
-.hs-focus .hs-contact-partner figure img{width:100%;filter:grayscale(1);border-radius:10px}
+.hs-focus .hs-contact-partner figure img{width:100%;filter:grayscale(1);border-radius:50%}
 
 /* Match the open menu's header to the main site's charcoal rail; keep all
    directory groups on the existing light surface. Negative margins exactly

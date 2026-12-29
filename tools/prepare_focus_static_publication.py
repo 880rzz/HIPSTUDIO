@@ -301,9 +301,10 @@ write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERV
 M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
 M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']=google_contact.mode(DIRECT_GOOGLE);M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True;M['quoteRequest']['manualEmailRecipients']=['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 if DIRECT_GOOGLE:
-    F['publicationScope']='static_google_hosted_contact_link'
+    F['publicationScope']='static_google_hosted_contact_embed_on_request'
     M['quoteRequest']['externalGoogleFormLink']=True
     M['quoteRequest']['inlineWebFormPublished']=False
+    M['quoteRequest']['externalGoogleFormEmbeddedOnRequest']=True
     M['quoteRequest']['externalGoogleFormVisitorCopy']='localized_after_internal_acceptance'
     M['quoteRequest']['externalGoogleFormVisitorCopyDeliveryGuaranteed']=False
     M['quoteRequest']['externalGoogleFormLanguages']=list(langs)
@@ -331,6 +332,6 @@ archive_sources=json.loads((R/'content/focus-wix-local-sources.json').read_text(
 for record in archive_sources:
     for path in record['paths'].values():files[path]=path.lstrip('/')
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
-write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_GOOGLE_FORM_LINK' if DIRECT_GOOGLE else 'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':google_contact.mode(DIRECT_GOOGLE),'contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
+write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_GOOGLE_FORM_EMBED_ON_REQUEST' if DIRECT_GOOGLE else 'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':google_contact.mode(DIRECT_GOOGLE),'contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()
-print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; '+('external Google contact link with localized visitor copy; ' if DIRECT_GOOGLE else '')+'no inline form, analytics or HTTP 301.')
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; '+('explicitly loaded Google contact embed and standalone fallback with localized visitor copy; ' if DIRECT_GOOGLE else '')+'no inline form, analytics or HTTP 301.')
