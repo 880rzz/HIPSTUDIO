@@ -1189,16 +1189,16 @@ body.hs-focus{font:400 1.0625rem/1.58 var(--hs-font);font-optical-sizing:auto;le
 @media(max-width:850px){.hs-focus .hs-goal-hero .hs-goal-hero-grid{grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,34px)}.hs-focus .hs-goal-hero .hs-goal-hero-copy{grid-column:1;grid-row:1;width:100%}.hs-focus .hs-goal-hero .hs-home-film-layer{grid-column:1;grid-row:2;max-width:720px;justify-self:center}}
 @media(forced-colors:active){.hs-focus .hs-goal-hero .hs-home-film-layer video:focus-visible{outline-color:Highlight}}
 
-/* A single, low-profile black navigation bar, aligned to the editorial grid.
+/* A single, low-profile charcoal gradient navigation bar, aligned to the editorial grid.
    No inset frame: brand hierarchy and restrained inverse controls provide
    the separation. The independently approved open menu stays light. */
-.hs-header{background:#111315;color:#fff;padding:0;border-bottom:1px solid #343638}
-.hs-header .hs-wrap{width:min(100%,calc(var(--hs-width) + 2*var(--hs-gutter)));min-height:64px;padding:8px var(--hs-gutter);border:0;border-radius:0;background:#111315;color:#fff;gap:clamp(14px,2vw,26px);flex-wrap:wrap}
+.hs-header{background:#111315 linear-gradient(118deg,#111315 0%,#282a2d 62%,#181a1d 100%);color:#fff;padding:0;border-bottom:1px solid #343638}
+.hs-header .hs-wrap{width:min(100%,calc(var(--hs-width) + 2*var(--hs-gutter)));min-height:64px;padding:8px var(--hs-gutter);border:0;border-radius:0;background:transparent;color:#fff;gap:clamp(14px,2vw,26px);flex-wrap:wrap}
 .hs-header .hs-header-wordmark{display:inline-flex;align-items:center;flex:0 0 auto;min-height:44px;font:600 clamp(1.65rem,2.4vw,2rem)/1.04 var(--hs-font);letter-spacing:-.04em;white-space:nowrap}
 .hs-header .hs-header-wordmark .hs-wordmark{white-space:nowrap;letter-spacing:-.04em}
-.hs-header .hs-header-details{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;flex:1 1 12rem;min-width:0}
-.hs-header .hs-header-details .hs-brand-category{color:#fff;font:500 clamp(.74rem,.3vw + .68rem,.90rem)/1.23 var(--hs-font);letter-spacing:0}
-.hs-header .hs-header-details .hs-brand-heritage{color:#d4d5d6;font:400 clamp(.68rem,.2vw + .64rem,.78rem)/1.25 var(--hs-font);letter-spacing:0}
+.hs-header .hs-header-details{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;flex:1 1 12rem;min-width:0}
+.hs-header .hs-header-details .hs-brand-category{color:#fff;font:500 clamp(.6875rem,.22vw + .64rem,.78rem)/1.3 var(--hs-font);letter-spacing:0}
+.hs-header .hs-header-details .hs-brand-heritage{color:#d4d5d6;font:400 clamp(.65625rem,.16vw + .60rem,.70rem)/1.3 var(--hs-font);letter-spacing:0}
 .hs-header .hs-brand,.hs-header .hs-brand span,.hs-header .hs-langs a,.hs-header .hs-langs a[aria-current=page]{color:#fff}
 .hs-header .hs-brand .hs-wordmark-hip{color:var(--hs-gold-wordmark)}
 .hs-header .hs-head-actions{gap:clamp(8px,1.4vw,18px);margin-inline-start:auto;flex:0 0 auto;max-inline-size:100%}
@@ -1210,7 +1210,7 @@ body.hs-focus{font:400 1.0625rem/1.58 var(--hs-font);font-optical-sizing:auto;le
 .hs-header .hs-menu-open svg{width:22px;height:22px;stroke-width:1.5}
 .hs-header .hs-menu-open:hover,.hs-header .hs-menu-open:focus-visible{background-color:#fff;color:#111315;border-color:#fff;background-image:var(--hs-control-ornament)}
 .hs-header :focus-visible{outline-color:#fff}
-@media(max-width:760px){.hs-header .hs-wrap{min-height:0;gap:5px 8px;padding:7px clamp(10px,3vw,20px) 9px}.hs-header .hs-header-wordmark{flex:1 1 7rem;font-size:clamp(1.4rem,6.2vw,1.8rem)}.hs-header .hs-header-details{flex:1 0 100%;order:2;gap:2px}.hs-header .hs-header-details .hs-brand-category{font-size:.77rem;line-height:1.25}.hs-header .hs-header-details .hs-brand-heritage{font-size:.70rem;line-height:1.25}.hs-header .hs-head-actions{gap:4px;order:1}}
+@media(max-width:760px){.hs-header .hs-wrap{min-height:0;gap:5px 8px;padding:7px clamp(10px,3vw,20px) 9px}.hs-header .hs-header-wordmark{flex:1 1 7rem;font-size:clamp(1.4rem,6.2vw,1.8rem)}.hs-header .hs-header-details{flex:1 0 100%;order:2;gap:1px}.hs-header .hs-header-details .hs-brand-category{font-size:.6875rem;line-height:1.3}.hs-header .hs-header-details .hs-brand-heritage{font-size:.65625rem;line-height:1.3}.hs-header .hs-head-actions{gap:4px;order:1}}
 @media(max-width:520px){.hs-header .hs-menu-open{width:44px;padding:0;gap:0}.hs-header .hs-menu-caption{display:none}.hs-header .hs-wrap{padding-inline:10px}.hs-header .hs-head-actions{gap:4px}}
 @media(max-width:360px){.hs-header .hs-wrap{padding-inline:8px;column-gap:4px}.hs-header .hs-head-actions{gap:2px}}
 /* A short landscape viewport benefits from the compact horizontal bar; at
