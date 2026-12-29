@@ -193,14 +193,24 @@ partner_assets={'/'+v['sourcePath'] for r in json.loads((R/'content/focus-partne
 production_graphics={'/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg'}
 contact_partner_assets={r['image']['path'] for r in json.loads((R/'content/focus-contact-partners.json').read_text())['records'] if 'image' in r}
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-team-portraits/')}==contact_partner_assets|{'/assets/focus-team-portraits/nemeth-timea.webp'}
-assert len(public_m['sha256'])==118+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+home_film=json.loads((R/'content/focus-home-hero-film.json').read_text()); home_assets={home_film[k]['path'] for k in ('video','poster')}
+assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-home-hero-film/')}==home_assets
+assert len(public_m['sha256'])==120+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==118+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==120+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
-for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}):
+for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}, {**public_m['sha256'],home_film['video']['path']:'0'*64}, {**public_m['sha256'],home_film['poster']['path']:'0'*64}):
     try:verify_static_target_contract(broken,R)
     except AssertionError:pass
     else:raise AssertionError('Expected strict static target contract rejection')
+for path in primary:
+    html=(D/path.strip('/')/'index.html').read_text()
+    home=path in json.loads((R/'content/photography-focus.json').read_text())['routes']['home'].values()
+    if home:
+        tag=re.search(r'<video id="hs-home-film"[^>]+>',html).group()
+        assert 'preload="none"' in tag and ' muted playsinline' in tag and ' autoplay' not in tag and not re.search(r'\ssrc=',tag)
+        assert all(home_film[k]['path'] in tag for k in ('video','poster'))
+    else:assert 'data-hs-home-film' not in html
 print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 15 equivalent redirects, 19 related notices, 7 explicit ART handoffs, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')
