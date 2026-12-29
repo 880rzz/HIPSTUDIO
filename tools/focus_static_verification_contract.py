@@ -35,6 +35,9 @@ def expected_static_targets(root):
     assert len(owner_paths)==len(owners) and all(path.startswith('/assets/focus-reference-owner-photos/') and path.endswith('.webp') for path in owner_paths)
     contact=read('focus-contact-profile.json')
     assert contact['path'].startswith('/assets/focus-team-portraits/') and contact['path'].endswith('.webp')
+    contact_partners=read('focus-contact-partners.json')['records']
+    contact_partner_paths={r['image']['path']:r['image']['sha256'] for r in contact_partners if 'image' in r}
+    assert len(contact_partner_paths)==sum('image' in r for r in contact_partners) and all(path.startswith('/assets/focus-team-portraits/') and path.endswith('.webp') for path in contact_partner_paths) and contact['path'] not in contact_partner_paths
     partner=read('focus-partner-portfolio.json')
     assert partner['sourceCount']==len(partner['images']) and len({r['id'] for r in partner['images']})==partner['sourceCount']
     variants=[v for record in partner['images'] for v in record['variants']]
@@ -47,12 +50,12 @@ def expected_static_targets(root):
     videos=read('focus-service-videos.json')['records']
     poster_paths={'/assets/focus-service-videos/'+r['poster']['file']:r['poster']['sha256'] for r in videos if 'poster' in r}
     assert len(poster_paths)==1 and set(poster_paths)=={'/assets/focus-service-videos/hipstudio-showreel-poster.webp'}
-    source_digests={**poster_paths,**owner_paths,contact['path']:contact['sha256'],**partner_paths,**production_graphics,**illustration_paths}
-    assert len(source_digests)==len(owner_paths)+1+len(variants)+2+len(illustration_paths)+len(poster_paths)
+    source_digests={**poster_paths,**owner_paths,contact['path']:contact['sha256'],**contact_partner_paths,**partner_paths,**production_graphics,**illustration_paths}
+    assert len(source_digests)==len(owner_paths)+1+len(contact_partner_paths)+len(variants)+2+len(illustration_paths)+len(poster_paths)
     archive=read('focus-wix-local-sources.json')['documents'];archive_paths={p for r in archive for p in r['paths'].values()}
     assert len(archive)==2 and len(archive_paths)==6 and all('/archive/' in p and p.endswith('.html') for p in archive_paths)
     paths=primary|legacy|archive_paths|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==117+len(owner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)+len(poster_paths)
+    assert len(paths)==117+len(owner_paths)+len(contact_partner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)+len(poster_paths)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

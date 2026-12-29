@@ -191,13 +191,15 @@ assert archive_docs<=set(public_m['sha256']) and '/archive-documents.json' in pu
 assert not list(D.rglob('commercial-30-*.webp'))
 partner_assets={'/'+v['sourcePath'] for r in json.loads((R/'content/focus-partner-portfolio.json').read_text())['images'] for v in r['variants']}
 production_graphics={'/assets/focus-home-illustrations/production.svg','/assets/focus-home-illustrations/production-social.jpg'}
-assert len(public_m['sha256'])==118+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+contact_partner_assets={r['image']['path'] for r in json.loads((R/'content/focus-contact-partners.json').read_text())['records'] if 'image' in r}
+assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-team-portraits/')}==contact_partner_assets|{'/assets/focus-team-portraits/nemeth-timea.webp'}
+assert len(public_m['sha256'])==118+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==118+len(owner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==118+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
-for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}):
+for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}):
     try:verify_static_target_contract(broken,R)
     except AssertionError:pass
     else:raise AssertionError('Expected strict static target contract rejection')
