@@ -235,9 +235,11 @@ try{
         overflow:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1,
         linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
         unframed:[...n.querySelectorAll('.hs-menu-panel')].every(p=>getComputedStyle(p).borderTopWidth==='0px'&&getComputedStyle(p).borderRadius==='0px'&&getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)'),
+        lightGradient:getComputedStyle(n).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(n).backgroundImage.includes('linear-gradient'),
+        hierarchy:[...n.querySelectorAll('.hs-menu-panel')].every(p=>Number(getComputedStyle(p.querySelector('.hs-menu-heading')).fontWeight)>=Number(getComputedStyle(p.querySelector('.hs-menu-link strong')).fontWeight)),
         focus:document.activeElement?.matches('[data-hs-menu-close]')
       }));
-      assert.deepEqual(geometry,{overflow:false,linkOverflow:false,unframed:true,focus:true},lang+'/'+width);
+      assert.deepEqual(geometry,{overflow:false,linkOverflow:false,unframed:true,lightGradient:true,hierarchy:true,focus:true},lang+'/'+width);
       if(width===390||width===1440){
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
         if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});

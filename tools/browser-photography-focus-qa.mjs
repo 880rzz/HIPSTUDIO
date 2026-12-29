@@ -121,7 +121,7 @@ try{
    assert.equal(cards.length,6);assert.ok(cards.every((x,i)=>Math.abs(x[0]-cards[Math.floor(i/2)*2][0])<2&&Math.abs(x[1]-cards[0][1])<2)&&cards[2][0]>cards[0][0],'three rows of two top-aligned desktop goal links with equal widths');
    await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-   assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(41, 43, 45)');
+   assert.deepEqual(await page.locator('#hs-menu').evaluate(n=>{const s=getComputedStyle(n);return [s.backgroundColor,s.backgroundImage.includes('linear-gradient')]}),['rgb(255, 255, 255)',true]);
    assert.ok(await page.locator('#hs-menu .hs-menu-panel').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>{const s=getComputedStyle(n);return s.borderTopWidth==='0px'&&s.borderRadius==='0px'&&s.backgroundColor==='rgba(0, 0, 0, 0)'})));
    const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
    assert.deepEqual(menuAxe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
