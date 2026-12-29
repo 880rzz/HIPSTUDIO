@@ -49,7 +49,7 @@ try{
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
    const language=route.split('/')[1];
    assert.deepEqual(await page.locator('.hs-header .hs-brand-lockup small').allTextContents(),[c.brandCategory[language],{hu:'20+ éve töretlenül a piacon',en:'In business for 20+ years without interruption',de:'Seit über 20 Jahren ununterbrochen am Markt'}[language]]);
-   assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluateAll(ns=>ns.length===2&&ns.every(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&n.scrollWidth<=n.clientWidth+1;})),`Complete category and heritage, no header overlap: ${route} @ ${width}`);
+   assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluateAll(ns=>ns.length===2&&ns.every(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return (r.right<=a.left+1||r.top>=a.bottom-1||r.bottom<=a.top+1)&&n.scrollWidth<=n.clientWidth+1;})),`Complete category and heritage, no header overlap: ${route} @ ${width}`);
    if(key==='production'){assert.equal(await page.locator('main img').count(),1);assert.equal(await page.locator('[data-production-illustration]').count(),1);assert.equal(await page.locator('[data-depth-card]').count(),5);}
    if(key==='stream')assert.equal(await page.locator('[data-depth-card]').count(),4);
    if(expected.length>15&&!isReference)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
