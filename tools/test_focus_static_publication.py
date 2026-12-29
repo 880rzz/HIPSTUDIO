@@ -167,7 +167,7 @@ for route in ['/hu/adatvedelem/','/en/privacy/','/de/datenschutz/']:
     assert 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages' in page
     assert {'hu':'IP-címét biztonsági célból naplózza és tárolja','en':'records and stores visitor IP addresses for security','de':'IP-Adressen der Besucher zu Sicherheitszwecken protokolliert und speichert'}[route.split('/')[1]] in page
 
-llms=(D/'llms.txt').read_text();assert llms.startswith('# HIPStudio creative production agency — public website') and not any(x in llms for x in review_fragments)
+llms=(D/'llms.txt').read_text();assert llms.startswith('# HIPStudio digital content production agency — public website') and not any(x in llms for x in review_fragments)
 assert (D/'ai.txt').read_text().startswith('HIPStudio public static website')
 for l in ('hu','en','de'):
     r=json.loads((D/f'routes-{l}.json').read_text());assert r['status']=='public_indexable_static' and len(r['routes'])==15

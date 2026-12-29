@@ -47,7 +47,9 @@ try{
    const lang=route.split('/')[1]; const galleryKey=Object.values(c.routes.private).includes(route)?'private':key; const isReference=Object.values(c.routes.references).includes(route);const expected=isReference?Object.values(m.photographyFocus.referenceGalleryIds).flat():galleryIds[galleryKey]||[];
    const heroPhotos=Object.fromEntries(Object.entries(c.serviceHeroMedia).filter(([,v])=>['photo','portfolio-partner-photo'].includes(v.kind)).map(([k,v])=>[k,v.id]));const isHome=Object.values(c.routes.home).includes(route);const categoryExpected=isHome||isReference?[]:heroPhotos[key]?[heroPhotos[key]]:[];
    assert.deepEqual(geometry.categoryImages.map(i=>i.id),categoryExpected);
-   assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluate(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&n.scrollWidth<=n.clientWidth+1;}),`Complete heritage, no header overlap: ${route} @ ${width}`);
+   const language=route.split('/')[1];
+   assert.deepEqual(await page.locator('.hs-header .hs-brand-lockup small').allTextContents(),[c.brandCategory[language],{hu:'20+ éve töretlenül a piacon',en:'In business for 20+ years without interruption',de:'Seit über 20 Jahren ununterbrochen am Markt'}[language]]);
+   assert.ok(await page.locator('.hs-header .hs-brand-lockup small').evaluateAll(ns=>ns.length===2&&ns.every(n=>{const r=n.getBoundingClientRect();const a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&n.scrollWidth<=n.clientWidth+1;})),`Complete category and heritage, no header overlap: ${route} @ ${width}`);
    if(key==='production'){assert.equal(await page.locator('main img').count(),1);assert.equal(await page.locator('[data-production-illustration]').count(),1);assert.equal(await page.locator('[data-depth-card]').count(),5);}
    if(key==='stream')assert.equal(await page.locator('[data-depth-card]').count(),4);
    if(expected.length>15&&!isReference)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
@@ -119,7 +121,8 @@ try{
    assert.equal(cards.length,6);assert.ok(cards.every((x,i)=>Math.abs(x[0]-cards[Math.floor(i/2)*2][0])<2&&Math.abs(x[1]-cards[0][1])<2)&&cards[2][0]>cards[0][0],'three rows of two top-aligned desktop goal links with equal widths');
    await page.setViewportSize({width:390,height:844});await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-   assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
+   assert.equal(await page.locator('#hs-menu').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(41, 43, 45)');
+   assert.ok(await page.locator('#hs-menu .hs-menu-panel').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>{const s=getComputedStyle(n);return s.borderTopWidth==='0px'&&s.borderRadius==='0px'&&s.backgroundColor==='rgba(0, 0, 0, 0)'})));
    const menuAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
    assert.deepEqual(menuAxe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
 

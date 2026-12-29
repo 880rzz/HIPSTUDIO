@@ -680,7 +680,7 @@ for lang in ('hu','en','de'):
     assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home
     header_text={'hu':'20+ éve töretlenül a piacon','en':'In business for 20+ years without interruption','de':'Seit über 20 Jahren ununterbrochen am Markt'}[lang]
     footer_text={'hu':'Alapítva 2006','en':'Founded 2006','de':'Gegründet 2006'}[lang]
-    assert home.count('<small>'+header_text+'</small>')==2
+    assert home.count('<small class="hs-brand-heritage">'+header_text+'</small>')==2
     assert home.count('<p class="hs-footer-heritage">'+footer_text+'</p>')==1
     footer_html=home.split('<footer class="hs-footer">',1)[1].split('</footer>',1)[0]
     assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==17
@@ -737,6 +737,25 @@ for old in M['photographyFocusLegacy']:
     assert not re.search(r'"@type"\s*:\s*"Service"',html),old['path']
     if old['target']:assert old['target'] in html,old['path']
 assert C['heritage']['date']=='2006-02-27' and all(v in (D/'llms.txt').read_text() for v in C['heritage']['publicText'].values())
+# Owner-approved category is a public umbrella, not a new legal identity or service.
+assert C['brandCategory']=={'hu':'Digitális tartalomgyártó ügynökség','en':'Digital content production agency','de':'Agentur für digitale Content-Produktion'}
+for lang,category in C['brandCategory'].items():
+    assert category in (D/'llms.txt').read_text() and category in (D/'ai.txt').read_text()
+    assert json.loads((D/f'routes-{lang}.json').read_text())['organizationCategory']==category
+    rows=json.loads((D/f'routes-{lang}.json').read_text())['routes'];assert len(rows)==15
+    for row in rows:
+        key=row['key'];assert row['canonical'].startswith(M['base']+'/')
+        path=row['canonical'][len(M['base']):];assert path in F['primaryRoutes']
+        html=(D/path.strip('/')/'index.html').read_text()
+        assert html.count(f'class="hs-brand-category">{escape(category,quote=True)}</small>')==2,(key,lang)
+        assert html.count('class="hs-brand-heritage"')==2
+        assert (f'class="hs-goal-category">{escape(category,quote=True)}</p>' in html)==(key=='home')
+        graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))['@graph']
+        org=next(n for n in graph if n.get('@id')==C['domain']+'/#organization')
+        site=next(n for n in graph if n.get('@id')==C['domain']+'/#website')
+        assert category.casefold() in org['description'].casefold() and site['description']==category
+        assert org['legalName']=='Hipstudió Kft.' and org['@type']=='Organization'
+
 for name in ('entity.json','entity-hu.json','entity-en.json','entity-de.json'):
     graph_doc=json.loads((D/name).read_text())['@graph']
     node_map={n.get('@id'):n for n in graph_doc}
@@ -836,7 +855,7 @@ for lang in ('hu','en','de'):
     assert sum(x['image'] in CAPTURES for x in machine['references'])==len(CAPTURES)
     assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
     assert sum('image' in x['item'] for x in itemlist['itemListElement'])==sum('image' in x for x in machine['references'])
-    orgs=[x for x in g if x.get('@type')=='Organization' or x.get('@type')==['Organization','ProfessionalService']]
+    orgs=[x for x in g if x.get('@type')=='Organization']
     assert len(orgs)==4 and len({x['@id'] for x in orgs})==4
     assert {x.get('legalName') for x in orgs}=={'Hipstudió Kft.','Banhalmi Norbert e.U.','Speier Viktória Rebeka',None}
     assert [x['@id'] for x in orgs if 'location' not in x]==['https://vipach.at/#organization']

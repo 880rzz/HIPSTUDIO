@@ -292,8 +292,8 @@ for l in langs:
     p=DST/f'routes-{l}.json';v=update_json(route_indexes[l]);v['status']='public_indexable_static';write_json(p,v)
 for name in ('entity.json','entity-hu.json','entity-en.json','entity-de.json'):
     p=DST/name;write_json(p,update_json(json.loads(p.read_text())))
-llms=DST/'llms.txt';s=replace_plain(llms.read_text());assert '# HIPStudio creative production agency — review only, not for indexing' in s
-s=s.replace('# HIPStudio creative production agency — review only, not for indexing','# HIPStudio creative production agency — public website')
+llms=DST/'llms.txt';s=replace_plain(llms.read_text());assert '# HIPStudio digital content production agency — review only, not for indexing' in s
+s=s.replace('# HIPStudio digital content production agency — review only, not for indexing','# HIPStudio digital content production agency — public website')
 llms.write_text(s)
 ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.' in s
 ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
