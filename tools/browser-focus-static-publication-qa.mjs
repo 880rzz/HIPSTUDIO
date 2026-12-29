@@ -48,6 +48,9 @@ try{
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('main *, header *, footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==='string'?n.className:'',right:Math.round(n.getBoundingClientRect().right)})):[],robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        assert.equal(await page.locator('.hs-header .hs-brand-category').innerText(),cfg.brandCategory[lang]);
+        assert.ok(await page.locator('.hs-header .hs-brand-lockup').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.parentElement.querySelector('.hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&r.left>=0;}));
+        if(key==='home')assert.equal(await page.locator('main .hs-goal-category').innerText(),cfg.brandCategory[lang]);
         const backdrop=await page.locator(key==='home'?'main [data-home-line-art=hero]':'main [data-hero-backdrop]').evaluate(n=>{
           const box=n.getBoundingClientRect(),hero=n.closest('.hs-hero').getBoundingClientRect(),style=getComputedStyle(n),copy=n.closest('.hs-hero').querySelector('.hs-goal-hero-copy,.hs-hero-copy').getBoundingClientRect();return {key:n.dataset.heroBackdrop||n.dataset.homeLineArt,full:[box.left-hero.left,box.top-hero.top,box.width-hero.width,box.height-hero.height],copy:[copy.left-hero.left,hero.right-copy.right,copy.top-hero.top,hero.bottom-copy.bottom],pointer:style.pointerEvents,position:style.position,opacity:Number(style.opacity),mask:style.maskImage||style.webkitMaskImage};});
         assert.equal(backdrop.key,key==='home'?'hero':key);assert.equal(backdrop.position,'absolute');assert.equal(backdrop.pointer,'none');assert.ok(backdrop.opacity>0&&backdrop.opacity<=.43);assert.match(backdrop.mask,/linear-gradient/);assert.ok(backdrop.full.every(x=>Math.abs(x)<2)&&backdrop.copy.every(x=>x>=-1),JSON.stringify({path,width,backdrop}));
@@ -220,6 +223,7 @@ try{
       const menu=page.locator('#hs-menu');
       assert.equal(await menu.evaluate(n=>n.open),true);
       await checkWordmark(menu);
+      assert.equal(await menu.locator('.hs-brand-category').innerText(),cfg.brandCategory[lang]);
       assert.equal(await direct.isVisible(),false);
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
@@ -230,10 +234,10 @@ try{
       const geometry=await menu.evaluate(n=>({
         overflow:n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1,
         linkOverflow:[...n.querySelectorAll('.hs-menu-link')].some(a=>a.scrollWidth>a.clientWidth+1),
-        distinct:getComputedStyle(n.querySelector('.hs-menu-secondary')).backgroundColor!==getComputedStyle(n.querySelector('.hs-need-menu')).backgroundColor,
+        unframed:[...n.querySelectorAll('.hs-menu-panel')].every(p=>getComputedStyle(p).borderTopWidth==='0px'&&getComputedStyle(p).borderRadius==='0px'&&getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)'),
         focus:document.activeElement?.matches('[data-hs-menu-close]')
       }));
-      assert.deepEqual(geometry,{overflow:false,linkOverflow:false,distinct:true,focus:true},lang+'/'+width);
+      assert.deepEqual(geometry,{overflow:false,linkOverflow:false,unframed:true,focus:true},lang+'/'+width);
       if(width===390||width===1440){
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
         if(axe.violations.length)failures.push({menu:lang,width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
@@ -294,9 +298,18 @@ try{
       }
       await page.keyboard.press('Escape');assert.equal(await menu.evaluate(n=>n.open),false);assert.equal(await toggle.evaluate(n=>document.activeElement===n),true);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).overflowY),'visible');
     }
+    // The active, potentially three-line trust label must not force equal-height
+    // siblings or a vertical scrollbar at the smallest supported touch viewport.
+    await page.setViewportSize({width:320,height:320});await page.goto(origin+cfg.routes.trust[lang]);
+    await page.locator('[data-hs-menu-open]').click();const trustMenu=page.locator('#hs-menu');
+    await trustMenu.locator('[data-hs-menu-pane=other]').click();
+    assert.ok(await trustMenu.evaluate(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1));
+    assert.equal(await trustMenu.locator('[data-menu-destination=trust]').getAttribute('aria-current'),'page');
+    assert.ok(await trustMenu.locator('[data-menu-destination]:visible').evaluateAll(ns=>ns.length===6&&ns.every(a=>a.getBoundingClientRect().height>=43.5)));
+    await page.keyboard.press('Escape');
     await page.setViewportSize({width:667,height:375});await page.goto(origin+cfg.routes.home[lang]);
     const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu'),reference=menu.locator('[data-menu-destination="references"]');await reference.focus();
-    await page.setViewportSize({width:580,height:320});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='true');
+    await page.setViewportSize({width:320,height:320});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='true');
     assert.equal(await menu.locator('[data-hs-menu-pane=other]').getAttribute('aria-pressed'),'true');assert.ok(await reference.evaluate(n=>document.activeElement===n&&n.getBoundingClientRect().height>=44));
     await page.setViewportSize({width:667,height:375});await page.waitForFunction(()=>document.querySelector('#hs-menu').dataset.compact==='false');
     assert.equal(await menu.locator('[data-menu-destination]:visible').count(),12);assert.ok(await reference.evaluate(n=>document.activeElement===n));

@@ -2,6 +2,11 @@
   "version": "hipstudio-budapest-service-intent-2026-12-28",
   "status": "review",
   "brand": "HIPStudio",
+  "brandCategory": {
+    "hu": "Digitális tartalomgyártó ügynökség",
+    "en": "Digital content production agency",
+    "de": "Agentur für digitale Content-Produktion"
+  },
   "domain": "https://www.hipstudio.hu",
   "heritage": {
     "date": "2006-02-27",

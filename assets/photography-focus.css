@@ -896,3 +896,133 @@ body:has(.hs-menu[open]) .hs-direct-contact{visibility:hidden;pointer-events:non
    decode. This avoids collapsed slots and layout shifts without preloading. */
 .hs-focus .hs-reference-gallery-content .hs-gallery[data-portfolio-gallery] figure{aspect-ratio:var(--hs-reference-photo-ratio);background:#f5f5f3}
 .hs-focus .hs-reference-gallery-content .hs-gallery[data-portfolio-gallery] img{width:100%;height:100%;aspect-ratio:var(--hs-reference-photo-ratio);object-fit:contain}
+
+/* An open directory, not a set of cards. Inspired by ART's unframed
+   contents: one graphite surface, light-gold section labels, white links. */
+.hs-menu{--hs-ink:#f6f5f2;--hs-gold-wordmark:#dec9a5;background:radial-gradient(ellipse at 94% 0,rgba(222,201,165,.10),transparent 42%),linear-gradient(145deg,#292b2d,#1d1f21);color:var(--hs-ink)}
+.hs-menu .hs-menu-inner{width:min(100%,1800px);min-height:100%;margin:auto;padding:clamp(12px,4dvh,48px) max(clamp(16px,5vw,84px),env(safe-area-inset-right)) max(clamp(12px,4dvh,48px),env(safe-area-inset-bottom)) max(clamp(16px,5vw,84px),env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,2.4dvh,28px)}
+.hs-menu .hs-menu-top{border:0;margin:0;padding:0;gap:10px}
+.hs-menu .hs-brand-lockup small{color:#dec9a5}
+.hs-menu .hs-menu-close{border:0;background:transparent;color:#f6f5f2;border-radius:0;flex:0 0 46px;box-shadow:none}
+.hs-menu .hs-menu-close:hover{background:rgba(222,201,165,.12);color:#dec9a5}
+.hs-menu .hs-menu-inner>.hs-menu-heading{display:none}
+.hs-menu .hs-menu-grid{gap:clamp(18px,4vw,70px);align-items:stretch}
+.hs-menu .hs-menu-panel,.hs-menu .hs-menu-secondary.hs-menu-panel{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0;padding:0;color:#f6f5f2;min-width:0}
+.hs-menu .hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{display:block;color:#dec9a5;font-size:clamp(.8rem,.4vw + .73rem,1.08rem);font-weight:550;letter-spacing:.025em;line-height:1.28;margin:0 0 clamp(4px,1.5dvh,16px);min-height:0;padding:0 4px 6px;border:0;border-bottom:1px solid rgba(222,201,165,.27);background:none;box-shadow:none}
+.hs-menu .hs-menu-panel:has(a[aria-current])>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel:has(a[aria-current])>.hs-menu-heading{background:none;box-shadow:none;border-bottom-color:#dec9a5}
+.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{padding:0;gap:clamp(4px,1.5dvh,20px) clamp(18px,4vw,70px);grid-auto-rows:1fr}
+.hs-menu .hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link{color:#f6f5f2;min-height:clamp(44px,9dvh,95px);padding:10px 40px 10px 4px;border:0;border-radius:0;background:none;box-shadow:none;justify-content:center;line-height:1.25}
+.hs-menu .hs-menu-panel .hs-menu-link strong{color:inherit;font-size:clamp(.98rem,.65vw + .78rem,1.68rem);font-weight:450;line-height:1.28;margin:0;overflow-wrap:normal}
+.hs-menu .hs-menu-panel .hs-menu-link span{color:#d0cfcc;font-size:clamp(.82rem,.2vw + .75rem,1rem);line-height:1.42;margin-top:6px;max-width:39ch}
+.hs-menu .hs-menu-panel .hs-menu-link::after,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link::after{border-color:#dec9a5;right:13px;width:8px;height:8px}
+.hs-menu .hs-menu-panel .hs-menu-link:hover,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link:hover{background:none;color:#dec9a5;box-shadow:none;border:0}
+.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background:linear-gradient(to right,rgba(222,201,165,.12) calc(100% - 44px),transparent calc(100% - 44px));color:#f5e4c4;box-shadow:inset 2px 0 #dec9a5;border:0;padding-left:9px;padding-right:50px}
+.hs-menu .hs-menu-panel .hs-menu-link[aria-current] strong{color:inherit;font-weight:600}
+.hs-menu .hs-menu-panel .hs-menu-link[aria-current]::after{right:18px}
+.hs-menu .hs-menu-panel .hs-menu-link:focus-visible,.hs-menu .hs-menu-close:focus-visible{outline:2px solid #dec9a5;outline-offset:-2px}
+.hs-menu .hs-menu-other-nav{margin:0}
+.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{grid-column:1/-1}
+@media(min-width:1181px) and (min-height:760px){.hs-menu .hs-menu-grid .hs-menu-link{min-height:clamp(85px,14dvh,150px)}.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link{min-height:clamp(75px,12dvh,130px)}}
+@media(max-width:850px){.hs-menu .hs-menu-inner{padding-inline:max(16px,env(safe-area-inset-left));gap:clamp(8px,1.5dvh,18px)}.hs-menu .hs-menu-grid{gap:clamp(8px,2vw,24px)}.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{gap:4px 14px}.hs-menu .hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link{padding:6px 26px 6px 4px}.hs-menu .hs-menu-panel .hs-menu-link strong{font-size:clamp(.9rem,1.6vw,1.1rem)}.hs-menu .hs-menu-panel .hs-menu-link::after{right:9px}}
+@media(max-width:579px){.hs-menu .hs-menu-inner{padding-block:12px;gap:4px}.hs-menu .hs-menu-grid{grid-template-columns:1fr;gap:clamp(5px,1.5dvh,14px)}.hs-menu .hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{font-size:.77rem;margin:0 0 2px;padding-bottom:4px}.hs-menu .hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link{min-height:clamp(44px,8dvh,74px);padding-block:4px}.hs-menu .hs-menu-panel .hs-menu-link strong{font-size:clamp(.9rem,3.8vw,1.08rem)}.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}.hs-menu .hs-menu-panel .hs-menu-link[aria-current] strong{overflow-wrap:break-word}}
+@media(max-height:500px){.hs-menu .hs-menu-inner{padding-block:6px 8px;gap:4px}.hs-menu .hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading{padding-bottom:3px;margin:0 0 2px;font-size:.79rem}.hs-menu .hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link{min-height:44px;padding-block:4px}.hs-menu .hs-menu-panel-links,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{gap:3px 12px}}
+.hs-menu[data-compact=true] .hs-menu-pane-switch{gap:16px;margin:0}
+.hs-menu[data-compact=true] .hs-menu-pane-switch button{border:0;border-radius:0;background:transparent;color:#f6f5f2;border-bottom:1px solid rgba(222,201,165,.27)}
+.hs-menu[data-compact=true] .hs-menu-pane-switch button[aria-pressed=true]{background:none;color:#dec9a5;border-bottom:2px solid #dec9a5}
+.hs-menu[data-compact=true] .hs-menu-panel>.hs-menu-heading{display:none}
+@media(forced-colors:active){.hs-menu{background:Canvas;color:CanvasText;--hs-ink:CanvasText;--hs-gold-wordmark:CanvasText}.hs-menu .hs-menu-panel,.hs-menu .hs-menu-secondary.hs-menu-panel{background:Canvas;color:CanvasText}.hs-menu .hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link,.hs-menu .hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-heading,.hs-menu .hs-menu-panel .hs-menu-link span,.hs-menu .hs-brand-lockup small,.hs-menu .hs-menu-close,.hs-menu[data-compact=true] .hs-menu-pane-switch button{color:CanvasText;background:Canvas;border-color:ButtonText}.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu[data-compact=true] .hs-menu-pane-switch button[aria-pressed=true]{background:Highlight;color:HighlightText;outline:2px solid Highlight;box-shadow:none}.hs-menu .hs-menu-panel .hs-menu-link[aria-current] strong,.hs-menu .hs-menu-panel .hs-menu-link[aria-current] span{color:HighlightText}.hs-menu .hs-menu-panel .hs-menu-link::after{border-color:LinkText}}
+/* On a tall phone, distribute the available height across the directory
+   groups themselves, rather than leaving large gaps around a compact grid. */
+@media(max-width:579px) and (min-height:501px){
+  .hs-menu .hs-menu-inner{justify-content:flex-start;gap:clamp(10px,2.1dvh,20px)}
+  .hs-menu .hs-menu-grid{flex:1.15;grid-auto-rows:1fr;gap:clamp(8px,2dvh,18px)}
+  .hs-menu .hs-menu-other-nav{flex:1;display:flex;flex-direction:column}
+  .hs-menu .hs-menu-secondary.hs-menu-panel{flex:1}
+  .hs-menu .hs-menu-panel-links>.hs-menu-group{display:flex;min-width:0}
+  .hs-menu .hs-menu-panel-links>.hs-menu-group>.hs-menu-link{width:100%;min-height:44px}
+}
+@media(min-width:535px) and (max-width:579px) and (max-height:500px){
+  .hs-menu .hs-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hs-menu .hs-menu-grid .hs-menu-panel-links{grid-template-columns:1fr}
+  .hs-menu .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 10px}
+  .hs-menu .hs-menu-panel .hs-menu-link strong{font-size:.86rem}
+}
+.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background:linear-gradient(to right,rgba(222,201,165,.075) calc(100% - 44px),transparent calc(100% - 44px))}
+@media(forced-colors:active){.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background:Highlight;color:HighlightText}}
+/* Active lane stays broad but its tint follows the text, not the whole
+   flexible row. The line and arrow are distinct, never touching. */
+.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background-image:linear-gradient(#dec9a5,#dec9a5),linear-gradient(rgba(222,201,165,.075),rgba(222,201,165,.075));background-size:2px min(100%,82px),calc(100% - 44px) min(100%,82px);background-position:left center;background-repeat:no-repeat;box-shadow:none}
+@media(max-width:1180px),(max-height:759px){.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background-size:2px min(100%,52px),calc(100% - 44px) min(100%,52px)}}
+@media(forced-colors:active){.hs-menu .hs-menu-panel .hs-menu-link[aria-current],.hs-menu .hs-menu-secondary.hs-menu-panel .hs-menu-link[aria-current]{background:Highlight;color:HighlightText}}
+.hs-menu{background-color:#292b2d}
+@media(forced-colors:active){.hs-menu{background-color:Canvas}}
+
+/* Editorial rhythm and subtle continuous paper/graphite gradients.
+   No layout or content change to galleries, schema or the contact backend. */
+.hs-focus{--hs-rhythm:clamp(16px,2.4vw,36px);--hs-section-space:clamp(40px,6.8vw,104px);--hs-paper-grad:linear-gradient(145deg,#fff 12%,#fbfaf8 100%);--hs-soft-grad:linear-gradient(145deg,#fdfdfc 0%,#f2f3f2 100%);--hs-dark-grad:radial-gradient(ellipse at 98% 0,rgba(222,201,165,.10),transparent 52%),linear-gradient(145deg,#353739,#252729 100%)}
+.hs-focus main .hs-section,.hs-focus main .hs-hero,.hs-focus main .hs-service-decisions{background-image:var(--hs-paper-grad)}
+.hs-focus main .hs-section--soft,.hs-focus main .hs-goal-trust{background-image:var(--hs-soft-grad)}
+.hs-focus main .hs-section--dark,.hs-focus main .hs-goal-contact{background-image:var(--hs-dark-grad)}
+.hs-focus main .hs-section:not(.hs-section--compact){padding-block:var(--hs-section-space)}
+.hs-focus main .hs-section--compact{padding-block:clamp(28px,4.2vw,64px)}
+.hs-focus main :is(h1,h2,h3){margin-block-end:.72em}
+.hs-focus main p{line-height:1.72;margin-block-end:1.08em}
+.hs-focus main p:last-child{margin-block-end:0}
+.hs-focus main li{line-height:1.6}
+.hs-focus main .hs-actions{gap:12px 16px;margin-block-start:var(--hs-rhythm)}
+.hs-focus main .hs-goal-grid{row-gap:clamp(12px,2.4vw,30px)}
+.hs-focus main .hs-goal-link{padding-block:clamp(20px,3vw,38px)}
+.hs-focus main .hs-goal-story{row-gap:var(--hs-rhythm)}
+.hs-focus main .hs-goal-card,.hs-focus main .hs-editorial-card,.hs-focus main .hs-video-card,.hs-focus main .hs-partner-card,.hs-focus main .hs-depth-card,.hs-focus main .hs-story-chapter,.hs-focus main .hs-reference-photo-fold,.hs-focus main .hs-google-review{background-image:linear-gradient(145deg,rgba(255,255,255,.55),rgba(240,237,230,.34))}
+.hs-focus main .hs-editorial-card{gap:clamp(18px,2vw,30px)}
+.hs-focus main .hs-video-grid,.hs-focus main .hs-depth-grid{gap:clamp(18px,3vw,34px)}
+.hs-focus main .hs-video-card{padding:clamp(18px,2.4vw,32px)}
+.hs-focus main .hs-video-card-details{gap:9px;margin-top:18px}
+.hs-focus main .hs-depth-card,.hs-focus main .hs-partner-card{padding-block:clamp(20px,2.7vw,34px)}
+.hs-focus main .hs-story-chapters{gap:clamp(30px,5vw,68px)}
+.hs-focus main .hs-story-chapter{padding-top:clamp(24px,3.8vw,42px)}
+.hs-focus main .hs-reference-photo-disclosures{gap:clamp(14px,2.1vw,22px);margin-top:var(--hs-rhythm)}
+.hs-focus main .hs-reference-photo-fold>summary{min-height:60px;padding-block:16px}
+.hs-focus main .hs-reference-gallery-content{padding:clamp(16px,3vw,32px)}
+.hs-focus main #partner-references .reference-card{background-image:linear-gradient(150deg,rgba(255,255,255,.65),rgba(246,244,240,.42));gap:clamp(16px,2vw,26px) clamp(18px,3vw,36px)}
+.hs-focus main #partner-references .reference-card-content p{line-height:1.68;margin-block:.45rem .85rem}
+.hs-focus main #partner-references .reference-card-source-links{padding-top:8px;gap:12px}
+.hs-focus main .hs-service-decision>summary{min-height:clamp(58px,4.8vw,72px);padding-block:16px}
+.hs-focus main .hs-service-decision-body{padding-bottom:clamp(22px,3vw,42px)}
+.hs-focus main .hs-service-decision-body>.hs-section{padding:clamp(16px,2.2vw,30px) 0;background-image:none}
+.hs-focus main .hs-service-decision-body :is(.hs-buyer-grid,.hs-production-steps,.hs-scenario-grid,.hs-split,.hs-service-evidence){gap:clamp(18px,2.6vw,32px)}
+.hs-focus main .hs-service-decision-body :is(.hs-production-steps,.hs-scenario-grid) article{padding-block:16px}
+.hs-focus main .hs-faq summary{padding-block:20px;line-height:1.5}
+.hs-focus main .hs-service-decisions{padding-block:clamp(22px,3vw,42px)}
+.hs-focus main [data-service-stage=understanding]>.hs-service-decisions{padding-block-end:0}
+.hs-focus main [data-service-stage=trust]>.hs-service-decisions:first-child{padding-block-start:0}
+.hs-focus main .hs-section:has(> .hs-wrap > .hs-service-approach){padding-block:clamp(30px,5vw,68px)}
+.hs-focus main .hs-service-approach p,.hs-focus main:has(.hs-service-decisions) .hs-hero-copy p:not(.hs-eyebrow){line-height:1.68}
+.hs-focus .hs-footer{background-image:var(--hs-soft-grad)}
+.hs-direct-panel{background:radial-gradient(ellipse at 100% 0,rgba(222,201,165,.11),transparent 62%),linear-gradient(145deg,#36383a,#242628);padding:clamp(16px,3vw,24px);width:min(380px,calc(100vw - 36px))}
+.hs-direct-head{margin-bottom:12px;gap:12px}
+.hs-direct-link{min-height:66px;padding:12px 0;gap:4px;line-height:1.45}
+.hs-direct-trigger{background-image:var(--hs-control-ornament-dark),linear-gradient(140deg,#36383a,#242628)}
+@media(max-width:520px){.hs-direct-panel{width:min(380px,calc(100vw - 24px));padding:16px}.hs-focus main .hs-editorial-card{gap:15px}.hs-focus main .hs-service-decision>summary{padding-block:14px}.hs-focus main .hs-section--compact{padding-block:28px}.hs-focus main #partner-references .reference-card{gap:16px}}
+@media(max-height:500px){.hs-direct-panel{padding-block:10px}.hs-direct-head{margin-bottom:4px}.hs-direct-link{min-height:48px;padding-block:6px;gap:2px}}
+@media(forced-colors:active){.hs-focus main :is(.hs-section,.hs-hero,.hs-service-decisions,.hs-goal-card,.hs-editorial-card,.hs-video-card,.hs-partner-card,.hs-depth-card,.hs-story-chapter,.hs-reference-photo-fold,.hs-google-review),.hs-focus main #partner-references .reference-card,.hs-focus .hs-footer,.hs-direct-panel,.hs-direct-trigger{background-image:none}.hs-direct-panel,.hs-direct-trigger{background:Canvas;color:CanvasText}}
+/* Motifs sit within a continuous paper flow. No added image framing,
+   masking or opacity change to the original SVG/photo assets. */
+.hs-focus main .hs-hero,.hs-focus main .hs-goal-hero,.hs-focus main .hs-hero--thematic{background-image:radial-gradient(ellipse at 87% 45%,rgba(222,201,165,.18),transparent 59%),linear-gradient(125deg,#fff 15%,#fdfcf9 60%,#f5f3ed 100%)}
+@media(max-width:600px){.hs-focus main .hs-hero,.hs-focus main .hs-goal-hero,.hs-focus main .hs-hero--thematic{background-image:radial-gradient(ellipse at 85% 70%,rgba(222,201,165,.15),transparent 65%),linear-gradient(155deg,#fff 13%,#fcfbf8 65%,#f5f3ed 100%)}}
+@media(forced-colors:active){.hs-focus main .hs-hero,.hs-focus main .hs-goal-hero,.hs-focus main .hs-hero--thematic{background-image:none}}
+
+/* Clear category at every touchpoint, with the established heritage line
+   independent from the wordmark. Longer localized labels may wrap naturally. */
+.hs-header .hs-brand-lockup,.hs-menu .hs-brand-lockup{gap:3px;max-width:100%}
+.hs-header .hs-brand-lockup .hs-brand-category,.hs-menu .hs-brand-lockup .hs-brand-category{font:550 clamp(.68rem,.3vw + .62rem,.82rem)/1.3 var(--hs-font);letter-spacing:0;color:var(--hs-ink);overflow-wrap:normal}
+.hs-header .hs-brand-lockup .hs-brand-heritage,.hs-menu .hs-brand-lockup .hs-brand-heritage{font:500 clamp(.62rem,.2vw + .58rem,.73rem)/1.3 var(--hs-font);letter-spacing:0}
+.hs-header .hs-wrap{padding-block:7px}
+.hs-focus main .hs-goal-category{color:#695127;font-size:clamp(1rem,1.15vw + .65rem,1.42rem);font-weight:550;line-height:1.35;letter-spacing:0;margin:0 0 .58em}
+.hs-focus main .hs-goal-hero .hs-eyebrow{margin-bottom:.65em}
+@media(max-width:520px){.hs-header .hs-brand-lockup .hs-brand-category,.hs-menu .hs-brand-lockup .hs-brand-category{font-size:.69rem}.hs-header .hs-brand-lockup .hs-brand-heritage,.hs-menu .hs-brand-lockup .hs-brand-heritage{font-size:.61rem}.hs-header .hs-wrap{padding-block:6px;min-height:72px}}
+@media(max-width:360px){.hs-header .hs-brand-lockup .hs-brand-category,.hs-menu .hs-brand-lockup .hs-brand-category{font-size:.65rem}.hs-header .hs-brand-lockup .hs-brand-heritage,.hs-menu .hs-brand-lockup .hs-brand-heritage{font-size:.60rem}}
+@media(forced-colors:active){.hs-header .hs-brand-lockup .hs-brand-category,.hs-menu .hs-brand-lockup .hs-brand-category,.hs-focus main .hs-goal-category{color:CanvasText}}
+/* In the physically constrained two-pane fallback, a wrapped active label
+   may be taller. Do not copy that height to every unrelated sibling row. */
+.hs-menu[data-compact=true] .hs-menu-panel-links,.hs-menu[data-compact=true] .hs-menu-secondary.hs-menu-panel>.hs-menu-panel-links{grid-auto-rows:auto}

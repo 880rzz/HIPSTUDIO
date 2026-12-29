@@ -47,6 +47,7 @@ for lang in LANGS:
     assert len(routes)==15 and idx['organization']==ORIGIN+'/#organization'
     assert idx['areaServed']==['Budapest','Hungary'] and idx['serviceAreaSummary']==C['homeDecision']['market'][lang]
     assert C['homeDecision']['market'][lang] in llms
+    assert idx['organizationCategory']==C['brandCategory'][lang] and C['brandCategory'][lang] in llms
     for k in TARGET:
         path=C['routes'][k][lang];u=ORIGIN+path
         p=Page((D/path.strip('/')/'index.html').read_text())
@@ -88,7 +89,9 @@ for lang in LANGS:
             assert routes[k]['relatedLink'].startswith('https://www.banhalmi.art/')
         else:
             assert p.h1==[H['hero']['heading'][lang]] and H['hero']['lead'][lang] in norm(' '.join(p.main_text))
+            assert C['brandCategory'][lang] in norm(' '.join(p.main_text)) and C['brandCategory'][lang].casefold() in m['description'][lang].casefold()
             offers=next(n for n in nodes if n.get('@type')=='OfferCatalog')
+            assert offers['description']==C['brandCategory'][lang]
             for item in offers['itemListElement']:
                 row=item['itemOffered'];key=next(k for k in SERV if ORIGIN+C['routes'][k][lang]==row['url'])
                 assert row['name']==SERV[key]['name'][lang]
