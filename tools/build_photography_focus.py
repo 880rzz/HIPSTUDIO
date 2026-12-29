@@ -473,9 +473,9 @@ def home(lang):
     H=data['hero']
     film=HOME_HERO_FILM;video=film['video'];poster=film['poster']
     title=e(L('HIPStudio bemutatkozó film','HIPStudio introductory film','HIPStudio Vorstellungsfilm'))
-    film_layer=f'<figure class="hs-home-film-layer" data-hs-home-film><video id="hs-home-film" width="{video["width"]}" height="{video["height"]}" poster="{e(poster["path"])}" src="{e(video["path"])}" controls preload="none" muted playsinline aria-label="{title}"></video></figure>'
+    film_layer=f'<figure class="hs-home-film-layer" data-hs-home-film><video id="hs-home-film" width="{video["width"]}" height="{video["height"]}" poster="{e(poster["path"])}" src="{e(video["path"])}" controls preload="none" muted playsinline data-hs-start-muted aria-label="{title}"></video></figure>'
 
-    out=f'<section class="hs-hero hs-goal-hero" data-home-stage="attention"><figure class="hs-home-hero-art" data-home-line-art="hero"><img src="/assets/focus-home-illustrations/hero.svg" width="640" height="420" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></figure><div class="hs-wrap hs-goal-hero-grid"><div class="hs-goal-hero-copy"><p class="hs-eyebrow">{text(H,"eyebrow")}</p><p class="hs-goal-category">{e(C["brandCategory"][lang])}</p><h1>{text(H,"heading")}</h1><p class="hs-goal-lead">{text(H,"lead")}</p><div class="hs-actions">{a("#services",H["action"][lang],"hs-button hs-button--solid")}</div></div>{film_layer}</div></section>'
+    out=f'<section class="hs-hero hs-goal-hero" data-home-stage="attention"><figure class="hs-home-hero-art" data-home-line-art="hero"><img src="/assets/focus-home-illustrations/hero.svg" width="640" height="420" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></figure>{film_layer}<div class="hs-wrap hs-goal-hero-grid"><div class="hs-goal-hero-copy"><p class="hs-eyebrow">{text(H,"eyebrow")}</p><p class="hs-goal-category">{e(C["brandCategory"][lang])}</p><h1>{text(H,"heading")}</h1><p class="hs-goal-lead">{text(H,"lead")}</p><div class="hs-actions">{a("#services",H["action"][lang],"hs-button hs-button--solid")}</div></div></div></section>'
     cards=[]
     for key in GROUPS:
         goal=data['goals'][key]

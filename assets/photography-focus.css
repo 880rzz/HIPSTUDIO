@@ -1288,3 +1288,21 @@ body.hs-focus{font-size:clamp(1rem,.12vw + .97rem,1.05rem);line-height:1.7;lette
    intrinsic fallback width expand an otherwise correctly sized grid cell. */
 .hs-focus main .hs-historical-logo{grid-template-columns:minmax(0,1fr)}
 .hs-focus main .hs-historical-logo :is(img,figcaption){min-inline-size:0;max-inline-size:100%}
+
+/* The owner film fills the opening visual like a cinematic destination hero,
+   rather than sitting in a boxed column. Wide screens retain the right-aligned
+   copy over an independently darkened region; phones get the whole full-width
+   player before a spacious readable copy block. Native controls stay reachable. */
+.hs-focus .hs-goal-hero{padding-block:0;isolation:isolate;overflow:hidden}
+.hs-focus .hs-goal-hero .hs-home-film-layer{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;min-width:0;margin:0;aspect-ratio:auto;z-index:0;pointer-events:auto;background:#111315}
+.hs-focus .hs-goal-hero .hs-home-film-layer video{position:relative;display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;background:#111315;border-radius:0}
+.hs-focus .hs-goal-hero .hs-home-film-layer video:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.hs-focus .hs-goal-hero .hs-home-film-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,19,21,.03) 0%,rgba(17,19,21,.16) 35%,rgba(17,19,21,.84) 51%,rgba(17,19,21,.91) 100%);mask-image:linear-gradient(#000 0%,#000 calc(100% - 78px),transparent calc(100% - 44px))}
+.hs-focus .hs-goal-hero .hs-home-hero-art{z-index:1;opacity:.08;pointer-events:none}
+.hs-focus .hs-goal-hero .hs-goal-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(480px,76svh,840px);gap:clamp(18px,4vw,70px);align-items:center;padding-block:clamp(36px,6svh,70px) clamp(94px,12svh,144px);z-index:2;pointer-events:none}
+.hs-focus .hs-goal-hero .hs-goal-hero-copy{grid-column:2;grid-row:1;width:100%;max-width:100%;min-width:0;pointer-events:none}
+.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){color:#fff}
+.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a{pointer-events:auto;border-color:#fff}
+.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible{outline-color:#fff}
+@media(max-width:850px){.hs-focus .hs-goal-hero .hs-home-film-layer{position:relative;inset:auto;aspect-ratio:16/9;height:auto;z-index:1}.hs-focus .hs-goal-hero .hs-home-film-layer video{position:absolute;inset:0}.hs-focus .hs-goal-hero .hs-home-film-layer::after{display:none}.hs-focus .hs-goal-hero .hs-home-hero-art{z-index:0;opacity:.14}.hs-focus .hs-goal-hero .hs-goal-hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-block:clamp(30px,5vw,56px);pointer-events:auto}.hs-focus .hs-goal-hero .hs-goal-hero-copy{grid-column:1;grid-row:1;pointer-events:auto}.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){color:var(--hs-ink)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-eyebrow{color:var(--hs-muted)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a{border-color:var(--hs-ink)}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible{outline-color:var(--hs-ink)}}
+@media(forced-colors:active){.hs-focus .hs-goal-hero .hs-home-film-layer::after{display:none}.hs-focus .hs-goal-hero .hs-goal-hero-copy{background:Canvas;color:CanvasText}.hs-focus .hs-goal-hero .hs-goal-hero-copy :is(h1,p){color:CanvasText}.hs-focus .hs-goal-hero .hs-goal-hero-copy .hs-actions a:focus-visible,.hs-focus .hs-goal-hero .hs-home-film-layer video:focus-visible{outline-color:Highlight}}
