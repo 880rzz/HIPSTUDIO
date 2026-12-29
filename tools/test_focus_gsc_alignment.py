@@ -76,7 +76,12 @@ for lang in LANGS:
             assert p.stages==H['steps'],(k,lang,p.stages)
             for other in set(SERV)-{k}:
                 assert C['routes'][other][lang] not in p.main_links,(k,lang,'cross-service CTA',other)
-            assert C['routes']['references'][lang] in p.main_links
+            if k=='production':
+                assert p.main_links.count('https://www.youtube.com/@wearehipstudio')==2
+                assert C['routes']['references'][lang] not in p.main_links
+            else:
+                assert C['routes']['references'][lang] in p.main_links
+                assert 'https://www.youtube.com/@wearehipstudio' not in p.main_links
             assert 'mailto:info@hipstudio.hu' in p.main_links and 'tel:+36302215506' in p.main_links
         elif k=='private':
             assert not any(n.get('@type')=='Service' for n in nodes) and not routes[k]['service']

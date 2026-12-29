@@ -3,21 +3,43 @@
   const menu = document.querySelector('#hs-menu');
   const toggle = document.querySelector('[data-hs-menu-open]');
   if (menu && toggle) {
-    const folds=[...menu.querySelectorAll('details[data-menu-fold]')];
-    const resetFolds=()=>folds.forEach(fold=>{fold.open=false;});
-    // Native named details already form an exclusive group; explicitly support
-    // browsers without name grouping while keeping native keyboard operation.
-    folds.forEach(fold=>fold.addEventListener('toggle',()=>{
-      if(fold.open)folds.forEach(other=>{if(other!==fold)other.open=false;});
-    }));
+    const panes=[...menu.querySelectorAll('[data-hs-menu-pane]')];
+    // Every destination is visible in the ordinary menu. Only exceptionally
+    // short/narrow windows use two accessible, compact navigation panes.
+    const setPane=pane=>{
+      menu.dataset.pane=pane;
+      panes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.hsMenuPane===pane)));
+    };
+    panes.forEach(button=>button.addEventListener('click',()=>setPane(button.dataset.hsMenuPane)));
+    // Measure the real localized layout, including zoom, font metrics and
+    // viewport height. Both writes occur before paint; no ResizeObserver loop.
+    let fitFrame=0;
+    function fitMenu(){
+      if(!menu.open)return;
+      const focused=document.activeElement;
+      const focusedPane=focused?.closest('#hs-menu-other')?'other':focused?.closest('#hs-menu-services')?'services':null;
+      const previousPane=menu.dataset.pane||'services';
+      menu.dataset.compact='false';
+      const compact=menu.scrollHeight>menu.clientHeight+1||menu.scrollWidth>menu.clientWidth+1;
+      menu.dataset.compact=String(compact);
+      if(compact)setPane(focusedPane||previousPane);
+      else if(focused?.matches('[data-hs-menu-pane]'))menu.querySelector((previousPane==='other'?'#hs-menu-other':'#hs-menu-services')+' a[data-menu-destination]')?.focus({preventScroll:true});
+      menu.scrollTop=0;
+    }
+    function scheduleFit(){
+      if(!menu.open||fitFrame)return;
+      fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitMenu();});
+    }
+    window.addEventListener('resize',scheduleFit,{passive:true});
+    document.fonts?.ready.then(scheduleFit);
     toggle.addEventListener('click', () => {
       if (typeof menu.showModal !== 'function') { const home = toggle.closest('header')?.querySelector('.hs-brand'); if (home) location.href = home.href + '#services'; return; }
-      resetFolds(); menu.showModal(); toggle.setAttribute('aria-expanded','true');
+      setPane("services"); menu.showModal(); fitMenu(); toggle.setAttribute('aria-expanded','true');
       menu.querySelector('[data-hs-menu-close]')?.focus();
     });
     menu.querySelector('[data-hs-menu-close]')?.addEventListener('click', () => menu.close());
     menu.addEventListener('click', event => { if (event.target === menu) menu.close(); });
-    menu.addEventListener('close', () => { resetFolds(); toggle.setAttribute('aria-expanded','false'); toggle.focus({preventScroll:true}); });
+    menu.addEventListener('close', () => { setPane("services"); toggle.setAttribute('aria-expanded','false'); toggle.focus({preventScroll:true}); });
   }
   // Direct contact is a local disclosure only. No tracking or network requests.
   const dock=document.querySelector('[data-hs-direct-contact]');
@@ -109,7 +131,7 @@
   }
   // Explicit, local opt-in to a verified first-party external video player.
   // No remote thumbnail, preconnect, autoplay or iframe on page load.
-  const approvedVideoIds=new Set(['gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI']);
+  const approvedVideoIds=new Set(['gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI','GooCO3eKhGY','wsXrV4Qk3Gg','KctuwhkvE38','v_ZXeTURNFc','oIPHuW3RRTk','JYCrX-lnQ0Y']);
   document.querySelectorAll('[data-hs-video]').forEach(box=>{
     const id=box.dataset.hsVideo,open=box.querySelector('[data-hs-video-open]'),player=box.querySelector('[data-hs-video-player]'),close=box.querySelector('[data-hs-video-close]'),status=box.querySelector('[data-hs-video-status]');
     if(!approvedVideoIds.has(id)||!open||!player||!close||!status)return;
