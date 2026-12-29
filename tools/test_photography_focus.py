@@ -681,7 +681,16 @@ for route in F['primaryRoutes']:
 
     assert 'commercial-30-' not in html
 assert (D/'assets/fonts/hipstudio-anton.woff').is_file() and (D/'assets/fonts/Anton-OFL.txt').is_file()
-assert 'font-family:Impact,"HIPStudio Anton"' in (D/'assets/photography-focus.css').read_text()
+style=(D/'assets/photography-focus.css').read_text()
+assert '--hs-font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif' in style and 'font-family:var(--hs-font)' in style
+assert '@font-face' not in style and 'font-family:Impact' not in style and 'SF Pro Text' not in style
+warm=lambda color: int(color[1:3],16)>int(color[3:5],16)>int(color[5:7],16) and int(color[1:3],16)-int(color[5:7],16)>16
+assert {c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b',style) if warm(c)}=={'#a28652'}
+assert '--hs-accent-rgb:162,134,82' in style and '--hs-gold-wordmark:var(--hs-accent)' in style
+for art in ('hero.svg','production.svg'):
+    artwork=(D/'assets/focus-home-illustrations'/art).read_text()
+    assert {c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b',artwork) if warm(c)}=={'#a28652'}
+
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
@@ -707,6 +716,14 @@ for lang in ('hu','en','de'):
     assert home.count('data-media-kind="pop-art-illustration"')==6
     assert home.count('class="hs-pop-art"')==7 and 'data-home-line-art="references"' in home
     assert home.count('<img')==1 and 'alt="" aria-hidden="true"' in home
+    film=json.loads((R/'content/focus-home-hero-film.json').read_text()); tag=re.search(r'<video id="hs-home-film"[^>]+>',home).group()
+    assert all(film[k]['path'] in tag for k in ('video','poster')) and 'preload="none"' in tag and ' muted playsinline' in tag and ' autoplay' not in tag and not re.search(r'\ssrc=',tag)
+    assert all(control in home for control in ('data-hs-home-film-play','data-hs-home-film-sound','data-hs-home-film-status'))
+    inventory=json.loads((R/'audit/source-inventory.json').read_text());source=next(x for x in inventory['pages'] if x['url']==film['sourcePage'])
+    assert inventory['capturedAt']==film['sourcePageCapturedAt'] and source['sha256']==film['sourcePageCaptureSha256'] and source['images'][0]['src'].startswith(film['poster']['sourceImageUrl']+'/')
+    rights=json.loads((D/'image-rights.json').read_text())['homeHeroFilm'];assert rights['video']==film['video'] and rights['poster']==film['poster'] and rights['creditText']=='HIPStudio' and rights['sourceAudioPacketSha256']==film['video']['audioPacketSha256'] and rights['sourcePageCaptureSha256']==film['sourcePageCaptureSha256']
+    assert film['durationSeconds']==86.96 and film['video']['frames']==2174 and film['video']['faststart'] is True
+
     for key in F['serviceGroups']:
         goal=HOME['goals'][key]
         assert escape(goal['title'][lang],quote=True) in home

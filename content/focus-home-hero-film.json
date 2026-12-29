@@ -1,0 +1,42 @@
+{
+  "id": "wix-home-hero-sajat-film-1",
+  "sourcePage": "https://www.hipstudio.hu",
+  "sourceMediaUrl": "https://video.wixstatic.com/video/b0aee1_8607f7dc690145daa118c1347afd22cd/file",
+  "sourceMediaId": "b0aee1_8607f7dc690145daa118c1347afd22cd",
+  "sourceFileName": "Saját film 1.mp4",
+  "sourceBytes": 219375422,
+  "sourceSha256": "561ff649157fe5486d6f668dfc4a59a49d597ae526a7a768833f8894f1fc1782",
+  "sourceMd5": "4a4b1c8476121c9b6e1dbeeed17e9820",
+  "sourceWidth": 1920,
+  "sourceHeight": 1080,
+  "durationSeconds": 86.96,
+  "fps": 25,
+  "sourceAudioPacketSha256": "e1f18f03223d90038d28aed9fc8bcf3da62e24a823e63785c4bcf570495ef02e",
+  "creditText": "HIPStudio",
+  "rightsScope": "Exact film from the owner-authorized HIPStudio Wix media library, identified by the archived original homepage poster. Owner authorized reuse of the same original film and audio on the GitHub-hosted HIPStudio homepage. Photographer, filmmaker and soundtrack authorship not independently verified; no general reuse or music ownership claim.",
+  "video": {
+    "path": "/assets/focus-home-hero-film/hipstudio-home-hero.mp4",
+    "sha256": "3d9364cffdd6bd508b515c965464ac4e82aecfa3f069684409d864e4f483f170",
+    "bytes": 8231095,
+    "width": 854,
+    "height": 480,
+    "codec": "H.264",
+    "audioCodec": "AAC",
+    "audioPacketSha256": "e1f18f03223d90038d28aed9fc8bcf3da62e24a823e63785c4bcf570495ef02e",
+    "frames": 2174,
+    "faststart": true,
+    "metadataRemoved": true
+  },
+  "poster": {
+    "path": "/assets/focus-home-hero-film/hipstudio-home-hero-poster.webp",
+    "sha256": "cfb4de472ad856acac1bf2e5ebe2027d23a7c7f37ff3885957ace23228d9a43c",
+    "bytes": 75708,
+    "width": 1152,
+    "height": 648,
+    "sourceImageUrl": "https://static.wixstatic.com/media/b0aee1_8607f7dc690145daa118c1347afd22cdf000.jpg",
+    "sourceSha256": "dd37d633dd19f1efbfdbc5c77e72d64f8be7bb9a9eb9a7e51e471eb379fd3395",
+    "metadataRemoved": true
+  },
+  "sourcePageCapturedAt": "2026-09-07T08:52:46.561870+00:00",
+  "sourcePageCaptureSha256": "9544f450f0d7fbe161df34bdde343c2bbb1a10f8c061f496a5df63d89765d8e1"
+}

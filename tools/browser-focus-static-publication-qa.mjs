@@ -49,6 +49,7 @@ try{
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('main *, header *, footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==='string'?n.className:'',right:Math.round(n.getBoundingClientRect().right)})):[],robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
         if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==7))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));
+        const typography=await page.evaluate(()=>{const b=getComputedStyle(document.body),h=getComputedStyle(document.querySelector('main h1')),logo=getComputedStyle(document.querySelector('.hs-header .hs-wordmark')),root=getComputedStyle(document.documentElement);return {body:b.fontFamily,heading:h.fontFamily,logo:logo.fontFamily,weight:Number(h.fontWeight),accent:root.getPropertyValue('--hs-accent').trim(),sectionCount:document.querySelectorAll('main>section').length};});assert.ok(typography.body.includes('-apple-system')&&typography.body.includes('system-ui')&&typography.heading.includes('-apple-system')&&typography.logo.includes('-apple-system')&&typography.weight>=500&&typography.accent==='#a28652'&&typography.sectionCount>=1,JSON.stringify({path,width,typography}));
         assert.equal(await page.locator('.hs-header .hs-brand-category').innerText(),cfg.brandCategory[lang]);
         assert.ok(await page.locator('.hs-header .hs-brand-lockup').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.parentElement.querySelector('.hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&r.left>=0;}));
         if(key==='home')assert.equal(await page.locator('main .hs-goal-category').innerText(),cfg.brandCategory[lang]);
@@ -412,6 +413,27 @@ try{
     }
     allowChannelActivation=false;assert.equal(new URL(page.url()).pathname,cfg.routes.production[lang]);assert.deepEqual(externalRequests,[]);
   }
+  // The exact local hero film is never requested before explicit activation.
+  const heroFilmAsset=JSON.parse(await readFile('content/focus-home-hero-film.json','utf8'));
+  for(const lang of ['hu','en','de']){
+    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+      await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
+      const requests=[];const track=r=>{if(new URL(r.url()).pathname===heroFilmAsset.video.path)requests.push(r.url());};
+      page.on('request',track);
+      try{
+        await page.goto(origin+cfg.routes.home[lang],{waitUntil:'load'});
+        const film=page.locator('#hs-home-film'),play=page.locator('[data-hs-home-film-play]'),sound=page.locator('[data-hs-home-film-sound]');
+        assert.equal(await film.count(),1);assert.equal(await film.getAttribute('src'),null);assert.equal(await film.getAttribute('preload'),'none');assert.equal(await film.getAttribute('autoplay'),null);assert.equal(await sound.isVisible(),false);assert.equal(await film.evaluate(v=>v.muted),true);assert.deepEqual(requests,[]);
+        assert.equal(await film.getAttribute('poster'),heroFilmAsset.poster.path);
+        const response=await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname===heroFilmAsset.video.path),play.click()]);
+        assert.equal(response[0].url(),origin+heroFilmAsset.video.path);
+        await page.waitForFunction(()=>{const v=document.querySelector('#hs-home-film');return v.readyState>=2&&!v.paused&&v.currentTime>0;},{},{timeout:20000});
+        assert.equal(await film.evaluate(v=>v.muted),true);assert.equal(await sound.getAttribute('aria-pressed'),'false');await sound.click();assert.equal(await film.evaluate(v=>v.muted),false);assert.equal(await sound.getAttribute('aria-pressed'),'true');await sound.click();assert.equal(await film.evaluate(v=>v.muted),true);
+        await play.click();await page.waitForFunction(()=>document.querySelector('#hs-home-film').paused);assert.equal(await play.textContent(),await play.getAttribute('data-play-label'));assert.ok(requests.length>0);
+      }finally{page.off('request',track);}
+    }
+  }
+  await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
   assert.equal(approvedChannelNavigations.length,6);
   assert.deepEqual(failures,[]);
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);

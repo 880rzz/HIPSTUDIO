@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
  <title>Original abstract line artwork: a profile, a lens and sound</title>
- <circle cx="328" cy="211" r="129" fill="#e6d6b8" fill-opacity=".45"/>
+ <circle cx="328" cy="211" r="129" fill="#a28652" fill-opacity=".45"/>
  <g fill="none" stroke="#737679" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M222 356C231 311 266 287 302 270L308 250C288 232 276 204 281 177C288 132 323 105 367 108C410 110 438 143 438 183L451 207Q455 213 446 218L436 222L434 245Q432 262 407 259L401 281C435 299 459 325 465 355"/>
-  <path d="M301 153C320 128 350 126 371 132M410 185Q422 177 432 185" stroke="#bca175"/>
+  <path d="M301 153C320 128 350 126 371 132M410 185Q422 177 432 185" stroke="#a28652"/>
   <path d="M440 100A111 111 0 0 1 599 220M475 253A111 111 0 0 0 574 259"/>
-  <circle cx="517" cy="180" r="76" stroke="#bca175"/><circle cx="517" cy="180" r="48"/>
-  <path d="M495 157A31 31 0 0 1 534 154" stroke="#bca175"/>
-  <path d="M164 322C204 322 208 289 223 288M467 304H491Q498 304 503 290L513 270L525 335L538 295L549 304H583" stroke="#bca175"/>
+  <circle cx="517" cy="180" r="76" stroke="#a28652"/><circle cx="517" cy="180" r="48"/>
+  <path d="M495 157A31 31 0 0 1 534 154" stroke="#a28652"/>
+  <path d="M164 322C204 322 208 289 223 288M467 304H491Q498 304 503 290L513 270L525 335L538 295L549 304H583" stroke="#a28652"/>
  </g>
- <circle cx="517" cy="180" r="24" fill="#e6d6b8" fill-opacity=".32"/>
+ <circle cx="517" cy="180" r="24" fill="#a28652" fill-opacity=".32"/>
 </svg>

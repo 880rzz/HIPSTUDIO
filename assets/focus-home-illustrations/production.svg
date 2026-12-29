@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
  <title>Original abstract line artwork: ideas, collaboration and production</title>
- <defs><radialGradient id="champagne"><stop stop-color="#e5d1a6" stop-opacity=".54"/><stop offset="1" stop-color="#e5d1a6" stop-opacity="0"/></radialGradient></defs>
+ <defs><radialGradient id="champagne"><stop stop-color="#a28652" stop-opacity=".54"/><stop offset="1" stop-color="#a28652" stop-opacity="0"/></radialGradient></defs>
  <circle cx="320" cy="320" r="208" fill="url(#champagne)"/>
  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#737679" stroke-width="2.1">
-  <path d="M154 153A221 221 0 0 1 527 307M486 489A221 221 0 0 1 116 340" stroke="#bd9f70" stroke-width="1.4"/>
+  <path d="M154 153A221 221 0 0 1 527 307M486 489A221 221 0 0 1 116 340" stroke="#a28652" stroke-width="1.4"/>
   <path d="M127 220H236Q260 220 260 244V291Q260 315 236 315H193L151 352L161 315H127"/>
   <path d="M512 420H402Q378 420 378 396V349Q378 325 402 325H445L487 288L477 325H512"/>
-  <path d="M290 203C344 198 394 217 410 257C423 292 405 320 366 347L328 374C294 397 278 420 285 451" stroke="#bd9f70" stroke-width="2.6"/>
+  <path d="M290 203C344 198 394 217 410 257C423 292 405 320 366 347L328 374C294 397 278 420 285 451" stroke="#a28652" stroke-width="2.6"/>
   <path d="M350 437C296 442 246 423 230 383C217 348 235 320 274 293L312 266C346 243 362 220 355 189"/>
-  <path d="M163 250H226M163 275H210M412 365H475M427 390H475" stroke="#bd9f70" stroke-width="1.65"/>
-  <circle cx="320" cy="320" r="20" stroke="#bd9f70"/>
+  <path d="M163 250H226M163 275H210M412 365H475M427 390H475" stroke="#a28652" stroke-width="1.65"/>
+  <circle cx="320" cy="320" r="20" stroke="#a28652"/>
  </g>
 </svg>
