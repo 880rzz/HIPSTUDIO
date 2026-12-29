@@ -289,7 +289,7 @@ try{
       const touchFits=()=>links.evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;}));
       const wouldOverflow=await menu.evaluate(n=>{const mode=n.dataset.compact;n.dataset.compact='false';const overflow=n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1;n.dataset.compact=mode;return overflow;});
       assert.equal(tiny,wouldOverflow,`Fit-based menu mode: ${lang}/${JSON.stringify(viewport)}; nominal compact=${expectedCompact}`);
-      if(viewport.width===320&&viewport.height===568||viewport.width===667&&viewport.height===375)assert.equal(tiny,false,'Normal compact mobile and landscape retain all links');
+      if(viewport.width===320&&viewport.height===568||viewport.width===667&&viewport.height===375)assert.equal(tiny,false,`Normal compact mobile and landscape retain all links: ${lang}/${JSON.stringify(viewport)}`);
       assert.equal(await menu.locator('.hs-menu-pane-switch').isVisible(),tiny);
       assert.equal(await links.count(),tiny?6:12);
       assert.ok(await fits(),`Initial menu: ${lang}/${JSON.stringify(viewport)}`);assert.ok(await touchFits());
