@@ -1192,7 +1192,8 @@ body.hs-focus{font:400 1.0625rem/1.58 var(--hs-font);font-optical-sizing:auto;le
 /* A single, low-profile charcoal gradient navigation bar, aligned to the editorial grid.
    No inset frame: brand hierarchy and restrained inverse controls provide
    the separation. The independently approved open menu stays light. */
-.hs-header{background:#111315 linear-gradient(118deg,#111315 0%,#282a2d 62%,#181a1d 100%);color:#fff;padding:0;border-bottom:1px solid #343638}
+:root{--hs-header-surface:#111315 linear-gradient(118deg,#111315 0%,#282a2d 62%,#181a1d 100%)}
+.hs-header{background:var(--hs-header-surface);color:#fff;padding:0;border-bottom:1px solid #343638}
 .hs-header .hs-wrap{width:min(100%,calc(var(--hs-width) + 2*var(--hs-gutter)));min-height:64px;padding:8px var(--hs-gutter);border:0;border-radius:0;background:transparent;color:#fff;gap:clamp(14px,2vw,26px);flex-wrap:wrap}
 .hs-header .hs-header-wordmark{display:inline-flex;align-items:center;flex:0 0 auto;min-height:44px;font:600 clamp(1.65rem,2.4vw,2rem)/1.04 var(--hs-font);letter-spacing:-.04em;white-space:nowrap}
 .hs-header .hs-header-wordmark .hs-wordmark{white-space:nowrap;letter-spacing:-.04em}
@@ -1225,3 +1226,65 @@ body.hs-focus{font:400 1.0625rem/1.58 var(--hs-font);font-optical-sizing:auto;le
 .hs-focus .hs-contact-person>div{width:100%;min-width:0}
 .hs-focus .hs-contact-partner figure{width:min(100%,300px);margin:0 auto 14px}
 .hs-focus .hs-contact-partner figure img{width:100%;filter:grayscale(1);border-radius:10px}
+
+/* Match the open menu's header to the main site's charcoal rail; keep all
+   directory groups on the existing light surface. Negative margins exactly
+   offset the existing inner gutters, so links keep their original geometry. */
+.hs-menu .hs-menu-inner{--hs-menu-top-pad:clamp(12px,4dvh,48px);--hs-menu-left-pad:max(clamp(16px,5vw,84px),env(safe-area-inset-left));--hs-menu-right-pad:max(clamp(16px,5vw,84px),env(safe-area-inset-right));--hs-menu-outer-gap:max(0px,calc((100vw - 1800px)/2))}
+.hs-menu .hs-menu-top{margin-block:calc(-1*var(--hs-menu-top-pad)) -4px;margin-inline:calc(-1*(var(--hs-menu-left-pad) + var(--hs-menu-outer-gap))) calc(-1*(var(--hs-menu-right-pad) + var(--hs-menu-outer-gap)));padding-block:var(--hs-menu-top-pad) 4px;padding-inline:calc(var(--hs-menu-left-pad) + var(--hs-menu-outer-gap)) calc(var(--hs-menu-right-pad) + var(--hs-menu-outer-gap));background:var(--hs-header-surface);color:#fff}
+.hs-menu .hs-menu-top .hs-brand,.hs-menu .hs-menu-top .hs-brand span,.hs-menu .hs-menu-top .hs-brand-category{color:#fff}
+.hs-menu .hs-menu-top .hs-brand .hs-wordmark-hip{color:var(--hs-gold-wordmark)}
+.hs-menu .hs-menu-top .hs-brand-heritage{color:#d4d5d6}
+.hs-menu .hs-menu-top .hs-menu-close{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid #656769;border-radius:10px;background-color:#111315;background-image:var(--hs-control-ornament-dark);color:#fff}
+.hs-menu .hs-menu-top .hs-menu-close:hover,.hs-menu .hs-menu-top .hs-menu-close:focus-visible{background-color:#fff;background-image:var(--hs-control-ornament);color:#111315;border-color:#fff}
+.hs-menu .hs-menu-top :focus-visible{outline-color:#fff}
+@media(max-width:850px){.hs-menu .hs-menu-inner{--hs-menu-left-pad:max(16px,env(safe-area-inset-left));--hs-menu-right-pad:max(16px,env(safe-area-inset-left))}}
+@media(max-width:579px){.hs-menu .hs-menu-inner{--hs-menu-top-pad:12px}}
+@media(max-width:380px) and (min-height:501px) and (max-height:650px){.hs-menu .hs-menu-inner{--hs-menu-top-pad:8px}}
+@media(max-height:500px){.hs-menu .hs-menu-inner{--hs-menu-top-pad:6px}.hs-menu .hs-menu-top{padding-bottom:0;margin-bottom:0}}
+@media(max-height:430px){.hs-menu .hs-menu-inner{--hs-menu-top-pad:4px}}
+@media(forced-colors:active){.hs-menu .hs-menu-top{background:Canvas;color:CanvasText}.hs-menu .hs-menu-top .hs-brand,.hs-menu .hs-menu-top .hs-brand span,.hs-menu .hs-menu-top .hs-brand .hs-wordmark-hip,.hs-menu .hs-menu-top .hs-brand-category,.hs-menu .hs-menu-top .hs-brand-heritage{color:CanvasText}.hs-menu .hs-menu-top .hs-menu-close,.hs-menu .hs-menu-top .hs-menu-close:hover,.hs-menu .hs-menu-top .hs-menu-close:focus-visible{background:ButtonFace;color:ButtonText;border-color:ButtonText;background-image:none}.hs-menu .hs-menu-top :focus-visible{outline-color:Highlight}}
+
+/* Quiet editorial rhythm throughout the 45 localized primary pages: keep
+   comfortable text sizes, slightly lighter headlines, deliberate spaces and
+   the existing service decision sequence, media and contact interactions. */
+body.hs-focus{font-size:clamp(1rem,.12vw + .97rem,1.05rem);line-height:1.7;letter-spacing:0}
+.hs-focus{--hs-rhythm:clamp(28px,3.8vw,52px);--hs-section-space:clamp(56px,8vw,126px);--hs-text-inset:clamp(16px,2.1vw,28px)}
+.hs-focus main h1,.hs-focus main h2,.hs-focus main h3,.hs-focus main:has(.hs-service-decisions) :is(h1,h2,h3){font-weight:500;letter-spacing:-.018em}
+.hs-focus main h1{font-size:clamp(1.95rem,4vw,3.85rem);line-height:1.13}
+.hs-focus main h2{font-size:clamp(1.55rem,2.45vw,2.45rem);line-height:1.24;margin-block-end:clamp(20px,3vw,34px)}
+.hs-focus main h3{font-size:clamp(1.1rem,1.6vw,1.38rem);line-height:1.36;margin-block-end:.8em}
+.hs-focus main p,.hs-focus main li{line-height:1.7}
+.hs-focus main p{margin-block-end:1.3em;max-width:65ch}
+.hs-focus main p:last-child{margin-block-end:0}
+.hs-focus main .hs-goal-hero h1{font-size:clamp(2rem,4vw,4rem);font-weight:500;line-height:1.12}
+.hs-focus main .hs-goal-hero .hs-goal-lead{font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.68}
+.hs-focus main:has(.hs-service-decisions){font-size:clamp(1rem,.12vw + .97rem,1.05rem);line-height:1.7}
+.hs-focus main:has(.hs-service-decisions) h1{font-size:clamp(1.72rem,2.65vw,2.65rem);line-height:1.16}
+.hs-focus main:has(.hs-service-decisions) h2{font-size:clamp(1.28rem,1.75vw,1.62rem);line-height:1.28}
+.hs-focus main:has(.hs-service-decisions) h3{font-size:clamp(1.06rem,1.4vw,1.23rem);line-height:1.38}
+.hs-focus main:has(.hs-service-decisions) .hs-hero-copy .hs-hero-problem{font-weight:500}
+.hs-focus main .hs-service-decision>summary,.hs-focus main .hs-faq summary{font-weight:500;line-height:1.55;padding-block:22px}
+.hs-focus main>section.hs-section--compact:not(.hs-section--dark){padding-block:clamp(48px,6.6vw,96px)}
+.hs-focus main .hs-goal-grid{row-gap:clamp(26px,4.2vw,52px)}
+.hs-focus main .hs-goal-link{padding-block:clamp(24px,3.6vw,44px)}
+.hs-focus main .hs-goal-link h3{margin-block-end:.6em}
+.hs-focus main .hs-goal-link p{line-height:1.68}
+.hs-focus main .hs-story-chapters{gap:clamp(38px,5.5vw,76px)}
+.hs-focus main :is(.hs-contact-partner-grid,.hs-depth-grid,.hs-video-grid){gap:clamp(26px,3.8vw,50px)}
+.hs-focus main .hs-editorial-card>div{padding-inline:var(--hs-text-inset);padding-bottom:22px}
+.hs-focus main .hs-story-chapter,.hs-focus main .hs-service-decision-body{padding-inline:var(--hs-text-inset)}
+.hs-focus main #partner-references .reference-card{padding:var(--hs-text-inset)}
+.hs-focus main .hs-reference-photo-disclosures{gap:clamp(22px,3.2vw,38px)}
+.hs-focus main .hs-reference-photo-fold>summary{padding-block:20px}
+.hs-focus main .hs-section:has(> .hs-wrap > .hs-service-approach){padding-block:clamp(40px,6vw,82px)}
+.hs-focus main .hs-service-decision-body{padding-bottom:clamp(30px,4.5vw,54px)}
+.hs-focus main .hs-service-decision-body :is(.hs-buyer-grid,.hs-production-steps,.hs-scenario-grid,.hs-split,.hs-service-evidence){gap:clamp(22px,3.2vw,38px)}
+.hs-focus main .hs-service-decision-body>.hs-section{padding-block:clamp(22px,3vw,38px)}
+.hs-focus main .hs-contact-partner p:last-child{line-height:1.7}
+.hs-footer .hs-footer-main,.hs-footer .hs-footer-legal{gap:clamp(24px,3.5vw,50px)}
+@media(max-width:600px){.hs-focus main h1,.hs-focus main .hs-goal-hero h1{font-size:clamp(1.85rem,7.3vw,2.7rem)}.hs-focus main:has(.hs-service-decisions) h1{font-size:clamp(1.62rem,6.3vw,2rem)}.hs-focus main h2{font-size:clamp(1.38rem,5.1vw,1.9rem)}.hs-focus main>section:not(.hs-hero):not(.hs-section--dark){padding-block:clamp(48px,11vw,70px)}.hs-focus main>section.hs-section--compact:not(.hs-section--dark){padding-block:44px}.hs-focus main .hs-goal-link{padding-block:24px}}
+/* A logo with an unavailable or still-loading image must not make its
+   intrinsic fallback width expand an otherwise correctly sized grid cell. */
+.hs-focus main .hs-historical-logo{grid-template-columns:minmax(0,1fr)}
+.hs-focus main .hs-historical-logo :is(img,figcaption){min-inline-size:0;max-inline-size:100%}
