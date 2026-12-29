@@ -139,7 +139,14 @@ try{
           assert.deepEqual(layout.order,[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
           assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
           assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
-          assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)),cfg.routes.references[lang]));
+          const service=key==='stream'?'streaming':key;
+          const goal='goal-'+key;
+          const contactHref=cfg.routes.contact[lang]+'?service='+service+'&goal='+goal;
+          const contactLinks=page.locator('main a[data-hs-google-contact]');
+          assert.equal(await contactLinks.count(),googleCfg.ownerPublicationApproved?1:0);
+          if(googleCfg.ownerPublicationApproved){assert.equal(await contactLinks.getAttribute('href'),contactHref);assert.equal(await contactLinks.getAttribute('target'),null);}
+          const disallowed=await page.locator('main a[href]').evaluateAll((anchors,{ref,contactHref,approved})=>anchors.filter(a=>!(a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)||(approved&&a.hasAttribute('data-hs-google-contact')&&a.getAttribute('href')===contactHref&&a.origin===location.origin&&!a.target))).map(a=>a.getAttribute('href')),{ref:cfg.routes.references[lang],contactHref,approved:googleCfg.ownerPublicationApproved});
+          assert.deepEqual(disallowed,[],`Unexpected service navigation: ${path} @ ${width}`);
           const referenceTarget=key==='production'?filmChannel:cfg.routes.references[lang];
           for(const selector of ['.hs-hero-copy','.hs-section-nav']){
             const link=page.locator(selector+' a[href="'+referenceTarget+'"]');assert.equal(await link.count(),1);
