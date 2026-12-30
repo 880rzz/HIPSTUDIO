@@ -331,6 +331,12 @@ def target(route,value):
 for route in F['primaryRoutes']:
     file=D/route.strip('/')/'index.html';html=file.read_text();p=P();p.feed(html)
     assert p.h1==1,route
+    # All actual studio address links use the same verified HIPStudio place ID.
+    map_url=HOME['trust']['reviewSnapshot']['sourceUrl']
+    address_links=[a for tag,a in p.tags if tag=='a' and 'hs-studio-map' in a.get('class','').split()]
+    expected_address_links=2 if route in set(C['routes']['contact'].values())|{'/hu/impresszum/','/en/legal-notice/','/de/impressum/'} else 1
+    assert len(address_links)==expected_address_links,(route,address_links)
+    assert all(a['href']==map_url and a.get('target')=='_blank' and a.get('rel')=='noopener noreferrer' and C['operator']['studio'] in a.get('aria-label','') for a in address_links),route
     assert 'noindex,nofollow' in html and 'data-hs-mode="review"' in html
     assert '<iframe' not in html
     assert '/assets/photos/' not in html,route
@@ -805,6 +811,10 @@ for lang in ('hu','en','de'):
     assert C['routes']['contact'][lang]+'?service=other' not in home and C['routes']['references'][lang] in home
     home_body=home.split('<main id="main">',1)[1].split('</main>',1)[0]
     assert 'href="'+C['routes']['contact'][lang]+'"' not in home_body and 'href="mailto:info@hipstudio.hu"' not in home_body
+    action=re.search(r'<section[^>]*id="decision"[^>]*>(.*?)</section>',home_body,re.S).group(1)
+    assert action.count('href="'+C['routes']['contact'][lang]+'#request"')==1 and C['operator']['studio'] not in action
+    assert re.findall(r'<a[^>]*href="([^"]+)"',action)==[C['routes']['contact'][lang]+'#request']
+    assert {'hu':'Ajánlatkérés','en':'Request a quote','de':'Angebot anfragen'}[lang] in action
     assert 'focus-home-illustrations/social.jpg' in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
