@@ -735,7 +735,13 @@ style=(D/'assets/photography-focus.css').read_text()
 assert '--hs-font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif' in style and 'font-family:var(--hs-font)' in style
 assert '@font-face' not in style and 'font-family:Impact' not in style and 'SF Pro Text' not in style
 warm=lambda color: int(color[1:3],16)>int(color[3:5],16)>int(color[5:7],16) and int(color[1:3],16)-int(color[5:7],16)>16
-assert {c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b',style) if warm(c)}=={'#a28652'}
+# The owner requested a champagne-gold gradient only on the dark header HIP mark.
+header_gold=re.findall(r'\.hs-header \{--hs-gold-wordmark:#[0-9a-fA-F]{6}\}',style)
+gradient_gold=re.findall(r'\.hs-header \.hs-wordmark-hip \{background-image:linear-gradient\(110deg,#[0-9a-fA-F]{6} 0%,#[0-9a-fA-F]{6} 50%,#[0-9a-fA-F]{6} 100%\); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent\}',style)
+assert len(header_gold)==len(gradient_gold)==1
+assert {c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b',header_gold[0]+gradient_gold[0])}=={'#c6ab77','#b89b63','#e8d6a5','#c3a872'}
+remaining=style.replace(header_gold[0],'').replace(gradient_gold[0],'')
+assert {c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b',remaining) if warm(c)}=={'#a28652'}
 assert '--hs-accent-rgb:162,134,82' in style and '--hs-gold-wordmark:var(--hs-accent)' in style
 for art in ('hero.svg','production.svg'):
     artwork=(D/'assets/focus-home-illustrations'/art).read_text()

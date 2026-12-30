@@ -124,6 +124,11 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 .hs-brand {width:max-content; max-width:100%; min-height:44px; font-size:clamp(1.48rem, 2.1vw, 1.8rem); text-decoration:none}
 .hs-wordmark {display:inline-flex; align-items:baseline; font:700 1em/1.12 var(--hs-font); letter-spacing:-.06em; white-space:nowrap}
 .hs-wordmark-hip {color:var(--hs-gold-wordmark); letter-spacing:-.045em}
+.hs-header {--hs-gold-wordmark:#c6ab77}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .hs-header .hs-wordmark-hip {background-image:linear-gradient(110deg,#b89b63 0%,#e8d6a5 50%,#c3a872 100%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent}
+}
+@media (forced-colors:active) {.hs-header .hs-wordmark-hip {background:none; color:CanvasText; -webkit-text-fill-color:currentColor}}
 .hs-brand-lockup {display:grid; align-content:center; gap:2px; min-width:0}
 .hs-brand-lockup small {display:block; line-height:1.28; letter-spacing:-.006em; font-weight:400}
 .hs-brand-category {font-size:.77rem; color:white}
@@ -650,7 +655,6 @@ summary::-webkit-details-marker {display:none}
 .hs-contact-partner-grid {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(20px,3vw,42px); margin-top:3rem}
 .hs-contact-partner {grid-column:span 2; padding:20px clamp(14px,1.5vw,20px); text-align:center}
 .hs-contact-partner:nth-child(4) {grid-column:2/span 2}
-.hs-contact-partner img {width:min(100%,clamp(130px,12vw,180px))}
 .hs-contact-partner-copy p {font-size:.96rem; line-height:1.58; max-width:42ch; margin-inline:auto}
 .hs-contact-ambassador {font-weight:550; font-size:.88rem}
 .hs-contact-partner-copy a {display:inline-flex; align-items:center; min-height:44px}
