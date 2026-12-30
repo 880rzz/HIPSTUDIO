@@ -1,0 +1,29 @@
+{
+  "version": "2026-12-30-editorial-circulation-v1",
+  "entries": [
+    {
+      "referenceId": "project-euforia",
+      "id": "peter-magyar-2026-12-28-azerbaijan-lineage",
+      "datePublished": "2026-12-28",
+      "verifiedOn": "2026-12-30",
+      "source": "https://vestibaku.com/politics/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+      "sourceName": "Vesti Baku",
+      "relatedSource": "https://aze.us/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+      "relatedSourceName": "AZE.US",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+      "creditText": "Norbert Bánhalmi / Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "independent-editorial-reuse-single-lineage",
+      "heading": {
+        "hu": "A portré újabb sajtóátvétele",
+        "en": "Further editorial reuse of the portrait",
+        "de": "Weitere redaktionelle Verwendung des Porträts"
+      },
+      "description": {
+        "hu": "A Vesti Baku eredeti cikke és az AZE.US átvétele ugyanazt a Bánhalmi Norbert által készített Wikimedia Commons-portrét közölte. A fotómegjelölés és a CC BY-SA 4.0 licenc mindkét oldalon ellenőrizhető. Ez egyetlen átvételi lánc, nem HIPStudio-megbízás vagy politikai támogatás.",
+        "en": "The original Vesti Baku article and the AZE.US republication used the same Wikimedia Commons portrait by Norbert Bánhalmi. The photo attribution and CC BY-SA 4.0 licence are verifiable on both pages. This is one editorial reuse lineage, not a HIPStudio commission or political endorsement.",
+        "de": "Der ursprüngliche Beitrag von Vesti Baku und die Übernahme durch AZE.US verwendeten dasselbe Wikimedia-Commons-Porträt von Norbert Bánhalmi. Fotocredit und CC-BY-SA-4.0-Lizenz sind auf beiden Seiten nachprüfbar. Dies ist eine einzige redaktionelle Übernahmekette, kein HIPStudio-Auftrag und keine politische Unterstützung."
+      }
+    }
+  ]
+}

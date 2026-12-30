@@ -846,6 +846,21 @@ for lang in ('hu','en','de'):
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
     assert itemlist['numberOfItems']==328
+    # Verified editorial circulation extends only the existing EUFÓRIA portrait.
+    circulation=json.loads((R/'content/focus-reference-circulation.json').read_text())['entries']
+    for entry in circulation:
+        rid=entry['referenceId']; urls=[entry['source'],entry['relatedSource']]
+        record=next(x for x in machine['references'] if x['id']==rid)
+        assert record['kind']=='norbert' and record['imageEvidence']['source']==entry['photoSource'] and record['imageEvidence']['license']==entry['license']
+        assert len([r for r in record['editorialReuse'] if r['id']==entry['id'] and r['datePublished']==entry['datePublished'] and r['creditText']==entry['creditText']])==1
+        card=re.search(r'<article\b[^>]*\bid="'+re.escape(rid)+r'"[^>]*>.*?</article>',text,re.S).group(0)
+        assert card.count('data-editorial-reuse="'+entry['id']+'"')==1
+        reuse=re.search(r'<div class="event-reference-sources" data-editorial-reuse="'+re.escape(entry['id'])+r'">.*?</div>',card,re.S).group(0)
+        assert entry['description'][lang] in reuse and '<img' not in reuse
+        item=next(x['item'] for x in itemlist['itemListElement'] if x['item']['@id'].endswith('#'+rid))
+        for url in urls:
+            assert card.count('href="'+url+'"')==1 and record['links'].count(url)==1 and item['citation'].count(url)==1
+            assert not any(url in r['links'] for r in machine['references'] if r['id']!=rid)
     rights=json.loads((D/'image-rights.json').read_text())
     assert rights['referenceImageCount']==328 and len(rights['referenceImages'])==328
     rr_by_id={x['referenceId']:x for x in rights['referenceImages']}

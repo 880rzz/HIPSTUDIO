@@ -12,6 +12,39 @@ LANGS=('hu','en','de')
 DOCS={l:json.loads(gzip.decompress((R/'content'/f'full-reference-{l}.json.gz').read_bytes())) for l in LANGS}
 MANIFEST=json.loads((R/'content/full-reference-assets.json').read_text(encoding='utf-8'))
 ASSETS={x['path']:x for x in MANIFEST['assets']}
+# Supplemental editorial reuse is a source-specific link, never a new project
+# or an additional asserted client relationship. The existing licensed image
+# and compressed archive remain unchanged.
+CIRCULATION=json.loads((R/'content/focus-reference-circulation.json').read_text(encoding='utf-8'))
+CIRCULATION_BY_REFERENCE={}
+for row in CIRCULATION['entries']:
+    assert row['kind']=='independent-editorial-reuse-single-lineage'
+    assert row['source']!=row['relatedSource'] and all(row[k].startswith('https://') for k in ('source','relatedSource','photoSource','license'))
+    assert set(row['heading'])==set(LANGS) and set(row['description'])==set(LANGS)
+    assert row['datePublished']<=row['verifiedOn']
+    assert all(len([r for r in d['records'] if r['id']==row['referenceId'] and r['kind']=='norbert' and row['photoSource'] in r['links']])==1 for d in DOCS.values())
+    CIRCULATION_BY_REFERENCE.setdefault(row['referenceId'],[]).append(row)
+assert len({r['id'] for r in CIRCULATION['entries']})==len(CIRCULATION['entries'])
+def circulation_links(r):
+    return list(dict.fromkeys(r['links']+[v[k] for v in CIRCULATION_BY_REFERENCE.get(r['id'],[]) for k in ('source','relatedSource')]))
+def circulation_record(r,lang):
+    return [{**{k:v for k,v in entry.items() if k not in ('heading','description')},'heading':entry['heading'][lang],'description':entry['description'][lang]} for entry in CIRCULATION_BY_REFERENCE.get(r['id'],[])]
+def render_circulation(markup,lang):
+    for rid,entries in CIRCULATION_BY_REFERENCE.items():
+        article=r'<article\b[^>]*\bid="'+re.escape(rid)+r'"[^>]*>.*?</article>'
+        def inject(m):
+            card=m.group(0)
+            marker='<div class="event-reference-sources reference-portrait-biography-sources">'
+            assert card.count(marker)==1,rid
+            blocks=[]
+            for row in entries:
+                assert row['source'] not in card and row['relatedSource'] not in card,row['id']
+                pubs=' · '.join(f'<a href="{e(row[url])}" target="_blank" rel="noopener noreferrer" data-reference-source-name>{e(row[name])}</a>' for url,name in (('source','sourceName'),('relatedSource','relatedSourceName')))
+                blocks.append(f'<div class="event-reference-sources" data-editorial-reuse="{e(row["id"])}"><p><strong>{e(row["heading"][lang])}</strong> · <time datetime="{e(row["datePublished"])}">{e(row["datePublished"])}</time></p><p>{e(row["description"][lang])}</p><p>{pubs}</p></div>')
+            return card.replace(marker,''.join(blocks)+marker,1)
+        markup,n=re.subn(article,inject,markup,flags=re.S)
+        assert n==1,rid
+    return markup
 assert len(ASSETS)==len(MANIFEST['assets'])
 assert all(a.get('reuseDecision',{}).get('status') in ('publish','hold') and a['reuseDecision'].get('source','').startswith('https://') and a['reuseDecision'].get('basis') for a in ASSETS.values())
 PUBLISHABLE={p for p,a in ASSETS.items() if a['reuseDecision']['status']=='publish'}
@@ -197,6 +230,8 @@ def reference_project_credit(r,lang):
     return text
 
 def public_reference_record(r,lang):
+    if r['id'] in CIRCULATION_BY_REFERENCE:
+        r={**r,'links':circulation_links(r),'editorialReuse':circulation_record(r,lang)}
     if reference_image_allowed(r['image']):
         v=reference_metadata(r['image'],lang)
         evidence={'kind':v['kind'],'source':v['sourceUrl'],'basis':v.get('basis'),**({'credit':v['creditText']} if v.get('creditText') else {}),**({'sourceCredit':v['originalCredit']} if v.get('originalCredit') else {}),**({'license':v['metadata']['license']} if v['metadata'].get('license') else {})}
@@ -250,7 +285,7 @@ def render(lang):
     jump=t(lang,'Ugrás egy évhez','Jump to a year','Zu einem Jahr springen')
     nav=f'<div class="hs-year-jump"><label for="hs-reference-year-select">{e(jump)}</label><select id="hs-reference-year-select" data-reference-year-select>{"".join(options)}</select></div>'
     # The Wikimedia index is part of the original evidence presentation. The chronology remains the sole archive.
-    return reference_render_markup(f'<span id="studio-history"></span><span id="team-references"></span><div id="reference-menu" tabindex="-1"><p>{e(intro)}</p><nav class="hs-section-nav"><a href="#wikipedia-uses">{t(lang,"Portrék a Wikipédián","Portraits on Wikipedia","Porträts auf Wikipedia")}</a><a href="#public-reference-catalog">{t(lang,"Összes referencia","All references","Alle Referenzen")}</a></nav></div>'+d['wiki']+f'<section id="public-reference-catalog" aria-labelledby="public-reference-title"><h2 id="public-reference-title">{t(lang,"Összes referencia","All references","Alle Referenzen")}</h2><p>{e(t(lang,"Válassza ki a keresett évet.","Choose a year to explore.","Wählen Sie das gewünschte Jahr aus."))}</p>{nav}'+''.join(y['html'] for y in d['years'])+'</section>',lang)
+    return render_circulation(reference_render_markup(f'<span id="studio-history"></span><span id="team-references"></span><div id="reference-menu" tabindex="-1"><p>{e(intro)}</p><nav class="hs-section-nav"><a href="#wikipedia-uses">{t(lang,"Portrék a Wikipédián","Portraits on Wikipedia","Porträts auf Wikipedia")}</a><a href="#public-reference-catalog">{t(lang,"Összes referencia","All references","Alle Referenzen")}</a></nav></div>'+d['wiki']+f'<section id="public-reference-catalog" aria-labelledby="public-reference-title"><h2 id="public-reference-title">{t(lang,"Összes referencia","All references","Alle Referenzen")}</h2><p>{e(t(lang,"Válassza ki a keresett évet.","Choose a year to explore.","Wählen Sie das gewünschte Jahr aus."))}</p>{nav}'+''.join(y['html'] for y in d['years'])+'</section>',lang),lang)
 
 def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id,base):
     records=DOCS[lang]['records'];values=[]
@@ -266,7 +301,7 @@ def schema_list(lang,page_url,org_id,norbert_id,viko_id,partner_org_id,base):
 
         if v.get('creditText'):im['creditText']=v['creditText']
         if v.get('description'):im['description']=v['description']
-        item={'@type':'CreativeWork','@id':project_id,'name':r['title'],'url':project_id,'isBasedOn':r['original'],'description':r['label']+' · '+reference_project_credit(r,lang),'citation':list(dict.fromkeys(r['links'])),'inLanguage':lang,**({'image':im} if reference_image_allowed(r['image']) else {})}
+        item={'@type':'CreativeWork','@id':project_id,'name':r['title'],'url':project_id,'isBasedOn':r['original'],'description':r['label']+' · '+reference_project_credit(r,lang),'citation':circulation_links(r),'inLanguage':lang,**({'image':im} if reference_image_allowed(r['image']) else {})}
         kind=r['kind']
         if kind in ('norbert','norbert_appearance'):item['about']={'@id':norbert_id}
         elif kind in ('viko','viko_appearance'):item['about']={'@id':viko_id}
