@@ -33,6 +33,10 @@ try{
     return route.continue();
   });
   async function checkWordmark(root){
+    if(await root.locator('.hs-wordmark').count()===0){
+      assert.equal(await root.locator('.hs-menu-brandline').count(),1);
+      return;
+    }
     assert.deepEqual(await root.locator('.hs-wordmark').evaluate(mark=>{
       const hip=mark.querySelector('.hs-wordmark-hip');
       const studio=hip.nextElementSibling;
