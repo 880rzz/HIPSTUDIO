@@ -648,7 +648,8 @@ for route in F['primaryRoutes']:
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','process','request'))
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','service-benefits','process'))
+        assert 'id="request"' in html and not any(tag=='a' and attrs.get('href')=='#request' for tag,attrs in bp.tags),route
         assert 'hs-service-contact-info' not in html
         if key=='production':
             channel_links=[attrs for tag,attrs in bp.tags if tag=='a' and attrs.get('href')=='https://www.youtube.com/@wearehipstudio']
