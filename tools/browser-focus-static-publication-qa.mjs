@@ -328,8 +328,22 @@ try{
     }
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('.hs-direct-trigger').click();
-    await page.locator('.hs-direct-panel a[href*="#request"]').click();
+    const dockLink=page.locator('.hs-direct-panel a[href*="#request"]');
+    assert.equal(await dockLink.getAttribute('href'),cfg.routes.contact[lang]+'#request');
+    const beforeDockTabs=context.pages().length;
+    await dockLink.click();
     assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
+    assert.equal(new URL(page.url()).hash,'#request');
+    assert.equal(context.pages().length,beforeDockTabs);
+    assert.ok(await page.locator('#request').isVisible());
+    if(googleCfg.ownerPublicationApproved){
+      const dockFrame=page.locator('#request [data-google-contact-embed-panel] iframe');
+      await dockFrame.waitFor({state:'visible'});
+      const dockTarget=new URL(await dockFrame.getAttribute('src'));
+      assert.equal(dockTarget.origin+dockTarget.pathname,googleCfg.endpoint);
+      assert.equal(dockTarget.searchParams.get('lang'),lang);
+      assert.match(dockTarget.searchParams.get('embed'),/^[a-f0-9]{32}$/);
+    }
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('[data-hs-menu-open]').click();
     const refs=page.locator('#hs-menu [data-menu-destination="references"]');
@@ -433,6 +447,18 @@ try{
   assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
   await page.locator('.hs-direct-trigger').click();
   await page.locator('.hs-direct-panel a[href*="#request"]').click();
+  assert.equal(new URL(page.url()).pathname,cfg.routes.contact.hu);assert.equal(new URL(page.url()).hash,'#request');
+  assert.equal(await page.locator('html').getAttribute('lang'),'hu');
+  assert.ok(await page.locator('#request').isVisible());
+  if(googleCfg.ownerPublicationApproved){
+    const frame=page.locator('#request [data-google-contact-embed-panel] iframe');
+    await frame.waitFor({state:'visible'});
+    const embedded=new URL(await frame.getAttribute('src'));
+    assert.equal(embedded.origin+embedded.pathname,googleCfg.endpoint);
+    assert.equal(embedded.searchParams.get('lang'),'hu');
+    assert.match(embedded.searchParams.get('embed'),/^[a-f0-9]{32}$/);
+  }else assert.ok(await page.locator('#request [data-hs-mailto]').isVisible());
+  await page.goBack();
   assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
   assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
 
