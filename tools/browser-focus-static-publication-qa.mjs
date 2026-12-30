@@ -76,7 +76,7 @@ try{
         const path=paths[key];
         const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
         const data=await page.evaluate(()=>({h1:document.querySelectorAll('h1').length,overflow:document.documentElement.scrollWidth>innerWidth+1,overflowNodes:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('main *, header *, footer *')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,20).map(n=>({tag:n.tagName,className:typeof n.className==='string'?n.className:'',right:Math.round(n.getBoundingClientRect().right)})):[],robots:document.querySelector('meta[name=robots]')?.content,mode:document.body.dataset.hsMode,forms:document.forms.length,review:document.querySelectorAll('.hs-review').length,story:document.querySelectorAll('[data-story-chapter]').length,analytics:document.querySelectorAll('[data-hs-analytics-consent],[data-hs-analytics-open],script[src*=hipstudio-analytics]').length}));
-        if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics||(key==='about'&&data.story!==12))failures.push({path,width,data,status:response?.status()});
+        if(response?.status()!==200||data.h1!==1||data.overflow||data.robots!=='index,follow,max-image-preview:large'||data.mode!=='static-publication'||data.forms||data.review||data.analytics!==3||(key==='about'&&data.story!==12))failures.push({path,width,data,status:response?.status()});
         await checkWordmark(page.locator('.hs-header'));assert.equal(await page.locator('.hs-header .hs-header-wordmark').getAttribute('href'),cfg.routes.home[lang]);assert.equal(await page.locator('.hs-header .hs-header-details').count(),0);assert.equal(await page.locator('.hs-header .hs-brand-category').count(),0);
         const inverse=await page.locator('.hs-header').evaluate(n=>{const wrap=n.querySelector('.hs-wrap'),studio=n.querySelector('.hs-wordmark-studio'),language=n.querySelector('.hs-langs a'),button=n.querySelector('.hs-menu-open');if(!wrap||!studio||!language||!button)return {missing:{wrap:!wrap,studio:!studio,language:!language,button:!button}};return {outer:getComputedStyle(n).backgroundColor,gradient:getComputedStyle(n).backgroundImage.startsWith('linear-gradient(118deg,'),inner:getComputedStyle(wrap).backgroundColor,copy:getComputedStyle(studio).color,language:getComputedStyle(language).color,button:getComputedStyle(button).backgroundColor,buttonText:getComputedStyle(button).color}});assert.deepEqual(inverse,{outer:'rgb(17, 19, 21)',gradient:true,inner:'rgba(0, 0, 0, 0)',copy:'rgb(255, 255, 255)',language:'rgb(255, 255, 255)',button:'rgb(17, 19, 21)',buttonText:'rgb(255, 255, 255)'},`Header inverse contract: ${path} @ ${width} ${JSON.stringify(inverse)}`);
         const headerType=await page.locator('.hs-header').evaluate(n=>({details:n.querySelector('.hs-header-details'),category:n.querySelector('.hs-brand-category'),logo:parseFloat(getComputedStyle(n.querySelector('.hs-header-wordmark')).fontSize)}));assert.equal(headerType.details,null);assert.equal(headerType.category,null);
@@ -651,5 +651,62 @@ try{
   await mediaCDP.detach();await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
   assert.equal(approvedChannelNavigations.length,6);assert.equal(approvedMapNavigations.length,3);
   assert.deepEqual(failures,[]);
+
+  // Isolated canonical-origin fixture; Google requests never leave the test browser.
+  const gaContext=await browser.newContext({viewport:{width:390,height:844}});
+  const canonical='https://www.hipstudio.hu';
+  const remote=[];
+  await gaContext.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.origin===canonical){
+      const path=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname;
+      if(path.includes('..'))return route.abort();
+      const type=path.endsWith('.html')?'text/html':path.endsWith('.js')?'application/javascript':path.endsWith('.css')?'text/css':null;
+      if(!type)return route.fulfill({status:200,body:''});
+      try{return route.fulfill({contentType:type,body:await readFile('dist-focus-static-publication'+path)});}
+      catch{return route.abort();}
+    }
+    if(u.origin==='https://www.googletagmanager.com'){remote.push(u.href);return route.fulfill({contentType:'application/javascript',body:'/* local test: no Google runtime or telemetry */'});}
+    return route.fulfill({body:''});
+  });
+  const ga=await gaContext.newPage();
+  const layer=()=>ga.evaluate(()=>Array.from(window.dataLayer||[],x=>Array.from(x)));
+  for(const lang of ['hu','en','de']){
+    await ga.goto(canonical+cfg.routes.home[lang]);await ga.locator('[data-hs-analytics-consent]').waitFor({state:'visible'});
+    assert.deepEqual(await layer(),[]);assert.equal(remote.length,0);
+    await ga.locator('[data-hs-analytics-reject]').click();assert.equal(await ga.locator('[data-hs-analytics-consent]').isVisible(),false);
+    await ga.reload();assert.equal(await ga.locator('[data-hs-analytics-consent]').isVisible(),false);assert.equal(remote.length,0);
+    await ga.evaluate(()=>localStorage.removeItem('hipstudio.analytics.choice.v2'));
+  }
+  await ga.goto(canonical+cfg.routes.home.hu);
+  await Promise.all([ga.waitForRequest(r=>r.url().startsWith('https://www.googletagmanager.com/gtag/js')),ga.locator('[data-hs-analytics-accept]').click()]);await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));
+  assert.equal(remote.length,1);
+  let rows=await layer();
+  assert.deepEqual(rows[0],['consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}]);
+  assert.deepEqual(rows[1],['consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}]);
+  assert.equal(rows.find(x=>x[0]==='config')[2].send_page_view,false);
+  assert.equal(rows.filter(x=>x[0]==='event'&&x[1]==='page_view').length,1);
+  await ga.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()}));
+  await ga.locator('main a[href="'+cfg.routes.portrait.hu+'"]').first().click();
+  assert.ok((await layer()).some(x=>x[1]==='service_navigation'&&x[2].destination==='portrait'));
+  await ga.locator('#decision a.hs-button').first().click();
+  assert.ok((await layer()).some(x=>x[1]==='quote_cta_click'&&x[2].placement==='home_action'));
+  await ga.goto(canonical+cfg.routes.references.hu);
+  await ga.locator('[data-reference-gallery=portrait]>summary').click();
+  assert.ok((await layer()).some(x=>x[1]==='gallery_open'&&x[2].gallery_type==='portrait'));
+  await ga.goto(canonical+cfg.routes.portrait.hu);
+  await ga.locator('[data-hs-video="nyKyRWrtn7Q"] [data-hs-video-open]').click();
+  assert.ok((await layer()).some(x=>x[1]==='video_activation'&&x[2].video_code==='nyKyRWrtn7Q'));
+  let previous=remote.length;
+  await ga.goto(canonical+cfg.routes.home.hu+'?email=synthetic%40example.invalid#private');assert.equal(remote.length,previous);assert.deepEqual(await layer(),[]);
+  await ga.goto(canonical+cfg.routes.home.hu+'#unknown-private-value');assert.equal(remote.length,previous);assert.deepEqual(await layer(),[]);
+  await ga.goto(canonical+cfg.routes.brand.hu);await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));previous=remote.length;
+  await ga.evaluate(()=>{document.cookie='_ga=qa-cookie; Path=/; Secure';});
+  await ga.locator('[data-hs-analytics-open]').click();
+  await Promise.all([ga.waitForLoadState('load'),ga.locator('[data-hs-analytics-reject]').click()]);
+  await ga.waitForFunction(()=>localStorage.getItem('hipstudio.analytics.choice.v2')==='reject'&&!document.querySelector('[data-hs-analytics-tag]'));
+  assert.equal(remote.length,previous);assert.ok(!(await gaContext.cookies()).some(c=>c.name==='_ga'));
+  await gaContext.close();
+  console.log('HIPStudio analytics browser PASS: three locales, explicit grant/reject/reopen/withdraw, exact fixed events, query/fragment exclusion, no real Google traffic.');
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);
 }finally{await browser.close();}

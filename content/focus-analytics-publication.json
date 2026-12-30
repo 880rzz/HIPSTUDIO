@@ -1,0 +1,12 @@
+{
+  "version": "hipstudio-ga4-basic-consent-v1",
+  "ownerApprovalDate": "2026-12-30",
+  "canonicalOrigin": "https://www.hipstudio.hu",
+  "measurementId": "G-S8Y4R4RXVM",
+  "sourceWixDomain": "hipstudio.hu",
+  "sameWebStreamVerified": true,
+  "enhancedMeasurementDisabled": true,
+  "mode": "basic_explicit_opt_in",
+  "scope": "canonical_page_views_standard_session_metrics_and_fixed_first_party_click_events",
+  "advertisingConsent": false
+}

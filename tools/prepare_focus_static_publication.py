@@ -10,6 +10,8 @@ from xml.etree import ElementTree as ET
 import hashlib, json, os, re, shutil, subprocess
 import focus_google_contact as google_contact
 DIRECT_GOOGLE=google_contact.enabled()
+import focus_analytics as analytics
+ANALYTICS=analytics.enabled()
 
 R=Path(__file__).resolve().parents[1]
 SRC=R/'dist-platform'; DST=R/'dist-focus-static-publication'
@@ -52,6 +54,9 @@ trust_desc={
     'de':'Umgang mit Quellen, Bildrechten und Daten: menschliche Kontrolle, Diskretion, KI-Nutzung und Funktionsweise dieser Website.'}
 if DIRECT_GOOGLE:
     trust_body={l:google_contact.COPY[l]["trust"] for l in langs}
+if ANALYTICS:
+    assert DIRECT_GOOGLE
+    trust_body={l:analytics.trust_text(l,trust_body[l]) for l in langs}
 replacements={}
 for l in langs:
     replacements[journey['trust'][0]['title'][l]]=trust_title[l]
@@ -83,7 +88,7 @@ if DIRECT_GOOGLE:
     # The previously reviewed processor sentences are each a separate replacement.
     for old,new in list(replacements.items()):
         for l,prefix in {'hu':'A honlap statikus tárhelyszolgáltatója a GitHub Pages.','en':'GitHub Pages provides the static hosting.','de':'GitHub Pages stellt das statische Hosting bereit.'}.items():
-            if new.startswith(prefix):replacements[old]=google_contact.COPY[l]['processor']
+            if new.startswith(prefix):replacements[old]=analytics.processor_text(l,google_contact.COPY[l]['processor']) if ANALYTICS else google_contact.COPY[l]['processor']
     # Preserve existing legal and machine text. The new form notice describes actual data flow.
 def replace_plain(s):
     for old,new in replacements.items():s=s.replace(old,new)
@@ -136,9 +141,12 @@ for route in primary:
         s=s.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="index,follow,max-image-preview:large"><meta name="rating" content="adult">',1)
     s=s.replace('data-hs-mode="review"','data-hs-mode="static-publication"')
     s,n=re.subn(r'<div class="hs-review">.*?</div>','',s,count=1);assert n==1,route
-    s,n=re.subn(r'<script defer src="/assets/hipstudio-analytics.js"></script>','',s,count=1);assert n==1,route
-    s,n=re.subn(r'<button type="button" class="hs-analytics-open" data-hs-analytics-open hidden>.*?</button>','',s,count=1);assert n==1,route
-    s,n=re.subn(r'<div class="hs-consent" data-hs-analytics-consent hidden.*?</div></div>','',s,count=1,flags=re.S);assert n==1,route
+    if ANALYTICS:
+        assert s.count('src="/assets/hipstudio-analytics.js"')==1 and s.count('data-hs-analytics-consent')==1 and s.count('data-hs-analytics-open')==1,route
+    else:
+        s,n=re.subn(r'<script defer src="/assets/hipstudio-analytics.js"></script>','',s,count=1);assert n==1,route
+        s,n=re.subn(r'<button type="button" class="hs-analytics-open" data-hs-analytics-open hidden[^>]*>.*?</button>','',s,count=1);assert n==1,route
+        s,n=re.subn(r'<div class="hs-consent"[^>]*data-hs-analytics-consent hidden.*?</div></div>','',s,count=1,flags=re.S);assert n==1,route
     if 'data-hs-contact' in s:
         assert 'data-mode="review" data-endpoint=""' in s and 'type="submit" disabled' in s
         # Reuse the reviewed fields as a strictly local mail composer. No HTML form action,
@@ -162,17 +170,21 @@ for route in primary:
     s=replace_html(s)
     if DIRECT_GOOGLE and route in M['privacy']['routes'].values():
         # A visible provider link accompanies the processor paragraph, not a loaded frame.
-        processor=escape(google_contact.COPY[lang]['processor'],quote=True)
+        processor=escape(analytics.processor_text(lang,google_contact.COPY[lang]['processor']) if ANALYTICS else google_contact.COPY[lang]['processor'],quote=True)
         label={'hu':'Google adatvédelmi tájékoztató','en':'Google privacy policy','de':'Google-Datenschutzerklärung'}[lang]
         assert s.count(processor)==1
         s=s.replace(processor,processor+f' <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{escape(label)}</a>',1)
+    if ANALYTICS and route in M['privacy']['routes'].values():
+        s=s.replace(processor,processor+f' <a href="{analytics.PROVIDER_URL}" target="_blank" rel="noopener noreferrer">{escape(analytics.PROVIDER_LABEL[lang])}</a>',1)
     assert 'noindex' not in re.search(r'<meta name="robots"[^>]+>',s)[0]
-    assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
+    assert not re.search(r'<form\b|data-hs-contact',s,re.I),route
+    if not ANALYTICS:assert not re.search(r'data-hs-analytics|hipstudio-analytics\.js',s,re.I),route
+    else:assert 'googletagmanager.com' not in s,route
     assert s.count('</body>')==1
     s=s.replace('</body>',direct_contact(lang,route)+'</body>',1)
     p.write_text(s)
 # The static release never serves the analytics runtime. Review artifacts keep it.
-(DST/'assets/hipstudio-analytics.js').unlink()
+if not ANALYTICS:(DST/'assets/hipstudio-analytics.js').unlink()
 # Remove dormant form submission logic as well, preserving only menu and archive UI.
 runtime=DST/'assets/photography-focus.js'
 js=runtime.read_text();marker="  const form=document.querySelector('[data-hs-contact]');"
@@ -285,7 +297,7 @@ for l in langs:
         canonical=r['canonical'];path=urlsplit(canonical).path
         assert path in primary and canonical==ORIGIN+path
         el=ET.SubElement(root,'{'+NS+'}url');ET.SubElement(el,'{'+NS+'}loc').text=canonical
-        if r['key'] in ('portrait','brand','event','production','podcast','stream','references','home','contact','legal'):
+        if r['key'] in ('portrait','brand','event','production','podcast','stream','references','home','contact','legal') or (ANALYTICS and (r['key']=='trust' or path in M['privacy']['routes'].values())):
             ET.SubElement(el,'{'+NS+'}lastmod').text='2026-12-30'
         for alt in langs:ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':alt,'href':by_key[alt][r['key']]})
         ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':'x-default','href':by_key['hu'][r['key']]})
@@ -301,11 +313,15 @@ for name in ('entity.json','entity-hu.json','entity-en.json','entity-de.json'):
     p=DST/name;write_json(p,update_json(json.loads(p.read_text())))
 llms=DST/'llms.txt';s=replace_plain(llms.read_text());assert '# HIPStudio digital content production agency — review only, not for indexing' in s
 s=s.replace('# HIPStudio digital content production agency — review only, not for indexing','# HIPStudio digital content production agency — public website')
+if ANALYTICS:s+='\n## Optional analytics\nGoogle Analytics loads only after explicit consent, for canonical page views and fixed service, enquiry, gallery and video activation clicks. No form fields or URL queries are sent; no advertising measurement. See the localized privacy policy.\n'
 llms.write_text(s)
 ai=DST/'ai.txt';s=ai.read_text();assert 'HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.' in s
+if ANALYTICS:s=s.replace('Human verification; no form transmission, third-party analytics or public AI training licence granted.','Human verification; optional consent-based analytics and contact form are described in the privacy policy; no public AI training licence granted.')
 ai.write_text(s.replace('HIPStudio review only / nem éles előnézet / Vorschau ohne Veröffentlichung.','HIPStudio public static website / nyilvános statikus weboldal / öffentliche statische Website.'))
 write_json(DST/'migration-plan.json',{'status':'PUBLIC_STATIC_MIGRATION_NOT_SERVER_HTTP_301','canonicalOrigin':ORIGIN,'counts':counts,'routes':published_rows,'futureFullEdgeRedirects':'not activated; separate gate remains closed'})
 M['mode']=F['mode']='static_publication';F['publicationApproved']=True;F['indexingApproved']=True;F['publicationScope']='static_email_phone_only';F['analyticsActivation']='not enabled; separate verified configuration and consent required'
+F['analyticsConfigured']=ANALYTICS
+if ANALYTICS:F['analyticsActivation']='basic_explicit_opt_in'
 M['quoteRequest']['pages']=0;M['quoteRequest']['contactMode']=google_contact.mode(DIRECT_GOOGLE);M['quoteRequest']['webFormPublished']=False;M['quoteRequest']['manualEmailComposer']=True;M['quoteRequest']['manualEmailRecipients']=['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 if DIRECT_GOOGLE:
     F['publicationScope']='static_google_hosted_contact_embed_on_contact_load'
@@ -330,6 +346,7 @@ for row in published_rows:
     files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
 for name in ('archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
+if ANALYTICS:files['/assets/hipstudio-analytics.js']='assets/hipstudio-analytics.js'
 for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-reference-illustrations').glob('*.svg'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+sorted((DST/'assets/focus-service-videos').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
     name=str(image.relative_to(DST))
     files['/'+name]=name
@@ -342,6 +359,6 @@ archive_sources=json.loads((R/'content/focus-wix-local-sources.json').read_text(
 for record in archive_sources:
     for path in record['paths'].values():files[path]=path.lstrip('/')
 digests={route:hashlib.sha256((DST/filename).read_bytes()).hexdigest() for route,filename in sorted(files.items())}
-write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_GOOGLE_FORM_EMBED_ON_CONTACT_LOAD' if DIRECT_GOOGLE else 'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':google_contact.mode(DIRECT_GOOGLE),'contactEndpointConfigured':False,'analyticsConfigured':False,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
+write_json(DST/'static-publication.json',{'status':'PUBLIC_INDEXABLE_STATIC_GOOGLE_FORM_EMBED_ON_CONTACT_LOAD' if DIRECT_GOOGLE else 'PUBLIC_INDEXABLE_STATIC_EMAIL_PHONE','sourceCommit':revision,'canonicalOrigin':ORIGIN,'primaryRoutes':45,'legacy':counts,'publicationApproved':True,'indexingApproved':True,'contactMode':google_contact.mode(DIRECT_GOOGLE),'contactEndpointConfigured':False,'analyticsConfigured':ANALYTICS,'serverHttp301':False,'fullBackendAndEdgeRelease':'separate_gate_remains_closed','sha256':digests})
 assert not (DST/'CNAME').exists()
-print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; '+('automatic Google contact embed and manual email fallback with localized visitor copy; ' if DIRECT_GOOGLE else '')+'no inline form, analytics or HTTP 301.')
+print('Owner-approved static publication prepared: 45 indexable canonical URLs, 15 equivalent redirects, 19 related notices and seven approved external ART HTML handoffs; '+('automatic Google contact embed and manual email fallback with localized visitor copy; ' if DIRECT_GOOGLE else '')+'no inline form or HTTP 301; '+('explicit consent-only analytics.' if ANALYTICS else 'no analytics.'))

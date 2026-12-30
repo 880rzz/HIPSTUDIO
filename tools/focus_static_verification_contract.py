@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import unquote
 import hashlib,json,re
+import focus_analytics as analytics
 
 FIXED_FILES={
     'archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json',
@@ -56,10 +57,12 @@ def expected_static_targets(root):
     assert len(media_paths)==3 and set(media_paths)=={'/assets/focus-archive-media/hipstudio-archive-radio-spot-web.mp3','/assets/focus-archive-media/hipstudio-portrait-norbert-talk.webp','/assets/focus-archive-media/hipstudio-brand-norbert-talk.webp'}
     source_digests={**media_paths,**home_paths,**poster_paths,**owner_paths,contact['path']:contact['sha256'],**contact_partner_paths,**partner_paths,**production_graphics,**illustration_paths}
     assert len(source_digests)==len(media_paths)+len(owner_paths)+1+len(contact_partner_paths)+len(variants)+2+len(illustration_paths)+len(poster_paths)+len(home_paths)
+    active=analytics.enabled(root)
+    if active:source_digests['/assets/hipstudio-analytics.js']=hashlib.sha256((root/'assets/hipstudio-analytics.js').read_bytes()).hexdigest()
     archive=read('focus-wix-local-sources.json')['documents'];archive_paths={p for r in archive for p in r['paths'].values()}
     assert len(archive)==2 and len(archive_paths)==6 and all('/archive/' in p and p.endswith('.html') for p in archive_paths)
     paths=primary|legacy|archive_paths|{'/'}|{'/'+name for name in FIXED_FILES}|set(source_digests)
-    assert len(paths)==117+len(media_paths)+len(owner_paths)+len(contact_partner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)+len(poster_paths)+len(home_paths)
+    assert len(paths)==117+int(active)+len(media_paths)+len(owner_paths)+len(contact_partner_paths)+len(partner_paths)+len(production_graphics)+len(illustration_paths)+len(poster_paths)+len(home_paths)
     assert all(re.fullmatch(r'[0-9a-f]{64}',digest) for digest in source_digests.values())
     return paths,source_digests
 

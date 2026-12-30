@@ -8,6 +8,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 import hashlib,json,os,re,time
 import focus_google_contact as google_contact
+import focus_analytics as analytics
 ORIGIN='https://www.hipstudio.hu'
 expected=os.environ['EXPECTED_STATIC_MANIFEST_SHA256'];revision=os.environ['EXPECTED_STATIC_SOURCE_COMMIT']
 assert re.fullmatch(r'[0-9a-f]{64}',expected) and re.fullmatch(r'[0-9a-f]{40}',revision)
@@ -24,7 +25,7 @@ for i in range(7):
         m=json.loads(manifest)
         assert m['sourceCommit']==revision and m['canonicalOrigin']==ORIGIN
         assert m['publicationApproved'] is True and m['indexingApproved'] is True
-        assert m['contactMode']==google_contact.mode(google_contact.enabled()) and not any(m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
+        assert m['contactMode']==google_contact.mode(google_contact.enabled()) and m['analyticsConfigured']==analytics.enabled() and not any(m[k] for k in ('serverHttp301','contactEndpointConfigured'))
         break
     except Exception as e:
         if i==6:raise
