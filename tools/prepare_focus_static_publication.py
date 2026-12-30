@@ -225,6 +225,12 @@ def landing(target,kind,fragment=None,label='HIPStudio'):
     if kind=='meta-refresh':
         return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">{label}</a></p></main></body></html>'
     return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/#request">Kapcsolat</a></p></main></body></html>'
+def root_landing(target):
+    # Preserve the immediate, crawlable static redirect. No script, tracking or
+    # transient redirect explanation: the accessible link remains if navigation is blocked.
+    assert target=='/hu/'
+    addr=ORIGIN+target
+    return '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="'+addr+'"><meta http-equiv="refresh" content="0;url='+target+'"><title>HIPStudio</title><style>body{margin:0;background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{min-height:100vh;display:grid;place-items:center}a{font-weight:700;font-size:1.75rem;color:#1d1d1f;text-decoration:none;padding:18px;opacity:0;animation:show .001s 1.2s forwards}a:focus-visible{opacity:1;animation:none;outline:2px solid #a28652;outline-offset:3px}a span{color:#8e713f}@keyframes show{to{opacity:1}}@media(forced-colors:active){a{color:LinkText}a span{color:LinkText}}</style></head><body><main><a href="'+target+'" aria-label="HIPStudio – kezdőlap"><span>HIP</span>Studio</a></main></body></html>'
 def external_art_landing(target,lang):
     assert target==art_targets[lang]
     label={'hu':'Ébredés – BANHALMI ART','en':'Awakening – BANHALMI ART','de':'Erwachen – BANHALMI ART'}[lang]
@@ -251,7 +257,7 @@ for row in plan['routes']:
             destination=(DST/target.strip('/')/'index.html').read_text()
             assert re.search(r'<section\b[^>]*id="artistic-portfolio"[^>]*><div class="hs-wrap"><details\b[^>]*data-private-gallery[^>]*><summary>',destination)
             assert not re.search(r'<details\b[^>]*data-private-gallery[^>]*\bopen(?:[\s=>])',destination)
-        p.write_text(landing(target,'meta-refresh' if relation=='equivalent' else 'notice',fragment,label))
+        p.write_text(root_landing(target) if old=='/' else landing(target,'meta-refresh' if relation=='equivalent' else 'notice',fragment,label))
     published={'from':row['from'],'to':target,'relation':relation,'status':mode,'serverHttp301':False}
     if row.get('staticFragment'):published['navigationTarget']=target+'#'+row['staticFragment']
     published_rows.append(published)

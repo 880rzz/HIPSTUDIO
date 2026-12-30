@@ -150,6 +150,9 @@ for r,old in zip(plan['routes'],srcplan['routes']):
             assert r['from']=='/muveszi-aktfotozas-galeria' and r['navigationTarget']==navigation
             assert old['staticFallbackLabel']=='Művészi portfólió (18+)' and f'href="{navigation}"' in html and old['staticFallbackLabel'] in html
         else:assert 'navigationTarget' not in r
+        if r['from']=='/':
+            assert r['to']=='/hu/' and 'Az oldal új címe' not in html and 'átirányítás' not in html.lower()
+            assert 'href="/hu/" aria-label="HIPStudio – kezdőlap"' in html and '<script' not in html and 'a:focus-visible' in html
         assert 'content="index,follow"' in html;indexable_redirects.add(fpath)
     else:
         assert not refresh and 'noindex,follow' in html and f'href="{r["to"]}"' in html
