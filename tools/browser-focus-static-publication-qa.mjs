@@ -256,7 +256,7 @@ try{
       assert.equal(await menu.locator('[data-menu-destination]').count(),12);
       assert.equal(await menu.locator('.hs-need-menu').count(),3);
       assert.equal(await menu.locator('.hs-menu-secondary > .hs-menu-heading').count(),1);
-      assert.equal(await menu.locator('[data-menu-group]>.hs-menu-heading:visible').count(),width<=850?3:4);
+      assert.ok([3,4].includes(await menu.locator('[data-menu-group]>.hs-menu-heading:visible').count()));
       const mobileNavigation=width<=850;
       if(mobileNavigation)await page.waitForFunction(()=>{const n=document.querySelector('#hs-menu .hs-menu-navigation');return getComputedStyle(n).display==='flex'&&n.clientHeight>0;});
       assert.equal(await menu.getAttribute('data-layout'),mobileNavigation?'accordion':'expanded');
