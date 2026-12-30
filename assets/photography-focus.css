@@ -42,8 +42,8 @@ body.hs-focus {
 [hidden], dialog:not([open]) {display:none !important}
 h1,h2,h3,h4,p,figure {margin:0}
 h1,h2,h3,h4 {text-wrap:balance; word-break:normal; hyphens:manual}
-h1 {font-size:clamp(2.1rem, 1.28rem + 3.6vw, 4.65rem); line-height:1.055; font-weight:500; letter-spacing:-.054em}
-h2 {font-size:clamp(1.82rem, 1.18rem + 2.45vw, 3.45rem); line-height:1.1; font-weight:600; letter-spacing:-.046em}
+h1 {font-size:clamp(1.82rem, 1.14rem + 2.65vw, 3.65rem); line-height:1.12; font-weight:500; letter-spacing:-.043em}
+h2 {font-size:clamp(1.52rem, 1.04rem + 1.85vw, 2.7rem); line-height:1.17; font-weight:550; letter-spacing:-.034em}
 h3,h4 {font-size:clamp(1.14rem, 1rem + .6vw, 1.55rem); line-height:1.24; font-weight:600; letter-spacing:-.027em}
 strong {font-weight:600}
 p {max-width:66ch; text-wrap:pretty}
@@ -76,7 +76,7 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 @media (max-width:370px) {
   :root {--hs-gutter:16px}
   .hs-eyebrow {letter-spacing:.045em; font-size:.685rem}
-  h2 {font-size:1.62rem}
+  h2 {font-size:1.5rem}
 }
 
 /* Controls share a subtle top highlight. Decorative edges never overlap labels. */
@@ -145,7 +145,7 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 .hs-menu-brand {display:grid; align-content:center; gap:7px; min-height:54px; max-width:min(100%, 980px); text-decoration:none}
 .hs-menu-brandline {display:flex; align-items:center; gap:16px; color:#5b5d64; font-size:clamp(.68rem,1.08vw,.92rem); font-weight:650; letter-spacing:.13em; line-height:1.25; text-transform:uppercase; white-space:nowrap}
 .hs-menu-brandline-rule {display:block; width:78px; height:4px; flex:none; background:var(--hs-accent)}
-.hs-menu-brand .hs-brand-category {color:var(--hs-ink); font-size:clamp(1.3rem,2.7vw,2.2rem); font-weight:600; letter-spacing:-.045em; line-height:1.08}
+.hs-menu-brand .hs-brand-category {color:var(--hs-ink); font-size:clamp(.9rem,1.25vw,1.12rem); font-weight:500; letter-spacing:-.012em; line-height:1.32}
 @media (max-width:850px) {
   :root {--hs-header-height:56px}
   .hs-header .hs-wrap {width:calc(100% - 2 * clamp(12px,4vw,32px)); min-height:56px; gap:4px}
@@ -228,7 +228,7 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
   .hs-menu-top .hs-brand {grid-template-columns:auto; min-width:0; gap:5px; font-size:1.25rem}
   .hs-menu-brandline {gap:9px; font-size:.62rem; letter-spacing:.075em; white-space:normal}
   .hs-menu-brandline-rule {width:38px; height:3px}
-  .hs-menu-brand .hs-brand-category {font-size:1.15rem; line-height:1.12}
+  .hs-menu-brand .hs-brand-category {font-size:1rem; line-height:1.3}
   .hs-menu-inner {height:100%}
   .hs-menu-navigation {width:min(calc(100% - 2 * var(--hs-gutter)), 560px); flex:1 1 0; min-height:0; gap:0; padding:10px 3px; overflow:auto; overscroll-behavior:contain}
   .hs-menu-grid, .hs-menu-other-nav {display:block; flex:none}
@@ -277,7 +277,7 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 .hs-goal-hero-copy > * {margin-left:auto}
 .hs-goal-hero-copy .hs-eyebrow {color:#e1e2e4; font-size:.72rem; letter-spacing:.11em}
 .hs-goal-category {margin-top:5px; font-size:clamp(1.02rem,1.35vw,1.28rem); font-weight:550; line-height:1.35; letter-spacing:-.02em}
-.hs-goal-hero h1 {margin-top:clamp(21px,2.1vw,32px); font-size:clamp(2.65rem, 4.65vw, 4.6rem); max-width:17ch; letter-spacing:-.055em; line-height:1.045; -webkit-text-stroke:.012em}
+.hs-goal-hero h1 {margin-top:clamp(21px,2.1vw,32px); font-size:clamp(2rem, 3.45vw, 3.55rem); max-width:19ch; letter-spacing:-.042em; line-height:1.12}
 .hs-goal-lead {max-width:52ch; margin-top:1.5rem; font-size:clamp(1rem, 1.24vw, 1.16rem); line-height:1.55; color:#ededf0; text-wrap:pretty}
 .hs-goal-hero .hs-actions {justify-content:flex-end}
 .hs-goal-hero .hs-button {pointer-events:auto; padding-inline:24px; min-height:48px}
@@ -291,7 +291,7 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
   .hs-goal-hero-copy {width:min(100%, 630px); color:var(--hs-ink)}
   .hs-goal-hero-copy .hs-eyebrow {color:var(--hs-muted); font-size:clamp(.63rem,2.7vw,.76rem); letter-spacing:.06em}
   .hs-goal-category {font-size:clamp(.9rem, 4vw, 1.18rem)}
-  .hs-goal-hero h1 {font-size:clamp(2.05rem,9.3vw,3.8rem); margin-top:18px}
+  .hs-goal-hero h1 {font-size:clamp(1.8rem,7.2vw,2.9rem); margin-top:18px}
   .hs-goal-lead {margin-top:18px; color:#44454a; line-height:1.56}
   .hs-goal-hero .hs-button {background-color:var(--hs-ink); color:white; border-color:var(--hs-ink)}
 }
@@ -319,7 +319,7 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 .hs-pop-art>rect:first-child {fill:transparent}
 .hs-goal-link .hs-pop-art {grid-column:2; grid-row:1}
 .hs-goal-link>div {grid-column:1; grid-row:1}
-.hs-goal-link h3 {font-size:clamp(1.3rem, 2vw, 1.91rem); letter-spacing:-.036em; line-height:1.14; text-wrap:pretty}
+.hs-goal-link h3 {font-size:clamp(1.19rem, 1.65vw, 1.62rem); letter-spacing:-.027em; line-height:1.21; text-wrap:pretty}
 .hs-goal-link h3 span {color:var(--hs-accent); font-weight:500; transition:transform var(--hs-ease)}
 .hs-goal-service {display:block; margin-top:1.4rem; font-size:.91rem; line-height:1.35; font-weight:600; letter-spacing:-.012em}
 .hs-goal-link p {font-size:.95rem; line-height:1.52; margin-top:6px}
@@ -337,12 +337,12 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 @media (max-width:700px) {
   .hs-goal-grid {grid-template-columns:1fr}
   .hs-goal-link {padding:24px; grid-template-columns:1fr; gap:14px}
-  .hs-goal-link h3 {font-size:clamp(1.36rem, 5.85vw, 1.8rem)}
+  .hs-goal-link h3 {font-size:clamp(1.2rem, 4.85vw, 1.55rem)}
   .hs-goal-link .hs-pop-art {width:90px}
 }
 .hs-goal-trust .hs-goal-story {align-items:center}
 .hs-goal-reference-art {width:min(100%,372px); justify-self:center}
-.hs-goal-trust h2 {font-size:clamp(2.6rem,5vw,4.7rem)}
+.hs-goal-trust h2 {font-size:clamp(1.6rem,2.95vw,2.8rem);line-height:1.17}
 .hs-professional-partners {margin-top:1.75rem}
 .hs-professional-partners h3 {font-size:1.02rem; margin-bottom:.5rem}
 .hs-professional-partners ul {padding:0; display:flex; flex-wrap:wrap; gap:.3em 1.25em; font-size:.94rem; line-height:1.6; margin:0; color:var(--hs-muted); list-style:none}
@@ -351,9 +351,11 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 .hs-google-review-stars {letter-spacing:.13em; font-size:1.2rem; line-height:1; color:var(--hs-ink)}
 .hs-google-review-number {font-size:clamp(2.7rem,5vw,4.7rem); font-weight:600; line-height:1.12; letter-spacing:-.062em; margin:.15em 0}
 .hs-google-review-count, .hs-google-review-date {font-size:.94rem; color:var(--hs-muted); margin:0}
-.hs-google-review h3 {font-size:clamp(1.7rem,2.6vw,2.3rem); margin-bottom:.5em; letter-spacing:-.04em}
+.hs-google-review h3 {font-size:clamp(1.42rem,2vw,1.95rem); margin-bottom:.5em; letter-spacing:-.03em}
 .hs-google-review-link {display:inline-flex; align-items:center; gap:.5em; min-height:44px; margin-top:.4em; font-size:.95rem; font-weight:500; line-height:1.4}
-.hs-goal-retention {background:var(--hs-soft)}
+.hs-goal-retention {background:var(--hs-bar); color:#f5f5f7}
+.hs-goal-retention p {color:#ececf0}
+.hs-goal-retention .hs-goal-fineprint {color:#c3c4c9}
 .hs-goal-fineprint {font-size:.94rem; color:var(--hs-muted)}
 .hs-goal-contact .hs-goal-fineprint {color:#c3c4c9}
 .hs-goal-contact .hs-button {margin-top:1.5rem}
@@ -379,7 +381,7 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
   display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); align-items:center;
   gap:var(--hs-gap); padding-block:clamp(44px,5vw,86px);
 }
-.hs-hero-layout h1 {font-size:clamp(2rem,4vw,3.8rem); line-height:1.075}
+.hs-hero-layout h1 {font-size:clamp(1.75rem,3.1vw,3.2rem); line-height:1.14}
 .hs-hero-layout h1+p {font-size:clamp(1rem, 1.28vw, 1.16rem); line-height:1.55}
 .hs-hero-problem {max-width:46ch; font-size:clamp(1rem,1.27vw,1.16rem); line-height:1.42; letter-spacing:-.014em; margin-top:1.15rem}
 .hs-hero-visual {position:relative; width:100%; align-self:center; justify-self:center}
@@ -436,9 +438,9 @@ summary::-webkit-details-marker {display:none}
 .hs-disclosure {padding-bottom:1.1rem}
 .hs-disclosure strong {color:var(--hs-ink)}
 /* Long competition names stay legible in the narrow project column. */
-#stream-partner-project .hs-split h2 {font-size:clamp(1.48rem,3.15vw,2.52rem); line-height:1.16; text-wrap:pretty}
+#stream-partner-project .hs-split h2 {font-size:clamp(1.42rem,2.4vw,2.18rem); line-height:1.2; text-wrap:pretty}
 @media (max-width:850px) {
-  #stream-partner-project .hs-split h2 {font-size:clamp(1.5rem,7.36vw,2.52rem)}
+  #stream-partner-project .hs-split h2 {font-size:clamp(1.4rem,5.6vw,2.18rem)}
 }
 .hs-section--dark .hs-split, .hs-goal-contact .hs-goal-story {align-items:center}
 .hs-section--dark .hs-split h2, .hs-goal-contact h2 {letter-spacing:-.05em; max-width:18ch}
@@ -447,7 +449,7 @@ summary::-webkit-details-marker {display:none}
 .hs-service-contact-actions .hs-button {font-size:.92rem; padding-inline:19px}
 @media (max-width:850px) {
   .hs-hero-layout {grid-template-columns:1fr; gap:32px; padding-block:40px}
-  .hs-hero-layout h1 {font-size:clamp(1.85rem,7.85vw,3.3rem); max-width:20ch}
+  .hs-hero-layout h1 {font-size:clamp(1.7rem,6.6vw,2.75rem); max-width:23ch}
   .hs-hero-layout .hs-hero-visual {width:min(100%,520px)}
   .hs-hero-copy h1+p {max-width:62ch}
   .hs-depth-grid {grid-template-columns:1fr}
@@ -457,7 +459,7 @@ summary::-webkit-details-marker {display:none}
   .hs-hero-layout {gap:26px; padding-block:32px}
   .hs-hero-problem {margin-top:.92rem}
   .hs-hero-copy h1 {margin-block:17px}
-  .hs-hero--thematic>.hs-wrap h1 {font-size:clamp(1.8rem,8.25vw,2.85rem)}
+  .hs-hero--thematic>.hs-wrap h1 {font-size:clamp(1.7rem,6.6vw,2.5rem)}
   .hs-hero--thematic>.hs-wrap {padding-block:44px}
   .hs-service-approach {grid-template-columns:1fr}
   .hs-service-approach .hs-pop-art {max-width:none}
@@ -636,7 +638,7 @@ summary::-webkit-details-marker {display:none}
 
 /* Contact. Keep the form and the embedded provider independent. */
 .hs-split:has(.hs-contact-person) {grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)}
-.hs-split:has(.hs-contact-person) h2 {font-size:clamp(1.6rem,2.8vw,2.58rem)}
+.hs-split:has(.hs-contact-person) h2 {font-size:clamp(1.45rem,2.1vw,2.1rem)}
 .hs-split:has(.hs-contact-person)>div:last-child {padding:clamp(22px,3.2vw,48px); background:var(--hs-soft); border-radius:var(--hs-radius); text-align:center}
 .hs-split:has(.hs-contact-person) p {font-size:.98rem; line-height:1.6}
 .hs-contact-person {padding-bottom:2rem; margin-bottom:2rem; border-bottom:1px solid var(--hs-line)}
