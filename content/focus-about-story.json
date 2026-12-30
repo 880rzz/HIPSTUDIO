@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-founder-confirmed-chronology-v3",
+  "version": "2026-12-30-founder-confirmed-chronology-v5",
   "headline": {
     "hu": "Hogyan lettünk HIPStudio?",
     "en": "How HIPStudio came to be",
@@ -39,9 +39,9 @@
         "de": "Von Clubs zu Filmen"
       },
       "body": {
-        "hu": "Az éjszakai klubok és az autós rendezvények mellett a Roxy Rádió, a Rise FM és a Coke Club munkáin is dolgoztunk. Egy rendezvényen nincs második felvétel a döntő pillanatról. A fotósoknak és a filmeseknek ezért együtt kellett gondolkodniuk. A Coke Club rövid filmjei például másnap reggelre elkészültek.",
-        "en": "Alongside nightclubs and automotive events, we worked on projects for Roxy Radio, Rise FM and Coke Club. At an event, there is no second take of a decisive moment. Photographers and filmmakers had to work together. For example, the short Coke Club films were ready by the next morning.",
-        "de": "Neben Nachtclubs und Automobilveranstaltungen arbeiteten wir an Projekten für Roxy Radio, Rise FM und Coke Club. Bei einer Veranstaltung lässt sich ein entscheidender Moment nicht wiederholen. Fotografen und Filmemacher mussten deshalb zusammenarbeiten. Die kurzen Coke Club-Filme waren zum Beispiel am nächsten Morgen fertig."
+        "hu": "Az éjszakai klubok és az autós rendezvények mellett a Roxy Rádió, a Rise FM és a Coke Club munkáin is dolgoztunk. A Rise FM számára partyfotókat, videókat és promóanyagokat készítettünk azonnali közlésre. Egy rendezvényen nincs második felvétel a döntő pillanatról. A fotósoknak és a filmeseknek ezért együtt kellett gondolkodniuk. A Coke Club rövid filmjei például másnap reggelre elkészültek.",
+        "en": "Alongside nightclubs and automotive events, we worked on projects for Roxy Radio, Rise FM and Coke Club. For Rise FM, we produced party photographs, videos and promotional materials for immediate publication. At an event, there is no second take of a decisive moment. Photographers and filmmakers had to work together. For example, the short Coke Club films were ready by the next morning.",
+        "de": "Neben Nachtclubs und Automobilveranstaltungen arbeiteten wir an Projekten für Roxy Radio, Rise FM und Coke Club. Für Rise FM produzierten wir Partyfotos, Videos und Werbematerialien zur sofortigen Veröffentlichung. Bei einer Veranstaltung lässt sich ein entscheidender Moment nicht wiederholen. Fotografen und Filmemacher mussten deshalb zusammenarbeiten. Die kurzen Coke Club-Filme waren zum Beispiel am nächsten Morgen fertig."
       },
       "sources": [
         "zarido-1",
@@ -203,6 +203,125 @@
       ]
     },
     {
+      "id": "worldskills-kazan",
+      "heading": {
+        "hu": "Egy ország egy csapat mögött",
+        "en": "A country behind one team",
+        "de": "Ein Land hinter einem Team"
+      },
+      "body": {
+        "hu": "Az egyik legjobb példánk a csapatmunkára a WorldSkills Kazan 2019 teljes dokumentálása és kommunikációja volt. A felkészülési időszaktól a versenyig összehangoltuk a fotózást, a filmkészítést, a közösségi média kommunikációját és a sajtó számára átadható anyagokat. A versenyzőkkel készült interjúk, a folyamatos fotó- és videóanyagok, valamint a gyorsan használható prémium képek lehetővé tették, hogy a magyar közönség valós időben kövesse a fiatalok útját, az újságírók pedig azonnal dolgozhassanak a történeteikkel. A projektből készült összefoglalófilm ma is elérhető a HIPStudio hivatalos YouTube-csatornáján. Ez nem egyetlen fotós vagy filmes munkája volt, hanem egy összehangolt csapaté: nagy elérést építettünk fel költségtudatos produkcióval, hogy egy egész ország szurkolhasson a versenyzőknek.",
+        "en": "One of our clearest examples of teamwork is the complete documentation and communication of WorldSkills Kazan 2019. From the preparation period through the competition, we coordinated photography, film production, social media communication and materials that journalists could use. Interviews with competitors, continuous photo and video output and premium images prepared for immediate use allowed the Hungarian public to follow the young competitors in real time, while journalists could work with their stories straight away. The resulting summary film remains available on HIPStudio’s official YouTube channel. This was not the work of one photographer or filmmaker but of a coordinated team: we built substantial reach with a cost-conscious production approach so that an entire country could support its competitors.",
+        "de": "Eines unserer besten Beispiele für Teamarbeit ist die vollständige Dokumentation und Kommunikation der WorldSkills Kazan 2019. Von der Vorbereitungszeit bis zum Wettbewerb koordinierten wir Fotografie, Filmproduktion, Social-Media-Kommunikation und für die Presse nutzbare Materialien. Interviews mit den Teilnehmern, laufend aktualisierte Foto- und Videoinhalte sowie schnell einsetzbare Premiumbilder ermöglichten es dem ungarischen Publikum, den Weg der jungen Fachkräfte in Echtzeit zu verfolgen, während Journalisten sofort mit ihren Geschichten arbeiten konnten. Der daraus entstandene Zusammenfassungsfilm ist weiterhin auf dem offiziellen YouTube-Kanal von HIPStudio verfügbar. Das war nicht die Arbeit eines einzelnen Fotografen oder Filmemachers, sondern eines abgestimmten Teams: Mit einem kostenbewussten Produktionsansatz bauten wir eine große Reichweite auf, damit ein ganzes Land die Teilnehmer unterstützen konnte."
+      },
+      "sources": [
+        "worldskills-owner-account",
+        "worldskills",
+        "worldskills-announcement",
+        "worldskills-start",
+        "worldskills-parragh",
+        "worldskills-close",
+        "worldskills-interview-nagy-nikolett",
+        "worldskills-interview-torok",
+        "worldskills-interview-simon",
+        "worldskills-okfo",
+        "worldskills-youtube",
+        "worldskills-youtube-channel"
+      ],
+      "referenceLinks": [
+        {
+          "label": {
+            "hu": "WorldSkills Kazan 2019",
+            "en": "WorldSkills Kazan 2019",
+            "de": "WorldSkills Kazan 2019"
+          },
+          "anchor": "reference-film-KeLVKz1jmgg"
+        }
+      ]
+    },
+    {
+      "id": "ram-experidance",
+      "heading": {
+        "hu": "Két év, minden nap",
+        "en": "Two years, every day",
+        "de": "Zwei Jahre, jeden Tag"
+      },
+      "body": {
+        "hu": "A RaM Colosseum és az ExperiDance tánctársulat teljes marketing- és kommunikációs munkája szintén ilyen együttműködés volt. Két éven át, nap mint nap állandó csapat dolgozott a weboldal fejlesztésén, az online fizetési és jegyértékesítési folyamat támogatásán, a színészek, táncosok, próbák és előadások kommunikációján, grafikai anyagokon, sajtófotókon és filmeken. A közönség visszajelzéseit is figyeltük és kezeltük, mert a jegyértékesítéshez nem elég egy kampány: folyamatos jelenlét kell a színpad, a szervezés, a közönség és a média között. Ez a projekt mutatta meg, hogy a HIPStudio egy összetett kulturális márkát is napi üzemű, több szakágat összefogó csapatként tud támogatni.",
+        "en": "The complete marketing and communication work for RaM Colosseum and the ExperiDance dance company was another collaboration of this kind. For two years, an established team worked every day on the website, support for online payment and ticket-sales processes, communication around the actors, dancers, rehearsals and performances, graphic materials, press photography and films. We also monitored and handled audience feedback, because ticket sales need more than a campaign: they need continuous presence between the stage, organisation, audience and media. This project showed that HIPStudio can support a complex cultural brand as a daily operating team bringing several disciplines together.",
+        "de": "Die vollständige Marketing- und Kommunikationsarbeit für das RaM Colosseum und die Tanzkompanie ExperiDance war eine weitere Zusammenarbeit dieser Art. Zwei Jahre lang arbeitete ein festes Team täglich an der Website, an der Unterstützung der Onlinezahlung und des Ticketverkaufs, an der Kommunikation über Schauspieler, Tänzer, Proben und Aufführungen, an grafischen Materialien, Pressefotos und Filmen. Auch Rückmeldungen des Publikums wurden beobachtet und bearbeitet, denn Ticketverkauf braucht mehr als eine Kampagne: Er braucht eine kontinuierliche Verbindung zwischen Bühne, Organisation, Publikum und Medien. Dieses Projekt zeigte, dass HIPStudio eine komplexe Kulturmarke als täglich arbeitendes, mehrere Fachbereiche verbindendes Team unterstützen kann."
+      },
+      "sources": [
+        "ram-experidance-owner-account",
+        "ram-experidance-hipstudio-partners",
+        "ram-experidance-context",
+        "ram-experidance-ticketing"
+      ],
+      "referenceLinks": []
+    },
+    {
+      "id": "long-term-partners",
+      "heading": {
+        "hu": "Évekig ugyanazzal a megbízhatósággal",
+        "en": "The same reliability over years",
+        "de": "Über Jahre dieselbe Verlässlichkeit"
+      },
+      "body": {
+        "hu": "A hosszú távú partneri működés az autós és zenei területen is visszatért. A Hungaroringen az EVO gyorsulási versenyén, a siófoki Coke Clubnál, a Roxy Rádiónál és a Rise FM-nél éveken át partnerként dolgoztunk. A Rise FM számára partyfotókat, videókat és promóanyagokat készítettünk azonnali közlésre, a Coke Club rövid filmjei pedig másnap reggelre elkészültek. Ezek a projektek mutatták meg, hogy a gyors átadás, az állandó jelenlét és az évek alatt kialakuló közös munkaritmus adja a valódi partneri értéket.",
+        "en": "Long-term partnerships were also central to our work in automotive and music. We worked for years as a partner at the EVO acceleration race at Hungaroring, at Coke Club Siófok, with Roxy Radio and with Rise FM. For Rise FM, we produced party photographs, videos and promotional materials for immediate publication, while the short Coke Club films were ready by the next morning. These projects showed that real partnership is built through fast delivery, continuous presence and a working rhythm developed over years.",
+        "de": "Langfristige Partnerschaften prägten unsere Arbeit auch im Automobil- und Musikbereich. Über Jahre arbeiteten wir als Partner beim EVO-Beschleunigungsrennen am Hungaroring, im Coke Club Siófok, mit Roxy Radio und mit Rise FM. Für Rise FM produzierten wir Partyfotos, Videos und Werbematerialien zur sofortigen Veröffentlichung; die kurzen Coke-Club-Filme waren am nächsten Morgen fertig. Diese Projekte zeigten, dass echte Partnerschaft durch schnelle Übergabe, kontinuierliche Präsenz und einen über Jahre gewachsenen Arbeitsrhythmus entsteht."
+      },
+      "sources": [
+        "long-term-partners-owner-account",
+        "long-term-partners-hipstudio-partners",
+        "long-term-partners-coke-club",
+        "long-term-partners-roxy",
+        "long-term-partners-rise-fm"
+      ],
+      "referenceLinks": []
+    },
+    {
+      "id": "digital-production",
+      "heading": {
+        "hu": "A digitális jelenlét is a produkció része",
+        "en": "Digital presence is part of the production",
+        "de": "Digitale Präsenz ist Teil der Produktion"
+      },
+      "body": {
+        "hu": "Az egyik korai digitális mérföldkő a Roxy Rádióhoz kapcsolódó élő közvetítés volt. Bánhalmi Norbert alapítói visszaemlékezése szerint a stúdió Magyarországon elsőként készített ilyen élő streaminget, még abban az időszakban, amikor ezt a technológiát leginkább az Ustream képviselte. A képi, hang- és internetes oldalt akkor még különösen szorosan kellett összehangolni. A Monster Fridge fesztiválnál a teljes online marketingstratégiát és kommunikációt mi készítettük, a sajtónak fotókat, videókat, werkanyagokat és interjúkat adtunk át. A partneri munkákhoz egyedi, igényre szabott weboldalakat is fejlesztettünk, mert a digitális jelenlétet mindig a produkció céljához, közönségéhez és értékesítési folyamatához kellett igazítani.",
+        "en": "One early digital milestone was a live broadcast connected to Roxy Radio. According to founder Norbert Bánhalmi’s account, HIPStudio produced Hungary’s first such live-streaming solution there, at a time when Ustream was still the technology most associated with live streaming. Image, sound and internet delivery had to be coordinated especially closely. For the Monster Fridge Festival, we created the complete online marketing strategy and communication, supplying the press with photographs, videos, behind-the-scenes material and interviews. We also developed custom websites for our partners, tailored to their needs, because digital presence had to serve the production’s purpose, audience and sales process.",
+        "de": "Ein früher digitaler Meilenstein war eine mit Roxy Radio verbundene Liveübertragung. Nach der Erinnerung des Gründers Norbert Bánhalmi produzierte HIPStudio dort Ungarns erste solche Livestreaming-Lösung – zu einer Zeit, als Ustream noch besonders eng mit Liveübertragungen verbunden war. Bild, Ton und Internetübertragung mussten besonders eng koordiniert werden. Für das Monster Fridge Festival entwickelten wir die vollständige Online-Marketingstrategie und Kommunikation und stellten der Presse Fotos, Videos, Behind-the-Scenes-Material und Interviews bereit. Außerdem entwickelten wir für unsere Partner individuelle Websites, weil die digitale Präsenz immer auf Ziel, Publikum und Verkaufsprozess der jeweiligen Produktion abgestimmt sein musste."
+      },
+      "sources": [
+        "digital-production-owner-account",
+        "monster-fridge-reference",
+        "monster-fridge-context",
+        "roxy-streaming-reference",
+        "roxy-streaming-film",
+        "long-term-partners-hipstudio-partners"
+      ],
+      "referenceLinks": []
+    },
+    {
+      "id": "sports-and-action",
+      "heading": {
+        "hu": "Sport, fesztivál és mozgásban lévő márkák",
+        "en": "Sport, festivals and brands in motion",
+        "de": "Sport, Festivals und Marken in Bewegung"
+      },
+      "body": {
+        "hu": "Az akció- és sportkommunikációban is hosszú távú gyakorlat alakult ki. A Snowattack és snowboard fesztivál számára folyamatos tartalomgyártást készítettünk, ahogy a Red Bullnak is. A munkában a helyszíni fotó, a videó, az azonnali promóanyag és a fesztivál történetének következetes kommunikációja együtt működött. Tóth László Rudolf kollégánk az autósportban, különösen a drift világában, a kezdetektől a mai napig fotósként dolgozik, ezért az ilyen dinamikus és technikailag összetett helyzetekben különösen erős tapasztalatot hoz a HIPStudio csapatába.",
+        "en": "We also built long-term experience in action and sports communication. We produced ongoing content for Snowattack and its snowboard festival, as well as for Red Bull. The work combined on-site photography, video, immediate promotional material and consistent communication of the festival story. Our colleague László Rudolf Tóth has worked as a motorsport photographer, especially in drifting, from the early days to the present, bringing particularly strong experience to the HIPStudio team in dynamic and technically complex situations.",
+        "de": "Auch in der Action- und Sportkommunikation entstand über Jahre Erfahrung. Für Snowattack und das Snowboard-Festival sowie für Red Bull produzierten wir kontinuierlich Inhalte. Die Arbeit verband Fotografie vor Ort, Video, sofort einsetzbare Werbematerialien und eine konsequente Kommunikation der Festivalgeschichte. Unser Kollege László Rudolf Tóth arbeitet seit den Anfängen bis heute als Motorsportfotograf, insbesondere in der Drift-Szene, und bringt dadurch besonders viel Erfahrung in dynamische und technisch anspruchsvolle Situationen im HIPStudio-Team ein."
+      },
+      "sources": [
+        "sports-action-owner-account",
+        "sports-action-partners",
+        "sports-action-snowattack"
+      ],
+      "referenceLinks": []
+    },
+    {
       "id": "today",
       "heading": {
         "hu": "Ma",
@@ -262,6 +381,183 @@
       "url": "https://mkik.hu/download/160/ue7-ws-2019-szeptember#page=2",
       "year": 2019,
       "label": "MKIK · WorldSkills Kazany 2019, Üzleti 7"
+    },
+    {
+      "id": "worldskills-owner-account",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói projektbeszámolója, 2026. december 30.",
+        "en": "Founder Norbert Bánhalmi’s project account, 30 December 2026",
+        "de": "Projektbericht des Gründers Norbert Bánhalmi, 30. Dezember 2026"
+      },
+      "kind": "first-party project account",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "worldskills-announcement",
+      "url": "https://mkik.hu/hirek/hamarosan-kezdodik-a-szakmak-olimpiaja-a-worldskills-kazan-2019",
+      "year": 2019,
+      "label": "MKIK · Hamarosan kezdődik a WorldSkills Kazan 2019"
+    },
+    {
+      "id": "worldskills-start",
+      "url": "https://mkik.hu/hirek/megkezdodott-a-45-worldskills-fiatal-szakmunkasok-versenye-kazanyban",
+      "year": 2019,
+      "label": "MKIK · Megkezdődött a 45. WorldSkills Kazanyban"
+    },
+    {
+      "id": "worldskills-parragh",
+      "url": "https://mkik.hu/hirek/parragh-laszlo-oriasi-verseny-van-a-vilagban-a-szakkepzett-munkaeroert",
+      "year": 2019,
+      "label": "MKIK · Parragh László Kazanyban"
+    },
+    {
+      "id": "worldskills-close",
+      "url": "https://mkik.hu/hirek/zarounnepseg-a-worldskills-kazan-2019-versenyen-magyarorszagot-kepviselo-csapat-szamara",
+      "year": 2019,
+      "label": "MKIK · Záróünnepség a WorldSkills Kazan 2019 után"
+    },
+    {
+      "id": "worldskills-interview-nagy-nikolett",
+      "url": "https://www.fodraszinfo.com/worldskills-2019-kazan-nagy-nikolett-interju",
+      "year": 2019,
+      "label": "Fodrászinfó · Nagy Nikolett-interjú"
+    },
+    {
+      "id": "worldskills-interview-torok",
+      "url": "https://www.epgeplap.hu/lapszamok/cikk/2019/8/1205",
+      "year": 2019,
+      "label": "Magyar Épületgépészet · Török Balázs-interjú"
+    },
+    {
+      "id": "worldskills-interview-simon",
+      "url": "https://autodiscover.hrportal.hu/hr/igy-lett-vilagbajnok-a-magyar-butorasztalos-20191231.html",
+      "year": 2019,
+      "label": "HR Portál · Simon Krisztián és felkészítője"
+    },
+    {
+      "id": "worldskills-okfo",
+      "url": "https://www.okfo.gov.hu/Hirek/elhivatott-apolo-a-kazani-vilagversenyen",
+      "year": 2019,
+      "label": "Országos Kórházi Főigazgatóság · Orosz Nikolett"
+    },
+    {
+      "id": "worldskills-youtube",
+      "url": "https://www.youtube.com/watch?v=KeLVKz1jmgg",
+      "year": 2019,
+      "label": "HIPStudio YouTube · WorldSkills Kazan 2019 összefoglaló"
+    },
+    {
+      "id": "worldskills-youtube-channel",
+      "url": "https://www.youtube.com/@wearehipstudio",
+      "label": "HIPStudio hivatalos YouTube-csatorna"
+    },
+    {
+      "id": "ram-experidance-owner-account",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói projektbeszámolója, 2026. december 30.",
+        "en": "Founder Norbert Bánhalmi’s project account, 30 December 2026",
+        "de": "Projektbericht des Gründers Norbert Bánhalmi, 30. Dezember 2026"
+      },
+      "kind": "first-party project account",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "ram-experidance-hipstudio-partners",
+      "url": "https://www.hipstudio.hu/partnereink",
+      "label": "HIPStudio · RaM Colosseum és ExperiDance partneri forrásoldal"
+    },
+    {
+      "id": "ram-experidance-context",
+      "url": "https://www.mnb.hu/letoltes/bemutatkozo-experidance-brand-magyar-2016.pdf#page=2",
+      "year": 2016,
+      "label": "ExperiDance · RaM Colosseum bemutatkozó anyag"
+    },
+    {
+      "id": "ram-experidance-ticketing",
+      "url": "https://colosseum.jegy.hu/vasarlasi-tajekoztato",
+      "label": "RaM Colosseum · online jegyvásárlási tájékoztató"
+    },
+    {
+      "id": "long-term-partners-owner-account",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói projektbeszámolója, 2026. december 30.",
+        "en": "Founder Norbert Bánhalmi’s project account, 30 December 2026",
+        "de": "Projektbericht des Gründers Norbert Bánhalmi, 30. Dezember 2026"
+      },
+      "kind": "first-party project account",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "long-term-partners-hipstudio-partners",
+      "url": "https://www.hipstudio.hu/partnereink",
+      "label": "HIPStudio · történeti partneri forrásoldal"
+    },
+    {
+      "id": "long-term-partners-coke-club",
+      "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDiXfxb2_mKQLcaNhQAvxUQW",
+      "label": "HIPStudio YouTube-archívum · Coke Club Siófok"
+    },
+    {
+      "id": "long-term-partners-roxy",
+      "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjKpk_5xMYnog6VOfgXojJY",
+      "label": "HIPStudio YouTube-archívum · 96.4 Roxy"
+    },
+    {
+      "id": "long-term-partners-rise-fm",
+      "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDi4sDzgr8vLToa-vmGBcQlp",
+      "label": "HIPStudio YouTube-archívum · RiseFM"
+    },
+    {
+      "id": "digital-production-owner-account",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói projektbeszámolója, 2026. december 30.",
+        "en": "Founder Norbert Bánhalmi’s project account, 30 December 2026",
+        "de": "Projektbericht des Gründers Norbert Bánhalmi, 30. Dezember 2026"
+      },
+      "kind": "first-party project account",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "monster-fridge-reference",
+      "url": "https://www.youtube.com/watch?v=NYlOTbqBZbI",
+      "year": 2011,
+      "label": "HIPStudio YouTube · Monster Fridge Festival archívfilm"
+    },
+    {
+      "id": "monster-fridge-context",
+      "url": "https://www.onemusic.hu/articles/ujra-hegy-epul-budapest-szivebe-fridge-festival-2011",
+      "year": 2011,
+      "label": "OneMusic · Fridge Festival 2011 eseménykontekstus"
+    },
+    {
+      "id": "roxy-streaming-reference",
+      "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjKpk_5xMYnog6VOfgXojJY",
+      "label": "HIPStudio YouTube-archívum · Roxy Rádió"
+    },
+    {
+      "id": "roxy-streaming-film",
+      "url": "https://www.youtube.com/watch?v=XbYEqSck8cY",
+      "label": "HIPStudio YouTube · Roxy Rádió archívfilm"
+    },
+    {
+      "id": "sports-action-owner-account",
+      "label": {
+        "hu": "Bánhalmi Norbert alapítói projektbeszámolója, 2026. december 30.",
+        "en": "Founder Norbert Bánhalmi’s project account, 30 December 2026",
+        "de": "Projektbericht des Gründers Norbert Bánhalmi, 30. Dezember 2026"
+      },
+      "kind": "first-party project account",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "sports-action-partners",
+      "url": "https://www.hipstudio.hu/partnereink",
+      "label": "HIPStudio · Red Bull és Snowattack partneri forrásoldal"
+    },
+    {
+      "id": "sports-action-snowattack",
+      "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDj84yRBGMBcbhQSsIjk6kdt",
+      "label": "HIPStudio YouTube-archívum · Snowattack"
     },
     {
       "id": "flugos-reference",
@@ -325,9 +621,9 @@
     ]
   },
   "sourceIntro": {
-    "hu": "A katonai előzmény és a csatlakozási évek Bánhalmi Norbert 2026. december 29-i alapítói visszaemlékezésén alapulnak. A Záridő Magazin 2021-es, háromrészes életútinterjúja az alkotói szemléletet és a későbbi munkák hátterét mutatja be. A korabeli projektforrások a saját szerepek és referenciák megértését segítik.",
-    "en": "The military precursor and joining years are based on founder Norbert Bánhalmi’s recollection of 29 December 2026. The three-part 2021 career interview by Záridő Magazin describes the creative outlook and the background to later work. Contemporary project sources help explain the individual roles and references.",
-    "de": "Der militärische Vorläufer und die Jahre des Hinzukommens beruhen auf der Erinnerung des Gründers Norbert Bánhalmi vom 29. Dezember 2026. Das dreiteilige Lebensweg-Interview des Záridő Magazin aus dem Jahr 2021 vermittelt die kreative Sichtweise und Hintergründe späterer Arbeiten. Zeitgenössische Projektquellen helfen, die einzelnen Rollen und Referenzen einzuordnen."
+    "hu": "A katonai előzmény és a csatlakozási évek Bánhalmi Norbert 2026. december 29–30-i alapítói visszaemlékezésén alapulnak. A Záridő Magazin 2021-es, háromrészes életútinterjúja az alkotói szemléletet és a későbbi munkák hátterét mutatja be. A korabeli projektforrások a saját szerepek és referenciák megértését segítik.",
+    "en": "The military precursor and joining years are based on founder Norbert Bánhalmi’s recollections of 29–30 December 2026. The three-part 2021 career interview by Záridő Magazin describes the creative outlook and the background to later work. Contemporary project sources help explain the individual roles and references.",
+    "de": "Der militärische Vorläufer und die Jahre des Hinzukommens beruhen auf den Erinnerungen des Gründers Norbert Bánhalmi vom 29.–30. Dezember 2026. Das dreiteilige Lebensweg-Interview des Záridő Magazin aus dem Jahr 2021 vermittelt die kreative Sichtweise und Hintergründe späterer Arbeiten. Zeitgenössische Projektquellen helfen, die einzelnen Rollen und Referenzen einzuordnen."
   },
   "timeline": {
     "heading": {
