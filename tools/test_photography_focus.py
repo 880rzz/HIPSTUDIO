@@ -697,11 +697,17 @@ for art in ('hero.svg','production.svg'):
 assert 'G-S8Y4R4RXVM' in (D/'assets/hipstudio-analytics.js').read_text()
 for lang in ('hu','en','de'):
     home=(D/lang/'index.html').read_text()
-    assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-brand-lockup"' in home and 'class="hs-brand hs-header-wordmark"' in home and '<div class="hs-brand-lockup hs-header-details">' in home
-    header_text={'hu':'20+ éve töretlenül a piacon','en':'In business for 20+ years without interruption','de':'Seit über 20 Jahren ununterbrochen am Markt'}[lang]
+    header=home.split('<header class="hs-header">',1)[1].split('</header>',1)[0]
+    assert 'hs-home-wordmark' not in home and 'class="hs-brand hs-header-wordmark"' in header and 'hs-header-details' not in header and 'hs-brand-heritage' not in header
+    menu_text={'hu':'HIPSTUDIO · BUDAPEST · TÖBB MINT 20 ÉVE','en':'HIPSTUDIO · BUDAPEST · OVER 20 YEARS','de':'HIPSTUDIO · BUDAPEST · ÜBER 20 JAHRE'}[lang]
+    assert menu_text in home and 'class="hs-menu-brandline"' in home and 'class="hs-menu-brandline-rule"' in home
+    assert home.count('class="hs-brand-category">'+C['brandCategory'][lang]+'</small>')==1
     footer_text={'hu':'Alapítva 2006','en':'Founded 2006','de':'Gegründet 2006'}[lang]
-    assert home.count('<small class="hs-brand-heritage">'+header_text+'</small>')==2
     assert home.count('<p class="hs-footer-heritage">'+footer_text+'</p>')==1
+    assert 'data-menu-destination="contact"' in home
+    services_nav=home.split('<nav id="hs-menu-services"',1)[1].split('</nav>',1)[0]
+    other_nav=home.split('<nav id="hs-menu-other"',1)[1].split('</nav>',1)[0]
+    assert 'data-menu-destination="contact"' in services_nav and 'data-menu-destination="contact"' not in other_nav
     footer_html=home.split('<footer class="hs-footer">',1)[1].split('</footer>',1)[0]
     assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==17
     assert 'class="hs-goal-year"' not in home
@@ -775,8 +781,8 @@ for lang,category in C['brandCategory'].items():
         key=row['key'];assert row['canonical'].startswith(M['base']+'/')
         path=row['canonical'][len(M['base']):];assert path in F['primaryRoutes']
         html=(D/path.strip('/')/'index.html').read_text()
-        assert html.count(f'class="hs-brand-category">{escape(category,quote=True)}</small>')==2,(key,lang)
-        assert html.count('class="hs-brand-heritage"')==2
+        assert html.count(f'class="hs-brand-category">{escape(category,quote=True)}</small>')==1,(key,lang)
+        assert html.count('class="hs-brand-heritage"')==0
         assert (f'class="hs-goal-category">{escape(category,quote=True)}</p>' in html)==(key=='home')
         graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))['@graph']
         org=next(n for n in graph if n.get('@id')==C['domain']+'/#organization')
@@ -1022,7 +1028,8 @@ for lang in ('hu','en','de'):
         for question,answer in faq:
             assert question in displayed and answer in displayed,(key,lang,question)
             assert question+' '+answer in (D/'llms.txt').read_text()
-        assert C['cardCopy'][key][lang]==service['tag'][lang]
+        assert escape(C['cardCopy'][key][lang],quote=True) in html
+        assert C['cardCopy'][key][lang] != service['tag'][lang]
         assert C['buyerDecisions'][key]['approach'][lang]==service['intro'][lang]
 print('Editorial parity PASS: all 90 FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')
 
