@@ -302,7 +302,7 @@ try{
    await page.setViewportSize({width,height:900});
    await page.goto(origin+prefix+c.routes.production.hu,{waitUntil:'load'});
    await page.locator('[data-hs-menu-open]').click();
-   if(width<=850){const active=page.locator('#hs-menu [aria-current=page]');await active.locator('xpath=ancestor::section[@data-menu-group]').locator('[data-hs-menu-disclosure]').click();assert.equal(await page.locator('#hs-menu [data-menu-destination]:visible').count(),3);}else assert.equal(await page.locator('#hs-menu [data-menu-destination]:visible').count(),12);
+   if(width<=850){const active=page.locator('#hs-menu [aria-current=page]');await active.locator('xpath=ancestor::section[@data-menu-group]').locator('[data-hs-menu-disclosure]').click();assert.equal(await page.locator('#hs-menu [data-menu-destination]:visible').count(),3);}else assert.equal(await page.locator('#hs-menu [data-menu-destination]:visible').count(),13);
    assert.ok(await page.locator('#hs-menu [aria-current=page]').evaluate(n=>parseFloat(getComputedStyle(n).paddingRight)>=50&&parseFloat(getComputedStyle(n,'::after').right)>=18&&n.scrollWidth<=n.clientWidth+1),`Active nav arrow lane: ${width}`);
    await page.screenshot({path:`audit/focus-screenshots/menu-active-${width}.png`});
    await page.keyboard.press('Escape');
