@@ -604,13 +604,13 @@ for route in F['primaryRoutes']:
     for service in C['services']:
         if route in C['routes'][service['key']].values():
             node=next(x for x in graph if x.get('@type')=='FAQPage')
-            assert len(node['mainEntity'])==5,(route,len(node['mainEntity']))
+            assert len(node['mainEntity'])==len(service['faq'][lang]) and node['inLanguage']==lang,(route,len(node['mainEntity']))
             assert all(q['name'] in html or __import__('html').escape(q['name'],quote=True) in html for q in node['mainEntity'])
     if route in C['routes']['production'].values():
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
-        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'id="request"' in html
+        assert len(faq['mainEntity'])==len(next(x for x in C['services'] if x['key']=='production')['faq'][lang]) and html.count('<details>')==len(faq['mainEntity']) and 'id="request"' in html
     if route in C['routes']['contact'].values():
         assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other','goal-portrait','goal-brand','goal-event','goal-production','goal-podcast','goal-stream','goal-other'}
     if route in C['routes']['partners'].values():
@@ -648,7 +648,7 @@ for route in F['primaryRoutes']:
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','service-benefits','process'))
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','service-benefits','process','questions'))
         assert 'id="request"' in html and not any(tag=='a' and attrs.get('href')=='#request' for tag,attrs in bp.tags),route
         assert 'hs-service-contact-info' not in html
         if key=='production':
@@ -664,7 +664,7 @@ for route in F['primaryRoutes']:
             from html import escape
             assert 'data-buyer-decision="'+key+'"' in html
             if key in C['serviceGroups']:
-                assert html.count('<details>')==5,(route,key) # five unchanged FAQ pairs
+                assert html.count('<details>')==len(next(x for x in C['services'] if x['key']==key)['faq'][lang]),(route,key) # all source-backed FAQ pairs
                 assert re.findall(r'data-service-decision="([^"]+)"',html)==['fit','scope','evidence','process','questions'],route
                 assert not re.search(r'<details[^>]+data-service-decision=[^>]+\bopen\b',html),route
             if key in C['serviceGalleries']:
@@ -1053,7 +1053,7 @@ for lang in ('hu','en','de'):
         assert escape(C['cardCopy'][key][lang],quote=True) in html
         assert C['cardCopy'][key][lang] != service['tag'][lang]
         assert C['buyerDecisions'][key]['approach'][lang]==service['intro'][lang]
-print('Editorial parity PASS: all 90 FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')
+print('Editorial parity PASS: all '+str(sum(len(x['faq'][l]) for x in C['services'] for l in ('hu','en','de')))+' FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')
 
 # Homepage FAQ and service-benefit details share the same localized source data.
 FAQ_DATA=json.loads((R/'content/focus-faq.json').read_text())

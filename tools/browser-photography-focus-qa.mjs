@@ -139,7 +139,7 @@ try{
      await page.waitForLoadState('domcontentloaded');
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
-     assert.equal(await nav.locator('a').count(),5);
+     assert.equal(await nav.locator('a').count(),6);
      const folds=page.locator('[data-service-decision]');
      assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
      // Every decision is independently keyboard-operable and its expanded content fits.
@@ -155,7 +155,8 @@ try{
      assert.equal(new URL(page.url()).hash,'#process');
      await page.locator('[data-service-decision=process][open]').waitFor({state:'visible'});
      assert.equal(await page.locator('#process').isVisible(),true);
-     await page.goto(origin+prefix+c.routes[key][lang]+'#questions',{waitUntil:'domcontentloaded'});
+     await nav.locator('a[href="#questions"]').click();
+     assert.equal(new URL(page.url()).hash,'#questions');
      await page.locator('[data-service-decision=questions][open]').waitFor({state:'visible'});
      assert.ok(await page.locator('#questions').isVisible());
      assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
@@ -172,7 +173,7 @@ try{
        assert.equal(await visible.count(),expected,`${lang}/${key}: initial gallery visible count`);
      }
      if((galleryIds[key]||[]).length>15){assert.equal(await more.count(),1); assert.ok(await more.evaluate(n=>n.querySelector('summary').getBoundingClientRect().top-n.getBoundingClientRect().top>=12), 'Gallery button must not touch the line');assert.equal(await more.evaluate(n=>n.open),false);await more.locator('summary').click();assert.equal(await more.evaluate(n=>n.open),true);}
-     const details=page.locator('.hs-faq details');assert.equal(await details.count(),5);assert.equal(await page.locator('.hs-faq details[open]').count(),0);
+     const details=page.locator('.hs-faq details');const expectedFAQ=c.services.find(s=>s.key===key).faq[lang];assert.equal(await details.count(),expectedFAQ.length);assert.deepEqual(await details.locator('summary').allTextContents(),expectedFAQ.map(pair=>pair[0]));assert.equal(await page.locator('.hs-faq details[open]').count(),0);
      await details.first().locator('summary').click();assert.equal(await details.first().evaluate(n=>n.open),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
    await page.goto(origin+prefix+c.routes.portrait[lang],{waitUntil:'load'});

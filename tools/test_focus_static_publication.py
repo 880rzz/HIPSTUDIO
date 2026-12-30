@@ -119,6 +119,8 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/199
 root=ET.parse(D/'sitemap.xml').getroot()
 urls=root.findall('s:url',ns);locs=[r.findtext('s:loc',namespaces=ns) for r in urls]
 assert len(locs)==45 and len(set(locs))==45 and set(locs)=={ORIGIN+r for r in primary}
+expected_faq_dates={ORIGIN+route:'2026-12-30' for key in catalog['serviceGroups'] for route in catalog['routes'][key].values()}
+assert {u.findtext('s:loc',namespaces=ns):u.findtext('s:lastmod',namespaces=ns) for u in urls if u.findtext('s:lastmod',namespaces=ns)}==expected_faq_dates
 for u,loc in zip(urls,locs):
     links={l.attrib['hreflang']:l.attrib['href'] for l in u.findall('x:link',ns)}
     assert set(links)=={'hu','en','de','x-default'} and all(v in locs for v in links.values())

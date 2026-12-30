@@ -435,6 +435,9 @@ summary::-webkit-details-marker {display:none}
 .hs-service-evidence a,.hs-reference-other-links .hs-actions,.hs-wrap p+.hs-text-link,.hs-split p+.hs-text-link {margin-top:1rem}
 .hs-faq {max-width:860px}
 .hs-faq summary {font-size:1.05rem; padding-left:0}
+/* Compact service-specific FAQ rows retain generous touch targets and a clear arrow lane. */
+.hs-service-decision .hs-faq summary {min-height:52px;padding-block:12px;padding-right:48px;font-size:clamp(.98rem,1.15vw,1.05rem);font-weight:500;line-height:1.45;letter-spacing:-.012em}
+.hs-service-decision .hs-faq .hs-disclosure {padding:0 12px 1.05rem 0}
 .hs-disclosure {padding-bottom:1.1rem}
 .hs-disclosure strong {color:var(--hs-ink)}
 /* Long competition names stay legible in the narrow project column. */

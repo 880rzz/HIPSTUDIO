@@ -593,7 +593,7 @@ def service(key,lang):
     s=SERVICES[key];d=DECISIONS[key];preset=SERVICE_PRESET[key]
     out=hero(key,lang,L('Budapesti központ · országosan','Budapest base · throughout Hungary','Standort Budapest · ganz Ungarn'),s['name'][lang],d['approach'][lang],service=preset,compact=True,problem=d['problem'][lang])
     ref_target=(VIDEO_DATA['channelUrl'],L('Filmreferenciák a YouTube-on','Film references on YouTube','Filmreferenzen auf YouTube')) if key=='production' else (h('references',lang),L('Referenciák','References','Referenzen'))
-    items=[('service-start',L('A cél','The goal','Das Ziel')),('at-a-glance',L('A megoldás','The solution','Die Lösung')),('service-benefits',L('Előnyök és részletek','Benefits and details','Vorteile und Details')),ref_target,('process',L('A folyamat és kérdések','Process and questions','Ablauf und Fragen'))]
+    items=[('service-start',L('A cél','The goal','Das Ziel')),('at-a-glance',L('A megoldás','The solution','Die Lösung')),('service-benefits',L('Előnyök és részletek','Benefits and details','Vorteile und Details')),ref_target,('process',L('A folyamat','The process','Der Ablauf')),('questions',L('Gyakori kérdések','Frequently asked questions','Häufige Fragen'))]
     out+=section(section_nav(lang,items),'compact')
     # Same editorial sequence as BANHALMI Photography: concise approach, five
     # decision disclosures, real portfolio, then a direct next step.
@@ -645,7 +645,7 @@ def service(key,lang):
         first,sep,rest=ans.partition('. ')
         content=f'<strong>{e(first+("." if sep else ""))}</strong>'+(' '+e(rest) if sep else '')
         faqs.append(f'<details><summary>{e(q)}</summary><div class="hs-disclosure"><p>{content}</p></div></details>')
-    questions=section(f'<p class="hs-eyebrow">{L("Mielőtt dönt","Before you decide","Vor Ihrer Entscheidung")}</p><h2>{L("Kérdések, amelyekre jobb előre válaszolni","Questions worth answering first","Fragen, die wir besser vorher klären")}</h2><div class="hs-faq">{"".join(faqs)}</div>',id='questions')
+    questions=section(f'<p class="hs-eyebrow">{L("Mielőtt dönt","Before you decide","Vor Ihrer Entscheidung")}</p><h2>{L("Gyakori kérdések","Frequently asked questions","Häufige Fragen")}</h2><div class="hs-faq">{"".join(faqs)}</div>',id='questions')
     scenarios=''.join(f'<article><span aria-hidden="true">0{i+1}</span><h3>{e(x[lang])}</h3></article>' for i,x in enumerate(C['serviceScenarios'][key]))
     scope+=section(f'<h2>{L("Milyen helyzetekben?","Which situations?","In welchen Situationen?")}</h2><div class="hs-scenario-grid">{scenarios}</div>','soft',id='scope')
     scope_items=''.join(f'<li>{e(item)}</li>' for item in s['scope'][lang])
@@ -854,7 +854,7 @@ def graph(key,lang,include_historical_team=False):
             deak.update({'jobTitle':t(lang,'Fotográfus','Photographer','Fotograf'),'description':partner['role'][lang],'subjectOf':{'@id':projects_id}})
             nodes.append({'@type':'ItemList','@id':projects_id,'url':projects_id,'name':t(lang,'Deák András nyilvános fotográfiai projektjei','András Deák’s public photography projects','Öffentliche Fotografieprojekte von András Deák'),'description':partner['boundary'][lang],'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'CreativeWork','name':project['name'],'creditText':partner['name']+' · '+project['credit'][lang],'about':{'@id':pid},'citation':partner['portfolioUrl']}} for i,project in enumerate(partner['projects'],1)]})
             page['mentions']=[{'@id':absolute('references',lang)+'#'+STREAM_REFERENCE['id']},{'@id':cid},{'@id':pid},{'@id':projects_id}]
-        nodes.append({'@type':'FAQPage','@id':url+'#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':answer}} for q,answer in s['faq'][lang]]})
+        nodes.append({'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':answer}} for q,answer in s['faq'][lang]]})
     if key=='podcast':
         p=PODCAST_EVIDENCE;pid=url+'#'+p['id']
         nodes.append({'@type':'CreativeWork','@id':pid,'url':pid,'name':p['name'],'description':p['description'][lang],'inLanguage':lang,'temporalCoverage':p['yearRange'],'creditText':p['credit'],'citation':p['source']})
