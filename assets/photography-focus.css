@@ -18,14 +18,16 @@
   --hs-inset: clamp(14px, 2.2vw, 36px);
   --hs-gap: clamp(24px, 5vw, 80px);
   --hs-radius: clamp(18px, 2vw, 30px);
+  --hs-header-height: 62px;
   --hs-bar: linear-gradient(118deg, #0d0e10, #191a1d 68%, #101113);
   --hs-highlight: radial-gradient(ellipse at 50% 0%, #ffffff12, transparent 80%);
   --hs-ease: 220ms cubic-bezier(.22,.61,.36,1);
 }
 *, *::before, *::after {box-sizing:border-box}
-html {scroll-padding:18px 0 84px}
+html {scroll-padding:calc(var(--hs-header-height) + 18px) 0 84px}
 body.hs-focus {
   margin:0;
+  padding-top:var(--hs-header-height);
   color:var(--hs-ink);
   background:var(--hs-paper);
   font-family:var(--hs-font);
@@ -107,6 +109,12 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 .hs-header, .hs-menu-top {
   background:var(--hs-bar),var(--hs-black); color:white; border-bottom:1px solid #ffffff1a;
 }
+.hs-header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:30;
+  width:100%;
+}
 .hs-header .hs-wrap, .hs-menu-top, .hs-head-actions, .hs-langs, .hs-brand {display:flex; align-items:center}
 .hs-header .hs-wrap, .hs-menu-top {min-height:62px; gap:24px}
 .hs-brand {width:max-content; max-width:100%; min-height:44px; font-size:clamp(1.48rem, 2.1vw, 1.8rem); text-decoration:none}
@@ -130,6 +138,7 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 .hs-menu-open:hover,.hs-menu-close:hover {border-color:#ffffffa8}
 .hs-menu-open svg,.hs-menu-close svg {width:22px; height:22px; stroke:currentColor; stroke-width:1.55; fill:none}
 @media (max-width:850px) {
+  :root {--hs-header-height:56px}
   .hs-header .hs-wrap {width:calc(100% - 2 * clamp(12px,4vw,32px)); min-height:56px; gap:4px}
   .hs-header-details {display:none}
   .hs-header-wordmark {font-size:clamp(1.24rem, 5.85vw, 1.54rem)}
