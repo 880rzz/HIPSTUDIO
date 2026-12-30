@@ -197,6 +197,15 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 .hs-menu-contact-group {border-top:1px solid var(--hs-line); margin-top:clamp(8px,1.5vh,20px); padding-top:clamp(8px,1.5vh,20px)}
 .hs-menu-contact-group .hs-menu-link {background:#a286520f}
 .hs-menu-contact-group .hs-menu-link strong {font-weight:620}
+/* The stand-alone contact destination is a full directory row on desktop.
+   It must not be squeezed into a fourth three-column card. */
+@media (min-width:851px) {
+  .hs-menu-grid > .hs-menu-contact-group {grid-column:1/-1; margin-top:4px; padding-top:8px}
+  .hs-menu[data-density=compact] .hs-menu-navigation {padding-block:8px; gap:12px}
+  .hs-menu[data-density=compact] .hs-menu-heading {padding-bottom:6px; margin-bottom:4px}
+  .hs-menu[data-density=compact] .hs-menu-link {padding-block:8px; gap:0}
+  .hs-menu[data-density=compact] .hs-menu-link span {display:none}
+}
 .hs-menu[data-compact=true] .hs-menu-pane-switch {display:flex; gap:10px}
 .hs-menu-pane-switch button {min-height:44px; padding:0 20px; border:0; border-radius:24px; background:#ececf0; font-size:.92rem}
 .hs-menu-pane-switch [aria-pressed=true] {color:white; background:var(--hs-ink)}

@@ -56,6 +56,7 @@
       if(mobileMenu.matches){
         menu.dataset.layout='accordion';
         menu.dataset.compact='false';
+        delete menu.dataset.density;
         if(previousLayout!=='accordion'){
           const retain=focused?.matches('[data-menu-destination]')?focusedGroup:null;
           setAccordion(retain);
@@ -68,7 +69,13 @@
       const focusedPane=focused?.closest('#hs-menu-other')?'other':focused?.closest('#hs-menu-services')?'services':null;
       const previousPane=menu.dataset.pane||'services';
       menu.dataset.compact='false';
-      const compact=menu.scrollHeight>menu.clientHeight+1||menu.scrollWidth>menu.clientWidth+1;
+      delete menu.dataset.density;
+      const overflows=()=>menu.scrollHeight>menu.clientHeight+1||menu.scrollWidth>menu.clientWidth+1;
+      // Preserve every desktop destination, including the dedicated contact
+      // row. First reduce nonessential descriptive text and spacing, retaining
+      // the 44px targets, before using the extremely short-height fallback.
+      if(overflows())menu.dataset.density='compact';
+      const compact=overflows();
       menu.dataset.compact=String(compact);
       if(compact)setPane(focusedPane||previousPane);
       else if(focused?.matches('[data-hs-menu-pane]'))menu.querySelector((previousPane==='other'?'#hs-menu-other':'#hs-menu-services')+' a[data-menu-destination]')?.focus({preventScroll:true});
