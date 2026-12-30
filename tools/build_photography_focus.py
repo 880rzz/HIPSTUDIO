@@ -11,6 +11,9 @@ C=json.loads((R/'content/photography-focus.json').read_text(encoding='utf-8'))
 J=json.loads((R/'content/focus-journey.json').read_text(encoding='utf-8'))
 HOME_JOURNEY=json.loads((R/'content/focus-home-journey.json').read_text(encoding='utf-8'))
 HOME_HERO_FILM=json.loads((R/'content/focus-home-hero-film.json').read_text(encoding='utf-8'))
+ARCHIVE_MEDIA=json.loads((R/'content/focus-archive-media.json').read_text(encoding='utf-8'))
+ARCHIVE_AUDIO=ARCHIVE_MEDIA['audio']
+ARCHIVE_VIDEOS=ARCHIVE_MEDIA['videos']
 CONTACT_PROFILE=json.loads((R/'content/focus-contact-profile.json').read_text(encoding='utf-8'))
 ABOUT_STORY=json.loads((R/'content/focus-about-story.json').read_text(encoding='utf-8'))
 FAQ_DATA=json.loads((R/'content/focus-faq.json').read_text(encoding='utf-8'))
@@ -196,6 +199,13 @@ for video in SERVICE_VIDEOS.values():
         poster=video['poster'];src=R/'assets/focus-service-videos'/poster['file'];dest=D/'assets/focus-service-videos'/poster['file']
         assert video['id']=='gnuMDSWR_tg' and poster['width']==poster['height']==512 and hashlib.sha256(src.read_bytes()).hexdigest()==poster['sha256']
         dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
+assert [v['id'] for v in ARCHIVE_VIDEOS]==['nyKyRWrtn7Q','Fv3J_l8Mp_I','nuH93Lys9vo','KeLVKz1jmgg','KsIfME9_Euw']
+assert {v['service'] for v in ARCHIVE_VIDEOS}=={'portrait','brand','production','event','stream'}
+assert all(v['watchUrl']=='https://www.youtube.com/watch?v='+v['id'] and v['channelUrl'] in ('https://www.youtube.com/@wearehipstudio','https://www.youtube.com/@norbert.banhalmi') for v in ARCHIVE_VIDEOS)
+for asset in [ARCHIVE_AUDIO]+[v['poster'] for v in ARCHIVE_VIDEOS if 'poster' in v]:
+    src=R/'assets/focus-archive-media'/asset['file'];dest=D/'assets/focus-archive-media'/asset['file']
+    assert len(src.read_bytes())==asset['bytes'] and hashlib.sha256(src.read_bytes()).hexdigest()==asset['sha256']
+    dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest)
 for mapping in (HERO_MEDIA,):
     if list(mapping)!=C['serviceGroups']:raise SystemExit('Every approved service must have one dedicated visual')
     for key,media in mapping.items():
@@ -248,6 +258,8 @@ rights_manifest={'@context':'https://schema.org','@type':'CollectionPage','name'
 rights_manifest['supplementalImages']=[{'@type':'ImageObject','contentUrl':BASE+portfolio_path(i)+i['variants'][-1 if i['id']==HERO_PHOTOS.get('portrait') else 1]['file'],'creator':{'@type':'Person','name':i['creatorName']},'creditText':i['creditText'],'sourcePage':i['sourcePage'],'sourcePhotoUrl':i['sourcePhotoUrl'],'sourceRightsEvidence':i['sourceRightsEvidence'],'sourceOriginalCredit':i['sourceOriginalCredit'],'rightsStatus':i['rightsStatus'],'rightsScope':i['rightsScope'],'sourceSha256':i['sourceSha256'],**({'sourceCollaborators':i['sourceCollaborators']} if i.get('sourceCollaborators') else {})} for i in PARTNER_RECORDS.values()]
 rights_manifest['supplementalCount']=len(PARTNER_RECORDS)
 rights_manifest['verifiedVideoThumbnails']=[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-service-videos/'+r['poster']['file'],'creditText':r['poster']['creditText'],'sourcePhotoUrl':r['poster']['sourceUrl'],'sourceSha256':r['poster']['sourceSha256'],'rightsScope':r['poster']['rightsScope'],'subjectOf':{'@id':r['watchUrl']}} for r in SERVICE_VIDEOS.values() if 'poster' in r]
+rights_manifest['archiveMedia']=[{'@type':'AudioObject','contentUrl':BASE+'/assets/focus-archive-media/'+ARCHIVE_AUDIO['file'],'name':ARCHIVE_AUDIO['title']['hu'],'sha256':ARCHIVE_AUDIO['sha256'],'sourceSha256':ARCHIVE_AUDIO['sourceSha256'],'rightsScope':ARCHIVE_AUDIO['source']}]+[{'@type':'ImageObject','contentUrl':BASE+'/assets/focus-archive-media/'+v['poster']['file'],'creditText':v['poster']['creditText'],'sourcePhotoUrl':v['poster']['sourceUrl'],'sourceSha256':v['poster']['sha256'],'rightsScope':v['poster']['rightsScope'],'subjectOf':{'@id':v['watchUrl']+'#video'}} for v in ARCHIVE_VIDEOS if 'poster' in v]
+rights_manifest['archiveVideoRights']=[{'@type':'VideoObject','url':v['watchUrl'],'creator':{'@type':'Person','name':v['creator']},'creditText':v['creditText'],'copyrightHolder':{'@type':'Organization','name':v['copyrightHolder']},'rightsScope':v['rightsScope']} for v in ARCHIVE_VIDEOS if 'creator' in v]
 rights_manifest['productionPortfolioNotRenderedIds']=PRODUCTION_UNPUBLISHED
 rights_manifest['productionPortfolioPublicationNote']='Historical source inventory retained; production service displays original graphics, textual references and verified first-party film links; no production photos.'
 portrait=CONTACT_PROFILE
@@ -405,15 +417,43 @@ def service_video(record,lang,hero=False):
     attrs=f'data-hs-video="{e(vid)}" data-video-title="{title}" data-video-preview="{e(preview)}"'
     trigger=f'<button type="button" class="{"hs-video-trigger" if hero else "hs-button hs-button--solid hs-video-card-trigger"}" data-hs-video-open aria-label="{e(load+": "+record["title"])}">{photo}<span class="hs-video-play-pill"><span aria-hidden="true">▶</span> {e(load)}</span></button>'
     stage=f'<div class="hs-video-stage">{trigger}<div class="hs-video-player" data-hs-video-player hidden></div></div>'
+    credit=next((v['creditText'] for v in ARCHIVE_VIDEOS if v['id']==vid and 'creditText' in v),'')
     meta=f'{title} · {duration}' if hero else duration
+    if credit:meta+=' · '+e(credit)
     note=f'<span class="hs-video-meta">{meta}</span><span class="hs-video-privacy">{e(video_note(lang))}</span><a href="{e(record["watchUrl"])}" target="_blank" rel="noopener noreferrer" class="hs-video-watch">{e(watch)} ↗</a><button type="button" data-hs-video-close class="hs-video-close" hidden>{e(close)}</button><span data-hs-video-status role="status" aria-live="polite"></span>'
     if hero:return f'<figure class="hs-hero-visual hs-video-hero" {attrs}>{stage}<figcaption class="hs-video-caption">{note}</figcaption></figure>'
     return f'<article class="hs-video-card" {attrs}><h3>{title}</h3>{stage}<div class="hs-video-card-details">{note}</div></article>'
+def archive_video(record,lang):
+    L=lambda hu,en,de:t(lang,hu,en,de);vid=record['id'];title=e(record['title'])
+    load=L('Videó betöltése','Load video','Video laden');close=L('Videó bezárása','Close video','Video schließen');watch=L('Megtekintés a YouTube-on','Watch on YouTube','Auf YouTube ansehen');preview=L('Az előnézetben a videó az eredeti YouTube-oldalon nyitható meg.','In preview, open the video on its original YouTube page.','In der Vorschau öffnen Sie das Video auf der Originalseite bei YouTube.')
+    poster=record.get('poster')
+    photo=(f'<img src="/assets/focus-archive-media/{e(poster["file"])}" width="{poster["width"]}" height="{poster["height"]}" alt="" aria-hidden="true" loading="lazy" decoding="async">' if poster else '')
+    attrs=f'data-hs-video="{e(vid)}" data-video-title="{title}" data-video-preview="{e(preview)}" data-archive-video="true"'
+    trigger=f'<button type="button" class="hs-archive-video-trigger hs-video-card-trigger" data-hs-video-open aria-label="{e(load+": "+record["title"])}">{photo}<span class="hs-video-play-pill"><span aria-hidden="true">▶</span> {e(load)}</span></button>'
+    stage=f'<div class="hs-video-stage">{trigger}<div class="hs-video-player" data-hs-video-player hidden></div></div>'
+    duration=SERVICE_VIDEOS.get(vid,{}).get('durationSeconds')
+    meta=e(record.get('creditText',record['channelName']))+(f' · {duration//60}:{duration%60:02d}' if duration else '')
+    note=f'<span class="hs-video-meta">{meta}</span><p class="hs-archive-video-context">{e(record["description"][lang])}</p><span class="hs-video-privacy">{e(video_note(lang))}</span><a href="{e(record["watchUrl"])}" target="_blank" rel="noopener noreferrer" class="hs-video-watch">{e(watch)} ↗</a><button type="button" data-hs-video-close class="hs-video-close" hidden>{e(close)}</button><span data-hs-video-status role="status" aria-live="polite"></span>'
+    return f'<article class="hs-video-card hs-archive-video-card" {attrs}><h3>{title}</h3>{stage}<div class="hs-video-card-details">{note}</div></article>'
+def archive_audio(lang):
+    audio=ARCHIVE_AUDIO
+    return f'<div class="hs-archive-audio" data-archive-audio><p class="hs-archive-audio-title">{e(audio["title"][lang])}</p><audio controls preload="none" aria-label="{e(audio["title"][lang])}" src="/assets/focus-archive-media/{e(audio["file"])}"></audio><p>{e(audio["description"][lang])}</p></div>'
 def service_video_references(key,lang):
     records=[r for r in SERVICE_VIDEOS.values() if r['service']==key and r['id']!='gnuMDSWR_tg']
-    if not records:return ''
+    archive=[v for v in ARCHIVE_VIDEOS if v['service']==key]
+    if not records and not archive:return ''
     L=lambda hu,en,de:t(lang,hu,en,de)
-    return section(f'<h2>{L("Filmreferenciák a HIPStudio csatornájáról","Film references from HIPStudio’s channel","Filmreferenzen vom HIPStudio-Kanal")}</h2><p>{L("A HIPStudio eredeti YouTube-csatornáján közzétett filmekből válogattunk.","A selection of films published on HIPStudio’s original YouTube channel.","Eine Auswahl von Filmen, die auf dem ursprünglichen HIPStudio-YouTube-Kanal veröffentlicht wurden.")}</p><div class="hs-video-grid">{"".join(service_video(r,lang) for r in records)}</div>','soft',id='film-references')
+    replacements={v['id']:v for v in archive if v.get('existing')}
+    cards=''.join(archive_video(replacements[r['id']],lang) if r['id'] in replacements else service_video(r,lang) for r in records)+''.join(archive_video(v,lang) for v in archive if not v.get('existing'))
+    if key in ('portrait','brand'):
+        heading=L("Szakmai beszélgetés","Expert discussion","Fachgespräch")
+        intro=L("Bánhalmi Norbert, a BANHALMI Photography csatornájáról.","Norbert Bánhalmi, from the BANHALMI Photography channel.","Norbert Bánhalmi vom BANHALMI Photography-Kanal.")
+    else:
+        heading=L("Filmreferenciák a HIPStudio csatornájáról","Film references from HIPStudio’s channel","Filmreferenzen vom HIPStudio-Kanal")
+        intro=L("A HIPStudio eredeti YouTube-csatornáján közzétett filmekből válogattunk.","A selection of films published on HIPStudio’s original YouTube channel.","Eine Auswahl von Filmen, die auf dem ursprünglichen HIPStudio-YouTube-Kanal veröffentlicht wurden.")
+    collection=ARCHIVE_MEDIA['collection']
+    related=(f'<p class="hs-archive-video-context">{L("A HIPStudio korábbi filmjei a BANHALMI Photography nyilvános válogatásában is megtekinthetők.","Earlier HIPStudio films also appear in BANHALMI Photography’s public collection.","Frühere HIPStudio-Filme sind auch in der öffentlichen Sammlung von BANHALMI Photography zu sehen.")} {source_link(collection["url"],collection["title"])}</p>' if key in ('production','event','stream') else '')
+    return section(f'<h2>{heading}</h2><p>{intro}</p><div class="hs-video-grid">{cards}</div>{related}','soft',id='film-references')
 def hero_backdrop(key):
     """Original topic-specific decorative marks; no photography or evidence claims."""
     # Thin, open contours and restrained champagne washes; substantial negative
@@ -438,6 +478,7 @@ def hero_backdrop(key):
     return f'<svg class="hs-thematic-backdrop" data-hero-backdrop="{e(key)}" viewBox="0 0 1400 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#737679" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">{themes[key]}</g></svg>'
 def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,problem=''):
     visual=service_visual(HERO_MEDIA[key],lang,True) if key in HERO_MEDIA else ''
+    if key=='portrait':visual='<div class="hs-portrait-hero-media">'+visual+archive_audio(lang)+'</div>'
     clazz='hs-hero hs-hero--compact hs-hero--thematic' if compact else 'hs-hero hs-hero--thematic';layout='hs-hero-layout' if visual else 'hs-wrap'
     action=''
     problem_html=f'<p class="hs-hero-problem"><strong>{e(problem)}</strong></p>' if problem else ''
@@ -973,10 +1014,47 @@ def graph(key,lang,include_historical_team=False):
             video_id=r['watchUrl']+'#video'
             nodes.append({'@type':'VideoObject','@id':video_id,'name':r['title'],'description':t(lang,'A HIPStudio hivatalos YouTube-csatornáján közzétett film.','Film published on HIPStudio’s official YouTube channel.','Film auf dem offiziellen YouTube-Kanal von HIPStudio veröffentlicht.'),'thumbnailUrl':thumb,'uploadDate':r['datePublished'],'datePublished':r['datePublished'],'duration':r['duration'],'embedUrl':'https://www.youtube-nocookie.com/embed/'+r['id'],'url':r['watchUrl'],'publisher':{'@id':oid},'inLanguage':lang})
             page.setdefault('mentions',[]).append({'@id':video_id})
+            confirmed=next((v for v in ARCHIVE_VIDEOS if v['id']==r['id'] and 'creator' in v),None)
+            if confirmed:
+                adam_id=DOMAIN+'/#horvath-adam'
+                if not any(x.get('@id')==adam_id for x in nodes):
+                    nodes.append({'@type':'Person','@id':adam_id,'name':'Horváth Ádám'})
+                node=next(x for x in nodes if x.get('@id')==video_id)
+                node.update({'creator':{'@id':adam_id},'creditText':confirmed['creditText'],'copyrightHolder':{'@id':oid}})
+                node.pop('inLanguage',None)
             if poster:
                 image_id=thumb+'#image'
                 nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':thumb,'width':poster['width'],'height':poster['height'],'creditText':poster['creditText'],'isBasedOn':poster['sourceUrl'],'subjectOf':{'@id':video_id},'description':poster['rightsScope']})
                 page.setdefault('image',[]).insert(0,{'@id':image_id});page['primaryImageOfPage']={'@id':image_id}
+    for r in ARCHIVE_VIDEOS:
+        if r['service']!=key:continue
+        video_id=r['watchUrl']+'#video'
+        existing=next((x for x in nodes if x.get('@type')=='VideoObject' and x['@id']==video_id),None)
+        if existing:
+            existing['description']=r['description'][lang]
+            existing.pop('thumbnailUrl',None) # source returns a generic unavailable-image placeholder, not a film frame
+            continue
+        node={'@type':'VideoObject','@id':video_id,'name':r['title'],'description':r['description'][lang],'embedUrl':'https://www.youtube-nocookie.com/embed/'+r['id'],'url':r['watchUrl'],'publisher':{'@id':bid if r['channelUrl'].endswith('@norbert.banhalmi') else oid}}
+        if r.get('participant'):node['contributor']={'@id':nid}
+        if r.get('creator'):
+            adam_id=DOMAIN+'/#horvath-adam'
+            if not any(x.get('@id')==adam_id for x in nodes):
+                nodes.append({'@type':'Person','@id':adam_id,'name':'Horváth Ádám'})
+            node.update({'creator':{'@id':adam_id},'creditText':r['creditText'],'copyrightHolder':{'@id':oid}})
+        if r['id'] in SERVICE_VIDEOS:
+            verified=SERVICE_VIDEOS[r['id']]
+            node.update({'uploadDate':verified['datePublished'],'datePublished':verified['datePublished'],'duration':verified['duration']})
+        if 'poster' in r:
+            node['thumbnailUrl']=BASE+'/assets/focus-archive-media/'+r['poster']['file']
+        nodes.append(node);page.setdefault('mentions',[]).append({'@id':video_id})
+    if key in ('production','event','stream'):
+        collection=ARCHIVE_MEDIA['collection'];cid=collection['url']
+        nodes.append({'@type':'CreativeWork','@id':cid,'url':cid,'name':collection['title'],'description':t(lang,'Korábbi HIPStudio-filmek nyilvános válogatása a BANHALMI Photography csatornáján. Az eredeti filmek közzétevője HIPStudio; a válogatás nem állít közös szerzőséget.','Public collection of earlier HIPStudio films on the BANHALMI Photography channel. The original film publisher is HIPStudio; inclusion does not assert joint authorship.','Öffentliche Sammlung früherer HIPStudio-Filme auf dem BANHALMI Photography-Kanal. Ursprünglicher Herausgeber ist HIPStudio; die Aufnahme in die Sammlung bedeutet keine gemeinsame Urheberschaft.'),'hasPart':[{'@id':'https://www.youtube.com/watch?v='+vid+'#video'} for vid in collection['verifiedVideoIds']],'publisher':{'@id':bid},'about':{'@id':oid}})
+        page.setdefault('mentions',[]).append({'@id':cid})
+    if key=='portrait':
+        audio_id=BASE+'/assets/focus-archive-media/'+ARCHIVE_AUDIO['file']
+        nodes.append({'@type':'AudioObject','@id':audio_id+'#audio','name':ARCHIVE_AUDIO['title'][lang],'description':ARCHIVE_AUDIO['description'][lang],'contentUrl':audio_id,'duration':ARCHIVE_AUDIO['duration'],'encodingFormat':'audio/mpeg','publisher':{'@id':oid},'inLanguage':'hu'})
+        page.setdefault('mentions',[]).append({'@id':audio_id+'#audio'})
     if key=='home':
         illustration=BASE+'/assets/focus-home-illustrations/hero.svg';image_id=illustration+'#image'
         nodes.append({'@type':'ImageObject','@id':image_id,'contentUrl':illustration,'width':640,'height':420,'encodingFormat':'image/svg+xml','caption':t(lang,'Eredeti, dekoratív pop-art illusztráció; nem referenciafotó','Original decorative pop-art illustration; not a reference photograph','Originale dekorative Pop-Art-Illustration; kein Referenzfoto'),'inLanguage':lang})
@@ -1069,7 +1147,7 @@ for p in D.rglob('index.html'):
     legacy_routes.append({'path':route,'target':url if target else None,'status':'review_notice_not_redirect'})
 # Keep only reviewed photography and individually permitted media; never ship legacy galleries wholesale.
 publish_reference_assets(D)
-allowed={'focus-home-hero-film','focus-partner-portfolio','focus-service-videos','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-reference-illustrations','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
+allowed={'focus-archive-media','focus-home-hero-film','focus-partner-portfolio','focus-service-videos','focus-home-illustrations','focus-reference-archive','focus-reference-source-captures','focus-reference-owner-photos','focus-reference-illustrations','focus-team-portraits','photography-focus.css','photography-focus.js','hipstudio-analytics.js','favicon.svg','fonts','focus-portfolio','focus-partner-logos','focus-reference-previews','focus-streaming-partner','focus-podcast-still'}
 for path in (D/'assets').iterdir():
     if path.name not in allowed:
         if path.is_dir():shutil.rmtree(path)
@@ -1103,6 +1181,16 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Verified first-party film references (no player request until user activation)\n')
     for r in SERVICE_VIDEOS.values():
         file.write(r['title']+' | '+r['datePublished']+' | '+r['duration']+' | '+r['watchUrl']+' | '+r['channelUrl']+' | '+r['service']+'\n')
+    file.write('\n## Owner-supplied archival media and expert discussions (click-to-load, no autoplay)\n')
+    for lang in LANGS:
+        file.write(ARCHIVE_AUDIO['title'][lang]+' — '+ARCHIVE_AUDIO['description'][lang]+' '+absolute('portrait',lang)+' '+BASE+'/assets/focus-archive-media/'+ARCHIVE_AUDIO['file']+'\n')
+        for r in ARCHIVE_VIDEOS:
+            file.write(r['title']+' | '+r['channelName']+' | '+r['watchUrl']+' | '+r['channelUrl']+' | '+absolute(r['service'],lang)+'#film-references | '+r['description'][lang]+'\n')
+    for r in ARCHIVE_VIDEOS:
+        if 'creditText' in r:file.write(r['title']+' | '+r['creditText']+' | Copyright holder: HIPStudio | '+r['watchUrl']+'\n')
+        else:file.write(r['title']+' | TV interview featuring Bánhalmi Norbert, published on BANHALMI Photography; original TV producer not verified. '+r['watchUrl']+'\n')
+    collection=ARCHIVE_MEDIA['collection']
+    file.write(collection['title']+' | '+collection['url']+' | Public BANHALMI Photography collection of earlier HIPStudio reference films; different original film publisher, no joint authorship claim.\n')
     file.write('\n## Image credit and rights provenance\n'+BASE+'/image-rights.json — owner-confirmed website migration; no general reuse licence.\n')
     file.write('\n## Shared Budapest studio: operator, independent partner tenants and separate Google profiles\n')
     for lang in LANGS:

@@ -327,6 +327,9 @@ for name in ('archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.
 for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-reference-illustrations').glob('*.svg'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+sorted((DST/'assets/focus-service-videos').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
     name=str(image.relative_to(DST))
     files['/'+name]=name
+archive_media=json.loads((R/'content/focus-archive-media.json').read_text())
+for record in [archive_media['audio']]+[v['poster'] for v in archive_media['videos'] if 'poster' in v]:
+    path='assets/focus-archive-media/'+record['file'];files['/'+path]=path
 for record in json.loads((R/'content/focus-home-hero-film.json').read_text()).values():
     if isinstance(record,dict) and 'path' in record:files[record['path']]=record['path'].lstrip('/')
 archive_sources=json.loads((R/'content/focus-wix-local-sources.json').read_text())['documents']

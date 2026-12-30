@@ -209,11 +209,14 @@ contact_partner_assets={r['image']['path'] for r in json.loads((R/'content/focus
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-team-portraits/')}==contact_partner_assets|{'/assets/focus-team-portraits/nemeth-timea.webp'}
 home_film=json.loads((R/'content/focus-home-hero-film.json').read_text()); home_assets={home_film[k]['path'] for k in ('video','poster')}
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-home-hero-film/')}==home_assets
-assert len(public_m['sha256'])==120+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+archive_media=json.loads((R/'content/focus-archive-media.json').read_text())
+media_paths={'/assets/focus-archive-media/'+a['file']:a['sha256'] for a in [archive_media['audio']]+[r['poster'] for r in archive_media['videos'] if 'poster' in r]}
+assert len(media_paths)==3 and {k:v for k,v in public_m['sha256'].items() if k.startswith('/assets/focus-archive-media/')}==media_paths
+assert len(public_m['sha256'])==120+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==120+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==120+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}, {**public_m['sha256'],home_film['video']['path']:'0'*64}, {**public_m['sha256'],home_film['poster']['path']:'0'*64}):
     try:verify_static_target_contract(broken,R)

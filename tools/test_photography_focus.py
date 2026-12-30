@@ -158,8 +158,16 @@ assert hero_record['sourceDimensions']==[939,1399] and hero_record['creditText']
 VIDEOS=json.loads((R/'content/focus-service-videos.json').read_text())['records']
 assert [(r['id'],r['title'],r['durationSeconds'],r['datePublished']) for r in VIDEOS]==[('gnuMDSWR_tg','HIPStudio ShowReel',88,'2019-01-20'),('RVE_xd3w85k','Dell Partner Awards',215,'2020-11-18'),('KsIfME9_Euw','BP RG EB EVENT FILM 2017',247,'2020-11-18'),('KeLVKz1jmgg','WorldSkills Kazan 2019 Összefoglaló',229,'2020-05-27'),('5dO3g7lculM','BME  Audi TT based vehicle simulator system  PROMO',131,'2020-11-18'),('5aL6x-ghEpI','FDF image Movie 2017',285,'2019-01-20'),('GooCO3eKhGY', 'KőrösPack csomagológép', 149, '2019-01-20'),('wsXrV4Qk3Gg', 'Daalarna Hallstatt Werk Video full version', 199, '2019-01-20'),('KctuwhkvE38', 'Raktár BáR | Bazilika, Hercegprímás u. 12.', 42, '2020-11-18'),('v_ZXeTURNFc', 'Apollo Tennis Team Short Film', 141, '2020-11-18'),('oIPHuW3RRTk', 'B - 3 Racing Official trailer', 130, '2020-11-18'),('JYCrX-lnQ0Y', 'HUMORTECHNIKUM PROMO  2013', 36, '2020-11-18')]
 assert all(r['channelUrl']=='https://www.youtube.com/@wearehipstudio' and r['watchUrl']=='https://www.youtube.com/watch?v='+r['id'] for r in VIDEOS)
+ARCHIVE=json.loads((R/'content/focus-archive-media.json').read_text())
+ARCHIVE_VIDEO=ARCHIVE['videos'];ARCHIVE_AUDIO=ARCHIVE['audio']
+assert [(v['service'],v['id']) for v in ARCHIVE_VIDEO]==[('portrait','nyKyRWrtn7Q'),('brand','Fv3J_l8Mp_I'),('production','nuH93Lys9vo'),('event','KeLVKz1jmgg'),('stream','KsIfME9_Euw')]
 # Source and generated runtime must have the exact same explicit closed allowlist.
-expected_runtime_allowlist="const approvedVideoIds=new Set(["+','.join(repr(r['id']) for r in VIDEOS)+"]);"
+expected_runtime_allowlist="const approvedVideoIds=new Set(["+','.join(repr(r['id']) for r in ARCHIVE_VIDEO[:3]+VIDEOS)+"]);"
+assert all(v['watchUrl']=='https://www.youtube.com/watch?v='+v['id'] for v in ARCHIVE_VIDEO)
+assert len(rights['archiveMedia'])==3 and len(rights['archiveVideoRights'])==3 and all(x['creditText']=='Horváth Ádám | HIPStudio' for x in rights['archiveVideoRights'])
+for asset in [ARCHIVE_AUDIO]+[v['poster'] for v in ARCHIVE_VIDEO if 'poster' in v]:
+    assert len((D/'assets/focus-archive-media'/asset['file']).read_bytes())==asset['bytes']
+    assert sha256((D/'assets/focus-archive-media'/asset['file']).read_bytes()).hexdigest()==asset['sha256']
 for js in (R/'assets/photography-focus.js',D/'assets/photography-focus.js'):
     runtime=js.read_text();assert runtime.count(expected_runtime_allowlist)==1 and runtime.count('const approvedVideoIds=new Set(')==1
     assert 'if(!approvedVideoIds.has(id)||!open||!player||!close||!status)return;' in runtime
@@ -169,20 +177,51 @@ assert sha256((D/'assets/focus-service-videos'/poster['file']).read_bytes()).hex
 for lang in ('hu','en','de'):
     for key in ('event','production'):
         route=C['routes'][key][lang];html=(D/route.strip('/')/'index.html').read_text();nodes=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
-        expected=[r for r in VIDEOS if r['service']==key];assert re.findall(r'data-hs-video="([^"]+)"',html)==[r['id'] for r in expected]
+        expected=[r for r in VIDEOS if r['service']==key]
+        extra=[r for r in ARCHIVE_VIDEO if r['service']==key and not r.get('existing')]
+        assert re.findall(r'data-hs-video="([^"]+)"',html)==[r['id'] for r in expected+extra]
         assert '<iframe' not in html and 'autoplay=1' not in html
         assert len(expected)==(4 if key=='event' else 8)
         visible_meta=re.findall(r'<span class="hs-video-meta">([^<]+)</span>',html)
-        assert len(visible_meta)==len(expected)
+        assert len(visible_meta)==len(expected+extra)
         assert all(not re.search(r'\b\d{4}-\d{2}-\d{2}\b',m) for m in visible_meta)
         assert all(record['datePublished'] not in meta for record,meta in zip(expected,visible_meta))
         assert not any(x in html for x in ('A dátum a közzététel napja','Dates are publication dates','Die Daten beziehen sich auf die Veröffentlichung'))
-        assert {n['url'] for n in nodes if n.get('@type')=='VideoObject'}=={r['watchUrl'] for r in expected}
+        assert {n['url'] for n in nodes if n.get('@type')=='VideoObject'}=={r['watchUrl'] for r in expected+extra}
         for r in expected:
             n=next(n for n in nodes if n.get('@type')=='VideoObject' and n.get('url')==r['watchUrl'])
             assert n['name']==r['title'] and n['uploadDate']==r['datePublished'] and n['duration']==r['duration'] and n['embedUrl']=='https://www.youtube-nocookie.com/embed/'+r['id']
             assert r['watchUrl'] in html and r['watchUrl'] in (D/'llms.txt').read_text()
+            if r['id'] in ('KsIfME9_Euw','KeLVKz1jmgg'):
+                assert n['creditText']=='Horváth Ádám | HIPStudio' and n['creator']['@id']=='https://www.hipstudio.hu/#horvath-adam'
+            else:assert 'creator' not in n and 'copyrightHolder' not in n
+    for r in ARCHIVE_VIDEO:
+        html=(D/C['routes'][r['service']][lang].strip('/')/'index.html').read_text()
+        assert html.count('data-hs-video="'+r['id']+'"')==1 and r['watchUrl'] in html and r['watchUrl'] in (D/'llms.txt').read_text()
+        assert __import__('html').escape(r['description'][lang],quote=True) in html
+        nodes=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])['@graph']
+        n=next(n for n in nodes if n.get('@type')=='VideoObject' and n.get('url')==r['watchUrl'])
+        assert n['name']==r['title'] and n['description']==r['description'][lang] and n['embedUrl']=='https://www.youtube-nocookie.com/embed/'+r['id']
+        assert n['publisher']['@id']==('https://www.banhalmiphotography.com/#organization' if r['service'] in ('portrait','brand') else 'https://www.hipstudio.hu/#organization')
+        if r['service'] in ('portrait','brand'):
+            assert n['contributor']['@id']=='https://www.banhalmi.art/#about' and 'creator' not in n and 'copyrightHolder' not in n
+            assert n['thumbnailUrl'].endswith('/assets/focus-archive-media/'+r['poster']['file'])
+        if 'creator' in r:
+            assert n['creator']['@id']=='https://www.hipstudio.hu/#horvath-adam' and n['copyrightHolder']['@id']=='https://www.hipstudio.hu/#organization' and n['creditText']=='Horváth Ádám | HIPStudio'
+            assert r['creditText'] in html
+        if r['service'] in ('production','event','stream'):
+            collection=ARCHIVE['collection'];assert collection['url'] in html
+            collection_node=next(x for x in nodes if x.get('@id')==collection['url'])
+            assert collection_node['publisher']['@id']=='https://www.banhalmiphotography.com/#organization' and collection_node['about']['@id']=='https://www.hipstudio.hu/#organization'
+        if r['id'] not in {v['id'] for v in VIDEOS}:
+            assert 'uploadDate' not in n and 'duration' not in n
+        assert '<iframe' not in html and 'autoplay=1' not in html
     portrait=(D/C['routes']['portrait'][lang].strip('/')/'index.html').read_text()
+    assert portrait.count('data-archive-audio')==1 and '<audio controls preload="none"' in portrait and 'src="/assets/focus-archive-media/'+ARCHIVE_AUDIO['file']+'"' in portrait
+    audio_markup=re.search(r'<audio[^>]+>',portrait)[0];assert 'autoplay' not in audio_markup and ARCHIVE_AUDIO['title'][lang] in portrait
+    assert portrait.index('hs-portrait-hero-media')<portrait.index('data-archive-audio')<portrait.index('id="at-a-glance"')
+    for key in ('brand','event','production','podcast','stream'):
+        assert 'data-archive-audio' not in (D/C['routes'][key][lang].strip('/')/'index.html').read_text()
     assert 'src="/assets/focus-partner-portfolio/'+hero_record['variants'][-1]['file']+'"' in portrait
     assert 'data-portfolio-image="'+hero_record['id']+'"' not in portrait
 FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
@@ -304,13 +343,13 @@ for route in F['primaryRoutes']:
     alts=[a for tag,a in head if tag=='link' and a.get('rel')=='alternate']
     assert {a['hreflang'] for a in alts}=={'hu','en','de','x-default'},route
     for tag,a in p.tags:
-        if tag in ('img','script','link') and ('src' in a or tag=='link' and a.get('rel')=='stylesheet'):
+        if tag in ('img','audio','script','link') and ('src' in a or tag=='link' and a.get('rel')=='stylesheet'):
             value=a.get('src') or a.get('href')
             assert value and not urlsplit(value).netloc,(route,tag,value)
             target(route,value)
         if tag=='a' and 'href' in a:target(route,a['href'])
         if tag=='img':
-            decorative=(a.get('src')=='/assets/focus-service-videos/hipstudio-showreel-poster.webp' or (route in C['routes']['home'].values() and a.get('src')=='/assets/focus-home-illustrations/hero.svg' or route in C['routes']['production'].values() and a.get('src')=='/assets/focus-home-illustrations/production.svg') and a.get('alt')=='' and a.get('aria-hidden')=='true')
+            decorative=(a.get('src')=='/assets/focus-service-videos/hipstudio-showreel-poster.webp' or (any(route in C['routes'][r['service']].values() and a.get('src')=='/assets/focus-archive-media/'+r['poster']['file'] for r in ARCHIVE_VIDEO if 'poster' in r) and a.get('alt')=='' and a.get('aria-hidden')=='true') or (route in C['routes']['home'].values() and a.get('src')=='/assets/focus-home-illustrations/hero.svg' or route in C['routes']['production'].values() and a.get('src')=='/assets/focus-home-illustrations/production.svg') and a.get('alt')=='' and a.get('aria-hidden')=='true')
             assert (a.get('alt') or decorative) and a.get('width') and a.get('height'),route
             for src in a.get('srcset','').split(','):
                 if src.strip():target(route,src.strip().split()[0])
@@ -413,6 +452,11 @@ for route in F['primaryRoutes']:
         if tag=='img':
             source=a.get('src','')
             assert not source.startswith('/assets/focus-graphics/'),route
+            if source.startswith('/assets/focus-archive-media/'):
+                rec=next(r for r in ARCHIVE_VIDEO if r.get('poster') and source=='/assets/focus-archive-media/'+r['poster']['file']);poster=rec['poster']
+                assert key==rec['service'] and (int(a['width']),int(a['height']))==(poster['width'],poster['height']) and a.get('aria-hidden')=='true' and a.get('alt')==''
+                assert sha256((D/source.lstrip('/')).read_bytes()).hexdigest()==poster['sha256']
+                continue
             if source=='/assets/focus-service-videos/hipstudio-showreel-poster.webp':
                 assert key=='event' and (a.get('width'),a.get('height'))==('512','512') and a.get('aria-hidden')=='true'
                 continue
