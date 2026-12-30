@@ -1,0 +1,324 @@
+{
+  "version": "hipstudio-faq-adapted-from-banhalmi-2026-12-30",
+  "sourcePage": "https://www.banhalmiphotography.com/hu/gyik/",
+  "adaptationNote": "A BANHALMI Photography kérdezz–felelek anyagából a HIPStudio digitális tartalomgyártási, fotó-, film-, podcast- és livestream-szolgáltatásaira szerkesztett változat. A HIPStudio jogi és szerződéses feltételei az irányadók.",
+  "intro": {
+    "hu": "A legtöbb projekt az első kérdéseknél válik átláthatóvá. Itt a fotózás, film, podcast, élő közvetítés, csapatmunka, átadás és felhasználás legfontosabb gyakorlati kérdéseire válaszolunk.",
+    "en": "Most projects become clear when the first questions are answered. Here are practical answers about photography, film, podcasts, live production, teamwork, delivery and usage.",
+    "de": "Die meisten Projekte werden durch die ersten Fragen klar. Hier finden Sie praktische Antworten zu Fotografie, Film, Podcast, Liveproduktion, Teamarbeit, Übergabe und Nutzung."
+  },
+  "items": [
+    {
+      "q": {
+        "hu": "Egyszeri projekt vagy hosszabb együttműködés?",
+        "en": "Is this a one-off project or a longer collaboration?",
+        "de": "Geht es um ein Einzelprojekt oder eine längere Zusammenarbeit?"
+      },
+      "a": {
+        "hu": "Mindkettő lehetséges. Egyetlen portré, rendezvény, film, podcast vagy közvetítés is lehet önálló megbízás. Ha rendszeresen kell fotó, videó, social- vagy sajtóanyag, a HIPStudio a feladathoz illő csapatot és ismételhető munkafolyamatot állít össze. A terjedelem, a tényleges közreműködők és a szerződő fél az írásos ajánlatban szerepel.",
+        "en": "Both are possible. A single portrait, event, film, podcast or broadcast can be a standalone commission. If you regularly need photography, video, social or press material, HIPStudio assembles the right team and a repeatable workflow. Scope, actual contributors and contracting party are set out in the written proposal.",
+        "de": "Beides ist möglich. Ein einzelnes Porträt, Event, Film, Podcast oder eine Übertragung kann ein eigenständiger Auftrag sein. Wenn regelmäßig Foto-, Video-, Social- oder Pressematerial benötigt wird, stellt HIPStudio das passende Team und einen wiederholbaren Ablauf zusammen. Umfang, tatsächliche Mitwirkende und Vertragspartner stehen im schriftlichen Angebot."
+      }
+    },
+    {
+      "q": {
+        "hu": "Kinek készül vezetői vagy üzleti portré?",
+        "en": "Who is an executive or business portrait for?",
+        "de": "Für wen ist ein Executive- oder Businessporträt gedacht?"
+      },
+      "a": {
+        "hu": "Vezetőknek, alapítóknak, szakértőknek, tanácsadóknak, művészeknek és mindenkinek, akivel az ügyfelek, partnerek vagy a közönség gyakran előbb találkozik egy képen, mint személyesen.",
+        "en": "For leaders, founders, experts, consultants, artists and anyone clients, partners or audiences are likely to meet in an image before meeting in person.",
+        "de": "Für Führungskräfte, Gründer:innen, Expert:innen, Berater:innen, Künstler:innen und alle, denen Kund:innen, Partner oder Publikum oft zuerst auf einem Bild begegnen."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mi a különbség a headshot és a vezetői portré között?",
+        "en": "What is the difference between a headshot and an executive portrait?",
+        "de": "Was ist der Unterschied zwischen Headshot und Executive-Porträt?"
+      },
+      "a": {
+        "hu": "A headshot gyorsan és pontosan megmutatja, ki Ön. A vezetői portré ennél többet mesél a személyiségről, a szerepről és arról, hogyan szeretne jelen lenni mások előtt. A felület és a cél alapján segítünk választani.",
+        "en": "A headshot shows clearly who you are. An executive portrait says more about your personality, role and the way you want to meet the world. We help you choose based on the channel and objective.",
+        "de": "Ein Headshot zeigt klar, wer Sie sind. Ein Executive-Porträt erzählt zusätzlich etwas über Persönlichkeit, Rolle und den gewünschten Auftritt. Wir helfen bei der Auswahl anhand von Medium und Ziel."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan készüljek a fotózásra, és segítenek a beállításokban?",
+        "en": "How should I prepare, and do you help with posing?",
+        "de": "Wie bereite ich mich vor, und helfen Sie bei Haltung und Ausdruck?"
+      },
+      "a": {
+        "hu": "A fotózás előtt átbeszéljük az öltözéket, a megjelenést, a képi célt és a tervezett felhasználást. A fotózáskor nyugodt, pontos irányítást kap a testtartáshoz, arckifejezéshez és kéztartáshoz. Nem kell modellnek lennie.",
+        "en": "Before the session we discuss wardrobe, grooming, image goals and intended use. During the session you receive calm, precise direction for posture, expression and hands. You do not need modelling experience.",
+        "de": "Vor dem Termin besprechen wir Kleidung, Erscheinungsbild, Bildziel und vorgesehene Nutzung. Beim Shooting erhalten Sie ruhige, präzise Anleitung zu Haltung, Ausdruck und Händen. Modelerfahrung ist nicht nötig."
+      }
+    },
+    {
+      "q": {
+        "hu": "Készülhet a munka az irodában vagy több helyszínen is?",
+        "en": "Can the production take place at our office or across several locations?",
+        "de": "Kann die Produktion bei uns im Büro oder an mehreren Orten stattfinden?"
+      },
+      "a": {
+        "hu": "Igen. A HIPStudio budapesti stúdióban, az Ön irodájában, rendezvényhelyszínen vagy más egyeztetett helyen is dolgozik. Több helyszínnél előre rögzítjük a logisztikát, a képi egységességet, az időpontokat és az átadandó anyagot.",
+        "en": "Yes. HIPStudio can work in the Budapest studio, at your office, at an event venue or another agreed location. For several locations we agree logistics, visual consistency, timings and deliverables in advance.",
+        "de": "Ja. HIPStudio arbeitet im Budapester Studio, in Ihrem Büro, an einer Eventlocation oder an einem anderen vereinbarten Ort. Bei mehreren Locations stimmen wir Logistik, einheitliche Bildsprache, Zeitplan und Ergebnisse vorab ab."
+      }
+    },
+    {
+      "q": {
+        "hu": "Dolgozhat több szakember ugyanazon a projekten?",
+        "en": "Can several specialists work on the same project?",
+        "de": "Können mehrere Fachleute an einem Projekt arbeiten?"
+      },
+      "a": {
+        "hu": "Igen. A HIPStudio több mint húsz éve kialakult szakmai hálózatból választ fotós, filmes, hang- és élőprodukciós szakembereket az adott feladathoz. A bemutatott partneri kör önálló szakemberekből áll, ezért nem jelenti automatikusan, hogy mindenki minden projektben részt vesz. A tényleges közreműködőket és a szerződő felet az ajánlatban és a szerződésben nevezzük meg.",
+        "en": "Yes. HIPStudio selects photographers, filmmakers, audio and live-production specialists from a professional network developed over more than twenty years. The public partner roster consists of independent professionals and does not mean everyone joins every project. Actual contributors and the contracting party are named in the proposal and contract.",
+        "de": "Ja. HIPStudio wählt Fotograf:innen, Filmschaffende sowie Audio- und Liveproduktions-Fachleute aus einem über mehr als zwanzig Jahre gewachsenen Netzwerk. Die öffentlich genannten Partner:innen arbeiten selbstständig; daraus folgt keine automatische Mitwirkung an jedem Projekt. Tatsächliche Mitwirkende und Vertragspartner werden im Angebot und Vertrag genannt."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mit tartalmazhat a vizuális brandpozicionálás?",
+        "en": "What can visual brand positioning include?",
+        "de": "Was kann visuelle Markenpositionierung umfassen?"
+      },
+      "a": {
+        "hu": "Összehangolja a képi nyelvet, a portréstílust, a vizuális hierarchiát és a felhasználást a weboldalon, LinkedInen, sajtóban, kampányokban és intézményi kommunikációban. A cél olyan képanyag, amely több felületen is következetesen működik.",
+        "en": "It aligns image language, portrait style, visual hierarchy and usage across your website, LinkedIn, press, campaigns and institutional communication. The aim is an image system that works consistently across channels.",
+        "de": "Sie verbindet Bildsprache, Porträtstil, visuelle Hierarchie und Nutzung über Website, LinkedIn, Presse, Kampagnen und institutionelle Kommunikation hinweg. Ziel ist ein konsistentes Bildsystem für mehrere Kanäle."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mit érdemes elküldeni egy rendezvény előtt?",
+        "en": "What should an event organiser send before the assignment?",
+        "de": "Was sollte ein Veranstalter vor dem Auftrag schicken?"
+      },
+      "a": {
+        "hu": "A programmenet, helyszín- és belépési információk, fontos szereplők, kötelező csoportképek, sajtó- vagy social határidők, valamint a biztonsági és világítási korlátozások adják a legjobb kiindulópontot.",
+        "en": "A run of show, venue and access information, key people, required group photographs, press or social deadlines and any security or lighting restrictions are the most useful starting points.",
+        "de": "Ablaufplan, Location- und Zutrittsinformationen, Schlüsselpersonen, notwendige Gruppenbilder, Presse- oder Social-Deadlines sowie Sicherheits- und Lichtvorgaben sind besonders hilfreich."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mit tartalmazhat a fotó-, film- és tartalomprodukció?",
+        "en": "What can a photography, film and content production include?",
+        "de": "Was kann eine Foto-, Film- und Contentproduktion umfassen?"
+      },
+      "a": {
+        "hu": "A projekt része lehet a koncepció, a forgatókönyv vagy brief, a szervezés, a stáb összeállítása, a fotó- és filmfelvétel, az utómunka, a feliratozás, a rövid social-változatok, a sajtóanyag és az egyeztetett átadás. A pontos terjedelmet az ajánlat rögzíti.",
+        "en": "A project can include concept, script or brief, planning, crew assembly, photography and filming, post-production, captions, short social versions, press material and agreed delivery. The exact scope is set out in the proposal.",
+        "de": "Ein Projekt kann Konzept, Drehbuch oder Briefing, Organisation, Teamzusammenstellung, Foto- und Filmaufnahmen, Postproduktion, Untertitel, kurze Social-Versionen, Pressematerial und die vereinbarte Übergabe umfassen. Der genaue Umfang steht im Angebot."
+      }
+    },
+    {
+      "q": {
+        "hu": "Készülhet podcast az irodánkban vagy mobil stúdióval?",
+        "en": "Can a podcast be recorded at our office or with a mobile studio?",
+        "de": "Kann ein Podcast bei uns im Büro oder mit einem mobilen Studio aufgenommen werden?"
+      },
+      "a": {
+        "hu": "Igen. Hang- és videópodcast készülhet a HIPStudio budapesti stúdiójában vagy az Ön helyszínén. Előre egyeztetjük a résztvevők számát, a helyiség akusztikáját, a műsorformátumot, a képi világot, a vágást és a rövid kivágatokat.",
+        "en": "Yes. Audio and video podcasts can be recorded in the HIPStudio Budapest studio or at your location. We agree participant count, room acoustics, format, visual treatment, editing and short-form cuts in advance.",
+        "de": "Ja. Audio- und Videopodcasts können im HIPStudio-Studio in Budapest oder an Ihrem Standort aufgenommen werden. Wir stimmen Personenzahl, Raumakustik, Format, Bildsprache, Schnitt und Kurzfassungen vorab ab."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan készül egy élő közvetítés?",
+        "en": "How is a live broadcast prepared?",
+        "de": "Wie wird eine Liveübertragung vorbereitet?"
+      },
+      "a": {
+        "hu": "A közvetítéshez előre tisztázzuk a helyszínt, a platformot, a kamerák és hangforrások számát, az internetkapcsolatot, a próba lehetőségét, a moderációt, a felvétel megőrzését és a tartalék megoldásokat. Prémium, TV-jellegű közvetítésnél a többkamerás képi váltás, a tiszta mikrofonhang, a prezentációk, a grafika, a feliratozás, a távoli vendég és az adásmenet is a terv része lehet. Konferenciához, hibrid eseményhez, webináriumhoz és live commerce-hoz eltérő technikai terv szükséges.",
+        "en": "We agree the venue, platform, camera and audio sources, internet connection, rehearsal, moderation, recording retention and fallback options in advance. For a premium, TV-style broadcast, the plan can also include multicamera switching, clean microphone audio, presentations, graphics, captions, remote guests and a running order. A conference, hybrid event, webinar and live-commerce production each need a different technical plan.",
+        "de": "Vorab klären wir Location, Plattform, Kamera- und Tonquellen, Internetverbindung, Probe, Moderation, Aufbewahrung der Aufzeichnung und Ausweichlösungen. Bei einer hochwertigen, TV-artigen Übertragung können auch Mehrkamera-Regie, klarer Mikrofonton, Präsentationen, Grafiken, Untertitel, Remote-Gäste und ein Sendeablauf Teil des Plans sein. Konferenz, Hybridveranstaltung, Webinar und Live Commerce benötigen jeweils einen eigenen Technikplan."
+      }
+    },
+    {
+      "q": {
+        "hu": "Lehet külön jegyet értékesíteni a helyszíni, az online és a visszanézhető részvételre?",
+        "en": "Can we sell separate access for in-person attendance, live online viewing and replay?",
+        "de": "Können wir getrennte Zugänge für vor Ort, Live-Online und Replay verkaufen?"
+      },
+      "a": {
+        "hu": "Igen, megfelelő jegyértékesítési és videóplatformmal több hozzáférési szint tervezhető: helyszíni belépő, élő online jegy, prémium vagy korlátozott hozzáférés, illetve későbbi visszanézési jegy. A konkrét fizetési, beléptetési és hozzáférési folyamatot a választott rendszer képességeihez igazítjuk.",
+        "en": "Yes. With a suitable ticketing and video platform, you can plan several access levels: an in-person ticket, a live online ticket, premium or restricted access and a later replay ticket. The exact payment, check-in and access flow is adapted to the chosen system.",
+        "de": "Ja. Mit einer passenden Ticket- und Videoplattform lassen sich mehrere Zugangsstufen planen: Ticket vor Ort, Live-Online-Ticket, Premium- oder eingeschränkter Zugang und ein späteres Replay-Ticket. Zahlungs-, Einlass- und Zugangsablauf werden an das gewählte System angepasst."
+      }
+    },
+    {
+      "q": {
+        "hu": "Adható a közvetítés vagy a visszanézés ajándékba is?",
+        "en": "Can live or replay access also be given as a gift?",
+        "de": "Kann Live- oder Replay-Zugang auch verschenkt werden?"
+      },
+      "a": {
+        "hu": "Igen, ha a jegyértékesítési rendszer és a hozzáférési feltételek támogatják. A helyszíni belépő, az online nézői jegy vagy a későbbi visszanézés külön ajándékhozzáférésként, kuponként vagy névre szóló meghívásként is kialakítható. Ezt a jegyfeltételekben és a platformon előre kell beállítani.",
+        "en": "Yes, when the ticketing system and access rules support it. An in-person ticket, online viewing ticket or later replay can be offered as a gift access, voucher or named invitation. This must be configured in the ticket terms and platform in advance.",
+        "de": "Ja, sofern Ticket- und Zugangssystem dies unterstützen. Ein Ticket vor Ort, ein Online-Zugang oder ein späteres Replay kann als Geschenkzugang, Gutschein oder persönliche Einladung gestaltet werden. Dies muss vorab in den Ticketbedingungen und auf der Plattform eingerichtet werden."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mitől prémium minőségű egy live streaming?",
+        "en": "What makes live streaming premium quality?",
+        "de": "Was macht ein Livestreaming hochwertig?"
+      },
+      "a": {
+        "hu": "Nem egyetlen webkamera képe jelenti a prémium közvetítést. A többkamerás képi váltás, a tiszta hang, a fény, a prezentációk, az arculati grafika, a moderáció, a feliratok, a próba és a tartalék megoldás együtt adhat rendezett, TV-jellegű nézői élményt. A technikai tervet a helyszín, a platform és a program alapján készítjük.",
+        "en": "Premium streaming is not simply one webcam image. Multicamera switching, clean audio, lighting, presentations, brand graphics, moderation, captions, rehearsal and contingency planning can create a coherent, TV-style viewer experience. The technical plan follows the venue, platform and programme.",
+        "de": "Premium-Streaming ist nicht einfach ein einzelnes Webcam-Bild. Mehrkamera-Regie, klarer Ton, Licht, Präsentationen, Markengrafik, Moderation, Untertitel, Probe und Ausweichplanung können ein geschlossenes, TV-artiges Zuschauererlebnis schaffen. Der technische Plan richtet sich nach Location, Plattform und Programm."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan segítheti a live streaming az értékesítést és a márkaimidzset?",
+        "en": "How can live streaming support sales and brand image?",
+        "de": "Wie kann Livestreaming Verkauf und Markenbild unterstützen?"
+      },
+      "a": {
+        "hu": "A közvetítés egyszerre bővítheti a közönséget és az értékesíthető hozzáférések körét. Online és helyszíni jegy, VIP-szint, visszanézési hozzáférés, webshop- vagy foglalási link, szponzori megjelenés és utólagos rövid tartalom is tervezhető. A rendezett kép, a jó hang és az arculati következetesség magasabb szakmai színvonalat jelez. Elérést, bevételt vagy konverziót nem garantálunk, a megfelelő technikai és tartalmi rendszert tervezzük meg.",
+        "en": "A broadcast can expand the audience and the range of access products that can be sold. In-person and online tickets, VIP tiers, replay access, shop or booking links, sponsor visibility and post-event short content can be planned. Consistent visuals, clear sound and a well-run programme signal a higher professional standard. We do not guarantee reach, revenue or conversions; we design the appropriate technical and content system.",
+        "de": "Eine Übertragung kann Publikum und verkaufbare Zugangsmöglichkeiten erweitern. Tickets vor Ort und online, VIP-Stufen, Replay-Zugang, Shop- oder Buchungslinks, Sponsorensichtbarkeit und kurze Inhalte nach der Veranstaltung können geplant werden. Einheitliches Bild, klarer Ton und ein professioneller Ablauf signalisieren einen höheren Standard. Reichweite, Umsatz oder Konversionen werden nicht garantiert; wir planen das passende technische und inhaltliche System."
+      }
+    },
+    {
+      "q": {
+        "hu": "Lehetséges helyszíni vagy gyorsított képátadás?",
+        "en": "Can images be selected or delivered on location or on an accelerated schedule?",
+        "de": "Ist eine Auswahl oder Übergabe vor Ort beziehungsweise beschleunigt möglich?"
+      },
+      "a": {
+        "hu": "Kiválasztott portré-, rendezvény- és sajtóprodukcióknál a képek helyszíni válogatása, kézi retusa és gyors átadása is kérhető, ha ezt előre beépítjük a munkafolyamatba. A nyomdakész és webre optimalizált változatokat, valamint a határidőt az írásos ajánlat rögzíti.",
+        "en": "For selected portrait, event and press productions, on-site selection, manual retouching and accelerated delivery can be arranged when included in the workflow in advance. Print-ready and web-optimised versions and the deadline are defined in the written proposal.",
+        "de": "Bei ausgewählten Porträt-, Event- und Presseproduktionen können Auswahl, manuelle Retusche und beschleunigte Übergabe vor Ort vereinbart werden, wenn dies vorab in den Ablauf aufgenommen wird. Druckfertige und weboptimierte Versionen sowie der Termin stehen im schriftlichen Angebot."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor kapom meg a képeket, filmet vagy podcastot?",
+        "en": "When will I receive the photographs, film or podcast?",
+        "de": "Wann erhalte ich die Fotos, den Film oder den Podcast?"
+      },
+      "a": {
+        "hu": "Az átadási határidő a feladattól, a jóváhagyási köröktől és az utómunkától függ, ezért az írásos ajánlatban külön rögzítjük. Kiválasztott projekteknél gyorsított vagy aznapi munkafolyamat is tervezhető.",
+        "en": "Delivery depends on the assignment, approval rounds and post-production, so the deadline is set out separately in the written proposal. Accelerated or same-day workflows can be planned for selected projects.",
+        "de": "Die Übergabe hängt von Aufgabe, Freigaberunden und Postproduktion ab und wird daher im schriftlichen Angebot festgelegt. Für ausgewählte Projekte können beschleunigte oder taggleiche Abläufe geplant werden."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan kezelik a felhasználási jogokat?",
+        "en": "How are usage rights handled?",
+        "de": "Wie werden Nutzungsrechte geregelt?"
+      },
+      "a": {
+        "hu": "A felhasználási jogok a projekttől, a médiától, az időtartamtól, a területtől és az esetleges továbbadástól függenek. Ezeket a megbízás előtt írásban rögzítjük. A fájlok átadása önmagában nem jelent korlátlan szerzői jogátruházást.",
+        "en": "Usage rights depend on the project, media, duration, territory and any onward sharing. They are confirmed in writing before the commission. Delivery of files alone does not transfer unrestricted copyright.",
+        "de": "Nutzungsrechte richten sich nach Projekt, Medien, Dauer, Gebiet und einer möglichen Weitergabe. Sie werden vor dem Auftrag schriftlich festgehalten. Die Übergabe der Dateien allein überträgt kein uneingeschränktes Urheberrecht."
+      }
+    },
+    {
+      "q": {
+        "hu": "Kikerülhetnek a képeim vagy a filmem a portfólióba?",
+        "en": "Will my photographs or film appear in the portfolio?",
+        "de": "Werden meine Fotos oder mein Film im Portfolio veröffentlicht?"
+      },
+      "a": {
+        "hu": "A megbízás teljesítése nem jelent automatikus publikációs engedélyt. Portfólióban, esettanulmányban, sajtóanyagban vagy közösségi felületen csak külön, megfelelően tisztázott hozzájárulás alapján használunk ügyfélanyagot.",
+        "en": "Commissioning a project does not create automatic permission to publish it. Client material is used in a portfolio, case study, press material or social channel only with a separately established and appropriate permission.",
+        "de": "Die Beauftragung erteilt keine automatische Veröffentlichungserlaubnis. Kundenmaterial wird in Portfolio, Fallstudie, Pressematerial oder Social Media nur auf Grundlage einer gesondert geklärten und geeigneten Zustimmung verwendet."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan retusálják az ügyfélfotókat, és használják-e az AI-t?",
+        "en": "How are client photographs retouched, and do you use AI?",
+        "de": "Wie werden Kundenfotos retuschiert, und verwenden Sie KI?"
+      },
+      "a": {
+        "hu": "A fényt, a kompozíciót és az arckifejezést már exponálás előtt beállítjuk. Az átadott fotókat hagyományos digitális eszközökkel, kézzel dolgozzuk ki, és nem AI-generált vagy AI-retusált képként adjuk át. A megrendelő saját AI-módosítása csak külön írásos megállapodás és a licenc keretei között lehetséges.",
+        "en": "We establish light, composition and expression before taking the photograph. Delivered photographs are finished by hand with traditional digital tools and are not supplied as AI-generated or AI-retouched images. Client-side AI editing requires a separate written agreement within the licence.",
+        "de": "Licht, Bildaufbau und Ausdruck werden vor der Aufnahme abgestimmt. Die gelieferten Fotos werden mit traditionellen digitalen Werkzeugen von Hand ausgearbeitet und nicht als KI-generierte oder KI-retuschierte Bilder übergeben. Eine KI-Bearbeitung durch den Auftraggeber erfordert eine gesonderte schriftliche Vereinbarung im Rahmen der Lizenz."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mi kell egy pontos HIPStudio-ajánlathoz?",
+        "en": "What does HIPStudio need for an accurate proposal?",
+        "de": "Was benötigt HIPStudio für ein genaues Angebot?"
+      },
+      "a": {
+        "hu": "A szolgáltatás vagy probléma rövid leírása, a cél, a helyszín, a résztvevők vagy termékek száma, az átadandó képek, filmek vagy epizódok köre, a felhasználás és a határidő. Érzékeny vagy intim adatot nem kell az első megkereséshez csatolni.",
+        "en": "A short description of the service or problem, objective, location, participant or product count, required photographs, films or episodes, intended use and deadline. Sensitive or intimate information is not needed in the first enquiry.",
+        "de": "Eine kurze Beschreibung der Leistung oder Aufgabe, Ziel, Ort, Anzahl der Personen oder Produkte, gewünschte Fotos, Filme oder Episoden, Nutzung und Termin. Sensible oder intime Daten sind für die erste Anfrage nicht erforderlich."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mi történik, ha még nem tudom, melyik szolgáltatásra van szükségem?",
+        "en": "What if I do not know which service I need yet?",
+        "de": "Was ist, wenn ich noch nicht weiß, welche Leistung ich brauche?"
+      },
+      "a": {
+        "hu": "Írja le a helyzetet és azt, mit szeretne elérni. A HIPStudio segít szétválasztani a fő feladatot és a kapcsolódó igényeket, majd a megfelelő fotó-, film-, hang-, streaming- vagy tartalomcsapatot javasolja. Nem szükséges előre szakmai szolgáltatásnevet választania.",
+        "en": "Describe the situation and what you want to achieve. HIPStudio helps separate the main task from related needs and then suggests the right photography, film, audio, streaming or content team. You do not need to choose a technical service name first.",
+        "de": "Beschreiben Sie die Situation und das gewünschte Ergebnis. HIPStudio trennt die Hauptaufgabe von verbundenen Anforderungen und schlägt das passende Foto-, Film-, Audio-, Streaming- oder Contentteam vor. Sie müssen am Anfang keine Fachleistung benennen."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki a szerződő fél, ha több HIPStudio-szakember dolgozik együtt?",
+        "en": "Who is the contracting party when several HIPStudio specialists work together?",
+        "de": "Wer ist Vertragspartner, wenn mehrere HIPStudio-Fachleute zusammenarbeiten?"
+      },
+      "a": {
+        "hu": "A HIPStudio weboldalának üzemeltetője a Hipstudió Kft. A nyilvánosan bemutatott szakemberek között önálló szakmai partnerek is vannak, ezért a partneri felsorolás nem jelent közös tulajdont vagy automatikus munkaviszonyt. Az adott projekt tényleges szolgáltatóját és szerződő felét mindig az ajánlat, a szerződés és a számla nevezi meg.",
+        "en": "Hipstudió Kft. operates the HIPStudio website. The public team includes independent professional partners, so the roster does not imply common ownership or automatic employment. The proposal, contract and invoice identify the actual provider and contracting party for each project.",
+        "de": "Die HIPStudio-Website wird von Hipstudió Kft. betrieben. Zum öffentlichen Netzwerk gehören selbstständige Fachpartner; daraus folgen weder gemeinsames Eigentum noch ein automatisches Arbeitsverhältnis. Angebot, Vertrag und Rechnung nennen für jedes Projekt den tatsächlichen Leistungserbringer und Vertragspartner."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hogyan kezelik a bizalmas adatokat és a GDPR szerinti jogaimat?",
+        "en": "How are confidential information and my GDPR rights handled?",
+        "de": "Wie werden vertrauliche Informationen und meine DSGVO-Rechte behandelt?"
+      },
+      "a": {
+        "hu": "A képeket, filmeket és személyes adatokat bizalmasan, az egyeztetett célhoz kötötten kezeljük. Az első megkeresésben ne küldjön intim, egészségügyi vagy más érzékeny adatot. Az adatkezelőt, a megőrzést, az adatfeldolgozókat és az Ön jogait az adatkezelési tájékoztató részletezi.",
+        "en": "Images, films and personal data are handled confidentially and for the agreed purpose. Please do not include intimate, health or other sensitive data in your first enquiry. The privacy notice explains the controller, retention, processors and your rights.",
+        "de": "Bilder, Filme und personenbezogene Daten werden vertraulich und zweckgebunden verarbeitet. Bitte senden Sie in der ersten Anfrage keine intimen, Gesundheits- oder anderen sensiblen Daten. Die Datenschutzhinweise erläutern Verantwortlichen, Speicherung, Auftragsverarbeiter und Ihre Rechte."
+      }
+    },
+    {
+      "q": {
+        "hu": "Fotóznak színészeket, táncosokat és előadóművészeket is?",
+        "en": "Do you photograph actors, dancers and performing artists?",
+        "de": "Fotografieren Sie Schauspieler:innen, Tänzer:innen und darstellende Künstler:innen?"
+      },
+      "a": {
+        "hu": "Igen. A szakmai portré, casting headshot, tánc- és mozgásfotó, előadóművész-portfólió és editorial sorozat is tervezhető. A személyes művészeti életmű és az Ébredés történeti anyaga a különálló BANHALMI ART archívum része, nem a HIPStudio foglalható szolgáltatása.",
+        "en": "Yes. Professional portraits, casting headshots, dance and movement photography, performing-artist portfolios and editorial series can all be planned. Norbert Bánhalmi’s personal fine-art oeuvre and the Ébredés historical material belong to the separate BANHALMI ART archive, not to a bookable HIPStudio service.",
+        "de": "Ja. Berufsbezogene Porträts, Casting-Headshots, Tanz- und Bewegungsfotografie, Performing-Artist-Portfolios und Editorialserien können geplant werden. Das persönliche künstlerische Werk von Norbert Bánhalmi und das historische Material Ébredés gehören ins separate BANHALMI-ART-Archiv, nicht zu einer buchbaren HIPStudio-Leistung."
+      }
+    },
+    {
+      "q": {
+        "hu": "Lehet egy projektben weboldal, online fizetés, social- és sajtókommunikáció is?",
+        "en": "Can one project include a website, online payments, social and press communication?",
+        "de": "Kann ein Projekt Website, Online-Zahlung, Social- und Pressekommunikation umfassen?"
+      },
+      "a": {
+        "hu": "Igen, ha ezt a projekt célja indokolja. A HIPStudio történetében volt példa weboldalfejlesztésre, online fizetési és jegyértékesítési folyamat támogatására, folyamatos social- és sajtókommunikációra, grafikai anyagokra, fotókra, filmekre és visszajelzések kezelésére is. A konkrét feladatokat, felelősségi határokat és átadandó eredményeket külön rögzítjük.",
+        "en": "Yes, when the project requires it. HIPStudio’s history includes website development, support for online payment and ticket-sales flows, ongoing social and press communication, graphic materials, photography, films and feedback handling. Concrete tasks, responsibilities and deliverables are defined separately.",
+        "de": "Ja, wenn es das Projekt erfordert. Zur HIPStudio-Erfahrung gehören Websiteentwicklung, Unterstützung bei Online-Zahlungs- und Ticketverkaufsprozessen, laufende Social- und Pressekommunikation, Grafikmaterial, Fotografie, Filme und Feedbackbearbeitung. Konkrete Aufgaben, Verantwortungsgrenzen und Ergebnisse werden separat festgehalten."
+      }
+    }
+  ]
+}
