@@ -6,9 +6,9 @@
     "de": "Unsere Fachpartner"
   },
   "intro": {
-    "hu": "A civil HIPStudio 2006-ban fotósügynökségként indult. Ma a fotográfia, a film, a hang és az élő közvetítés különböző területein dolgozó önálló szakembereket fogunk össze. Az Ön feladatához megfelelő csapatot állítunk össze, a tényleges közreműködőket és a szerződő felet az egyeztetéskor nevezzük meg.",
-    "en": "The civilian HIPStudio launched as a photography agency in 2006. Today we bring together independent professionals across photography, film, sound and live broadcasts. We assemble a team suited to your assignment and identify the actual contributors and contracting party during the consultation.",
-    "de": "Das zivile HIPStudio startete 2006 als Fotoagentur. Heute verbinden wir selbstständige Fachleute aus Fotografie, Film, Ton und Liveübertragung. Für Ihre Aufgabe stellen wir das passende Team zusammen und benennen im Gespräch die tatsächlich Beteiligten und den Vertragspartner."
+    "hu": "A civil HIPStudio 2006-ban fotósügynökségként indult. Ma a fotográfia, a film, a hang és az élő közvetítés különböző területein dolgozó szakembereket fogunk össze. Az Ön feladatához megfelelő csapatot állítunk össze, a tényleges közreműködőket és a szerződő felet az egyeztetéskor nevezzük meg.",
+    "en": "The civilian HIPStudio launched as a photography agency in 2006. Today we bring together specialists in photography, film, sound and live broadcasts. We assemble a team suited to your assignment and identify the actual contributors and contracting party during the consultation.",
+    "de": "Das zivile HIPStudio startete 2006 als Fotoagentur. Heute verbinden wir Fachleute aus Fotografie, Film, Ton und Liveübertragung. Für Ihre Aufgabe stellen wir das passende Team zusammen und benennen im Gespräch die tatsächlich Beteiligten und den Vertragspartner."
   },
   "records": [
     {
@@ -36,7 +36,8 @@
         "en": "Photography & livestream",
         "de": "Fotografie und Livestream"
       },
-      "omSystemAmbassador": false
+      "omSystemAmbassador": false,
+      "teamSince": 2017
     },
     {
       "id": "speier-viko",
@@ -58,9 +59,9 @@
         "sourceCanonicalPhotoSha256": "ff7385bfafa545c7078ed1a0cd4a32daed8290be791b5d4510231b27c5f5d06b"
       },
       "bio": {
-        "hu": "Üzleti, személyes márkaépítő és divatportrékat készít. A kommunikációs stratégia tapasztalatait a képi megvalósításban hasznosítja, és önálló vállalkozóként üzemelteti a budapesti stúdiót.",
-        "en": "She creates business, personal-brand and fashion portraits. She brings her communication-strategy experience to visual production and operates the Budapest studio through her independent business.",
-        "de": "Sie fotografiert Business- und Personal-Branding-Porträts sowie Mode. Ihre Erfahrung in der Kommunikationsstrategie verbindet sie mit der visuellen Umsetzung und betreibt das Budapester Studio als selbstständige Unternehmerin."
+        "hu": "Üzleti, személyes márkaépítő és divatportrékat készít. A kommunikációs stratégia tapasztalatait a képi megvalósításban és a fotóprodukciókban hasznosítja.",
+        "en": "She creates business, personal-brand and fashion portraits, bringing her communication-strategy experience to visual storytelling and photographic production.",
+        "de": "Sie fotografiert Business- und Personal-Branding-Porträts sowie Mode und verbindet ihre Erfahrung in der Kommunikationsstrategie mit visueller Gestaltung und Fotoproduktion."
       },
       "bioSource": "https://www.vikospeier.com/about",
       "role": {
@@ -68,7 +69,8 @@
         "en": "Photography & production",
         "de": "Fotografie und Produktion"
       },
-      "omSystemAmbassador": true
+      "omSystemAmbassador": true,
+      "teamSince": 2018
     },
     {
       "id": "banhalmi-norbert",
@@ -85,9 +87,9 @@
         "sourcePdfSha256": "1f839c9932752706afd880c103dffee58451198f56b1b8433ac6c5fc7426c4e0"
       },
       "bio": {
-        "hu": "1999 óta fotográfusként dolgozik, 2006-ban alapította a HIPStudio márkát. Vezetői portrékkal, vizuális márkaépítéssel és rendezvényfotográfiával foglalkozik; a közös produkciókban önálló vállalkozásával is közreműködik.",
-        "en": "A photographer since 1999, he founded the HIPStudio brand in 2006. His work includes executive portraits, visual branding and event photography; he also contributes to joint productions through his independent business.",
-        "de": "Seit 1999 ist er als Fotograf tätig; 2006 gründete er die Marke HIPStudio. Er arbeitet mit Führungskräfteporträts, visueller Markenkommunikation und Eventfotografie und wirkt auch über sein eigenständiges Unternehmen an gemeinsamen Produktionen mit."
+        "hu": "1999 óta dolgozik fotográfusként. A stúdió 2002-es indulásának egyik alapítója, 2006-ban a civil HIPStudio márka továbbfejlesztésében is meghatározó szerepet vállalt. Specialitása a vezetői portré, a vizuális márkaépítés és a rendezvényfotográfia.",
+        "en": "A photographer since 1999, he co-founded the original studio in 2002 and played a key role in developing the civilian HIPStudio brand in 2006. His specialties are executive portraits, visual branding and event photography.",
+        "de": "Seit 1999 arbeitet er als Fotograf. 2002 war er Mitgründer des ursprünglichen Studios; 2006 wirkte er maßgeblich an der Weiterentwicklung der zivilen Marke HIPStudio mit. Seine Schwerpunkte sind Führungskräfteporträts, visuelle Markenkommunikation und Eventfotografie."
       },
       "bioSource": "https://www.banhalmiphotography.com/",
       "role": {
@@ -95,7 +97,8 @@
         "en": "Photography & strategy",
         "de": "Fotografie und Strategie"
       },
-      "omSystemAmbassador": true
+      "omSystemAmbassador": true,
+      "teamSince": 2002
     },
     {
       "id": "toth-laszlo-rudolf",
@@ -127,7 +130,8 @@
         "en": "Photography & video",
         "de": "Fotografie und Video"
       },
-      "omSystemAmbassador": false
+      "omSystemAmbassador": false,
+      "teamSince": 2006
     },
     {
       "id": "szabo-gamos-attila",
@@ -148,7 +152,14 @@
         "en": "Podcast & film",
         "de": "Podcast und Film"
       },
-      "omSystemAmbassador": true
+      "omSystemAmbassador": true,
+      "teamSince": 2020,
+      "bio": {
+        "hu": "Operatőr és vágó, marketingfilmek és podcastok készítője. A BGE Business Podcast korai epizódjain közösen dolgozott a HIPStudio csapatával.",
+        "en": "A camera operator and editor, he creates marketing films and podcasts. He collaborated with the HIPStudio team on early BGE Business Podcast episodes.",
+        "de": "Als Kameramann und Cutter produziert er Marketingfilme und Podcasts. An frühen Folgen des BGE Business Podcasts arbeitete er mit dem HIPStudio-Team zusammen."
+      },
+      "bioSource": "https://gamosvideo.com/?mtheme_portfolio=bge-business-podcast"
     }
   ],
   "ambassadorLabel": {
