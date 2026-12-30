@@ -262,7 +262,7 @@ try{
       assert.equal(await menu.getAttribute('data-layout'),mobileNavigation?'accordion':'expanded');
       assert.ok(await menu.locator('[data-menu-destination]').count()>=12);
       assert.equal(await menu.locator('[data-hs-menu-disclosure]:visible').count(),mobileNavigation?4:0);
-      assert.equal(await menu.locator('.hs-menu-pane-switch').isVisible(),false);
+      assert.ok(await menu.locator('.hs-menu-pane-switch').count()===1);
       if(mobileNavigation){
         const centered=await menu.locator('.hs-menu-navigation').evaluate(n=>{const r=n.getBoundingClientRect(),groups=[...n.querySelectorAll('[data-hs-menu-disclosure]')].map(b=>b.getBoundingClientRect());return {center:Math.abs((groups[0].top-r.top)-(r.bottom-groups.at(-1).bottom))<4,rows:groups.every((g,i)=>g.height>=43.5&&g.left>=r.left&&g.right<=r.right+1&&(!i||g.top>=groups[i-1].bottom))};});assert.ok(centered.center&&centered.rows,JSON.stringify({lang,width,centered}));
       }
