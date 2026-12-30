@@ -6,9 +6,9 @@
     "de": "Geschäftsführerin, Hipstudió Kft."
   },
   "bio": {
-    "hu": "1998 óta dolgozik a marketing területén. A fogyasztási cikkek, az informatika és az idegenforgalom világában is szerzett tapasztalatot. Az alapító visszaemlékezése szerint 2008-ban csatlakozott a csapathoz, a korabeli cégbemutató szerint 2009-ben ügyvezetőként folytatta. Azóta a partnerekkel való együttműködés és a projektek összehangolása áll munkája középpontjában.",
-    "en": "She has worked in marketing since 1998, gaining experience in consumer goods, IT and tourism. According to the founder’s recollection, she joined the team in 2008; the contemporary company profile records her managing director role in 2009. Her work focuses on coordinating projects and collaborating with professional partners.",
-    "de": "Seit 1998 arbeitet sie im Marketing und sammelte Erfahrungen in den Bereichen Konsumgüter, IT und Tourismus. Nach der Erinnerung des Gründers kam sie 2008 zum Team; das damalige Firmenprofil nennt 2009 ihre Tätigkeit als Geschäftsführerin. Im Mittelpunkt ihrer Arbeit stehen die Koordination der Projekte und die Zusammenarbeit mit Fachpartnern."
+    "hu": "1998 óta dolgozik a marketing területén, szakmai tudását folyamatosan fejleszti. A gyorsan forgó fogyasztási cikkek (FMCG), az informatikai és technológiai szektor, valamint az idegenforgalom területén szerzett tapasztalatot. 2008-ban csatlakozott a HIPStudio csapatához, a korabeli cégbemutató szerint 2009-től ügyvezetőként dolgozott. A fotó- és videóstúdióból átfogó kommunikációs ügynökséggé fejlődő csapat munkájában a partnerek irányításával és a projektek koordinálásával vállalt meghatározó szerepet. Ügyvezetőként ma is az ügyfelek igényeinek megértése, a szakemberek munkájának összehangolása és a gondosan kivitelezett végeredmény áll a munkája középpontjában.",
+    "en": "She has worked in marketing since 1998 and continues to develop her expertise. She has experience in fast-moving consumer goods (FMCG), information technology and technology, and tourism. She joined the HIPStudio team in 2008; its contemporary company profile records her managing director role from 2009. She played a key role in coordinating projects and directing collaboration as the photography and video studio grew into a full-service communications agency. As managing director, her work centres on understanding clients’ needs, coordinating specialist contributions and ensuring a carefully delivered result.",
+    "de": "Seit 1998 arbeitet sie im Marketing und entwickelt ihre Fachkenntnisse kontinuierlich weiter. Sie sammelte Erfahrungen im Bereich schnelllebiger Konsumgüter (FMCG), in der IT- und Technologiebranche sowie im Tourismus. 2008 kam sie zum HIPStudio-Team; das damalige Firmenprofil nennt sie ab 2009 als Geschäftsführerin. Bei der Entwicklung des Foto- und Videostudios zu einer umfassenden Kommunikationsagentur übernahm sie eine wesentliche Rolle in der Projektkoordination und der Zusammenarbeit mit den beteiligten Fachleuten. Als Geschäftsführerin stehen das Verständnis der Kundenbedürfnisse, die Abstimmung der Fachbeiträge und ein sorgfältig umgesetztes Ergebnis im Mittelpunkt ihrer Arbeit."
   },
   "path": "/assets/focus-team-portraits/nemeth-timea.webp",
   "width": 821,
@@ -18,5 +18,7 @@
   "sourcePdfSha256": "1f839c9932752706afd880c103dffee58451198f56b1b8433ac6c5fc7426c4e0",
   "sourceImageSha256": "e53892a2692f9a408151b61af7edb0f04531b1452f6561bf0de5e44917cf8b7e",
   "creditText": "HIPStudio",
-  "rightsScope": "Portrait originally included in the named company profile; owner authorized website reuse on 2026-12-28. Photographer unverified. No new public reuse license."
+  "rightsScope": "Portrait originally included in the named company profile; owner authorized website reuse on 2026-12-28. Photographer unverified. No new public reuse license.",
+  "teamSince": 2008,
+  "bioSource": "https://d57d2a51-5320-4449-a009-15d8b6d32d3b.usrfiles.com/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=5"
 }

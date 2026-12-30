@@ -54,8 +54,12 @@ def contact_partner_role(record,lang):
 def contact_partner_ambassador(record,lang):
     return CONTACT_PARTNERS['ambassadorLabel'][lang] if record['omSystemAmbassador'] else ''
 
+def contact_team_since(record,lang):
+    year=str(record['teamSince'])
+    return t(lang,'A csapat része '+year+' óta','With the team since '+year,'Seit '+year+' im Team')
+
 def contact_partner_description(record,lang):
-    return ' · '.join(x for x in (contact_partner_role(record,lang),contact_partner_ambassador(record,lang)) if x)+'. '+contact_partner_bio(record,lang)
+    return ' · '.join(x for x in (contact_partner_role(record,lang),contact_partner_ambassador(record,lang),contact_team_since(record,lang)) if x)+'. '+contact_partner_bio(record,lang)
 
 
 def contact_partner_image(record):
@@ -750,7 +754,7 @@ def contact_partners(lang):
             caption=f'<figcaption>{e(picture["historicalLabel"][lang])}</figcaption>' if 'historicalLabel' in picture else ''
             visual=f'<figure><img src="{e(picture["path"])}" width="{picture["width"]}" height="{picture["height"]}" alt="{e(person["name"])}" loading="lazy" decoding="async">{caption}</figure>'
         ambassador=f'<p class="hs-contact-ambassador">{e(contact_partner_ambassador(record,lang))}</p>' if record['omSystemAmbassador'] else ''
-        cards.append(f'<article class="hs-contact-partner" data-contact-partner="{e(record["id"])}" role="listitem">{visual}<div class="hs-contact-partner-copy"><h3>{e(person["name"])}</h3><p class="hs-contact-role">{e(contact_partner_role(record,lang))}</p>{ambassador}<p>{e(contact_partner_bio(record,lang))}</p></div></article>')
+        cards.append(f'<article class="hs-contact-partner" data-contact-partner="{e(record["id"])}" role="listitem">{visual}<div class="hs-contact-partner-copy"><h3>{e(person["name"])}</h3><p class="hs-contact-role">{e(contact_partner_role(record,lang))}</p><p class="hs-contact-role" data-team-since="{record["teamSince"]}">{e(contact_team_since(record,lang))}</p>{ambassador}<p>{e(contact_partner_bio(record,lang))}</p></div></article>')
     history=a(h('about',lang)+'#team-timeline',t(lang,'A csapat története','Our team history','Unsere Teamgeschichte'),'hs-text-link')
     return section(f'<h2 id="contact-partners-heading">{e(CONTACT_PARTNERS["heading"][lang])}</h2><p>{e(CONTACT_PARTNERS["intro"][lang])}</p><p>{history}</p><div class="hs-contact-partner-grid" role="list" aria-labelledby="contact-partners-heading">{"".join(cards)}</div>','soft',id='contact-partners')
 def contact(lang):
@@ -771,7 +775,7 @@ def contact(lang):
 <label class="hs-checkbox"><input type="checkbox" name="privacy_acknowledged" required><span>{L("Elolvastam az adatkezelési tájékoztatót.","I have read the privacy notice.","Ich habe die Datenschutzhinweise gelesen.")} {a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz"))}</span></label>
 <button class="hs-button hs-button--solid" type="submit" disabled>{L("Üzenet küldése","Send enquiry","Anfrage senden")}</button><p data-status role="status" aria-live="polite">{L("Az előnézetben az űrlap nem küld adatot. Kérjük, írjon közvetlenül e-mailt vagy hívjon bennünket.","This preview does not send the form. Please email or call us directly.","In dieser Vorschau werden keine Formulardaten gesendet. Bitte kontaktieren Sie uns direkt per E-Mail oder telefonisch.")}</p></form>'''
     profile=CONTACT_PROFILE
-    profile_card=f'<div class="hs-contact-person"><img src="{e(profile["path"])}" width="{profile["width"]}" height="{profile["height"]}" alt="{e(profile["name"])}" loading="lazy" decoding="async"><div><h2>{e(profile["name"])}</h2><p class="hs-contact-role">{e(profile["role"][lang])}</p><p>{e(profile["bio"][lang])}</p></div></div>'
+    profile_card=f'<div class="hs-contact-person"><img src="{e(profile["path"])}" width="{profile["width"]}" height="{profile["height"]}" alt="{e(profile["name"])}" loading="lazy" decoding="async"><div><h2>{e(profile["name"])}</h2><p class="hs-contact-role">{e(profile["role"][lang])}</p><p class="hs-contact-role" data-team-since="{profile["teamSince"]}">{e(contact_team_since(profile,lang))}</p><p>{e(profile["bio"][lang])}</p></div></div>'
     return hero('contact',lang,'HIPStudio · 1111 Budapest',labels('contact',lang),L("Írja meg, milyen feladaton dolgozik, mi a célja, hol és mikorra van szüksége az anyagra. Ezek alapján egyeztetünk a részletekről.","Tell us about your assignment, its purpose, location and deadline. We will discuss the details from there.","Schreiben Sie uns, worum es bei Ihrer Aufgabe geht, was das Ziel ist, wo und bis wann Sie das Material benötigen. Anschließend besprechen wir die Details."),compact=True)+section(f'<div class="hs-split"><div><h2>{L("Megkeresés","Enquiry","Anfrage")}</h2>{form}</div><div>{profile_card}<h2>HIPStudio</h2><p>{e(C["operator"]["studio"])}</p><p>info@hipstudio.hu<br><a href="tel:+36302215506">+36 30 221 5506</a></p><p>{L("A HIPStudio szolgáltatója:","HIPStudio service provider:","Leistungserbringer HIPStudio:")} {e(C["operator"]["name"])}</p><p>{L("A stúdiólátogatás és a produkció időpontja előzetes egyeztetés tárgya.","Studio visits and production times are arranged in advance.","Studiobesuche und Produktionszeiten werden vorher vereinbart.")}</p>{a(h("legal",lang),labels("legal",lang),"hs-button")}</div></div>','',id='request')+contact_partners(lang)
 def trust(lang):
     L=lambda hu,en,de:t(lang,hu,en,de)
@@ -1129,6 +1133,7 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Contact: independent professional partner profiles\n')
     for lang in LANGS:
         file.write(absolute('contact',lang)+'#contact-partners\n'+CONTACT_PARTNERS['intro'][lang]+'\n')
+        file.write(CONTACT_PROFILE['name']+' — '+contact_team_since(CONTACT_PROFILE,lang)+'. '+CONTACT_PROFILE['bio'][lang]+'\n')
         for record in CONTACT_PARTNERS['records']:
             person=TEAM_PEOPLE[record['id']]
             file.write(person['name']+' — '+contact_partner_description(record,lang)+'\n')

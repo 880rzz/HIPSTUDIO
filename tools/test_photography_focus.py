@@ -953,6 +953,8 @@ for lang in ('hu','en','de'):
     visible_contact=re.search(r'<main id="main">(.*?)</main>',contact,re.S)[1]
     profile=json.loads((R/'content/focus-contact-profile.json').read_text())
     assert profile['name'] in visible_contact and escape(profile['bio'][lang],quote=True) in visible_contact
+    assert profile['teamSince']==2008 and profile['bioSource'].endswith('.pdf#page=5')
+    assert re.findall(r'data-team-since="(\d{4})"',visible_contact)==['2008','2017','2018','2002','2006','2020']
     assert rights['teamPortraits'][0]['creditText']=='HIPStudio' and 'creator' not in rights['teamPortraits'][0]
     contact_profiles=json.loads((R/'content/focus-contact-partners.json').read_text());contact_records=contact_profiles['records'];assert [r['id'] for r in contact_records]==['deak-andras','speier-viko','banhalmi-norbert','toth-laszlo-rudolf','szabo-gamos-attila']
     contact_html=re.search(r'<section[^>]*id="contact-partners".*?</section>',visible_contact,re.S).group(0)
@@ -966,7 +968,9 @@ for lang in ('hu','en','de'):
     contact_amb=next(n for n in contact_graph if n.get('@id','').endswith('#contact-om-system-ambassadors'));assert contact_amb['citation']==contact_profiles['ambassadorSource'] and {x['@id'] for x in contact_amb['about']}=={'https://www.banhalmi.art/#about','https://www.vikospeier.com/#person','https://gamosvideo.com/#person'}
     for record,item in zip(contact_records,contact_list['itemListElement']):
         person=people[record['id']];bio=record.get('bio',person['bio'])[lang];assert escape(person['name']) in contact_html and escape(record['role'][lang],quote=True) in contact_html and escape(bio,quote=True) in contact_html
-        node=next(n for n in contact_graph if n.get('@id')==item['item']['@id']);assert node['name']==person['name'] and item['name']==person['name'] and item['description']==' · '.join(x for x in (record['role'][lang],contact_profiles['ambassadorLabel'][lang] if record['omSystemAmbassador'] else '') if x)+'. '+bio and 'worksFor' not in node and 'employee' not in node
+        year=str(record['teamSince']);since={'hu':'A csapat része '+year+' óta','en':'With the team since '+year,'de':'Seit '+year+' im Team'}[lang]
+        assert since in contact_html and 'data-team-since="'+year+'"' in contact_html
+        node=next(n for n in contact_graph if n.get('@id')==item['item']['@id']);assert node['name']==person['name'] and item['name']==person['name'] and item['description']==' · '.join(x for x in (record['role'][lang],contact_profiles['ambassadorLabel'][lang] if record['omSystemAmbassador'] else '',since) if x)+'. '+bio and 'worksFor' not in node and 'employee' not in node
         if 'image' in record:
             img=record['image'];mr=next(x for x in actual_portraits if x['contentUrl'].endswith(img['path']));assert node['image']['contentUrl'].endswith(img['path']) and img['path'] in contact_html and mr['sha256']==img['sha256'] and mr['creditText']==img['creditText'] and mr['sourceImageSha256']==img['sourceImageSha256'] and (('creator' in mr)==('creatorName' in img))
             assert mr['creditText']==(img['creatorName']+' / HIPStudio' if img.get('creatorName') else 'HIPStudio')
