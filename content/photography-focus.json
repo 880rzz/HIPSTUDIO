@@ -1437,34 +1437,34 @@
   "serviceGalleries": {},
   "cardCopy": {
     "portrait": {
-      "hu": "Vezetői, üzleti és CV portré, művészi arckép, társkereső vagy közösségi média.",
-      "en": "Executive, business and CV portraits, artistic headshots, dating or social media.",
-      "de": "Führungskräfte-, Business- und Bewerbungsfotos, künstlerische Porträts, Dating- oder Social-Media-Fotos."
+      "hu": "Ha nincs hiteles arcképe vezetői bemutatkozáshoz, CV-hez vagy profilhoz, célhoz illő portrét készítünk.",
+      "en": "If you lack a credible portrait for leadership, CV or profile use, we create one that fits the purpose.",
+      "de": "Wenn Ihnen ein glaubwürdiges Porträt für Führungskräfteprofil, Bewerbung oder Social Media fehlt, erstellen wir das passende Bild."
     },
     "brand": {
-      "hu": "Az emberek és történetek, amelyek a márkáját képviselik.",
-      "en": "The people and stories behind your brand.",
-      "de": "Die Menschen und Geschichten hinter Ihrer Marke."
+      "hu": "Ha a márkája nem egységesen és felismerhetően jelenik meg, felépítjük hozzá a képi világot.",
+      "en": "If your brand looks inconsistent or hard to recognise, we build a coherent visual language for it.",
+      "de": "Wenn Ihre Marke uneinheitlich oder schwer erkennbar erscheint, entwickeln wir eine klare Bildsprache."
     },
     "event": {
-      "hu": "Konferenciák, céges, kulturális és családi események dokumentálása.",
-      "en": "Documentation of conferences, corporate, cultural and family events.",
-      "de": "Dokumentation von Konferenzen, Firmen-, Kultur- und Familienveranstaltungen."
+      "hu": "Ha fontos pillanatok vesznének el, fotóval, filmmel és szükség esetén közvetítéssel megőrizzük őket.",
+      "en": "If important moments could be lost, we preserve them in photography, film and, when needed, live broadcast.",
+      "de": "Wenn wichtige Momente verloren gehen könnten, halten wir sie per Foto, Film und bei Bedarf live fest."
     },
     "production": {
-      "hu": "Reklámfilm, vállalati imázsfilm vagy teljes fotó- és filmprodukció.",
-      "en": "Commercials, corporate films or complete photography and film production.",
-      "de": "Werbefilm, Unternehmensfilm oder komplette Foto- und Filmproduktion."
+      "hu": "Ha az ötletből nem áll össze kész anyag, a koncepciótól a forgatásig összehangoljuk a teljes produkciót.",
+      "en": "If an idea is not yet a usable finished asset, we coordinate the full production from concept to shoot.",
+      "de": "Wenn aus einer Idee noch kein nutzbares Ergebnis wird, koordinieren wir die Produktion vom Konzept bis zum Dreh."
     },
     "podcast": {
-      "hu": "Hang- és videópodcast szakértőknek, cégeknek és alkotóknak.",
-      "en": "Audio and video podcasts for experts, businesses and creators.",
-      "de": "Audio- und Videopodcasts für Fachleute, Unternehmen und Kunstschaffende."
+      "hu": "Ha a szakértelmét tartós, megosztható formában szeretné átadni, felvesszük és publikálásra készítjük.",
+      "en": "If your expertise needs a durable, shareable format, we record and prepare the podcast for publication.",
+      "de": "Wenn Ihre Expertise dauerhaft und teilbar werden soll, nehmen wir den Podcast auf und bereiten ihn für die Veröffentlichung vor."
     },
     "stream": {
-      "hu": "Élő rendezvényközvetítés, konferencia és hibrid program.",
-      "en": "Live event broadcasts, conferences and hybrid programmes.",
-      "de": "Liveübertragung von Veranstaltungen, Konferenzen und hybriden Programmen."
+      "hu": "Ha a helyszíni eseményt távoli nézőknek is el kell érniük, stabil, egyeztetett élő közvetítést tervezünk.",
+      "en": "If remote viewers also need access to the event, we plan a stable live broadcast around the real conditions.",
+      "de": "Wenn auch entfernte Zuschauer die Veranstaltung erreichen sollen, planen wir eine stabile Liveübertragung unter realen Bedingungen."
     }
   },
   "serviceScenarios": {

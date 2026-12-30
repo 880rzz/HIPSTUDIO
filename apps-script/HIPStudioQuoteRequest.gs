@@ -1,11 +1,13 @@
 /* HIPStudio quote-request backend for Google Apps Script.
  * Deploy as a Web App after review. Do not commit deployment URLs or secrets.
- * Public contact / Reply-To: info@hipstudio.hu
+ * Internal sender / Reply-To: info@hipstudio.hu
+ * Customer confirmation sender / Reply-To: banhalmi.norbert@hipstudio.hu
  * Internal recipients: nemeth.timea@hipstudio.hu, banhalmi.norbert@hipstudio.hu
  */
 
 const HIPSTUDIO = Object.freeze({
   CENTRAL_EMAIL: 'info@hipstudio.hu',
+  CONFIRMATION_SENDER_EMAIL: 'banhalmi.norbert@hipstudio.hu',
   INTERNAL_RECIPIENTS: [
     'nemeth.timea@hipstudio.hu',
     'banhalmi.norbert@hipstudio.hu'
@@ -73,10 +75,12 @@ function doPost(e) {
 
 function setup() {
   if (typeof runRoutingSelfTest === 'function') runRoutingSelfTest();
-  const sender = senderOptions_();
-  console.log('Sender alias available=' + sender.aliasAvailable);
+  const sender = senderOptions_(HIPSTUDIO.CENTRAL_EMAIL);
+  const confirmationSender = senderOptions_(HIPSTUDIO.CONFIRMATION_SENDER_EMAIL);
+  console.log('Central sender alias available=' + sender.aliasAvailable);
+  console.log('Confirmation sender alias available=' + confirmationSender.aliasAvailable);
   console.log('Routing version=' + HIPSTUDIO_ROUTING_VERSION);
-  return {senderAliasAvailable:sender.aliasAvailable, routingVersion:HIPSTUDIO_ROUTING_VERSION};
+  return {senderAliasAvailable:sender.aliasAvailable, confirmationSenderAliasAvailable:confirmationSender.aliasAvailable, routingVersion:HIPSTUDIO_ROUTING_VERSION};
 }
 
 function normalize_(src) {
@@ -171,48 +175,72 @@ function sendInternal_(r) {
     de:{subject:'Neue HIPStudio Angebotsanfrage',title:'Neue HIPStudio Angebotsanfrage',id:'Anfrage-ID',due:'Antwortfrist',details:'Übermittelte Angaben',triage:'Interne Zuordnung — menschliche Prüfung erforderlich',note:'Die Zuordnung ist nur ein organisatorischer Vorschlag. Sie ist keine automatische Annahme, Preisfestlegung oder vertragliche Entscheidung.',reply:'Antworten Sie dem Kunden über die zentrale HIPStudio-Adresse.'}
   }[r.language];
   const subject = '[' + r.priority + '][' + r.queue + '][' + r.request_id + '] ' + copy.subject + ' — ' + (r.company || r.name);
-  const html = '<div style="font-family:Arial,sans-serif;line-height:1.5;color:#111">' +
-    '<h1>' + h_(copy.title) + '</h1>' +
-    '<p><strong>' + h_(copy.id) + ':</strong> ' + h_(r.request_id) + '<br><strong>' + h_(copy.due) + ':</strong> ' + h_(formatDate_(r.response_due_at)) + '</p>' +
+  const body = '<p style="margin:0 0 18px;color:#a28652;font-size:12px;letter-spacing:2px;text-transform:uppercase">HIPSTUDIO · BUDAPEST</p>' +
+    '<h1 style="margin:0 0 12px;font-size:30px;line-height:1.12;letter-spacing:-.7px;color:#183b38">' + h_(copy.title) + '</h1>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:8px 0"><tr>' +
+      '<td style="padding:14px 16px;background:#f5f5f7;border-radius:12px;width:50%;vertical-align:top"><span style="display:block;color:#6b7074;font-size:11px;text-transform:uppercase;letter-spacing:1px">' + h_(copy.id) + '</span><strong style="display:block;margin-top:5px;color:#183b38">' + h_(r.request_id) + '</strong></td>' +
+      '<td style="padding:14px 16px;background:#f5f5f7;border-radius:12px;width:50%;vertical-align:top"><span style="display:block;color:#6b7074;font-size:11px;text-transform:uppercase;letter-spacing:1px">' + h_(copy.due) + '</span><strong style="display:block;margin-top:5px;color:#183b38">' + h_(formatDate_(r.response_due_at)) + '</strong></td>' +
+    '</tr></table>' +
     section_(copy.details, customerSubmittedRows_(r, r.language)) +
     section_(copy.triage, [['Queue',r.queue],['Priority',r.priority],['Complexity',r.complexity_score+'/10'],['Brief completeness',r.completeness_score+'%'],['Next action',r.next_action],['Routing flags',r.routing_flags],['Owner suggestion',r.owner_suggestion],['Routing version',r.routing_version]]) +
-    '<hr><p><strong>' + h_(copy.note) + '</strong></p><p>' + h_(copy.reply) + ' <a href="mailto:' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '">' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '</a></p></div>';
-  sendMail_(HIPSTUDIO.INTERNAL_RECIPIENTS.join(','), subject, stripHtml_(html), html, HIPSTUDIO.CENTRAL_EMAIL);
+    '<div style="margin-top:24px;padding:16px 18px;background:#edf4f2;border-left:3px solid #2f5853;border-radius:10px;color:#183b38"><strong>' + h_(copy.note) + '</strong></div>' +
+    '<p style="margin:22px 0 0;color:#586066">' + h_(copy.reply) + ' <a style="color:#2f5853" href="mailto:' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '">' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '</a></p>';
+  const html = emailFrame_(body, copy.title, r.language);
+  sendMail_(HIPSTUDIO.INTERNAL_RECIPIENTS.join(','), subject, stripHtml_(html), html, HIPSTUDIO.CENTRAL_EMAIL, HIPSTUDIO.CENTRAL_EMAIL);
 }
 
 function sendConfirmation_(r) {
   const copy = {
-    hu:{subject:'HIPStudio — megérkezett az ajánlatkérésed',hello:'Köszönjük, megérkezett az ajánlatkérésed.',promise:'Hamarosan felvesszük veled a kapcsolatot.',id:'Ajánlatkérés azonosítója',details:'Az általad beküldött adatok'},
-    en:{subject:'HIPStudio — your quote request has arrived',hello:'Thank you, we received your quote request.',promise:'We will contact you shortly.',id:'Request ID',details:'The information you submitted'},
-    de:{subject:'HIPStudio — Ihre Angebotsanfrage ist eingegangen',hello:'Vielen Dank, Ihre Angebotsanfrage ist bei uns eingegangen.',promise:'Wir melden uns in Kürze bei Ihnen.',id:'Anfrage-ID',details:'Ihre übermittelten Angaben'}
+    hu:{subject:'HIPStudio — megérkezett az ajánlatkérésed',hello:'Köszönjük, megérkezett az ajánlatkérésed.',promise:'Hamarosan felvesszük veled a kapcsolatot.',id:'Ajánlatkérés azonosítója',details:'Az általad beküldött adatok',contact:'Ha szeretné kiegészíteni az üzenetét, válaszoljon erre a levélre, vagy írjon közvetlenül a'},
+    en:{subject:'HIPStudio — your quote request has arrived',hello:'Thank you, we received your quote request.',promise:'We will contact you shortly.',id:'Request ID',details:'The information you submitted',contact:'If you would like to add anything, reply to this email or write directly to'},
+    de:{subject:'HIPStudio — Ihre Angebotsanfrage ist eingegangen',hello:'Vielen Dank, Ihre Angebotsanfrage ist bei uns eingegangen.',promise:'Wir melden uns in Kürze bei Ihnen.',id:'Anfrage-ID',details:'Ihre übermittelten Angaben',contact:'Wenn Sie noch etwas ergänzen möchten, antworten Sie auf diese E-Mail oder schreiben Sie direkt an'}
   }[r.language] || null;
   if (!copy) throw new Error('confirmation_language');
-  const html = '<div style="font-family:Arial,sans-serif;line-height:1.5;color:#111">' +
-    '<h1>' + h_(copy.hello) + '</h1>' +
-    '<p>' + h_(copy.promise) + '</p>' +
-    '<p><strong>' + h_(copy.id) + ':</strong> ' + h_(r.request_id) + '</p>' +
+  const body = '<p style="margin:0 0 18px;color:#a28652;font-size:12px;letter-spacing:2px;text-transform:uppercase">HIPSTUDIO · BUDAPEST</p>' +
+    '<p style="display:inline-block;margin:0 0 18px;padding:7px 10px;background:#edf4f2;border-radius:999px;color:#2f5853;font-size:12px;font-weight:700;letter-spacing:.2px">' + h_(copy.id) + ' · ' + h_(r.request_id) + '</p>' +
+    '<h1 style="margin:0 0 14px;font-size:32px;line-height:1.1;letter-spacing:-.8px;color:#183b38">' + h_(copy.hello) + '</h1>' +
+    '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#3f494d">' + h_(copy.promise) + '</p>' +
     section_(copy.details, customerSubmittedRows_(r, r.language)) +
-    '<p style="margin-top:24px">HIPStudio<br><a href="mailto:' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '">' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '</a></p></div>';
-  sendMail_(r.email, copy.subject + ' — ' + r.request_id, stripHtml_(html), html, HIPSTUDIO.CENTRAL_EMAIL);
+    '<div style="margin-top:24px;padding:17px 18px;background:#f5f5f7;border-radius:12px;color:#586066">' + h_(copy.contact) + ' <a style="color:#2f5853;font-weight:700" href="mailto:' + h_(HIPSTUDIO.CONFIRMATION_SENDER_EMAIL) + '">' + h_(HIPSTUDIO.CONFIRMATION_SENDER_EMAIL) + '</a>.</div>';
+  const html = emailFrame_(body, copy.hello, r.language);
+  sendMail_(r.email, copy.subject + ' — ' + r.request_id, stripHtml_(html), html, HIPSTUDIO.CONFIRMATION_SENDER_EMAIL, HIPSTUDIO.CONFIRMATION_SENDER_EMAIL);
 }
 
-function sendMail_(to, subject, plain, html, replyTo) {
-  const sender = senderOptions_();
-  const options = {htmlBody:html, name:'HIPStudio', replyTo:replyTo};
-  if (sender.aliasAvailable) options.from = HIPSTUDIO.CENTRAL_EMAIL;
+function sendMail_(to, subject, plain, html, replyTo, senderAddress) {
+  const sender = senderOptions_(senderAddress || HIPSTUDIO.CENTRAL_EMAIL);
+  const options = {htmlBody:html, name:'HIPStudio', replyTo:replyTo || sender.address};
+  if (sender.aliasAvailable) options.from = sender.address;
   GmailApp.sendEmail(to, subject, plain, options);
 }
 
-function senderOptions_() {
+function senderOptions_(address) {
+  address = address || HIPSTUDIO.CENTRAL_EMAIL;
   let aliases = [];
   try { aliases = GmailApp.getAliases() || []; } catch (e) {}
-  return {aliasAvailable:aliases.indexOf(HIPSTUDIO.CENTRAL_EMAIL) >= 0};
+  return {address:address, aliasAvailable:aliases.indexOf(address) >= 0};
+}
+
+function emailFrame_(body, preheader, lang) {
+  const footer = {
+    hu:{category:'Digitális tartalomgyártó ügynökség',city:'Budapest'},
+    en:{category:'Digital content production agency',city:'Budapest'},
+    de:{category:'Agentur für digitale Content-Produktion',city:'Budapest'}
+  }[lang] || {category:'Digital content production agency',city:'Budapest'};
+  return '<!doctype html><html lang="' + h_(lang || 'hu') + '"><head><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head><body style="margin:0;padding:0;background:#f5f5f7;color:#182025;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + h_(preheader) + '</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;background:#f5f5f7"><tr><td style="padding:30px 12px">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 44px rgba(24,59,56,.09)">' +
+        '<tr><td style="height:6px;background:#2f5853;font-size:0;line-height:0">&nbsp;</td></tr>' +
+        '<tr><td style="padding:30px 30px 34px">' + body + '</td></tr>' +
+        '<tr><td style="padding:18px 30px 22px;background:#183b38;color:#dfe9e6;font-size:12px"><strong style="color:#fff">HIPStudio</strong><br>' + h_(footer.category) + ' · ' + h_(footer.city) + '<br><a style="color:#d9c596" href="mailto:' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '">' + h_(HIPSTUDIO.CENTRAL_EMAIL) + '</a></td></tr>' +
+      '</table>' +
+    '</td></tr></table></body></html>';
 }
 
 function section_(title, rows) {
   rows = (rows || []).filter(function(x){return x[1] !== '' && x[1] != null;});
   if (!rows.length) return '';
-  return '<h2 style="margin-top:24px">' + h_(title) + '</h2><table cellpadding="6" cellspacing="0" border="0" style="border-collapse:collapse;width:100%">' + rows.map(function(row){return '<tr><td style="vertical-align:top;width:220px;border-bottom:1px solid #ddd"><strong>'+h_(row[0])+'</strong></td><td style="vertical-align:top;border-bottom:1px solid #ddd">'+linkify_(row[1])+'</td></tr>';}).join('') + '</table>';
+  return '<h2 style="margin:28px 0 10px;font-size:15px;letter-spacing:.2px;color:#183b38">' + h_(title) + '</h2><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;font-size:14px">' + rows.map(function(row){return '<tr><td style="vertical-align:top;width:34%;padding:10px 12px 10px 0;border-top:1px solid #e6e9e9;color:#586066"><strong>'+h_(row[0])+'</strong></td><td style="vertical-align:top;padding:10px 0;border-top:1px solid #e6e9e9;color:#182025">'+linkify_(row[1])+'</td></tr>';}).join('') + '</table>';
 }
 
 function pickRows_(r, keys) { return keys.filter(function(k){return r[k];}).map(function(k){return [k.replace(/_/g,' '),r[k]];}); }

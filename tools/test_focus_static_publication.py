@@ -82,9 +82,9 @@ for route in primary:
             href=attrs.get('href','')
             assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith(('#','mailto:','tel:')) or ('data-hs-google-contact' in attrs and urlsplit(href).path==catalog['routes']['contact'][route.split('/')[1]] and not urlsplit(href).netloc and not urlsplit(href).scheme) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
-        assert '#request' in parser.values('a','href') and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
+        assert any('#request' in href for href in parser.values('a','href')) and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
         dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S).group(0)
-        assert '#request' in parse(dock).values('a','href'),route
+        assert any('#request' in href for href in parse(dock).values('a','href')),route
     rating=[a.get('content') for k,a in tags if k=='meta' and a.get('name')=='rating']
     assert rating==(['adult'] if route in private else [])
     hs=[(a.get('hreflang'),a.get('href')) for k,a in tags if k=='link' and a.get('rel')=='alternate']

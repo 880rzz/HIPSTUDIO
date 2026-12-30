@@ -108,20 +108,21 @@ private=set(routes['private'].values())
 service_routes={route for key in ('portrait','brand','event','production','podcast','stream','private') for route in routes[key].values()}
 def direct_contact(lang,route):
     labels={
-        'hu':('Kapcsolat','Kapcsolati menü bezárása','Írjon e-mailt','Hívjon minket','Kapcsolati adatok'),
-        'en':('Contact','Close contact menu','Email us','Call us','Contact details'),
-        'de':('Kontakt','Kontaktmenü schließen','Schreiben Sie uns','Rufen Sie uns an','Kontaktdaten')
+        'hu':('Írjon nekünk','Kapcsolati menü bezárása','Űrlap megnyitása','E-mail','Telefon'),
+        'en':('Write to us','Close contact menu','Open enquiry form','Email','Phone'),
+        'de':('Schreiben Sie uns','Kontaktmenü schließen','Anfrageformular öffnen','E-Mail','Telefon')
     }[lang]
-    label,close,email,call,details=map(escape,labels)
+    label,close,form,email,call=map(escape,labels)
+    form_href=escape(routes['contact'][lang]+'#request')
     return f'''<aside class="hs-direct-contact" aria-label="{label}" data-hs-direct-contact hidden>
     <button class="hs-direct-trigger" type="button" aria-expanded="false" aria-controls="hs-direct-panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>{label}</span>
     </button>
     <div class="hs-direct-panel" id="hs-direct-panel" hidden>
       <div class="hs-direct-head"><strong>{label}</strong><button class="hs-direct-close" type="button" aria-label="{close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <a href="{form_href}" class="hs-direct-link hs-direct-form-link"><strong>{label}</strong><span>{form} →</span></a>
       <a href="mailto:info@hipstudio.hu" class="hs-direct-link"><strong>{email}</strong><span>info@hipstudio.hu</span></a>
       <a href="tel:+36302215506" class="hs-direct-link"><strong>{call}</strong><span>+36 30 221 5506</span></a>
-      <a href="{escape('#request' if route in service_routes else routes['contact'][lang])}" class="hs-direct-link"><strong>{details}</strong><span>→</span></a>
     </div>
     </aside>'''
 

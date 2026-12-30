@@ -108,7 +108,7 @@
     dock.hidden=false;
     button.addEventListener('click',()=>setContactOpen(panel.hidden,true));
     close.addEventListener('click',()=>setContactOpen(false,true));
-    panel.querySelector('a[href="#request"]')?.addEventListener('click',()=>setContactOpen(false));
+    panel.querySelector('.hs-direct-form-link')?.addEventListener('click',()=>setContactOpen(false));
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setContactOpen(false,true);}
     });
