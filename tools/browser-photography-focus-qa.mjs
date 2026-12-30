@@ -105,7 +105,7 @@ try{
    assert.equal(palette.footer,'rgb(255, 255, 255)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
-   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
+   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services).concat('contact'));
    assert.equal(await page.locator('#services [data-service]').count(),6);
    assert.equal(await page.locator('#services [data-client-need]').count(),6);
    assert.deepEqual(await page.locator('#services [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard)),c.serviceGroups);
