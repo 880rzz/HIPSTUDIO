@@ -700,7 +700,7 @@ try{
   let previous=remote.length;
   await ga.goto(canonical+cfg.routes.home.hu+'?email=synthetic%40example.invalid#private');assert.equal(remote.length,previous);assert.deepEqual(await layer(),[]);
   await ga.goto(canonical+cfg.routes.home.hu+'#unknown-private-value');assert.equal(remote.length,previous);assert.deepEqual(await layer(),[]);
-  await ga.goto(canonical+cfg.routes.home.hu);await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));previous=remote.length;
+  await ga.goto(canonical+cfg.routes.brand.hu);await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));previous=remote.length;
   await ga.evaluate(()=>{document.cookie='_ga=qa-cookie; Path=/; Secure';});
   await ga.locator('[data-hs-analytics-open]').click();
   await Promise.all([ga.waitForLoadState('load'),ga.locator('[data-hs-analytics-reject]').click()]);
