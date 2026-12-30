@@ -9,8 +9,8 @@ A publikus űrlap nem számol és nem jelenít meg árat. A beküldött projekt-
 1. a rendszer normalizálja és validálja a briefet;
 2. a `QuoteRouting.gs` kizárólag operatív triage-javaslatot készít;
 3. rendezett belső értesítés megy a `nemeth.timea@hipstudio.hu` és `banhalmi.norbert@hipstudio.hu` címekre;
-4. az ügyfél automatikus visszaigazolást kap;
-5. a központi kapcsolati és Reply-To cím `info@hipstudio.hu`;
+4. az ügyfél Apple/BANHALMI-inspirált, reszponzív HTML-visszaigazolást kap;
+5. a belső értesítések központi feladója és Reply-To címe `info@hipstudio.hu`, az ügyfél-visszaigazolás feladója és Reply-To címe `banhalmi.norbert@hipstudio.hu`;
 6. minden kérés kap egy azonosítót és egy 24 órás válasz-határidőt az e-mailben.
 
 A belső címzettek nincsenek benne a publikus JavaScriptben vagy HTML-ben.
@@ -40,11 +40,11 @@ A routing minden esetben emberi felülvizsgálatot igényel.
    - `QuoteRouting.gs`
 3. Futtasd kézzel a `runRoutingSelfTest()` függvényt. Ennek hibamentesen `true` értékkel kell lefutnia.
 4. Futtasd egyszer kézzel a `setup()` függvényt, és engedélyezd a szükséges Gmail-jogosultságot.
-5. Ellenőrizd a logban a routing verzióját és azt, hogy az `info@hipstudio.hu` elérhető-e Gmail küldési aliasként.
+5. Ellenőrizd a logban a routing verzióját és azt, hogy az `info@hipstudio.hu`, valamint a `banhalmi.norbert@hipstudio.hu` elérhető-e Gmail küldési aliasként.
 
 ## Feladó cím
 
-A script mindig `info@hipstudio.hu` Reply-To címet használ. Ha ez a cím a futtató Google-fiókban igazolt Gmail **Send mail as** alias, akkor a script a levelet ebből a címről is próbálja küldeni. Ha nincs ilyen alias, a tényleges From cím a futtató fiók marad, de a válaszok az `info@hipstudio.hu` címre mennek.
+A belső értesítések `info@hipstudio.hu` feladót és Reply-To címet használnak. Az ügyfél-visszaigazolás `banhalmi.norbert@hipstudio.hu` feladót és Reply-To címet használ. Mindkét címnél a script csak igazolt Gmail **Send mail as** alias esetén állítja be a tényleges From címet. Alias hiányában a Gmail a futtató fiók tényleges feladóját használja, a Reply-To továbbra is a kért cím marad. A levél tartalma minden nyelven strukturált, világos hátterű, sötétzöld és arany márkajelzéseket használó HTML-elrendezésben megy ki.
 
 Production előtt ezt tényleges levélküldéssel kell ellenőrizni.
 
@@ -73,8 +73,8 @@ A platform build production módban blokkol, ha ez az endpoint nincs megadva.
 - az `owner` üres marad-e, amíg ember nem osztja ki;
 - mindkét belső címzett megkapja-e a strukturált briefet és a triage-blokkot;
 - az ügyfél megkapja-e a visszaigazolást;
-- a Reply-To valóban `info@hipstudio.hu`;
-- ha konfigurálva van az alias, a From cím is `info@hipstudio.hu`;
+- a belső értesítések Reply-To címe `info@hipstudio.hu`, az ügyfél-visszaigazolás Reply-To címe `banhalmi.norbert@hipstudio.hu`;
+- ha konfigurálva van az alias, a belső From cím `info@hipstudio.hu`, a visszaigazolás From címe `banhalmi.norbert@hipstudio.hu`;
 - nincs-e böngészős CORS / redirect / Apps Script response probléma;
 - ismételt beküldés nem generál-e duplikációt váratlanul;
 - a honeypot és a rate limit működik-e.
