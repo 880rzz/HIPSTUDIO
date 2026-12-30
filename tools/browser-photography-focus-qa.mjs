@@ -139,7 +139,7 @@ try{
      await page.waitForLoadState('domcontentloaded');
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
-     assert.equal(await nav.locator('a').count(),5);
+     assert.equal(await nav.locator('a').count(),6);
      const folds=page.locator('[data-service-decision]');
      assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
      // Every decision is independently keyboard-operable and its expanded content fits.
