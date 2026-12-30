@@ -16,8 +16,9 @@ try{
   const contactTarget=(lang,key)=>{const service=key==='stream'?'streaming':key==='private'?'portrait':key;const valid=['portrait','brand','event','production','podcast','streaming'].includes(service);return cfg.routes.contact[lang]+(valid?'?service='+service+'&goal=goal-'+(service==='streaming'?'stream':service):'')+'#request';};
   const filmChannel='https://www.youtube.com/@wearehipstudio';
   const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
-  const approvedPlayerPaths=new Set(filmVideos.map(record=>'/embed/'+record.id));
-  assert.equal(approvedPlayerPaths.size,12);
+  const archiveMedia=JSON.parse(await readFile('content/focus-archive-media.json','utf8'));
+  const approvedPlayerPaths=new Set([...filmVideos,...archiveMedia.videos].map(record=>'/embed/'+record.id));
+  assert.equal(approvedPlayerPaths.size,15);
   await context.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==origin){
@@ -124,11 +125,29 @@ try{
           const photoFrame=page.locator('.hs-hero-layout figure.hs-hero-visual').first();
           assert.equal(await photoFrame.evaluate(n=>getComputedStyle(n).borderTopWidth),'0px',`Frameless hero: ${path} @ ${width}`);
           if(key==='event'||key==='production'){
-            const cards=page.locator('[data-hs-video]');assert.equal(await cards.count(),key==='event'?4:8);
+            const cards=page.locator('[data-hs-video]');assert.equal(await cards.count(),key==='event'?4:9);
             assert.equal(await page.locator('[data-hs-video] iframe').count(),0);
             const meta=await page.locator('.hs-video-meta').allTextContents();
-            assert.equal(meta.length,key==='event'?4:8);
+            assert.equal(meta.length,key==='event'?4:9);
             assert.ok(meta.every(m=>!(/\b\d{4}-\d{2}-\d{2}\b/.test(m))));
+          }
+          const archiveRecord=archiveMedia.videos.find(r=>r.service===key);
+          if(archiveRecord){
+            const card=page.locator('[data-archive-video][data-hs-video="'+archiveRecord.id+'"]');
+            assert.equal(await card.count(),1);assert.equal(await card.locator('iframe').count(),0);
+            assert.equal(await card.locator('a[href="'+archiveRecord.watchUrl+'"]').count(),1);
+            if(await card.isVisible()){
+              const box=await card.locator('[data-hs-video-open]').boundingBox();
+              assert.ok(box.width>0&&Math.abs(box.width/box.height-16/9)<.02&&box.x>=0&&box.x+box.width<=width+1,JSON.stringify({path,width,box}));
+            }
+            assert.equal(await card.locator('img').count(),archiveRecord.poster?1:0);
+          }
+          if(key==='portrait'){
+            const audio=page.locator('[data-archive-audio] audio');
+            assert.equal(await audio.count(),1);assert.equal(await audio.getAttribute('preload'),'none');assert.equal(await audio.getAttribute('autoplay'),null);
+            assert.equal(await audio.getAttribute('src'),'/assets/focus-archive-media/'+archiveMedia.audio.file);
+            const ar=await audio.boundingBox(),im=await photoFrame.boundingBox();
+            assert.ok(ar.width>0&&ar.x>=0&&ar.x+ar.width<=width+1&&ar.y>=im.y+im.height,JSON.stringify({path,width,ar,im}));
           }
           if(key==='event'){
             const video=page.locator('[data-hs-video=gnuMDSWR_tg]');assert.equal(await video.count(),1);
@@ -516,7 +535,7 @@ try{
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
   assert.equal(await page.locator('meta[http-equiv=refresh]').count(),0);
   assert.equal(externalRequests.length,0,JSON.stringify(externalRequests.slice(0,5)));
-  for(const {service:key,id} of filmVideos){
+  for(const {service:key,id} of [...filmVideos,...archiveMedia.videos.filter(r=>!r.existing)]){
     await page.goto(origin+cfg.routes[key].hu);const block=page.locator('[data-hs-video="'+id+'"]');assert.equal(await block.count(),1);assert.equal(await block.locator('iframe').count(),0);assert.deepEqual(externalRequests,[]);
     allowVideoActivation=true;const pre=approvedVideoNavigations.length;const playerUrl='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
     await Promise.all([page.waitForRequest(r=>r.url()===playerUrl),block.locator('[data-hs-video-open]').click()]);const iframe=block.locator('iframe');assert.equal(await iframe.count(),1);
@@ -524,7 +543,7 @@ try{
     await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
     await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
   }
-  assert.equal(approvedVideoNavigations.length,12);assert.deepEqual(externalRequests,[]);
+  assert.equal(approvedVideoNavigations.length,16);assert.deepEqual(externalRequests,[]);
   for(const lang of ['hu','en','de']){
     await page.goto(origin+cfg.routes.production[lang]);allowChannelActivation=true;
     for(const selector of ['.hs-hero-copy','.hs-section-nav']){
@@ -572,6 +591,18 @@ try{
         await clickNativeControl(film,'play');await page.waitForFunction(()=>document.querySelector('#hs-home-film').paused);assert.ok(requests.length>0);
       }finally{page.off('request',track);}
     }
+  }
+  for(const lang of ['hu','en','de']){
+    await page.setViewportSize({width:390,height:844});const audioPath='/assets/focus-archive-media/'+archiveMedia.audio.file;
+    const requests=[];const track=r=>{if(new URL(r.url()).pathname===audioPath)requests.push(r.url());};page.on('request',track);
+    try{
+      await page.goto(origin+cfg.routes.portrait[lang],{waitUntil:'load'});
+      const audio=page.locator('[data-archive-audio] audio');
+      assert.equal(await audio.evaluate(a=>a.controls&&a.paused&&!a.autoplay),true);assert.deepEqual(requests,[]);
+      await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname===audioPath),clickNativeControl(audio,'play')]);
+      await page.waitForFunction(()=>{const a=document.querySelector('[data-archive-audio] audio');return a.readyState>=2&&!a.paused&&a.currentTime>0;},{},{timeout:20000});
+      assert.ok(Math.abs((await audio.evaluate(a=>a.duration))-24.268)<.2);await clickNativeControl(audio,'play');await page.waitForFunction(()=>document.querySelector('[data-archive-audio] audio').paused);
+    }finally{page.off('request',track);}
   }
   await mediaCDP.detach();await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
   assert.equal(approvedChannelNavigations.length,6);

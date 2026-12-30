@@ -1,0 +1,142 @@
+{
+  "audio": {
+    "file": "hipstudio-archive-radio-spot-web.mp3",
+    "sha256": "c433533fb39b2d83de8d40a995bb7bc53f6f97e227673ef45557fbdb960ab8a7",
+    "sourceSha256": "0d0058214e87fd40840dde8d9e9f0548306b827dbcf7d6a8904e45ea3b5feb69",
+    "bytes": 583096,
+    "duration": "PT24.268S",
+    "source": "Owner-supplied HIPStudio radio spot, original retained separately; website playback copy with adjusted gain only.",
+    "title": {
+      "hu": "HIPStudio – archív rádióspot",
+      "en": "HIPStudio – archival radio spot",
+      "de": "HIPStudio – historischer Radiospot"
+    },
+    "description": {
+      "hu": "Korabeli rádióspot. A felvételben elhangzó elérhetőség archív; az aktuális kapcsolatfelvételhez az oldal űrlapját használja.",
+      "en": "An archival radio spot. The contact details in this recording are historical; please use the website’s current contact form.",
+      "de": "Historischer Radiospot. Die Kontaktdaten in der Aufnahme sind nicht aktuell; nutzen Sie bitte das aktuelle Kontaktformular der Website."
+    }
+  },
+  "videos": [
+    {
+      "id": "nyKyRWrtn7Q",
+      "service": "portrait",
+      "title": "Retusált címlapfotók, nem létező ideálok | Bánhalmi Norbert",
+      "channelName": "BANHALMI Photography",
+      "channelUrl": "https://www.youtube.com/@norbert.banhalmi",
+      "description": {
+        "hu": "Televíziós interjú Bánhalmi Norberttel a retusált címlapfotókról és a nem létező ideálokról: mit jelent egy hiteles portré?",
+        "en": "A television interview with Norbert Bánhalmi on retouched cover photographs and unattainable ideals: what makes an authentic portrait?",
+        "de": "Ein Fernsehinterview mit Norbert Bánhalmi über retuschierte Titelfotos und unerreichbare Ideale: Was macht ein authentisches Porträt aus?"
+      },
+      "poster": {
+        "file": "hipstudio-portrait-norbert-talk.webp",
+        "sha256": "fdf273262178b58b5aea58fa63212ee54beab4822cf2aa076b7bced0c987cb69",
+        "bytes": 7952,
+        "width": 480,
+        "height": 360,
+        "sourceUrl": "https://i.ytimg.com/vi/nyKyRWrtn7Q/hqdefault.jpg",
+        "creditText": "BANHALMI Photography – YouTube thumbnail (TV production)",
+        "rightsScope": "Owner-supplied TV interview reference; thumbnail from the BANHALMI Photography publishing channel, display only. Original TV producer and creator not verified; no general reuse licence."
+      },
+      "watchUrl": "https://www.youtube.com/watch?v=nyKyRWrtn7Q",
+      "participant": "Bánhalmi Norbert",
+      "format": "TV interview"
+    },
+    {
+      "id": "Fv3J_l8Mp_I",
+      "service": "brand",
+      "title": "A portréfotózás és a mögötte rejlő pszichológia | Bánhalmi Norbert",
+      "channelName": "BANHALMI Photography",
+      "channelUrl": "https://www.youtube.com/@norbert.banhalmi",
+      "description": {
+        "hu": "Televíziós interjú Bánhalmi Norberttel a portréfotózás mögötti pszichológiáról. A személyes márka képi megjelenésénél is fontos, hogyan érzékeli a néző az embert a képen.",
+        "en": "A television interview with Norbert Bánhalmi about the psychology of portrait photography. In personal branding, how viewers perceive the person in the image matters too.",
+        "de": "Ein Fernsehinterview mit Norbert Bánhalmi über die Psychologie der Porträtfotografie. Auch bei einer persönlichen Marke ist entscheidend, wie die Betrachter die abgebildete Person wahrnehmen."
+      },
+      "poster": {
+        "file": "hipstudio-brand-norbert-talk.webp",
+        "sha256": "4751cf6f57d7a2fa84f10c4a6fa9c4d426f282d40eb7993c2025ab91e0ccf97c",
+        "bytes": 7534,
+        "width": 480,
+        "height": 360,
+        "sourceUrl": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/hqdefault.jpg",
+        "creditText": "BANHALMI Photography – YouTube thumbnail (TV production)",
+        "rightsScope": "Owner-supplied TV interview reference; thumbnail from the BANHALMI Photography publishing channel, display only. Original TV producer and creator not verified; no general reuse licence."
+      },
+      "watchUrl": "https://www.youtube.com/watch?v=Fv3J_l8Mp_I",
+      "participant": "Bánhalmi Norbert",
+      "format": "TV interview"
+    },
+    {
+      "id": "nuH93Lys9vo",
+      "service": "production",
+      "title": "BURN Yard BUDAPEST",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "description": {
+        "hu": "A HIPStudio hivatalos csatornáján közzétett budapesti eseményfilm, a filmes produkciók egyik példája.",
+        "en": "A Budapest event film published on HIPStudio’s official channel, illustrating its film production work.",
+        "de": "Ein Budapester Eventfilm vom offiziellen HIPStudio-Kanal als Beispiel für die Filmproduktion."
+      },
+      "watchUrl": "https://www.youtube.com/watch?v=nuH93Lys9vo",
+      "creator": "Horváth Ádám",
+      "creditText": "Horváth Ádám | HIPStudio",
+      "copyrightHolder": "HIPStudio",
+      "rightsScope": "Owner-confirmed HIPStudio film; Horváth Ádám's work. Published via the official HIPStudio channel; no general reuse licence."
+    },
+    {
+      "id": "KeLVKz1jmgg",
+      "service": "event",
+      "title": "WorldSkills Kazan 2019 Összefoglaló",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "existing": true,
+      "description": {
+        "hu": "A 2019-es kazanyi WorldSkills eseményhez kapcsolódó összefoglaló film a HIPStudio hivatalos csatornájáról.",
+        "en": "A summary film of WorldSkills Kazan 2019, published on HIPStudio’s official channel.",
+        "de": "Ein zusammenfassender Film zu WorldSkills Kazan 2019 vom offiziellen HIPStudio-Kanal."
+      },
+      "watchUrl": "https://www.youtube.com/watch?v=KeLVKz1jmgg",
+      "creator": "Horváth Ádám",
+      "creditText": "Horváth Ádám | HIPStudio",
+      "copyrightHolder": "HIPStudio",
+      "rightsScope": "Owner-confirmed HIPStudio film; Horváth Ádám's work. Published via the official HIPStudio channel; no general reuse licence."
+    },
+    {
+      "id": "KsIfME9_Euw",
+      "service": "stream",
+      "title": "BP RG EB EVENT FILM 2017",
+      "channelName": "HIPStudio • Kommunikációs Ügynökség",
+      "channelUrl": "https://www.youtube.com/@wearehipstudio",
+      "description": {
+        "hu": "A 2017-es eseményhez kapcsolódó film a HIPStudio hivatalos csatornáján. Az alapító visszaemlékezése szerint a rendezvény az első élő közvetítésükhöz kapcsolódik. A több kameraállás és a valós időben történő vágás folyamatos képi történetet ad: ez különbözteti meg a televíziós jellegű közvetítést az egyetlen webkamera képétől. A beágyazott videó eseményfilm, nem a teljes élő adás felvétele.",
+        "en": "This film of the 2017 event appears on HIPStudio’s official channel. The founder recalls the event as connected to their first live broadcast. Multiple camera angles and real-time cutting create a continuous visual narrative, distinguishing a television-style broadcast from a single webcam view. The embedded video is an event film, not a recording of the full live broadcast.",
+        "de": "Dieser Eventfilm aus dem Jahr 2017 stammt vom offiziellen HIPStudio-Kanal. Der Gründer erinnert sich an die Veranstaltung im Zusammenhang mit der ersten Liveübertragung. Mehrere Kameraperspektiven und Echtzeitschnitt schaffen eine durchgehende visuelle Erzählung: Das unterscheidet eine fernsehähnliche Übertragung vom Bild einer einzelnen Webcam. Das eingebettete Video ist ein Eventfilm, keine Aufzeichnung der vollständigen Liveübertragung."
+      },
+      "watchUrl": "https://www.youtube.com/watch?v=KsIfME9_Euw",
+      "creator": "Horváth Ádám",
+      "creditText": "Horváth Ádám | HIPStudio",
+      "copyrightHolder": "HIPStudio",
+      "rightsScope": "Owner-confirmed HIPStudio film; Horváth Ádám's work. Published via the official HIPStudio channel; no general reuse licence."
+    }
+  ],
+  "collection": {
+    "title": "HIPStudio | Referencia filmek | 2006 - 2020",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjGPgMlJKejkflY5xTf2FIT",
+    "publisher": "BANHALMI Photography",
+    "verifiedVideoIds": [
+      "oIPHuW3RRTk",
+      "v_ZXeTURNFc",
+      "5dO3g7lculM",
+      "KsIfME9_Euw",
+      "RVE_xd3w85k",
+      "JYCrX-lnQ0Y",
+      "KctuwhkvE38",
+      "KeLVKz1jmgg",
+      "5aL6x-ghEpI",
+      "nuH93Lys9vo"
+    ],
+    "sourceChannelUrl": "https://www.youtube.com/@norbert.banhalmi"
+  }
+}

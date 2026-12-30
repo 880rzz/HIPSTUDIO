@@ -190,7 +190,7 @@
   }
   // Explicit, local opt-in to a verified first-party external video player.
   // No remote thumbnail, preconnect, autoplay or iframe on page load.
-  const approvedVideoIds=new Set(['gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI','GooCO3eKhGY','wsXrV4Qk3Gg','KctuwhkvE38','v_ZXeTURNFc','oIPHuW3RRTk','JYCrX-lnQ0Y']);
+  const approvedVideoIds=new Set(['nyKyRWrtn7Q','Fv3J_l8Mp_I','nuH93Lys9vo','gnuMDSWR_tg','RVE_xd3w85k','KsIfME9_Euw','KeLVKz1jmgg','5dO3g7lculM','5aL6x-ghEpI','GooCO3eKhGY','wsXrV4Qk3Gg','KctuwhkvE38','v_ZXeTURNFc','oIPHuW3RRTk','JYCrX-lnQ0Y']);
   document.querySelectorAll('[data-hs-video]').forEach(box=>{
     const id=box.dataset.hsVideo,open=box.querySelector('[data-hs-video-open]'),player=box.querySelector('[data-hs-video-player]'),close=box.querySelector('[data-hs-video-close]'),status=box.querySelector('[data-hs-video-status]');
     if(!approvedVideoIds.has(id)||!open||!player||!close||!status)return;
