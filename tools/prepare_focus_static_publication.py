@@ -279,6 +279,8 @@ for l in langs:
         canonical=r['canonical'];path=urlsplit(canonical).path
         assert path in primary and canonical==ORIGIN+path
         el=ET.SubElement(root,'{'+NS+'}url');ET.SubElement(el,'{'+NS+'}loc').text=canonical
+        if r['key'] in ('portrait','brand','event','production','podcast','stream'):
+            ET.SubElement(el,'{'+NS+'}lastmod').text='2026-12-30'
         for alt in langs:ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':alt,'href':by_key[alt][r['key']]})
         ET.SubElement(el,'{'+XHTML+'}link',{'rel':'alternate','hreflang':'x-default','href':by_key['hu'][r['key']]})
         ip=ImagePaths();ip.feed((DST/path.strip('/')/'index.html').read_text())
