@@ -114,7 +114,7 @@ assert {p.name for p in (D/'assets/focus-streaming-partner').iterdir()}=={v['fil
 
 # Only requested decorative pop-art illustrations; all service hero photos and reference evidence remain reviewed originals.
 assert not (D/'assets/focus-graphics').exists()
-assert {p.name for p in (D/'assets/focus-home-illustrations').iterdir()}=={'hero.svg','social.jpg','production.svg','production-social.jpg'}
+assert {p.name for p in (D/'assets/focus-home-illustrations').iterdir()}=={'hero.svg','social.jpg','production.svg','production-social.jpg',*(f'social-20261230-{l}.jpg' for l in ('hu','en','de'))}
 from xml.etree import ElementTree as _ET
 for filename,max_stroke in [('hero.svg',1.7),('production.svg',2.6)]:
     vector=_ET.parse(D/'assets/focus-home-illustrations'/filename).getroot()
@@ -815,7 +815,9 @@ for lang in ('hu','en','de'):
     assert action.count('href="'+C['routes']['contact'][lang]+'#request"')==1 and C['operator']['studio'] not in action
     assert re.findall(r'<a[^>]*href="([^"]+)"',action)==[C['routes']['contact'][lang]+'#request']
     assert {'hu':'Ajánlatkérés','en':'Request a quote','de':'Angebot anfragen'}[lang] in action
-    assert 'focus-home-illustrations/social.jpg' in home
+    assert f'focus-home-illustrations/social-20261230-{lang}.jpg' in home
+    assert 'property="og:image:width" content="1200"' in home and 'property="og:image:height" content="630"' in home
+    assert 'property="og:image:alt"' in home and 'name="twitter:image:alt"' in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
     home_page=next(n for n in home_graph if n.get('@type')=='WebPage')

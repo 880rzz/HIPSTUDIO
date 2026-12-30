@@ -103,6 +103,16 @@ for route in primary:
     web=next(x for x in schema if x.get('@type')=='WebPage')
     meta={a.get('name') or a.get('property'):a.get('content') for k,a in tags if k=='meta'}
     assert web['url']==ORIGIN+route and web['description']==meta['description']==meta['og:description']==meta['twitter:description']
+    locale=route.split('/')[1]
+    if route==f'/{locale}/':
+        target=ORIGIN+f'/assets/focus-home-illustrations/social-20261230-{locale}.jpg'
+        assert meta['og:image']==meta['og:image:secure_url']==meta['twitter:image']==target
+        assert meta['og:image:type']=='image/jpeg' and meta['og:image:width']=='1200' and meta['og:image:height']=='630'
+        assert meta['og:image:alt']==meta['twitter:image:alt'] and meta['og:image:alt'].startswith('HIPStudio')
+        from focus_social_preview import verify_asset
+        verify_asset(R,locale);verify_asset(D,locale)
+    else:
+        assert 'social-20261230-' not in meta.get('og:image','') and 'social-20261230-' not in meta.get('twitter:image','')
     assert photos(parser)==photos(old_parser),(route,'photographic evidence changed by publishing')
     local_images[route]={ORIGIN+a['src'] for k,a in tags if k=='img' and a.get('src','').startswith('/assets/') and re.search(r'\.(?:webp|jpe?g|png)$',a['src'],re.I)}
     for k,a in tags:
@@ -160,6 +170,10 @@ for r,old in zip(plan['routes'],srcplan['routes']):
         if r['from']=='/':
             assert r['to']=='/hu/' and 'Az oldal új címe' not in html and 'átirányítás' not in html.lower()
             assert 'href="/hu/" aria-label="HIPStudio – kezdőlap"' in html and '<script' not in html and 'a:focus-visible' in html
+            hu=parse((D/'hu/index.html').read_text())
+            share=lambda parsed:{a.get('name') or a.get('property'):a.get('content') for k,a in parsed.tags if k=='meta' and ((a.get('property') or '').startswith('og:') or (a.get('name') or '').startswith('twitter:') or a.get('name')=='description')}
+            assert share(p)==share(hu) and share(p)['og:url']==ORIGIN+'/hu/' and share(p)['og:image']==ORIGIN+'/assets/focus-home-illustrations/social-20261230-hu.jpg'
+            assert re.search(r'<title>[^<]+</title>',html).group()==re.search(r'<title>[^<]+</title>',(D/'hu/index.html').read_text()).group()
         assert 'content="index,follow"' in html;indexable_redirects.add(fpath)
     else:
         assert not refresh and 'noindex,follow' in html and f'href="{r["to"]}"' in html
@@ -223,11 +237,11 @@ assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-home-hero-f
 archive_media=json.loads((R/'content/focus-archive-media.json').read_text())
 media_paths={'/assets/focus-archive-media/'+a['file']:a['sha256'] for a in [archive_media['audio']]+[r['poster'] for r in archive_media['videos'] if 'poster' in r]}
 assert len(media_paths)==3 and {k:v for k,v in public_m['sha256'].items() if k.startswith('/assets/focus-archive-media/')}==media_paths
-assert len(public_m['sha256'])==120+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert len(public_m['sha256'])==123+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==120+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==123+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}, {**public_m['sha256'],home_film['video']['path']:'0'*64}, {**public_m['sha256'],home_film['poster']['path']:'0'*64}):
     try:verify_static_target_contract(broken,R)
