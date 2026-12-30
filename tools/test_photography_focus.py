@@ -710,7 +710,7 @@ for lang in ('hu','en','de'):
     other_nav=home.split('<nav id="hs-menu-other"',1)[1].split('</nav>',1)[0]
     assert 'data-menu-destination="contact"' in services_nav and 'data-menu-destination="contact"' not in other_nav
     footer_html=home.split('<footer class="hs-footer">',1)[1].split('</footer>',1)[0]
-    assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==17
+    assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==16 and 'href="mailto:info@hipstudio.hu"' not in footer_html
     assert 'class="hs-goal-year"' not in home
     review=HOME['trust']['reviewSnapshot'];assert (review['rating'],review['ratingScale'],review['reviewCount'],review['checkedDate'])==(5.0,5,241,'2026-12-28')
     assert home.count('data-google-review-snapshot')==1 and review['heading'][lang] in home and review['countLabel'][lang] in home and review['dateLabel'][lang] in home
@@ -745,12 +745,14 @@ for lang in ('hu','en','de'):
     assert '1111 Budapest' in home
     for part in ('hero','trust','retention','action'):
         for field,value in HOME[part].items():
-            if part=='trust' and field=='reviewSnapshot':continue # separately tested exact sourced review snapshot above
+            if (part=='trust' and field=='reviewSnapshot') or (part=='action' and field=='label'):continue # review snapshot separately tested; repeated action button removed
             assert escape(value[lang],quote=True) in home,(lang,part,field)
     assert escape(HOME['goalsHeading'][lang],quote=True) in home and escape(HOME['goalsLead'][lang],quote=True) in home
-    assert escape(HOME['undecided'][lang],quote=True) in home
+    assert escape(HOME['undecided'][lang],quote=True) not in home
     assert C['brandVoice']['slogan'][lang] not in home and C['brandVoice']['principle'][lang] not in home
-    assert C['routes']['contact'][lang]+'?service=other' in home and C['routes']['references'][lang] in home
+    assert C['routes']['contact'][lang]+'?service=other' not in home and C['routes']['references'][lang] in home
+    home_body=home.split('<main id="main">',1)[1].split('</main>',1)[0]
+    assert 'href="'+C['routes']['contact'][lang]+'"' not in home_body and 'href="mailto:info@hipstudio.hu"' not in home_body
     assert 'focus-home-illustrations/social.jpg' in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6
