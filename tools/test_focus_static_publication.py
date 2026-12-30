@@ -8,18 +8,20 @@ from xml.etree import ElementTree as ET
 import hashlib,json,re
 import focus_google_contact as google_contact
 DIRECT_GOOGLE=google_contact.enabled()
+import focus_analytics as analytics
+ANALYTICS=analytics.enabled()
 R=Path(__file__).resolve().parents[1];D=R/'dist-focus-static-publication';S=R/'dist-platform';ORIGIN='https://www.hipstudio.hu'
 approval=json.loads((R/'content/focus-static-publication.json').read_text())
 m=json.loads((D/'platform-build.json').read_text());source=json.loads((S/'platform-build.json').read_text())
 f=m['photographyFocus'];sf=source['photographyFocus'];primary=set(f['primaryRoutes'])
 assert source['mode']==sf['mode']=='review' and len(primary)==45 and primary==set(sf['primaryRoutes'])
 assert m['mode']==f['mode']=='static_publication' and f['publicationApproved'] and f['indexingApproved']
-assert f['publicationScope']==('static_google_hosted_contact_embed_on_contact_load' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and not f['analyticsConfigured']
+assert f['publicationScope']==('static_google_hosted_contact_embed_on_contact_load' if DIRECT_GOOGLE else 'static_email_phone_only') and not f['contactEndpointConfigured'] and f['analyticsConfigured']==ANALYTICS
 assert m['quoteRequest']['webFormPublished'] is False and m['quoteRequest']['contactMode']==google_contact.mode(DIRECT_GOOGLE) and m['quoteRequest']['manualEmailComposer'] is True and m['quoteRequest']['manualEmailRecipients']==['info@hipstudio.hu','banhalmi.norbert@hipstudio.hu']
 if DIRECT_GOOGLE:
     q=m['quoteRequest'];assert not q['externalGoogleFormLink'] and q['externalGoogleFormEmbeddedOnContactLoad'] and not q['inlineWebFormPublished'] and q['externalGoogleFormVisitorCopy']=='localized_after_internal_acceptance' and not q['externalGoogleFormVisitorCopyDeliveryGuaranteed'] and q['externalGoogleFormLanguages']==['hu','en','de'] and q['externalGoogleFormNoCustomerDatabase']
     assert all(google_contact.COPY[l]['contact'] in (D/'llms.txt').read_text() for l in google_contact.LANGS)
-assert not (D/'assets/hipstudio-analytics.js').exists() and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
+assert (D/'assets/hipstudio-analytics.js').exists()==ANALYTICS and 'fetch(' not in (D/'assets/photography-focus.js').read_text()
 assert (D/'.nojekyll').is_file() and not (D/'CNAME').exists()
 assert (D/'robots.txt').read_text()=='User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n'
 assert not any('noindex' not in p.read_text() for p in (S/r.strip('/')/'index.html' for r in primary))
@@ -39,7 +41,10 @@ def photos(p):return sorted(a['src'] for tag,a in p.tags if tag=='img' and 'src'
 for route in primary:
     p=D/route.strip('/')/'index.html';html=p.read_text();old=(S/route.strip('/')/'index.html').read_text();parser=parse(html);old_parser=parse(old)
     assert not any(x in html for x in review_fragments),(route,'review wording')
-    assert all(x not in html for x in ('data-hs-mode="review"','/HIPSTUDIO/','data-hs-contact','data-hs-analytics','hipstudio-analytics.js'))
+    assert all(x not in html for x in ('data-hs-mode="review"','/HIPSTUDIO/','data-hs-contact'))
+    if ANALYTICS:
+        assert html.count('src="/assets/hipstudio-analytics.js"')==1 and html.count('data-hs-analytics-consent')==1 and html.count('data-hs-analytics-open')==1 and 'googletagmanager.com' not in html
+    else:assert 'data-hs-analytics' not in html and 'hipstudio-analytics.js' not in html
     tags=parser.tags
     robots=[a['content'] for k,a in tags if k=='meta' and a.get('name')=='robots']
     assert robots==['index,follow,max-image-preview:large']
@@ -121,6 +126,7 @@ urls=root.findall('s:url',ns);locs=[r.findtext('s:loc',namespaces=ns) for r in u
 assert len(locs)==45 and len(set(locs))==45 and set(locs)=={ORIGIN+r for r in primary}
 expected_faq_dates={ORIGIN+route:'2026-12-30' for key in [*catalog['serviceGroups'],'references','home','contact'] for route in catalog['routes'][key].values()}
 expected_faq_dates.update({ORIGIN+route:'2026-12-30' for route in ('/hu/impresszum/','/en/legal-notice/','/de/impressum/')})
+if ANALYTICS:expected_faq_dates.update({ORIGIN+route:'2026-12-30' for route in [*catalog['routes']['trust'].values(),'/hu/adatvedelem/','/en/privacy/','/de/datenschutz/']})
 assert {u.findtext('s:loc',namespaces=ns):u.findtext('s:lastmod',namespaces=ns) for u in urls if u.findtext('s:lastmod',namespaces=ns)}==expected_faq_dates
 for u,loc in zip(urls,locs):
     links={l.attrib['hreflang']:l.attrib['href'] for l in u.findall('x:link',ns)}
@@ -177,7 +183,8 @@ for route in private:
 # All other old preview paths and 404 remain noindex and cannot activate a form.
 primary_files={D/r.strip('/')/'index.html' for r in primary}
 for p in D.rglob('*.html'):
-    txt=p.read_text();assert not re.search(r'<form\b|data-hs-contact|data-hs-analytics|hipstudio-analytics\.js',txt,re.I),p
+    txt=p.read_text();assert not re.search(r'<form\b|data-hs-contact',txt,re.I),p
+    if not ANALYTICS or p not in primary_files:assert not re.search(r'data-hs-analytics|hipstudio-analytics\.js',txt,re.I),p
     if p not in primary_files|indexable_redirects:assert 'noindex' in txt,p
 assert 'noindex' in (D/'404.html').read_text()
 for route in ['/hu/adatvedelem/','/en/privacy/','/de/datenschutz/']:
@@ -190,7 +197,7 @@ assert (D/'ai.txt').read_text().startswith('HIPStudio public static website')
 for l in ('hu','en','de'):
     r=json.loads((D/f'routes-{l}.json').read_text());assert r['status']=='public_indexable_static' and len(r['routes'])==15
 public_m=json.loads((D/'static-publication.json').read_text())
-assert public_m['primaryRoutes']==45 and public_m['contactMode']==google_contact.mode(DIRECT_GOOGLE) and not any(public_m[k] for k in ('serverHttp301','analyticsConfigured','contactEndpointConfigured'))
+assert public_m['primaryRoutes']==45 and public_m['contactMode']==google_contact.mode(DIRECT_GOOGLE) and public_m['analyticsConfigured']==ANALYTICS and not any(public_m[k] for k in ('serverHttp301','contactEndpointConfigured'))
 assert public_m['fullBackendAndEdgeRelease']=='separate_gate_remains_closed'
 contact_release=json.loads((R/'content/focus-contact-automatic.json').read_text())
 assert contact_release['productionEnabled'] is False and contact_release['endpoint'] is None and contact_release['sitekey'] is None
@@ -216,11 +223,11 @@ assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-home-hero-f
 archive_media=json.loads((R/'content/focus-archive-media.json').read_text())
 media_paths={'/assets/focus-archive-media/'+a['file']:a['sha256'] for a in [archive_media['audio']]+[r['poster'] for r in archive_media['videos'] if 'poster' in r]}
 assert len(media_paths)==3 and {k:v for k,v in public_m['sha256'].items() if k.startswith('/assets/focus-archive-media/')}==media_paths
-assert len(public_m['sha256'])==120+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert len(public_m['sha256'])==120+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-partner-portfolio/')}==partner_assets
 assert production_graphics<=set(public_m['sha256'])
 assert {k for k in public_m['sha256'] if k.startswith('/assets/focus-reference-owner-photos/')}==owner_assets
-assert verify_static_target_contract(public_m['sha256'],R)==120+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
+assert verify_static_target_contract(public_m['sha256'],R)==120+int(ANALYTICS)+len(media_paths)+len(owner_assets)+len(contact_partner_assets)+len(partner_assets)+len(production_graphics)+len(illustration_assets)
 # The independent contract must reject missing, extra and corrupted owner-source entries.
 for broken in ({k:v for k,v in public_m['sha256'].items() if k!='/robots.txt'}, {**public_m['sha256'],'/unexpected-public-file':'0'*64}, {**public_m['sha256'],next(iter(owner_assets)):'0'*64}, {**public_m['sha256'],next(iter(partner_assets)):'0'*64}, {**public_m['sha256'],next(iter(production_graphics)):'0'*64}, {**public_m['sha256'],next(iter(illustration_assets)):'0'*64}, {**public_m['sha256'],next(iter(contact_partner_assets)):'0'*64}, {**public_m['sha256'],home_film['video']['path']:'0'*64}, {**public_m['sha256'],home_film['poster']['path']:'0'*64}):
     try:verify_static_target_contract(broken,R)
