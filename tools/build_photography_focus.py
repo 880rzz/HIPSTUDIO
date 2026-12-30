@@ -313,7 +313,7 @@ def header(key,lang,paths=None):
     other_heading=menu_heading(other_label,'other')
     pane_switch=f'<div class="hs-menu-pane-switch" role="group" aria-label="{e(L("Menü nézete","Menu view","Menüansicht"))}"><button type="button" data-hs-menu-pane="services" aria-controls="hs-menu-services" aria-pressed="true">{e(services_label)}</button><button type="button" data-hs-menu-pane="other" aria-controls="hs-menu-other" aria-pressed="false">{e(other_label)}</button></div>'
     fallback=''.join(f'<div class="hs-need-menu"><p>{e(n["title"][lang])}</p>'+''.join(menu_item(k) for k in n['services'])+'</div>' for n in NEEDS)+primary_contact+other
-    wordmark='<span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span>Studio</span></span>'
+    wordmark='<span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span class="hs-wordmark-studio">Studio</span></span>'
     menu_heritage=L('TÖBB MINT 20 ÉVE','OVER 20 YEARS','ÜBER 20 JAHRE')
     menu_brandline=f'<span class="hs-menu-brandline"><span class="hs-menu-brandline-rule" aria-hidden="true"></span><span>HIPSTUDIO · BUDAPEST · {e(menu_heritage)}</span></span>'
     logo=f'<a class="hs-brand hs-brand-lockup hs-menu-brand" href="{h("home",lang)}">{menu_brandline}<small class="hs-brand-category">{e(C["brandCategory"][lang])}</small></a>'
@@ -335,7 +335,7 @@ def footer(lang):
     service_label=L('Szolgáltatások','Services','Leistungen')
     discover=L('A stúdió','The studio','Das Studio')
     contact=L('Közvetlen kapcsolat','Direct contact','Direkter Kontakt')
-    mark=f'<a class="hs-brand" href="{h("home",lang)}"><span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span>Studio</span></span></a>'
+    mark=f'<a class="hs-brand" href="{h("home",lang)}"><span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span class="hs-wordmark-studio">Studio</span></span></a>'
     contact_entries=entries((f'<a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a>',f'<a href="tel:+36302215506">+36 30 221 5506</a>',f'<p class="hs-footer-address">{e(studio)}<br>{e(C["operator"]["studio"])}</p>'))
     legal_entries=entries((a(h("legal",lang),labels("legal",lang)),a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz")),a(h("trust",lang),labels("trust",lang))))
     return (
