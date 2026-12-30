@@ -139,7 +139,7 @@ try{
      await page.waitForLoadState('domcontentloaded');
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
-     assert.equal(await nav.locator('a').count(),6);
+     assert.equal(await nav.locator('a').count(),5);
      const folds=page.locator('[data-service-decision]');
      assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
      // Every decision is independently keyboard-operable and its expanded content fits.
@@ -159,10 +159,9 @@ try{
      await page.locator('[data-service-decision=questions][open]').waitFor({state:'visible'});
      assert.ok(await page.locator('#questions').isVisible());
      assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
-     assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)),prefix+c.routes.references[lang]));
-     await page.locator('.hs-hero-copy a[href="#request"]').click();
-     assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);assert.equal(new URL(page.url()).hash,'#request');
-     assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+     assert.ok(await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.every(a=>a.getAttribute('href').startsWith('#')||a.pathname===ref||(a.target==='_blank'&&a.origin!==location.origin)),prefix+c.routes.references[lang]));
+     assert.equal(await page.locator('main a[href="#request"],main a[href^="mailto:"],main a[href^="tel:"]').count(),0);
+     assert.ok(await page.locator('#request h2').isVisible());
 
      const more=page.locator('.hs-more-portfolio');
      if((galleryIds[key]||[]).length>0){
@@ -180,7 +179,8 @@ try{
    assert.equal(await page.locator('main a[href="'+prefix+c.routes.private[lang]+'"]').count(),0);
    await page.goto(origin+prefix+c.routes.private[lang],{waitUntil:'load'});
    assert.equal(await page.locator('main [data-private-gallery]').count(),1);assert.equal(await page.locator('[data-private-gallery]').evaluate(n=>n.open),false);assert.equal(await page.locator('[data-private-gallery] img').count(),5);assert.equal(await page.locator('[data-private-gallery] img:visible').count(),0);
-   assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+   assert.equal(await page.locator('main a[href="#request"],main a[href^="mailto:"],main a[href^="tel:"]').count(),0);
+   assert.ok(await page.locator('#request h2').isVisible());
    assert.equal(await page.locator('[data-art-handoff] a').getAttribute('href'),art.targets[lang]);
    // Explicit review contact route remains available via the global navigation.
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=portrait',{waitUntil:'domcontentloaded'});
@@ -286,8 +286,7 @@ try{
    assert.equal(await form.locator('[name=service]').inputValue(),'streaming');
    for(const service of ['portrait','brand','event','production','podcast','streaming']){await page.goto(origin+prefix+c.routes.contact[lang]+'?service='+service);assert.equal(await form.locator('[name=service]').inputValue(),service);}
    await page.goto(origin+prefix+c.routes.production[lang]);
-   await page.locator('.hs-hero-copy a[href="#request"]').click();
-   assert.equal(new URL(page.url()).pathname,prefix+c.routes.production[lang]);assert.equal(new URL(page.url()).hash,'#request');
+   assert.equal(await page.locator('main a[href="#request"],main a[href^="mailto:"],main a[href^="tel:"]').count(),0);
    await page.goto(origin+prefix+c.routes.contact[lang]+'?service=production',{waitUntil:'domcontentloaded'});
    assert.equal(await form.locator('[name=service]').inputValue(),'production');
    assert.equal(await form.locator('[type=submit]').isDisabled(),true);

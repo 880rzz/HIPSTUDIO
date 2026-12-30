@@ -107,21 +107,22 @@ routes=json.loads((R/'content/photography-focus.json').read_text())['routes']
 private=set(routes['private'].values())
 service_routes={route for key in ('portrait','brand','event','production','podcast','stream','private') for route in routes[key].values()}
 def direct_contact(lang,route):
+    if route in routes['contact'].values():return ''
     labels={
-        'hu':('Írjon nekünk','Kapcsolati menü bezárása','Űrlap megnyitása','E-mail','Telefon'),
-        'en':('Write to us','Close contact menu','Open enquiry form','Email','Phone'),
-        'de':('Schreiben Sie uns','Kontaktmenü schließen','Anfrageformular öffnen','E-Mail','Telefon')
+        'hu':('Kapcsolat','Kapcsolati menü bezárása','Írjon nekünk','Űrlap megnyitása','Telefon'),
+        'en':('Contact','Close contact menu','Write to us','Open enquiry form','Phone'),
+        'de':('Kontakt','Kontaktmenü schließen','Schreiben Sie uns','Anfrageformular öffnen','Telefon')
     }[lang]
-    label,close,form,email,call=map(escape,labels)
-    form_href=escape(routes['contact'][lang]+'#request')
+    label,close,write,form,call=map(escape,labels)
+    service=next((google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in routes[k].values()),None)
+    form_href=escape(google_contact.contact_href(lang,service),quote=True)
     return f'''<aside class="hs-direct-contact" aria-label="{label}" data-hs-direct-contact hidden>
     <button class="hs-direct-trigger" type="button" aria-expanded="false" aria-controls="hs-direct-panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>{label}</span>
     </button>
     <div class="hs-direct-panel" id="hs-direct-panel" hidden>
       <div class="hs-direct-head"><strong>{label}</strong><button class="hs-direct-close" type="button" aria-label="{close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <a href="{form_href}" class="hs-direct-link hs-direct-form-link"><strong>{label}</strong><span>{form} →</span></a>
-      <a href="mailto:info@hipstudio.hu" class="hs-direct-link"><strong>{email}</strong><span>info@hipstudio.hu</span></a>
+      <a href="{form_href}" class="hs-direct-link hs-direct-form-link"><strong>{write}</strong><span>{form} →</span></a>
       <a href="tel:+36302215506" class="hs-direct-link"><strong>{call}</strong><span>+36 30 221 5506</span></a>
     </div>
     </aside>'''
@@ -159,9 +160,6 @@ for route in primary:
         s,n=re.subn(r'<form\b[^>]*data-hs-contact[^>]*>.*?</form>',compose,s,count=1,flags=re.S)
         assert n==1 and 'data-hs-contact' not in s and 'data-hs-mailto' in s
     s=replace_html(s)
-    if DIRECT_GOOGLE and route in service_routes:
-        service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in routes[k].values())
-        s=google_contact.service_link(s,lang,service)
     if DIRECT_GOOGLE and route in M['privacy']['routes'].values():
         # A visible provider link accompanies the processor paragraph, not a loaded frame.
         processor=escape(google_contact.COPY[lang]['processor'],quote=True)
@@ -226,7 +224,7 @@ def landing(target,kind,fragment=None,label='HIPStudio'):
     target=escape(target+('#'+fragment if fragment else ''));label=escape(label)
     if kind=='meta-refresh':
         return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="{addr}"><meta http-equiv="refresh" content="0;url={target}"><title>HIPStudio</title></head><body><main><p>Az oldal új címe: <a href="{target}">{label}</a></p></main></body></html>'
-    return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/">Kapcsolat</a> · <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></main></body></html>'
+    return f'<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/photography-focus.css"><title>HIPStudio — Az oldal megváltozott</title></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Ez az oldal megváltozott.</h1><p>A korábbi oldal tartalma vagy szolgáltatási köre megváltozott. A jelenlegi, kapcsolódó szolgáltatás nem feltétlenül azonos a régivel.</p><a class="hs-button hs-button--solid" href="{target}">Kapcsolódó szolgáltatás</a><p><a href="/hu/kapcsolat/#request">Kapcsolat</a></p></main></body></html>'
 def external_art_landing(target,lang):
     assert target==art_targets[lang]
     label={'hu':'Ébredés – BANHALMI ART','en':'Awakening – BANHALMI ART','de':'Erwachen – BANHALMI ART'}[lang]
@@ -262,7 +260,7 @@ for lang,old in art['localizedAliases'].items():
     target=art_targets[lang];assert old not in primary and old not in {r['from'] for r in published_rows}
     p=DST/old.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(external_art_landing(target,lang));published_rows.append({'from':old,'to':target,'relation':'external_art_handoff','status':'external_art_meta_refresh_0','serverHttp301':False,'source':'historical localized service slug'});counts['external_art_handoff']+=1
 assert counts=={'equivalent':15,'related':19,'identity':1,'external_art_handoff':7}
-(DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/">Kapcsolat</a></p></main></body></html>')
+(DST/'404.html').write_text('<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Az oldal nem található | HIPStudio</title><link rel="stylesheet" href="/assets/photography-focus.css"></head><body class="hs-focus"><main class="hs-wrap hs-section"><h1>Az oldal nem található.</h1><p><a href="/hu/">Vissza a kezdőlapra</a> · <a href="/hu/kapcsolat/#request">Kapcsolat</a></p></main></body></html>')
 (DST/'.nojekyll').write_text('')
 (DST/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
 # Every sitemap loc is a real localized canonical human page; never add notices.

@@ -610,7 +610,7 @@ for route in F['primaryRoutes']:
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
-        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'href="#request"' in html
+        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'id="request"' in html
     if route in C['routes']['contact'].values():
         assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other','goal-portrait','goal-brand','goal-event','goal-production','goal-podcast','goal-stream','goal-other'}
     if route in C['routes']['partners'].values():
@@ -628,7 +628,7 @@ for route in F['primaryRoutes']:
         assert public_examples[lang] in html and no_confidential_gallery[lang] in html
         assert not any(claim in html for claim in ('nem jelenítünk meg intim referenciafotókat','do not display intimate reference photographs','keine intimen Referenzfotografien'))
 
-        assert 'data-service-stage="action"' in html and 'href="mailto:info@hipstudio.hu"' in html and 'href="tel:+36302215506"' in html
+        assert 'data-service-stage="action"' in html and 'id="request"' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
     if key=='portrait':
         assert 'id="private-portrait"' in html and 'data-private-gallery' not in html and ART['targets'][lang] in html and 'data-art-handoff' in html
@@ -641,9 +641,9 @@ for route in F['primaryRoutes']:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href==C['routes']['references'][lang] or href.startswith(('#','mailto:','tel:')) or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
+            assert href==C['routes']['references'][lang] or href.startswith('#') or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
-        assert 'id="request"' in body and 'mailto:info@hipstudio.hu' in body and 'tel:+36302215506' in body
+        assert 'id="request"' in body and not any(a.get('href','').startswith(('mailto:','tel:')) or a.get('href')=='#request' for tag,a in bp.tags if tag=='a')
 
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
@@ -673,7 +673,7 @@ for route in F['primaryRoutes']:
             if key in C['serviceGroups']:
                 assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
                 assert html.index('data-buyer-decision=') < html.index('class="hs-scenario-grid"') < html.index('id="evidence"') < html.index('id="process"') < html.index('class="hs-faq"') < html.index('id="request"'),route
-            assert 'mailto:info@hipstudio.hu' in html
+            assert 'mailto:info@hipstudio.hu' not in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.
             old_service_source=next((q['source'] for q in C['services'] if q['key']==key),None)
