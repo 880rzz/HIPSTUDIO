@@ -466,7 +466,9 @@ try{
     await galleries.nth(1).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(1).locator('[data-portfolio-image]:visible').count(),15);
     await galleries.nth(2).locator(':scope > summary').click();assert.equal(await page.locator('[data-reference-gallery][open]').count(),1);assert.equal(await galleries.nth(2).locator('[data-portfolio-image]:visible').count(),15);
     assert.ok(await galleries.nth(2).locator('a[href="'+cfg.routes.event[lang]+'#portfolio"]').isVisible());
-    assert.ok(await page.locator('#wix-photo-galleries a[href="'+cfg.routes.private[lang]+'#artistic-portfolio"]').isVisible());assert.equal(await page.locator('[data-reference-gallery] [data-private-gallery]').count(),0);page.off('request',observe);
+    assert.equal(await page.locator('#wix-photo-galleries .hs-reference-other-links').count(),0);
+    for(const [key,fragment] of [['production','portfolio'],['stream','stream-partner-project'],['private','artistic-portfolio']])assert.equal(await page.locator('#wix-photo-galleries a[href="'+cfg.routes[key][lang]+'#'+fragment+'"]').count(),0);
+    assert.equal(await page.locator('[data-reference-gallery] [data-private-gallery]').count(),0);page.off('request',observe);
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto(origin+cfg.routes.home.hu);

@@ -31,7 +31,7 @@ def parse(html):
     p=Parser();p.feed(html);return p
 catalog=json.loads((R/'content/photography-focus.json').read_text())
 private=set(catalog['routes']['private'].values())
-service_routes={route for key in catalog['serviceGroups'] for route in catalog['routes'][key].values()}|private
+service_routes={route for key in [*catalog['serviceGroups'],'references'] for route in catalog['routes'][key].values()}|private
 trust=set(catalog['routes']['trust'].values());privacy=set(m['privacy']['routes'].values())
 review_fragments=('HIPStudio előnézet · nem publikált oldal','HIPStudio review · not published','HIPStudio-Vorschau · nicht veröffentlicht','A weboldal átállítás alatt áll','The website is being migrated','Die Website wird umgestellt','előnézet korlátai','limits of this preview','Grenzen dieser Vorschau','Ami ténylegesen történik az előnézetben','What actually happens in this preview','Was in dieser Vorschau tatsächlich passiert','Az előnézeti űrlap nem továbbít adatot','The preview form does not transmit data','Das Vorschauformular übermittelt keine Daten','A felülvizsgálati oldalt GitHub Pages szolgálja ki','GitHub Pages hosts the review site','GitHub Pages hostet die Vorschau')
 local_images={}
