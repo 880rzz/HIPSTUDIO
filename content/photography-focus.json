@@ -704,98 +704,101 @@
         "de": "Liveübertragung von Veranstaltungen, Konferenzen und hybriden Programmen."
       },
       "intro": {
-        "hu": "Élő közvetítésnél először a távoli nézők helyzetéből indulunk ki. Budapestről egész Magyarországon vállalati eseményhez, konferenciához, webináriumhoz vagy élő termékbemutatóhoz egyeztetjük a képet, hangot, prezentációt és platformot. A helyszín, internetkapcsolat és próba alapján tervezzük a többkamerás adást; az utólagos rögzítés külön tétel.",
-        "en": "For live streaming we start with the remote viewer’s experience. From Budapest, throughout Hungary, we agree the picture, sound, presentation and platform for corporate events, conferences, webinars or live product presentations. Multicamera broadcasts are planned around the venue, internet connection and rehearsal; recordings are agreed separately.",
-        "de": "Bei einer Liveübertragung beginnen wir mit der Perspektive des entfernten Publikums. Von Budapest aus in ganz Ungarn stimmen wir Bild, Ton, Präsentation und Plattform für Firmenveranstaltungen, Konferenzen, Webinare oder Live-Produktpräsentationen ab. Mehrkameraübertragungen planen wir nach Veranstaltungsort, Internetverbindung und Probe; Aufzeichnungen werden gesondert vereinbart."
+        "hu": "A prémium live streaminget nem egy webkamerás adásként, hanem önálló műsorélményként tervezzük. Budapestről egész Magyarországon vállalati eseményhez, konferenciához, webináriumhoz, kulturális programhoz vagy élő termékbemutatóhoz egyeztetjük a képet, hangot, prezentációt, moderációt és platformot. A helyszíni jegy mellett online nézői jegy, prémium hozzáférés, későbbi visszanézési jegy vagy ajándék hozzáférés is kialakítható, ha a választott jegy- és videórendszer támogatja. A többkamerás adást, próba- és tartalék megoldásokat a helyszín, a program és a nézői út alapján tervezzük.",
+        "en": "We design premium live streaming as a complete programme experience, not as a webcam feed. From Budapest, throughout Hungary, we plan the picture, sound, presentations, moderation and platform for corporate events, conferences, webinars, cultural programmes or live product presentations. Alongside in-person tickets, online viewing tickets, premium access, later replay tickets or gift access can be planned when supported by the selected ticketing and video systems. Multicamera production, rehearsal and contingency arrangements follow the venue, programme and viewer journey.",
+        "de": "Wir planen Premium-Livestreaming als vollständiges Sendungserlebnis und nicht als Webcam-Übertragung. Von Budapest aus in ganz Ungarn stimmen wir Bild, Ton, Präsentationen, Moderation und Plattform für Firmenveranstaltungen, Konferenzen, Webinare, Kulturprogramme oder Live-Produktpräsentationen ab. Neben Tickets vor Ort können Online-Zugänge, Premium-Zugänge, spätere Replay-Tickets oder Geschenkzugänge geplant werden, sofern Ticket- und Videosystem dies unterstützen. Mehrkamera-Produktion, Probe und Ausweichlösungen richten sich nach Location, Programm und Zuschauerweg."
       },
       "scope": {
         "hu": [
           "Helyszíni vagy stúdióból történő többkamerás közvetítés",
           "Kép, hang, prezentáció és élő váltás",
-          "Nyilvános vagy korlátozott adás kompatibilis felületekre",
-          "Online kérdések és moderálás igény szerint",
-          "Rögzítés, utómunka és mérés külön megállapodással"
+          "Nyilvános, zárt vagy jegyes adás kompatibilis felületekre",
+          "Helyszíni, online, prémium, visszanézési vagy ajándék hozzáférési modell",
+          "Online kérdések, moderálás, webshop- és foglalási linkek igény szerint",
+          "Rögzítés, visszanézés, rövid kivágatok, utómunka és mérés külön megállapodással"
         ],
         "en": [
           "Multi-camera streaming on location or from a studio",
           "Video, audio, presentation and live switching",
-          "Public or restricted access on compatible platforms",
-          "Online questions and moderation by agreement",
-          "Recording, post-production and measurement by separate agreement"
+          "Public, restricted or ticketed access on compatible platforms",
+          "In-person, live online, premium, replay or gift-access models",
+          "Online questions, moderation and shop or booking links by agreement",
+          "Recording, replay, short excerpts, post-production and measurement by separate agreement"
         ],
         "de": [
           "Mehrkamera-Streaming vor Ort oder aus einem Studio",
           "Bild, Ton, Präsentation und Live-Regie",
-          "Öffentlicher oder eingeschränkter Zugang auf kompatiblen Plattformen",
-          "Online-Fragen und Moderation nach Vereinbarung",
-          "Aufzeichnung, Nachbearbeitung und Messung nach gesonderter Vereinbarung"
+          "Öffentlicher, geschlossener oder ticketbasierter Zugang auf kompatiblen Plattformen",
+          "Zugang vor Ort, live online, Premium, Replay oder als Geschenk",
+          "Online-Fragen, Moderation sowie Shop- oder Buchungslinks nach Vereinbarung",
+          "Aufzeichnung, Replay, Kurzclips, Nachbearbeitung und Messung nach gesonderter Vereinbarung"
         ]
       },
       "faq": {
         "hu": [
           [
             "Miben más egy rendezvény és egy termékbemutató közvetítése?",
-            "Egy rendezvény közvetítésével azokhoz is eljuthat a program és az előadások élménye, akik személyesen nem tudnak jelen lenni. Live commerce esetén a termék vagy szolgáltatás bemutatása a cél: élő kérdések, moderátor, webshop- vagy foglalási linkek is kérhetők, ahol a platform támogatja."
+            "Egy rendezvény közvetítésével azokhoz is eljuthat a program és az előadások élménye, akik személyesen nem tudnak jelen lenni. A helyszíni jegy mellett online nézői jegy, prémium hozzáférés, későbbi visszanézési jegy vagy ajándék hozzáférés is kialakítható, ha a jegy- és videóplatform támogatja. Live commerce esetén a termék vagy szolgáltatás bemutatása a cél: élő kérdések, moderátor, webshop- vagy foglalási linkek, illetve mérési pontok is kérhetők."
           ],
           [
             "Milyen feltételeket kell ellenőriznünk az adás előtt?",
-            "A helyszín, internet, hang, prezentáció, kameraigény, platform, hozzáférés és adásmenet feltételeit ellenőrizzük. Az elvárásokat és a technikai lehetőségeket előzetesen egyeztetjük. Próba, tartalék megoldás, képi/hangtechnikai és hozzáférési feltételek a helyszín és a platform szerint kerülnek az ajánlatba."
+            "A helyszín, internet, hang, fény, prezentáció, kameraigény, platform, hozzáférés és adásmenet feltételeit ellenőrizzük. A prémium, TV-jellegű élményhez többkamerás váltás, tiszta mikrofonhang, arculati grafika, feliratozás, moderáció és próba is tervezhető. Tartalék megoldást és a technikai felelősségi köröket a helyszín és a platform szerint írjuk az ajánlatba."
           ],
           [
             "Követhetik az adást több helyről és kérdezhetnek is?",
-            "Lehetséges, ha a felületek kompatibilisek, a hozzáférések rendelkezésre állnak és egyeztettük a műsorvezetést. A platformszabályok, a nézői jogosultságok és a moderálás előzetesen ellenőrzendők. A saját weboldal, YouTube vagy Facebook párhuzamos közvetítése, online kérdések és képernyőre helyezett linkek csak kompatibilitás és jogosultság esetén."
+            "Lehetséges, ha a felületek kompatibilisek, a hozzáférések rendelkezésre állnak és egyeztettük a műsorvezetést. A saját weboldal, YouTube vagy Facebook párhuzamos közvetítése, online kérdések, képernyőre helyezett linkek, moderálás és többféle nézői jogosultság csak kompatibilitás és engedélyek esetén tervezhető. A rendezett kép, a jó hang és az arculati grafika a márka szakmai színvonalát is erősítheti."
           ],
           [
             "Vissza lehet majd nézni az adást?",
-            "A felvétel, vágás, hozzáférés és továbbadás terjedelmét külön megállapodásban rendezzük. Előre tisztázzuk a résztvevők és a bemutatott anyagok felhasználását."
+            "Igen, ha a rögzítés, a jogok és a platform ezt lehetővé teszik. A teljes adásból visszanézhető hozzáférés vagy külön replay-jegy, fejezetek, rövid social-kivágatok, sajtórészletek és oktatási egységek is készülhetnek. A hozzáférés időtartamát, az esetleges ajándékozást, a vágást és a továbbadást előre rögzítjük."
           ],
           [
             "Mit írjak meg Önöknek a közvetítés megtervezéséhez?",
-            "A program, időpont, helyszín, online közönség mérete és tervezett platform az első öt kérdésünk. A szolgáltatás, stáb, technika és rögzítés terjedelmét ezek alapján egyeztetjük. A kampánymérés vagy az adás utáni stratégia külön kérhető; elérési, értékesítési vagy konverziós eredményt nem garantálunk."
+            "A program, időpont, helyszín, online közönség mérete és tervezett platform az első öt kérdésünk. Kérjük azt is, hogy helyszíni, online, prémium, visszanézési vagy ajándék hozzáférést szeretne-e, illetve milyen értékesítési vagy szponzori pontot képzel el. A stáb, technika, próba, rögzítés, utómunka és hozzáférés terjedelmét ezek alapján egyeztetjük. Elérési, értékesítési vagy konverziós eredményt nem garantálunk."
           ]
         ],
         "en": [
           [
             "How does broadcasting an event differ from a product demonstration?",
-            "Broadcasting an event allows people who cannot attend in person to experience the programme and presentations too. Live commerce showcases a product or service: live questions, moderation and webshop or booking links can be arranged where the platform supports them."
+            "Broadcasting an event allows people who cannot attend in person to experience the programme and presentations too. Alongside an in-person ticket, an online viewing ticket, premium access, later replay ticket or gift access can be planned when the ticketing and video platform supports it. Live commerce showcases a product or service: live questions, moderation, shop or booking links and measurement points can be arranged where the platform supports them."
           ],
           [
             "What conditions do we need to check before going live?",
-            "We check location, internet, sound, presentation, camera needs, platform, access and running order. Expectations and technical feasibility are agreed in advance. Rehearsal, contingency arrangements, AV and access conditions are scoped for the venue and platform."
+            "We check location, internet, sound, lighting, presentation, camera needs, platform, access and running order. For a premium, TV-style experience, multicamera switching, clean microphone audio, brand graphics, captions, moderation and rehearsal can also be planned. Contingency arrangements and technical responsibilities are scoped for the venue and platform."
           ],
           [
             "Can viewers follow on several platforms and ask questions too?",
-            "Possible when the platforms are compatible, access is available and hosting is agreed. Platform rules, viewer permissions and moderation are checked beforehand. Simultaneous streams to your website, YouTube or Facebook, audience questions and on-screen links depend on compatibility and permissions."
+            "Possible when the platforms are compatible, access is available and hosting is agreed. Simultaneous streams to your website, YouTube or Facebook, audience questions, on-screen links, moderation and different access levels depend on compatibility and permissions. Consistent visuals and clear sound also help communicate a professional brand standard."
           ],
           [
             "Can the broadcast be watched again later?",
-            "We agree recording, editing, access and onward sharing separately. Participant and presentation-material usage is clarified in advance."
+            "Yes, when recording, rights and the platform allow it. The full broadcast can become replay access or a separate replay ticket, chapters, short social clips, press excerpts or learning units. Access duration, gift access, editing and onward sharing are agreed in advance."
           ],
           [
             "What should I tell you so we can plan the broadcast?",
-            "Programme, time, venue, online audience size and intended platform are our first five questions. We agree scope, crew, equipment and recording based on these. Campaign measurement or post-broadcast strategy can be requested separately; reach, sales or conversions are not guaranteed."
+            "Programme, time, venue, online audience size and intended platform are our first five questions. Please also tell us whether you need in-person, online, premium, replay or gift access and which sales or sponsor touchpoint you have in mind. We agree crew, equipment, rehearsal, recording, post-production and access based on these. Reach, sales or conversions are not guaranteed."
           ]
         ],
         "de": [
           [
             "Wie unterscheidet sich die Übertragung einer Veranstaltung von einer Produktpräsentation?",
-            "Durch die Übertragung einer Veranstaltung können auch Menschen, die nicht persönlich dabei sind, das Programm und die Vorträge erleben. Live-Commerce präsentiert ein Produkt oder eine Dienstleistung: Livefragen, Moderation sowie Shop- oder Buchungslinks sind möglich, soweit die Plattform dies unterstützt."
+            "Durch die Übertragung einer Veranstaltung können auch Menschen, die nicht persönlich dabei sind, das Programm und die Vorträge erleben. Neben dem Ticket vor Ort können ein Online-Zugang, Premium-Zugang, späteres Replay-Ticket oder Geschenkzugang geplant werden, sofern Ticket- und Videosystem dies unterstützen. Live-Commerce präsentiert ein Produkt oder eine Dienstleistung: Livefragen, Moderation sowie Shop- oder Buchungslinks und Messpunkte sind möglich, soweit die Plattform dies unterstützt."
           ],
           [
             "Welche Voraussetzungen müssen wir vor der Sendung prüfen?",
-            "Wir prüfen Ort, Internet, Ton, Präsentation, Kamerabedarf, Plattform, Zugang und Ablauf. Erwartungen und technische Machbarkeit werden vorab abgestimmt. Probe, Ausweichlösung, Bild-/Tonbedingungen und Zugänge werden passend zu Ort und Plattform im Angebot definiert."
+            "Wir prüfen Ort, Internet, Ton, Licht, Präsentation, Kamerabedarf, Plattform, Zugang und Ablauf. Für ein hochwertiges, TV-artiges Erlebnis können Mehrkamera-Regie, klarer Mikrofonton, Markengrafik, Untertitel, Moderation und Probe eingeplant werden. Ausweichlösung und technische Zuständigkeiten werden passend zu Ort und Plattform im Angebot definiert."
           ],
           [
             "Kann das Publikum die Sendung auf mehreren Plattformen verfolgen und Fragen stellen?",
-            "Möglich, wenn die Plattformen kompatibel sind, Zugänge vorliegen und die Moderation abgestimmt ist. Plattformregeln, Zuschauerrechte und Moderation werden vorab geprüft. Parallele Streams zur eigenen Website, YouTube oder Facebook, Publikumsfragen und eingeblendete Links hängen von Kompatibilität und Berechtigungen ab."
+            "Möglich, wenn die Plattformen kompatibel sind, Zugänge vorliegen und die Moderation abgestimmt ist. Parallele Streams zur eigenen Website, YouTube oder Facebook, Publikumsfragen, eingeblendete Links, Moderation und unterschiedliche Zugangsstufen hängen von Kompatibilität und Berechtigungen ab. Einheitliches Bild und klarer Ton unterstützen dabei einen professionellen Markenauftritt."
           ],
           [
             "Kann man die Sendung später erneut ansehen?",
-            "Aufzeichnung, Schnitt, Zugang und Weitergabe werden separat vereinbart. Nutzung der Teilnehmer- und Präsentationsmaterialien klären wir vorab."
+            "Ja, sofern Aufzeichnung, Rechte und Plattform dies erlauben. Die vollständige Sendung kann als Replay-Zugang oder eigenes Replay-Ticket, in Kapiteln, kurzen Social-Clips, Presseausschnitten oder Lerneinheiten weiterverwendet werden. Zugangszeitraum, Geschenkzugang, Schnitt und Weitergabe klären wir vorab."
           ],
           [
             "Was soll ich Ihnen mitteilen, damit wir die Übertragung planen können?",
-            "Programm, Zeitpunkt, Ort, Größe des Onlinepublikums und geplante Plattform sind unsere ersten fünf Fragen. Umfang, Team, Technik und Aufzeichnung stimmen wir danach ab. Kampagnenmessung oder Strategie nach der Sendung kann gesondert angefragt werden; Reichweite, Umsatz oder Konversionen werden nicht garantiert."
+            "Programm, Zeitpunkt, Ort, Größe des Onlinepublikums und geplante Plattform sind unsere ersten fünf Fragen. Teilen Sie uns zusätzlich mit, ob Sie Zugang vor Ort, online, Premium, Replay oder als Geschenk benötigen und welchen Verkaufs- oder Sponsorenpunkt Sie planen. Umfang, Team, Technik, Probe, Aufzeichnung, Nachbearbeitung und Zugang stimmen wir danach ab. Reichweite, Umsatz oder Konversionen werden nicht garantiert."
           ]
         ]
       }
@@ -875,9 +878,9 @@
       "year": 2011,
       "title": "Monster Fridge Festival",
       "role": {
-        "hu": "A Monster Fridge Festival hivatalos rendezvényfotósai voltunk. Az eseményről korabeli filmünk is fennmaradt.",
-        "en": "We were the official event photographers at the Monster Fridge Festival. Our film from the event is also available.",
-        "de": "Beim Monster Fridge Festival waren wir die offiziellen Eventfotografen. Auch unser damaliger Film ist erhalten."
+        "hu": "A Monster Fridge Festival hivatalos rendezvényfotósai voltunk. A teljes online marketingstratégiát és kommunikációt is mi készítettük, a sajtó számára fotókat, videókat, werkanyagokat és interjúkat adtunk át. Az eseményről korabeli filmünk is fennmaradt.",
+        "en": "We were the official event photographers at the Monster Fridge Festival. We also created the complete online marketing strategy and communication, supplying the press with photographs, videos, behind-the-scenes material and interviews. Our film from the event is also available.",
+        "de": "Beim Monster Fridge Festival waren wir die offiziellen Eventfotografen. Wir entwickelten außerdem die vollständige Online-Marketingstrategie und Kommunikation und stellten der Presse Fotos, Videos, Behind-the-Scenes-Material und Interviews bereit. Auch unser damaliger Film ist erhalten."
       },
       "links": [
         [
@@ -917,9 +920,9 @@
       "year": 2011,
       "title": "Snowattack",
       "role": {
-        "hu": "A Snowattack rendezvénysorozat hivatalos fotósai voltunk. A korábbi évek képei és filmjei mellett a 2019-es felvétel is megtekinthető.",
-        "en": "We worked as official photographers at Snowattack. Alongside material from earlier years, the 2019 recording is also available.",
-        "de": "Bei Snowattack waren wir als offizielle Fotografen tätig. Neben Aufnahmen aus früheren Jahren ist auch der Film von 2019 zu sehen."
+        "hu": "A Snowattack és a snowboard fesztivál folyamatos tartalomgyártásában vettünk részt. A helyszíni fotókat, videókat és promóanyagokat a kommunikáció ritmusához igazítottuk. A korábbi évek képei és filmjei mellett a 2019-es felvétel is megtekinthető.",
+        "en": "We produced ongoing content for Snowattack and its snowboard festival. Photography, video and promotional materials were prepared to match the rhythm of the communication. Alongside material from earlier years, the 2019 recording is also available.",
+        "de": "Wir produzierten kontinuierlich Inhalte für Snowattack und das Snowboard-Festival. Fotos, Videos und Werbematerialien wurden auf den Rhythmus der Kommunikation abgestimmt. Neben Aufnahmen aus früheren Jahren ist auch der Film von 2019 zu sehen."
       },
       "links": [
         [
@@ -940,9 +943,9 @@
       "year": 2011,
       "title": "96.4 Roxy",
       "role": {
-        "hu": "2010 és 2011 között a 96.4 Roxy Rádió stábját és rendezvényeit fotóztuk.",
-        "en": "In 2010 and 2011, we photographed the radio team and events of 96.4 Roxy.",
-        "de": "2010 und 2011 fotografierten wir das Radioteam und Veranstaltungen von 96.4 Roxy."
+        "hu": "2010 és 2011 között a 96.4 Roxy Rádió stábját és rendezvényeit fotóztuk, partyfotókat, videókat és promóanyagokat készítettünk gyors közlésre. Bánhalmi Norbert alapítói visszaemlékezése szerint a stúdió itt készítette Magyarország első élő streaming megoldását, még az Ustream korszakában.",
+        "en": "In 2010 and 2011, we photographed the radio team and events of 96.4 Roxy, producing party photographs, videos and promotional materials for fast publication. According to founder Norbert Bánhalmi’s account, the studio produced Hungary’s first live-streaming solution there, during the Ustream era.",
+        "de": "2010 und 2011 fotografierten wir das Radioteam und Veranstaltungen von 96.4 Roxy und produzierten Partyfotos, Videos und Werbematerialien zur schnellen Veröffentlichung. Nach der Erinnerung des Gründers Norbert Bánhalmi entwickelte das Studio dort Ungarns erste Livestreaming-Lösung – noch in der Ustream-Ära."
       },
       "links": [
         [
@@ -959,9 +962,9 @@
       "year": 2011,
       "title": "RiseFM",
       "role": {
-        "hu": "2009 és 2011 között a RiseFM műsorvezetőit és rendezvényeit fotóztuk.",
-        "en": "From 2009 to 2011, we photographed the presenters and events of RiseFM.",
-        "de": "Von 2009 bis 2011 fotografierten wir Moderatoren und Veranstaltungen von RiseFM."
+        "hu": "2009 és 2011 között a RiseFM műsorvezetőit és rendezvényeit fotóztuk, partyfotókat, videókat és promóanyagokat készítettünk azonnali közlésre.",
+        "en": "From 2009 to 2011, we photographed the presenters and events of RiseFM, producing party photographs, videos and promotional materials for immediate publication.",
+        "de": "Von 2009 bis 2011 fotografierten wir Moderatoren und Veranstaltungen von RiseFM und produzierten Partyfotos, Videos und Werbematerialien zur sofortigen Veröffentlichung."
       },
       "links": [
         [
@@ -1366,19 +1369,19 @@
         "de": "Nicht alle können persönlich dabei sein. Wie können sie die Veranstaltung live mit verständlichem Bild und Ton verfolgen?"
       },
       "approach": {
-        "hu": "Élő közvetítésnél először a távoli nézők helyzetéből indulunk ki. Budapestről egész Magyarországon vállalati eseményhez, konferenciához, webináriumhoz vagy élő termékbemutatóhoz egyeztetjük a képet, hangot, prezentációt és platformot. A helyszín, internetkapcsolat és próba alapján tervezzük a többkamerás adást; az utólagos rögzítés külön tétel.",
-        "en": "For live streaming we start with the remote viewer’s experience. From Budapest, throughout Hungary, we agree the picture, sound, presentation and platform for corporate events, conferences, webinars or live product presentations. Multicamera broadcasts are planned around the venue, internet connection and rehearsal; recordings are agreed separately.",
-        "de": "Bei einer Liveübertragung beginnen wir mit der Perspektive des entfernten Publikums. Von Budapest aus in ganz Ungarn stimmen wir Bild, Ton, Präsentation und Plattform für Firmenveranstaltungen, Konferenzen, Webinare oder Live-Produktpräsentationen ab. Mehrkameraübertragungen planen wir nach Veranstaltungsort, Internetverbindung und Probe; Aufzeichnungen werden gesondert vereinbart."
+        "hu": "A prémium live streaminget nem egy webkamerás adásként, hanem önálló műsorélményként tervezzük. Budapestről egész Magyarországon vállalati eseményhez, konferenciához, webináriumhoz, kulturális programhoz vagy élő termékbemutatóhoz egyeztetjük a képet, hangot, prezentációt, moderációt és platformot. A helyszíni jegy mellett online nézői jegy, prémium hozzáférés, későbbi visszanézési jegy vagy ajándék hozzáférés is kialakítható, ha a választott jegy- és videórendszer támogatja. A többkamerás adást, próba- és tartalék megoldásokat a helyszín, a program és a nézői út alapján tervezzük.",
+        "en": "We design premium live streaming as a complete programme experience, not as a webcam feed. From Budapest, throughout Hungary, we plan the picture, sound, presentations, moderation and platform for corporate events, conferences, webinars, cultural programmes or live product presentations. Alongside in-person tickets, online viewing tickets, premium access, later replay tickets or gift access can be planned when supported by the selected ticketing and video systems. Multicamera production, rehearsal and contingency arrangements follow the venue, programme and viewer journey.",
+        "de": "Wir planen Premium-Livestreaming als vollständiges Sendungserlebnis und nicht als Webcam-Übertragung. Von Budapest aus in ganz Ungarn stimmen wir Bild, Ton, Präsentationen, Moderation und Plattform für Firmenveranstaltungen, Konferenzen, Webinare, Kulturprogramme oder Live-Produktpräsentationen ab. Neben Tickets vor Ort können Online-Zugänge, Premium-Zugänge, spätere Replay-Tickets oder Geschenkzugänge geplant werden, sofern Ticket- und Videosystem dies unterstützen. Mehrkamera-Produktion, Probe und Ausweichlösungen richten sich nach Location, Programm und Zuschauerweg."
       },
       "audience": {
-        "hu": "Konferenciák, vállalati tájékoztatók, webináriumok, képzések és élő termékbemutatók szervezőinek.",
-        "en": "For organisers of conferences, corporate briefings, webinars, training sessions and live product presentations.",
-        "de": "Für Veranstalter von Konferenzen, Unternehmensinformationen, Webinaren, Schulungen und Live-Produktpräsentationen."
+        "hu": "Konferenciák, vállalati tájékoztatók, kulturális és színházi programok, fesztiválok, webináriumok, képzések, sport- és közösségi események, valamint élő termékbemutatók szervezőinek.",
+        "en": "For organisers of conferences, corporate briefings, cultural and theatre programmes, festivals, webinars, training sessions, sports and community events, and live product presentations.",
+        "de": "Für Veranstalter von Konferenzen, Unternehmensinformationen, Kultur- und Theaterprogrammen, Festivals, Webinaren, Schulungen, Sport- und Community-Events sowie Live-Produktpräsentationen."
       },
       "outcome": {
-        "hu": "Az egyeztetett platformon az élő adás; felvétel, kameránkénti anyag vagy további feldolgozás csak a megállapodás szerint.",
-        "en": "A live broadcast on the agreed platform; recordings, individual camera feeds or further editing according to the agreed scope.",
-        "de": "Liveübertragung auf der vereinbarten Plattform; Aufzeichnungen, einzelne Kamerasignale oder weitere Bearbeitung gemäß Vereinbarung."
+        "hu": "Az egyeztetett platformon a prémium élő adás; a hozzáférési modell, a felvétel, a visszanézhető változat, a rövid kivágatok, a kameránkénti anyag és a további feldolgozás a megállapodott kör szerint.",
+        "en": "A premium live broadcast on the agreed platform; access model, recording, replay version, short excerpts, individual camera feeds and further editing according to the agreed scope.",
+        "de": "Eine hochwertige Liveübertragung auf der vereinbarten Plattform; Zugangssystem, Aufzeichnung, Replay-Version, Kurzclips, einzelne Kamerasignale und weitere Bearbeitung gemäß Vereinbarung."
       },
       "next": {
         "hu": "Öt információval már elindulhatunk.",
@@ -1962,13 +1965,19 @@
     },
     "stream": {
       "hu": [
-        "A terem hangja, a prezentáció és az online kérdések eltérő technikai feladatok; a próbát és a szükséges megoldásokat a helyszín és a platform szerint egyeztetjük."
+        "A terem hangja, a prezentáció és az online kérdések eltérő technikai feladatok; a próbát és a szükséges megoldásokat a helyszín és a platform szerint egyeztetjük.",
+        "A helyszíni jegy, az online nézői jegy, a prémium vagy VIP-hozzáférés, a visszanézési jegy és az ajándék hozzáférés külön értékesítési út lehet, ha a választott rendszer támogatja.",
+        "A többkamerás képi váltás, a tiszta hang, az arculati grafika és a felkészült moderáció a közvetítés szakmai színvonalát és a márka megjelenését is emelheti."
       ],
       "en": [
-        "Room audio, presentation feeds and online questions are distinct technical tasks; rehearsal and solutions depend on venue and platform."
+        "Room audio, presentation feeds and online questions are distinct technical tasks; rehearsal and solutions depend on venue and platform.",
+        "In-person tickets, online viewing tickets, premium or VIP access, replay tickets and gift access can become separate sales paths when the selected system supports them.",
+        "Multicamera switching, clean sound, brand graphics and prepared moderation can raise the production standard and strengthen the brand presentation."
       ],
       "de": [
-        "Saalton, Präsentation und Online-Fragen sind unterschiedliche technische Aufgaben; Probe und Lösungen hängen von Ort und Plattform ab."
+        "Saalton, Präsentation und Online-Fragen sind unterschiedliche technische Aufgaben; Probe und Lösungen hängen von Ort und Plattform ab.",
+        "Tickets vor Ort, Online-Zugänge, Premium- oder VIP-Zugänge, Replay-Tickets und Geschenkzugänge können bei entsprechender Systemunterstützung eigene Verkaufswege bilden.",
+        "Mehrkamera-Regie, klarer Ton, Markengrafik und vorbereitete Moderation können Produktionsstandard und Markenauftritt stärken."
       ]
     }
   },

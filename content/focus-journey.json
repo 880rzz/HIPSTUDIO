@@ -74,14 +74,14 @@
     },
     "stream": {
       "title": {
-        "hu": "Élő közvetítés és live streaming Budapest · országosan",
-        "en": "Live event streaming Budapest · Hungary",
-        "de": "Liveübertragung und Livestreaming Budapest · Ungarn"
+        "hu": "Prémium live streaming Budapest · élő közvetítés",
+        "en": "Premium live streaming Budapest · TV-style event broadcast",
+        "de": "Premium-Livestreaming Budapest · TV-artige Liveübertragung"
       },
       "description": {
-        "hu": "Élő rendezvényközvetítés, konferencia, webinárium, hibrid esemény és live commerce Budapestről országosan. Többkamerás adás egyeztetve.",
-        "en": "Live event streaming, conferences, webinars, hybrid events and live commerce from Budapest throughout Hungary. Agreed multicamera production.",
-        "de": "Liveübertragung von Events, Konferenzen, Webinaren, hybriden Veranstaltungen und Live Commerce von Budapest aus in ganz Ungarn. Mehrkameraproduktion nach Absprache."
+        "hu": "Prémium, TV-jellegű live streaming Budapest, Magyarország: konferencia, hibrid esemény, webinar és live commerce online vagy helyszíni jeggyel, replay-hozzáféréssel.",
+        "en": "Premium, TV-style live streaming Budapest, Hungary: conferences, hybrid events, webinars and live commerce with online or in-person tickets and replay access.",
+        "de": "Premium-Livestreaming Budapest, Ungarn: Konferenzen, hybride Events, Webinare und Live-Commerce mit Online-, Vor-Ort- und Replay-Zugang."
       }
     },
     "private": {

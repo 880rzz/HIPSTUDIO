@@ -51,7 +51,7 @@ try{
    assert.equal(await page.locator('.hs-header .hs-brand-lockup small').count(),0);
    const compactHeader=await page.locator('.hs-header').evaluate(n=>{const q=s=>n.querySelector(s),box=q('.hs-header-wordmark').getBoundingClientRect(),a=q('.hs-head-actions').getBoundingClientRect();return {compact:n.querySelector('.hs-header-details')===null,height:n.getBoundingClientRect().height,oneRow:box.right<=a.left+1&&Math.abs((box.top+box.bottom-a.top-a.bottom)/2)<2,targets:[...n.querySelectorAll('.hs-langs a,.hs-menu-open')].every(x=>{const r=x.getBoundingClientRect();return r.width>=43.5&&r.height>=43.5})};});
    if(width<=850){assert.ok(compactHeader.compact&&compactHeader.height<=65&&compactHeader.oneRow&&compactHeader.targets,JSON.stringify({route,width,compactHeader}));}
-   else{assert.equal(compactHeader.compact,true);assert.ok(await page.locator('.hs-header .hs-header-wordmark').evaluate(n=>{const r=n.getBoundingClientRect(),a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return r.right<=a.left+1&&r.scrollWidth<=r.width+1;}),`Compact wordmark must fit without header overlap: ${route} @ ${width}`);}
+   else{assert.equal(compactHeader.compact,true);const compactFit=await page.locator('.hs-header .hs-header-wordmark').evaluate(n=>{const r=n.getBoundingClientRect(),a=document.querySelector('.hs-header .hs-head-actions').getBoundingClientRect();return {fits:r.right<=a.left+1,scrollWidth:n.scrollWidth,width:r.width,left:r.left,right:r.right,actionsLeft:a.left};});assert.ok(compactFit.fits&&compactFit.scrollWidth<=compactFit.width+1,`Compact wordmark must fit without header overlap: ${route} @ ${width} ${JSON.stringify(compactFit)}`);}
    if(key==='production'){assert.equal(await page.locator('main img').count(),1);assert.equal(await page.locator('[data-production-illustration]').count(),1);assert.equal(await page.locator('[data-depth-card]').count(),5);}
    if(key==='stream')assert.equal(await page.locator('[data-depth-card]').count(),4);
    if(expected.length>15&&!isReference)assert.ok(await page.locator('.hs-more-portfolio').evaluate(n=>{
@@ -105,7 +105,7 @@ try{
    assert.equal(palette.footer,'rgb(255, 255, 255)');
    const toggle=page.locator('[data-hs-menu-open]');await toggle.click();
    assert.equal(await page.locator('#hs-menu').evaluate(n=>n.open),true);
-   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services));
+   assert.deepEqual(await page.locator('#hs-menu nav').first().locator('[data-menu-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.menuDestination)),c.homeNeeds.flatMap(n=>n.services).concat('contact'));
    assert.equal(await page.locator('#services [data-service]').count(),6);
    assert.equal(await page.locator('#services [data-client-need]').count(),6);
    assert.deepEqual(await page.locator('#services [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard)),c.serviceGroups);
@@ -139,7 +139,7 @@ try{
      await page.waitForLoadState('domcontentloaded');
      assert.equal(new URL(page.url()).pathname,prefix+c.routes[key][lang]);
      const nav=page.locator('.hs-section-nav').first();
-     assert.equal(await nav.locator('a').count(),5);
+     assert.equal(await nav.locator('a').count(),6);
      const folds=page.locator('[data-service-decision]');
      assert.deepEqual(await folds.evaluateAll(ns=>ns.map(n=>[n.dataset.serviceDecision,n.open])),[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
      // Every decision is independently keyboard-operable and its expanded content fits.

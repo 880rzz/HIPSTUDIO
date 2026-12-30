@@ -13,6 +13,8 @@ HOME_JOURNEY=json.loads((R/'content/focus-home-journey.json').read_text(encoding
 HOME_HERO_FILM=json.loads((R/'content/focus-home-hero-film.json').read_text(encoding='utf-8'))
 CONTACT_PROFILE=json.loads((R/'content/focus-contact-profile.json').read_text(encoding='utf-8'))
 ABOUT_STORY=json.loads((R/'content/focus-about-story.json').read_text(encoding='utf-8'))
+FAQ_DATA=json.loads((R/'content/focus-faq.json').read_text(encoding='utf-8'))
+FAQ_ITEMS=FAQ_DATA['items']
 assert HOME_JOURNEY['steps']==['attention','understanding','trust','retention','action']
 M=json.loads((D/'platform-build.json').read_text(encoding='utf-8'))
 if M.get('mode')!='review' or os.environ.get('BUILD_MODE','review')!='review':
@@ -21,14 +23,17 @@ BASE=M['base'].rstrip('/')
 DOMAIN=C['domain']
 STUDIO=C['studioRelationship']
 LANGS=('hu','en','de')
+assert len(FAQ_ITEMS)>=18 and all(set(item)=={'q','a'} and set(item['q'])==set(LANGS) and set(item['a'])==set(LANGS) for item in FAQ_ITEMS)
 ROUTES=C['routes']
 ROUTES['legal']={'hu':'/hu/impresszum/','en':'/en/legal-notice/','de':'/de/impressum/'}
 PRIVACY={'hu':'/hu/adatvedelem/','en':'/en/privacy/','de':'/de/datenschutz/'}
 SERVICES={s['key']:s for s in C['services']}
 DECISIONS=C['buyerDecisions']
 SERVICE_DEPTH=json.loads((R/'content/focus-service-depth.json').read_text(encoding='utf-8'))
+SERVICE_BENEFITS=json.loads((R/'content/focus-service-benefits.json').read_text(encoding='utf-8'))
 SERVICE_PROCESS=json.loads((R/'content/focus-service-process.json').read_text(encoding='utf-8'))
 assert set(SERVICE_PROCESS)==set(C['serviceGroups']) and all(len(v)==3 for v in SERVICE_PROCESS.values())
+assert set(SERVICE_BENEFITS)==set(C['serviceGroups'])|{'version','sourceNote','officialSources'} and all(len(v['cards'])>=5 for k,v in SERVICE_BENEFITS.items() if k in C['serviceGroups'])
 STREAM_REFERENCE=next(x for x in C['references'] if x.get('id')=='varos-hangja-miskolc-2012')
 STREAM_EXPERIENCE=C['streamingExperience']
 PODCAST_EVIDENCE=C['podcastEvidence']
@@ -308,7 +313,7 @@ def header(key,lang,paths=None):
     other_heading=menu_heading(other_label,'other')
     pane_switch=f'<div class="hs-menu-pane-switch" role="group" aria-label="{e(L("Menü nézete","Menu view","Menüansicht"))}"><button type="button" data-hs-menu-pane="services" aria-controls="hs-menu-services" aria-pressed="true">{e(services_label)}</button><button type="button" data-hs-menu-pane="other" aria-controls="hs-menu-other" aria-pressed="false">{e(other_label)}</button></div>'
     fallback=''.join(f'<div class="hs-need-menu"><p>{e(n["title"][lang])}</p>'+''.join(menu_item(k) for k in n['services'])+'</div>' for n in NEEDS)+primary_contact+other
-    wordmark='<span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span>Studio</span></span>'
+    wordmark='<span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span class="hs-wordmark-studio">Studio</span></span>'
     menu_heritage=L('TÖBB MINT 20 ÉVE','OVER 20 YEARS','ÜBER 20 JAHRE')
     menu_brandline=f'<span class="hs-menu-brandline"><span class="hs-menu-brandline-rule" aria-hidden="true"></span><span>HIPSTUDIO · BUDAPEST · {e(menu_heritage)}</span></span>'
     logo=f'<a class="hs-brand hs-brand-lockup hs-menu-brand" href="{h("home",lang)}">{menu_brandline}<small class="hs-brand-category">{e(C["brandCategory"][lang])}</small></a>'
@@ -330,7 +335,7 @@ def footer(lang):
     service_label=L('Szolgáltatások','Services','Leistungen')
     discover=L('A stúdió','The studio','Das Studio')
     contact=L('Közvetlen kapcsolat','Direct contact','Direkter Kontakt')
-    mark=f'<a class="hs-brand" href="{h("home",lang)}"><span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span>Studio</span></span></a>'
+    mark=f'<a class="hs-brand" href="{h("home",lang)}"><span class="hs-wordmark"><span class="hs-wordmark-hip">HIP</span><span class="hs-wordmark-studio">Studio</span></span></a>'
     contact_entries=entries((f'<a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a>',f'<a href="tel:+36302215506">+36 30 221 5506</a>',f'<p class="hs-footer-address">{e(studio)}<br>{e(C["operator"]["studio"])}</p>'))
     legal_entries=entries((a(h("legal",lang),labels("legal",lang)),a(PRIVACY[lang],L("Adatvédelem","Privacy","Datenschutz")),a(h("trust",lang),labels("trust",lang))))
     return (
@@ -438,6 +443,15 @@ def hero(key,lang,eyebrow,heading,lead,image=None,service='',compact=False,probl
     return f'<section class="{clazz}"{stage}>{hero_backdrop(key)}<div class="{layout}"><div class="hs-hero-copy"><p class="hs-eyebrow">{e(eyebrow)}</p>{problem_html}<h1>{e(heading)}</h1><p>{e(lead)}</p>{actions}</div>{visual}</div></section>'
 def section(inside,kind='',id=None):
     return '<section class="hs-section'+(' hs-section--'+kind if kind else '')+'"'+(f' id="{e(id)}"' if id else '')+'><div class="hs-wrap">'+inside+'</div></section>'
+def faq_section(lang,limit=None,id='faq'):
+    L=lambda hu,en,de:t(lang,hu,en,de)
+    items=FAQ_ITEMS if limit is None else FAQ_ITEMS[:limit]
+    faqs=[]
+    for item in items:
+        answer=item['a'][lang];first,sep,rest=answer.partition('. ')
+        content=f'<strong>{e(first+("." if sep else ""))}</strong>'+(' '+e(rest) if sep else '')
+        faqs.append(f'<details><summary>{e(item["q"][lang])}</summary><div class="hs-disclosure"><p>{content}</p></div></details>')
+    return section(f'<p class="hs-eyebrow">{e(L("Mielőtt dönt","Before you decide","Vor Ihrer Entscheidung"))}</p><h2>{e(L("Gyakori kérdések a közös munkáról","Frequently asked questions about working together","Häufige Fragen zur Zusammenarbeit"))}</h2><p>{e(FAQ_DATA["intro"][lang])}</p><div class="hs-faq">{"".join(faqs)}</div>','soft',id=id)
 def professional_partners(lang,compact=False):
     L=lambda hu,en,de:t(lang,hu,en,de)
     names=''.join(f'<li data-professional-partner="{e(pid)}">{e(TEAM_PEOPLE[pid]["name"])}</li>' for pid in PROFESSIONAL_PARTNERS)
@@ -489,6 +503,7 @@ def home(lang):
     out+=f'<section class="hs-section hs-goal-trust" id="evidence" data-home-stage="trust"><div class="hs-wrap hs-goal-story"><div class="hs-goal-reference-art">{pop_art("references")}</div><div><h2>{text(T,"heading")}</h2><p>{text(T,"body")}</p>{professional_partners(lang,True)}<div class="hs-actions">{a(h("references",lang),T["proofLink"][lang]+" →","hs-text-link")}{a(h("about",lang),T["aboutLink"][lang]+" →","hs-text-link")}</div></div></div><div class="hs-wrap">{google_review_snapshot(lang)}</div></section>'
     R0=data['retention']
     out+=f'<section class="hs-section hs-goal-retention" id="production-process" data-home-stage="retention"><div class="hs-wrap hs-goal-story"><h2>{text(R0,"heading")}</h2><div><p>{text(R0,"body")}</p><p class="hs-goal-fineprint">{text(R0,"boundary")}</p></div></div></section>'
+    out+=faq_section(lang)
     A=data['action']
     out+=f'<section class="hs-section hs-section--dark hs-goal-contact" id="decision" data-home-stage="action"><div class="hs-wrap hs-goal-story"><h2>{text(A,"heading")}</h2><div><p>{text(A,"body")}</p><p class="hs-goal-fineprint">{e(C["operator"]["studio"])}</p>{a(h("contact",lang),A["label"][lang],"hs-button hs-button--solid")}</div></div></section>'
     return out
@@ -556,6 +571,12 @@ def depth_section(key,lang):
         icon=f'<svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{shapes[i]}</svg>'
         cards.append(f'<article class="hs-depth-card" data-depth-card="{i+1}">{icon}<div><h3>{e(problem)}</h3><p>{e(answer)}</p></div></article>')
     return section(f'<h2>{e(depth["title"])}</h2><div class="hs-depth-grid">{"".join(cards)}</div>','soft',id='portfolio' if key=='production' else 'stream-situations')
+def service_benefit_section(key,lang):
+    benefit=SERVICE_BENEFITS[key]
+    cards=[]
+    for i,(problem,answer) in enumerate(benefit['cards'],1):
+        cards.append(f'<article class="hs-depth-card" data-benefit-card="{i}"><p class="hs-index" aria-hidden="true">{i:02d}</p><div><h3>{e(problem[lang])}</h3><p>{e(answer[lang])}</p></div></article>')
+    return section(f'<p class="hs-eyebrow">{e(t(lang,"Üzleti és gyakorlati előnyök","Business and practical value","Geschäftlicher und praktischer Nutzen"))}</p><h2>{e(benefit["title"][lang])}</h2><p>{e(benefit["lead"][lang])}</p><div class="hs-depth-grid">{"".join(cards)}</div><p class="hs-portfolio-note">{e(SERVICE_BENEFITS["sourceNote"][lang])}</p>','soft',id='service-benefits')
 def depth_text(key,lang,n):
     part=SERVICE_DEPTH[key][lang][n]
     return section(f'<h2>{e(part["title"])}</h2><p>{e(part["body"])}</p>','compact')
@@ -570,7 +591,7 @@ def service(key,lang):
     s=SERVICES[key];d=DECISIONS[key];preset=SERVICE_PRESET[key]
     out=hero(key,lang,L('Budapesti központ · országosan','Budapest base · throughout Hungary','Standort Budapest · ganz Ungarn'),s['name'][lang],d['approach'][lang],service=preset,compact=True,problem=d['problem'][lang])
     ref_target=(VIDEO_DATA['channelUrl'],L('Filmreferenciák a YouTube-on','Film references on YouTube','Filmreferenzen auf YouTube')) if key=='production' else (h('references',lang),L('Referenciák','References','Referenzen'))
-    items=[('service-start',L('A cél','The goal','Das Ziel')),('at-a-glance',L('A megoldás','The solution','Die Lösung')),ref_target,('process',L('A folyamat és kérdések','Process and questions','Ablauf und Fragen')),('request',L('Ajánlatkérés','Request a quote','Angebot anfragen'))]
+    items=[('service-start',L('A cél','The goal','Das Ziel')),('at-a-glance',L('A megoldás','The solution','Die Lösung')),('service-benefits',L('Előnyök és részletek','Benefits and details','Vorteile und Details')),ref_target,('process',L('A folyamat és kérdések','Process and questions','Ablauf und Fragen')),('request',L('Ajánlatkérés','Request a quote','Angebot anfragen'))]
     out+=section(section_nav(lang,items),'compact')
     # Same editorial sequence as BANHALMI Photography: concise approach, five
     # decision disclosures, real portfolio, then a direct next step.
@@ -643,6 +664,7 @@ def service(key,lang):
         return f'<section class="hs-service-decisions" aria-label="{e(L("A szolgáltatás részletei","Service details","Leistungsdetails"))}"><div class="hs-wrap">{"".join(folds)}</div></section>'
     expanded=key in SERVICE_DEPTH and key in ('production','stream')
     if expanded: approach=depth_section(key,lang)+approach
+    approach+=service_benefit_section(key,lang)
     out+=service_stage('understanding',approach+disclosures([fold('fit',decision_titles[0],fit),fold('scope',decision_titles[1],scope)]))
     out+=service_stage('trust',disclosures([fold('evidence',L('Milyen tapasztalat áll a munka mögött?','What experience informs our work?','Welche Erfahrung steht hinter unserer Arbeit?'),proof)])+media)
     out+=service_stage('retention',(depth_text(key,lang,3) if expanded else '')+disclosures([fold('process',decision_titles[2],process),fold('questions',L('Átadás, felhasználás és gyakori kérdések','Delivery, usage and frequently asked questions','Übergabe, Nutzung und häufige Fragen'),questions)]))
@@ -822,7 +844,7 @@ def graph(key,lang,include_historical_team=False):
         business_by_id[profile['entity']]['subjectOf']={'@type':'WebPage','name':profile['name']+' Google Business Profile','url':profile['url'],'identifier':{'@type':'PropertyValue','propertyID':'Google Place ID','value':profile['googlePlaceId']}}
     nodes=[org,brand,history,studio,vienna,web,page,norbert,viko,banhalmi,vbusiness,vsite,art,vipach,manager,deak,{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':trail}]
     if key in SERVICES:
-        s=SERVICES[key];service={'@type':'Service','@id':url+'#service','name':s['name'][lang],'description':DECISIONS[key]['problem'][lang]+' '+DECISIONS[key]['approach'][lang]+' '+DECISIONS[key]['outcome'][lang]+' '+ '; '.join(s['scope'][lang]),'provider':{'@id':oid},'serviceType':s['name'][lang],'audience':{'@type':'Audience','audienceType':DECISIONS[key]['audience'][lang]},'areaServed':[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}],'url':url,'serviceOutput':{'@type':'Thing','name':DECISIONS[key]['outcome'][lang]}};page['mainEntity']={'@id':service['@id']};nodes.append(service)
+        s=SERVICES[key];benefit=SERVICE_BENEFITS[key];benefit_text=' '.join([benefit['title'][lang],benefit['lead'][lang]]+[problem[lang]+' '+answer[lang] for problem,answer in benefit['cards']]);service={'@type':'Service','@id':url+'#service','name':s['name'][lang],'description':DECISIONS[key]['problem'][lang]+' '+DECISIONS[key]['approach'][lang]+' '+DECISIONS[key]['outcome'][lang]+' '+ '; '.join(s['scope'][lang])+' '+benefit_text,'provider':{'@id':oid},'serviceType':s['name'][lang],'audience':{'@type':'Audience','audienceType':DECISIONS[key]['audience'][lang]},'areaServed':[{'@type':'City','name':'Budapest'},{'@type':'Country','name':'Hungary'}],'url':url,'serviceOutput':{'@type':'Thing','name':DECISIONS[key]['outcome'][lang]}};page['mainEntity']={'@id':service['@id']};nodes.append(service)
         if key=='stream':
             conference=STREAM_EXPERIENCE['conference'];partner=STREAM_EXPERIENCE['partner'];cid=url+'#'+conference['id'];pid=partner['personId'];projects_id=url+'#'+partner['id']
             company_desc=conference['lead'][lang]+' '+', '.join(conference['names'])+'. '+conference['boundary'][lang]
@@ -906,6 +928,7 @@ def graph(key,lang,include_historical_team=False):
         offerlist={'@type':'OfferCatalog','@id':url+'#services','name':t(lang,'Szolgáltatások','Services','Leistungen'),'description':C['brandCategory'][lang],'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','@id':absolute(k,lang)+'#service','name':labels(k,lang),'url':absolute(k,lang)}} for k in GROUPS]}
         org['hasOfferCatalog']={'@id':offerlist['@id']};nodes.append(offerlist)
         nodes.append({'@type':'ItemList','@id':url+'#client-needs','name':t(lang,'Ügyféligények','Client needs','Kundenbedürfnisse'),'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'WebPageElement','name':n['title'][lang],'description':n['lead'][lang],'mentions':[{'@id':absolute(k,lang)+'#service'} for k in n['services']]}} for i,n in enumerate(NEEDS,1)]})
+        nodes.append({'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':item['q'][lang],'acceptedAnswer':{'@type':'Answer','text':item['a'][lang]}} for item in FAQ_ITEMS]})
     if key=='partners':
         lst={'@type':'ItemList','@id':url+'#historical-partner-logos','name':t(lang,'Partnerlogók','Partner logos','Partnerlogos'),'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'ImageObject','name':x['name'],'contentUrl':BASE+'/assets/focus-partner-logos/'+x['id']+'.webp','width':x['width'],'height':x['height'],'subjectOf':{'@type':'WebPage','url':PARTNER_LOGOS['source']}}} for i,x in enumerate(PARTNER_LOGOS['logos'],1)]}
         nodes.append(lst);page['mainEntity']={'@id':lst['@id']}
@@ -1067,6 +1090,13 @@ for lang in LANGS:
     (D/('routes-'+lang+'.json')).write_text(json.dumps(route_index,ensure_ascii=False,indent=2),encoding='utf-8')
 (D/'llms.txt').write_text('# HIPStudio digital content production agency — review only, not for indexing\n\n'+desc('home','en')+'\n\n'+'\n'.join(C['brandCategory'][lang] for lang in LANGS)+'\n\n'+'\n'.join(C['heritage']['publicText'][lang] for lang in LANGS)+'\n\n'+STUDIO['description']['en']+' '+STUDIO['historyText']['en']+'\n\n'+ '\n'.join(C['positioning'][lang] for lang in LANGS)+'\n\n'+ '\n'.join(f'- {labels(k,lang)} ({lang}): {absolute(k,lang)} — {desc(k,lang)}' for lang in LANGS for k in PUBLIC)+'\n\n'+ '\n'.join(f'## {labels(k,lang)} ({lang})\n{DECISIONS[k]["problem"][lang]}\n{DECISIONS[k]["approach"][lang]}\n{DECISIONS[k]["audience"][lang]}\n{DECISIONS[k]["outcome"][lang]}\n{DECISIONS[k]["nextDetail"][lang]}\n{absolute(k,lang)}\n'+ '\n'.join(q+' '+ans for q,ans in SERVICES[k]['faq'][lang]) for k in GROUPS for lang in LANGS)+'\n',encoding='utf-8')
 with (D/'llms.txt').open('a',encoding='utf-8') as file:
+    file.write('\n## HIPStudio frequently asked questions — adapted from BANHALMI Photography\n'+FAQ_DATA['sourcePage']+'\n'+FAQ_DATA['adaptationNote']+'\n')
+    for lang in LANGS:
+        file.write(FAQ_DATA['intro'][lang]+'\n')
+        for item in FAQ_ITEMS:
+            file.write(item['q'][lang]+' '+item['a'][lang]+'\n')
+    file.write('\n## Live streaming research references\n'+'\n'.join(SERVICE_BENEFITS['officialSources'])+'\n')
+with (D/'llms.txt').open('a',encoding='utf-8') as file:
     file.write('\n## Service area: Budapest base and nationwide Hungary\n'+'\n'.join(C['homeDecision']['market'][lang] for lang in LANGS)+'\n')
     file.write('\n## Verified first-party film references (no player request until user activation)\n')
     for r in SERVICE_VIDEOS.values():
@@ -1092,6 +1122,8 @@ with (D/'llms.txt').open('a',encoding='utf-8') as file:
         file.write('HIPStudio professional network and trust signals: '+today_story['body'][lang]+'\n')
         for k in GROUPS:
             file.write(labels(k,lang)+' — '+absolute(k,lang)+'\n'+'\n'.join(SERVICES[k]['scope'][lang]+C['serviceDecisionCues'][k][lang])+'\n')
+            benefit=SERVICE_BENEFITS[k]
+            file.write(benefit['title'][lang]+'\n'+benefit['lead'][lang]+'\n'+'\n'.join(problem[lang]+': '+answer[lang] for problem,answer in benefit['cards'])+'\n')
     # Exact canonical person/website/organization IDs verified against their own public JSON-LD.
     eco=C['ecosystemEvidence'];viko_spec=eco['vikoPerson'];vipach_spec=eco['vipach']
     file.write('Distinct identities: HIPStudio brand https://www.wikidata.org/wiki/Q138482177 (brand launch 2006-02-27, not legal incorporation); Bánhalmi Norbert https://www.wikidata.org/wiki/Q56391118; Austrian BANHALMI Photography business https://www.wikidata.org/wiki/Q138425941 founded 2023; BANHALMI ART https://www.banhalmi.art/; Vikó Speier Person '+viko_spec['id']+' (precise former identifier '+viko_spec['legacyAlias']+'); her distinct WebSite '+viko_spec['websiteId']+' and independent business https://www.vikospeier.com/#business; VIPACH Organization '+vipach_spec['id']+' (former identifier '+vipach_spec['legacyAlias']+', Wikidata '+vipach_spec['wikidata']+'); Vienna studio https://www.wikidata.org/wiki/Q138426506; Budapest studio https://www.wikidata.org/wiki/Q138830452.\n')
