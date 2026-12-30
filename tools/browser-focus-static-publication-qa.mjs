@@ -545,7 +545,20 @@ try{
     await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
     await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
   }
-  assert.equal(approvedVideoNavigations.length,16);assert.deepEqual(externalRequests,[]);
+  // Repeat the five explicit owner-requested video activations in the other two locales.
+  for(const lang of ['en','de']){
+    for(const {service:key,id} of archiveMedia.videos){
+      await page.goto(origin+cfg.routes[key][lang]);
+      const block=page.locator('[data-hs-video="'+id+'"]');assert.equal(await block.count(),1);assert.equal(await block.locator('iframe').count(),0);
+      assert.equal(await block.locator('a[href="https://www.youtube.com/watch?v='+id+'"]').count(),1);assert.deepEqual(externalRequests,[]);
+      allowVideoActivation=true;const pre=approvedVideoNavigations.length;const playerUrl='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+      await Promise.all([page.waitForRequest(r=>r.url()===playerUrl),block.locator('[data-hs-video-open]').click()]);
+      const iframe=block.locator('iframe');assert.equal(await iframe.count(),1);assert.equal(await iframe.getAttribute('src'),playerUrl);assert.ok(!(await iframe.getAttribute('allow')).includes('autoplay'));
+      await block.frameLocator('iframe').locator('title').textContent();assert.equal(approvedVideoNavigations.length,pre+1);
+      await block.locator('[data-hs-video-close]').click();assert.equal(await block.locator('iframe').count(),0);allowVideoActivation=false;
+    }
+  }
+  assert.equal(approvedVideoNavigations.length,26);assert.deepEqual(externalRequests,[]);
   for(const lang of ['hu','en','de']){
     await page.goto(origin+cfg.routes.production[lang]);allowChannelActivation=true;
     for(const selector of ['.hs-hero-copy','.hs-section-nav']){
