@@ -12,6 +12,8 @@ try{
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
   const externalRequests=[];const approvedArtNavigations=[];const approvedVideoNavigations=[];const approvedChannelNavigations=[];let allowVideoActivation=false;let allowChannelActivation=false;const approvedGoogleNavigations=[];const googleCfg=JSON.parse(await readFile('content/focus-contact-google-link.json','utf8'));
+  let failGoogleEmbed=false;
+  const contactTarget=(lang,key)=>{const service=key==='stream'?'streaming':key==='private'?'portrait':key;const valid=['portrait','brand','event','production','podcast','streaming'].includes(service);return cfg.routes.contact[lang]+(valid?'?service='+service+'&goal=goal-'+(service==='streaming'?'stream':service):'')+'#request';};
   const filmChannel='https://www.youtube.com/@wearehipstudio';
   const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
   const approvedPlayerPaths=new Set(filmVideos.map(record=>'/embed/'+record.id));
@@ -22,7 +24,7 @@ try{
       if(route.request().isNavigationRequest()&&u.origin+u.pathname===googleCfg.endpoint){
         const parent=route.request().frame().parentFrame(),top=parent&&new URL(parent.url()),lang=u.searchParams.get('lang');
         if(!top||top.origin!==origin||top.pathname!==cfg.routes.contact[lang]||!/^[a-f0-9]{32}$/.test(u.searchParams.get('embed')||'')||[...u.searchParams.keys()].some(k=>!['lang','service','goal','embed'].includes(k))){externalRequests.push(u.href);return route.abort();}
-        approvedGoogleNavigations.push({url:u.href,referrer:route.request().headers().referer});const channel=u.searchParams.get('embed');
+        approvedGoogleNavigations.push({url:u.href,referrer:route.request().headers().referer});const channel=u.searchParams.get('embed');if(failGoogleEmbed)return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local unavailable form fixture</title>'});
         const fixture=`<!doctype html><title>Local mock embedded Google contact</title><main hidden inert><label>Mock name<input name="name"></label></main><script>const channel=${JSON.stringify(channel)};const origin=${JSON.stringify(origin)};let active=false;addEventListener('message',e=>{if(active||e.source!==top||e.origin!==origin||e.data?.hipstudioEmbed!=='accept'||e.data.channel!==channel)return;active=true;document.querySelector('main').hidden=false;document.querySelector('main').inert=false;top.postMessage({hipstudioEmbed:'height',channel,height:640},origin)});top.postMessage({hipstudioEmbed:'hello',channel:'wrong'},origin);top.postMessage({hipstudioEmbed:'hello',channel},origin);</script>`;return route.fulfill({contentType:'text/html',body:fixture});}
 
 
@@ -84,10 +86,14 @@ try{
         assert.equal(await footer.locator('.hs-footer-main nav').first().locator('a').count(),6);
         assert.equal(await footer.locator('.hs-footer-main nav').last().locator('a').count(),4);
         assert.equal(await footer.locator('.hs-footer-legal nav a').count(),3);
-        assert.equal(await footer.locator('.hs-footer-contact a[href="mailto:info@hipstudio.hu"]').count(),1);
+        assert.equal(await footer.locator('.hs-footer-contact a[href="mailto:info@hipstudio.hu"]').count(),0);
         assert.equal(await footer.locator('.hs-footer-contact a[href="tel:+36302215506"]').count(),1);
         assert.equal(await footer.locator('.hs-footer-list[role=list]').count(),4);
-        assert.equal(await footer.locator('.hs-footer-dot[aria-hidden=true]').count(),17);
+        assert.equal(await footer.locator('.hs-footer-dot[aria-hidden=true]').count(),16);
+        assert.equal(await page.locator('[data-hs-direct-contact]').count(),key==='contact'?0:1);
+        if(key!=='contact')assert.equal(await page.locator('.hs-direct-form-link').getAttribute('href'),contactTarget(lang,key));
+        if(key!=='privacy')assert.equal(await page.locator('main a[href^="mailto:"]:visible').count(),0);
+        assert.equal(await page.locator('main .hs-button[href^="'+cfg.routes.contact[lang]+'"],main .hs-text-link[href^="'+cfg.routes.contact[lang]+'"],main a[href="#request"]').count(),0);
         assert.equal((await footer.innerText()).match(/2006/g)?.length,1);
         if(key==='home'){
           assert.equal(await page.locator('.hs-goal-year').count(),0);
@@ -142,13 +148,11 @@ try{
           assert.deepEqual(layout.order,[['fit',false],['scope',false],['evidence',false],['process',false],['questions',false]]);
           assert.ok(layout.expanded.every(n=>n.visible&&!n.overflow),JSON.stringify({path,width,layout}));
           assert.deepEqual(await page.locator('main [data-service-stage]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceStage)),['attention','understanding','trust','retention','action']);
-          const service=key==='stream'?'streaming':key;
-          const goal='goal-'+key;
-          const contactHref=cfg.routes.contact[lang]+'?service='+service+'&goal='+goal;
-          const contactLinks=page.locator('main a[data-hs-google-contact]');
-          assert.equal(await contactLinks.count(),googleCfg.ownerPublicationApproved?1:0);
-          if(googleCfg.ownerPublicationApproved){assert.equal(await contactLinks.getAttribute('href'),contactHref);assert.equal(await contactLinks.getAttribute('target'),null);}
-          const disallowed=await page.locator('main a[href]').evaluateAll((anchors,{ref,contactHref,approved})=>anchors.filter(a=>!(a.getAttribute('href').startsWith('#')||a.pathname===ref||a.protocol==='mailto:'||a.protocol==='tel:'||(a.target==='_blank'&&a.origin!==location.origin)||(approved&&a.hasAttribute('data-hs-google-contact')&&a.getAttribute('href')===contactHref&&a.origin===location.origin&&!a.target))).map(a=>a.getAttribute('href')),{ref:cfg.routes.references[lang],contactHref,approved:googleCfg.ownerPublicationApproved});
+          const contactHref=contactTarget(lang,key);
+          assert.equal(await page.locator('main a[data-hs-google-contact],main a[href="#request"],main a[href^="mailto:"],main a[href^="tel:"]').count(),0);
+          assert.equal(await page.locator('.hs-direct-form-link').getAttribute('href'),contactHref);
+          assert.equal(await page.locator('.hs-direct-form-link').getAttribute('target'),null);
+          const disallowed=await page.locator('main a[href]').evaluateAll((anchors,ref)=>anchors.filter(a=>!(a.getAttribute('href').startsWith('#')||a.pathname===ref||(a.target==='_blank'&&a.origin!==location.origin))).map(a=>a.getAttribute('href')),cfg.routes.references[lang]);
           assert.deepEqual(disallowed,[],`Unexpected service navigation: ${path} @ ${width}`);
           const referenceTarget=key==='production'?filmChannel:cfg.routes.references[lang];
           for(const selector of ['.hs-hero-copy','.hs-section-nav']){
@@ -165,9 +169,8 @@ try{
           if(width<=600){const artFit=await page.locator('.hs-service-approach').evaluate(n=>{const r=n.getBoundingClientRect(),a=n.querySelector('.hs-pop-art').getBoundingClientRect();return {width:r.width,artWidth:a.width,artHeight:a.height,contained:a.left>=r.left-1&&a.right<=r.right+1};});assert.ok(artFit.contained&&Math.abs(artFit.width-artFit.artWidth)<2&&Math.abs(artFit.artWidth/artFit.artHeight-1.25)<.02,JSON.stringify({path,width,artFit}));}
           const heroId=cfg.serviceHeroMedia[key].id;
           assert.equal(await page.locator('[data-portfolio-image="'+heroId+'"]').count(),0);
-          assert.ok((await page.locator('[data-hs-direct-contact] .hs-direct-panel a[href*="#request"]').count())===1);
-          assert.equal(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').count(),1);
-          assert.equal(await page.locator('#request a[href="tel:+36302215506"]').count(),1);
+          assert.ok(await page.locator('#request h2').isVisible());
+          assert.equal(await page.locator('#request a[href]').count(),0);
 
         }
         if(key==='about'&&width===390){
@@ -194,14 +197,20 @@ try{
             assert.match(u.searchParams.get('embed'),/^[a-f0-9]{32}$/);
             assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
             assert.equal(await page.locator('[data-google-contact-embed-open],[data-google-contact-primary],a[href^="https://script.google.com/"]').count(),0);
-            assert.equal(await manual.getAttribute('open'),null);assert.equal(await composer.isVisible(),false);
-            await manual.locator('summary').click();assert.ok(await composer.isVisible());
+            assert.equal(await manual.getAttribute('open'),null);assert.equal(await manual.isVisible(),false);assert.equal(await composer.isVisible(),false);
           }
-          await composer.locator('[name=service]').selectOption('portrait');
-          await composer.locator('[name=goal]').selectOption('goal-portrait');
-          assert.equal(await composer.locator('[name=service]').inputValue(),'portrait');
-          assert.equal(await composer.locator('[name=goal]').inputValue(),'goal-portrait');
           if(width===390){
+            if(await panel.count()){
+              failGoogleEmbed=true;await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+              await manual.waitFor({state:'visible',timeout:20000});failGoogleEmbed=false;
+              assert.ok(await panel.locator('[data-google-contact-embed-status]').isVisible());
+              assert.equal(await panel.locator('iframe').count(),0);
+              await manual.locator('summary').click();assert.ok(await composer.isVisible());
+            }
+            await composer.locator('[name=service]').selectOption('portrait');
+            await composer.locator('[name=goal]').selectOption('goal-portrait');
+            assert.equal(await composer.locator('[name=service]').inputValue(),'portrait');
+            assert.equal(await composer.locator('[name=goal]').inputValue(),'goal-portrait');
             await composer.locator('[name=name]').fill('Local QA');
             await composer.locator('[name=email]').fill('local-test@example.invalid');
             await composer.locator('[name=message]').fill('Local draft test only. No sending.');
@@ -215,7 +224,7 @@ try{
             const mailBody=decodeURIComponent(mail);
             assert.ok(mailBody.includes('Local draft test only. No sending.')&&mailBody.includes('local-test@example.invalid'));
           }
-          assert.ok(await page.locator('a[href="mailto:info@hipstudio.hu"]').count());
+          assert.equal(await page.locator('a[href="mailto:info@hipstudio.hu"]:visible').count(),0);
           assert.ok(await page.locator('a[href="tel:+36302215506"]').count());
         }
         renders++;
@@ -234,9 +243,10 @@ try{
       await direct.click();
       const panel=dock.locator('.hs-direct-panel');
       assert.ok(await panel.isVisible());
-      assert.equal(await panel.locator('[href="mailto:info@hipstudio.hu"]').count(),1);
+      assert.equal(await panel.locator('[href^="mailto:"]').count(),0);
       assert.equal(await panel.locator('[href="tel:+36302215506"]').count(),1);
-      assert.equal(await panel.locator('a').count(),3);
+      assert.equal(await panel.locator('a').count(),2);
+      assert.equal(await panel.locator('.hs-direct-form-link').getAttribute('href'),contactTarget(lang,'home'));
       assert.ok(await panel.evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&n.scrollWidth<=n.clientWidth+1;}));
       if(width===390||width===1440){
         const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
@@ -316,9 +326,10 @@ try{
       assert.equal(new URL(page.url()).pathname,cfg.routes.contact[lang]);
       // Service links now open the same local contact page with safe preselection, never a new tab.
       await page.goto(origin+cfg.routes.brand[lang]);
-      const link=page.locator('[data-hs-google-contact]');assert.equal(await link.count(),1);
+      await page.locator('.hs-direct-trigger').click();
+      const link=page.locator('.hs-direct-form-link');assert.equal(await link.count(),1);
       assert.equal(await link.getAttribute('target'),null);
-      const expected=cfg.routes.contact[lang]+'?service=brand&goal=goal-brand';
+      const expected=contactTarget(lang,'brand');
       assert.equal(await link.getAttribute('href'),expected);
       const beforeService=approvedGoogleNavigations.length;
       await link.click();await page.waitForURL(origin+expected);
@@ -328,7 +339,7 @@ try{
     }
     await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('.hs-direct-trigger').click();
-    const dockLink=page.locator('.hs-direct-panel a[href*="#request"]');
+    const dockLink=page.locator('.hs-direct-form-link');
     assert.equal(await dockLink.getAttribute('href'),cfg.routes.contact[lang]+'#request');
     const beforeDockTabs=context.pages().length;
     await dockLink.click();
@@ -443,11 +454,18 @@ try{
   await page.locator('.hs-hero-copy a[href="'+cfg.routes.references.hu+'"]').click();
   assert.equal(new URL(page.url()).pathname,cfg.routes.references.hu);
   await page.goto(origin+cfg.routes.portrait.hu);
-  await page.locator('.hs-hero-copy a[href="#request"]').click();
-  assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
+  assert.equal(await page.locator('main a[href="#request"],main a[href^="mailto:"],main a[href^="tel:"]').count(),0);
   await page.locator('.hs-direct-trigger').click();
-  await page.locator('.hs-direct-panel a[href*="#request"]').click();
-  assert.equal(new URL(page.url()).pathname,cfg.routes.contact.hu);assert.equal(new URL(page.url()).hash,'#request');
+  const portraitDock=page.locator('.hs-direct-form-link');
+  assert.equal(await portraitDock.getAttribute('href'),contactTarget('hu','portrait'));
+  const beforePortraitTabs=context.pages().length;
+  await portraitDock.click();
+  await page.waitForURL(origin+contactTarget('hu','portrait'));
+  const portraitUrl=new URL(page.url());
+  assert.equal(portraitUrl.pathname,cfg.routes.contact.hu);assert.equal(portraitUrl.hash,'#request');
+  assert.equal(portraitUrl.searchParams.get('service'),'portrait');
+  assert.equal(portraitUrl.searchParams.get('goal'),'goal-portrait');
+  assert.equal(context.pages().length,beforePortraitTabs);
   assert.equal(await page.locator('html').getAttribute('lang'),'hu');
   assert.ok(await page.locator('#request').isVisible());
   if(googleCfg.ownerPublicationApproved){
@@ -456,11 +474,13 @@ try{
     const embedded=new URL(await frame.getAttribute('src'));
     assert.equal(embedded.origin+embedded.pathname,googleCfg.endpoint);
     assert.equal(embedded.searchParams.get('lang'),'hu');
+    assert.equal(embedded.searchParams.get('service'),'portrait');
+    assert.equal(embedded.searchParams.get('goal'),'goal-portrait');
     assert.match(embedded.searchParams.get('embed'),/^[a-f0-9]{32}$/);
   }else assert.ok(await page.locator('#request [data-hs-mailto]').isVisible());
   await page.goBack();
-  assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);assert.equal(new URL(page.url()).hash,'#request');
-  assert.ok(await page.locator('#request a[href="mailto:info@hipstudio.hu"]').isVisible());
+  assert.equal(new URL(page.url()).pathname,cfg.routes.portrait.hu);
+  assert.equal(new URL(page.url()).hash,'');
 
   assert.equal(await page.locator('#portfolio > .hs-wrap > .hs-gallery [data-portfolio-image]').count(),15);
   await page.locator('.hs-more-portfolio > summary').click();assert.equal(await page.locator('.hs-more-portfolio').evaluate(n=>n.open),true);

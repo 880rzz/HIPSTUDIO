@@ -610,7 +610,7 @@ for route in F['primaryRoutes']:
         svc=next(x for x in graph if x.get('@type')=='Service')
         assert svc['provider']['@id']==org['@id'] and {x['name'] for x in svc['areaServed']}=={'Budapest','Hungary'}
         faq=next(x for x in graph if x.get('@type')=='FAQPage')
-        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'href="#request"' in html
+        assert len(faq['mainEntity'])==5 and html.count('<details>')==5 and 'id="request"' in html
     if route in C['routes']['contact'].values():
         assert set(a.get('value') for tag,a in p.tags if tag=='option')=={'','portrait','brand','event','production','podcast','streaming','other','goal-portrait','goal-brand','goal-event','goal-production','goal-podcast','goal-stream','goal-other'}
     if route in C['routes']['partners'].values():
@@ -628,7 +628,7 @@ for route in F['primaryRoutes']:
         assert public_examples[lang] in html and no_confidential_gallery[lang] in html
         assert not any(claim in html for claim in ('nem jelenítünk meg intim referenciafotókat','do not display intimate reference photographs','keine intimen Referenzfotografien'))
 
-        assert 'data-service-stage="action"' in html and 'href="mailto:info@hipstudio.hu"' in html and 'href="tel:+36302215506"' in html
+        assert 'data-service-stage="action"' in html and 'id="request"' in html
         assert next(n for n in graph if n.get('@type')=='WebPage')['about']=={'@id':M['base']+C['routes']['portrait'][lang]+'#service'}
     if key=='portrait':
         assert 'id="private-portrait"' in html and 'data-private-gallery' not in html and ART['targets'][lang] in html and 'data-art-handoff' in html
@@ -641,14 +641,15 @@ for route in F['primaryRoutes']:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href==C['routes']['references'][lang] or href.startswith(('#','mailto:','tel:')) or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
+            assert href==C['routes']['references'][lang] or href.startswith('#') or (href.startswith('https://') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','') and 'www.hipstudio.hu/' not in href), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
-        assert 'id="request"' in body and 'mailto:info@hipstudio.hu' in body and 'tel:+36302215506' in body
+        assert 'id="request"' in body and not any(a.get('href','').startswith(('mailto:','tel:')) or a.get('href')=='#request' for tag,a in bp.tags if tag=='a')
 
     if key:
         assert html.count('data-service-pop-art="'+key+'"')==1
         assert 'data-service-evidence="'+key+'"' in html and 'id="process"' in html
-        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','process','request'))
+        assert 'class="hs-section-nav"' in html and all('#'+id in html and 'id="'+id+'"' in html for id in ('service-start','at-a-glance','service-benefits','process'))
+        assert 'id="request"' in html and not any(tag=='a' and attrs.get('href')=='#request' for tag,attrs in bp.tags),route
         assert 'hs-service-contact-info' not in html
         if key=='production':
             channel_links=[attrs for tag,attrs in bp.tags if tag=='a' and attrs.get('href')=='https://www.youtube.com/@wearehipstudio']
@@ -673,7 +674,7 @@ for route in F['primaryRoutes']:
             if key in C['serviceGroups']:
                 assert escape(C['serviceTrust'][lang],quote=True) in html and 'id="evidence"' in html,(route,'trust')
                 assert html.index('data-buyer-decision=') < html.index('class="hs-scenario-grid"') < html.index('id="evidence"') < html.index('id="process"') < html.index('class="hs-faq"') < html.index('id="request"'),route
-            assert 'mailto:info@hipstudio.hu' in html
+            assert 'mailto:info@hipstudio.hu' not in html
             assert '<iframe' not in html
             # Core media and navigation must not rely on the legacy Wix service gallery.
             old_service_source=next((q['source'] for q in C['services'] if q['key']==key),None)
@@ -709,7 +710,7 @@ for lang in ('hu','en','de'):
     other_nav=home.split('<nav id="hs-menu-other"',1)[1].split('</nav>',1)[0]
     assert 'data-menu-destination="contact"' in services_nav and 'data-menu-destination="contact"' not in other_nav
     footer_html=home.split('<footer class="hs-footer">',1)[1].split('</footer>',1)[0]
-    assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==17
+    assert footer_html.count('2006')==1 and footer_html.count('class="hs-footer-dot" aria-hidden="true"')==16 and 'href="mailto:info@hipstudio.hu"' not in footer_html
     assert 'class="hs-goal-year"' not in home
     review=HOME['trust']['reviewSnapshot'];assert (review['rating'],review['ratingScale'],review['reviewCount'],review['checkedDate'])==(5.0,5,241,'2026-12-28')
     assert home.count('data-google-review-snapshot')==1 and review['heading'][lang] in home and review['countLabel'][lang] in home and review['dateLabel'][lang] in home
@@ -744,12 +745,14 @@ for lang in ('hu','en','de'):
     assert '1111 Budapest' in home
     for part in ('hero','trust','retention','action'):
         for field,value in HOME[part].items():
-            if part=='trust' and field=='reviewSnapshot':continue # separately tested exact sourced review snapshot above
+            if (part=='trust' and field=='reviewSnapshot') or (part=='action' and field=='label'):continue # review snapshot separately tested; repeated action button removed
             assert escape(value[lang],quote=True) in home,(lang,part,field)
     assert escape(HOME['goalsHeading'][lang],quote=True) in home and escape(HOME['goalsLead'][lang],quote=True) in home
-    assert escape(HOME['undecided'][lang],quote=True) in home
+    assert escape(HOME['undecided'][lang],quote=True) not in home
     assert C['brandVoice']['slogan'][lang] not in home and C['brandVoice']['principle'][lang] not in home
-    assert C['routes']['contact'][lang]+'?service=other' in home and C['routes']['references'][lang] in home
+    assert C['routes']['contact'][lang]+'?service=other' not in home and C['routes']['references'][lang] in home
+    home_body=home.split('<main id="main">',1)[1].split('</main>',1)[0]
+    assert 'href="'+C['routes']['contact'][lang]+'"' not in home_body and 'href="mailto:info@hipstudio.hu"' not in home_body
     assert 'focus-home-illustrations/social.jpg' in home
     home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
     assert len(next(x for x in home_graph if x.get('@type')=='OfferCatalog')['itemListElement'])==6

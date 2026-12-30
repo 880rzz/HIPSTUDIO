@@ -72,10 +72,10 @@ def url(lang,service=None,goal=None):
     if goal in SERVICE_GOALS.values():q['goal']=goal
     return config()['endpoint']+'?'+urlencode(q)
 
-def link(lang,service):
+def contact_href(lang,service=None):
     contact_route={'hu':'/hu/kapcsolat/','en':'/en/contact/','de':'/de/kontakt/'}[lang]
-    q=urlencode({'service':service,'goal':SERVICE_GOALS[service]})
-    return f'<a class="hs-button hs-button--solid" data-hs-google-contact href="{escape(contact_route+"?"+q,quote=True)}">{escape(COPY[lang]['service'])}</a>'
+    query=('?'+urlencode({'service':service,'goal':SERVICE_GOALS[service]})) if service in SERVICE_GOALS else ''
+    return contact_route+query+'#request'
 
 EMBED_COPY={
  'hu':('Az űrlap betöltése…','Az űrlapot nem sikerült betölteni. Frissítse az oldalt, vagy írjon nekünk e-mailt.','HIPStudio kapcsolati űrlap','Az űrlaphoz JavaScript szükséges. E-mailben vagy telefonon is elérhet minket.'),
@@ -84,17 +84,8 @@ EMBED_COPY={
 }
 def contact_wrap(fields,lang):
     c=COPY[lang];loading,error,title,nojs=EMBED_COPY[lang]
-    frame=f'<div id="hs-google-form-frame" data-google-contact-embed-panel data-src="{escape(url(lang),quote=True)}" data-title="{escape(title,quote=True)}" data-loading="{escape(loading,quote=True)}" data-error="{escape(error,quote=True)}"><p role="status" aria-live="polite" data-google-contact-embed-status></p><noscript><p>{escape(nojs)}</p></noscript></div>'
-    return f'<div class="hs-google-contact-panel"><p>{escape(c["intro"])}</p>{frame}<details class="hs-contact-manual" data-hs-manual-fallback><summary>{escape(c["manual"])}</summary>{fields}</details></div>'
-
-def service_link(html,lang,service):
-    if service not in SERVICE_GOALS:return html
-    marker='<div class="hs-actions hs-service-contact-actions">'
-    assert html.count(marker)==1
-    old='<a class="hs-button hs-button--solid" href="mailto:info@hipstudio.hu"'
-    assert html.count(old)==1
-    html=html.replace(old,'<a class="hs-button" href="mailto:info@hipstudio.hu"',1)
-    return html.replace(marker,marker+link(lang,service)+f'<span class="hs-google-external-note">{escape(COPY[lang]["external"])}</span>',1)
+    frame=f'<div id="hs-google-form-frame" data-google-contact-embed-panel data-src="{escape(url(lang),quote=True)}" data-title="{escape(title,quote=True)}" data-loading="{escape(loading,quote=True)}" data-error="{escape(error,quote=True)}"><p role="status" aria-live="polite" data-google-contact-embed-status></p><noscript><p>{escape(nojs)} <a href="mailto:info@hipstudio.hu">info@hipstudio.hu</a></p></noscript></div>'
+    return f'<div class="hs-google-contact-panel"><p>{escape(c["intro"])}</p>{frame}<details class="hs-contact-manual" data-hs-manual-fallback hidden><summary>{escape(c["manual"])}</summary>{fields}</details></div>'
 
 CSS="""
 .hs-google-contact-panel{display:grid;gap:1rem;justify-items:start}
@@ -122,6 +113,8 @@ JS=r"""
     if(services.has(service))target.searchParams.set('service',service);
     if(goals.has(goal))target.searchParams.set('goal',goal);
     const status=panel.querySelector('[data-google-contact-embed-status]');
+    const fallback=panel.parentElement.querySelector('[data-hs-manual-fallback]');
+    const showFallback=()=>{if(fallback)fallback.hidden=false;};
     if(window.crypto?.getRandomValues){
         panel.setAttribute('data-embed-active','');
         const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -147,13 +140,15 @@ JS=r"""
           }
         };
         window.addEventListener('message',listener);
-        frame.src=embed.href;panel.append(frame);
-        setTimeout(()=>{
+        const failed=()=>{
           if(connected)return;
           window.removeEventListener('message',listener);
           frame.remove();status.textContent=panel.dataset.error;
-          panel.removeAttribute('data-embed-active');
-        },15000);
-    }else{status.textContent=panel.dataset.error;}
+          panel.removeAttribute('data-embed-active');showFallback();
+        };
+        frame.addEventListener('error',failed,{once:true});
+        frame.src=embed.href;panel.append(frame);
+        setTimeout(failed,15000);
+    }else{status.textContent=panel.dataset.error;showFallback();}
   }
 """

@@ -51,24 +51,29 @@ for route in primary:
 
     google_links=[a for k,a in tags if k=='a' and 'data-hs-google-contact' in a]
     embed=[a for k,a in tags if k=='div' and 'data-google-contact-embed-panel' in a]
-    assert len(google_links)==(1 if DIRECT_GOOGLE and route in service_routes else 0),(route,'unexpected contact link')
+    assert not google_links,(route,'duplicate in-content contact link')
     assert len(embed)==(1 if DIRECT_GOOGLE and contact_route else 0),(route,'unexpected contact embed')
     assert not any(k=='a' and urlsplit(a.get('href','')).netloc=='script.google.com' for k,a in tags),(route,'standalone Google form link')
     assert not any('data-google-contact-embed-open' in a or 'data-google-contact-primary' in a for k,a in tags)
+    lang=route.split('/')[1]
+    dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S)
+    assert bool(dock)==(not contact_route),route
+    if dock:
+        service=next((google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values()),None)
+        assert parse(dock.group(0)).values('a','href')==[google_contact.contact_href(lang,service),'tel:+36302215506'],route
+    # Legal/privacy emails and no-JavaScript contact failure are intentional exceptions only.
+    ordinary=re.sub(r'<noscript>.*?</noscript>','',html,flags=re.S)
+    mail=[a for k,a in parse(ordinary).tags if k=='a' and a.get('href','').startswith('mailto:')]
+    assert len(mail)==(2 if route in privacy else 0),(route,'unintended direct-email CTA')
     if embed:
         from urllib.parse import parse_qs
         a=embed[0];u=urlsplit(a['data-src']);q=parse_qs(u.query)
         assert u._replace(query='').geturl()==google_contact.config()['endpoint']
-        assert q=={'lang':[route.split('/')[1]]}
-        assert 'hidden' not in a and a['id']=='hs-google-form-frame' and 'data-hs-manual-fallback' in html
+        assert q=={'lang':[lang]}
+        assert 'hidden' not in a and a['id']=='hs-google-form-frame'
+        fallback=[a for k,a in tags if k=='details' and 'data-hs-manual-fallback' in a]
+        assert len(fallback)==1 and 'hidden' in fallback[0] and 'open' not in fallback[0]
         assert m['quoteRequest']['externalGoogleFormEmbeddedOnContactLoad'] is True
-    if google_links:
-        from urllib.parse import parse_qs
-        a=google_links[0];u=urlsplit(a['href']);q=parse_qs(u.query);lang=route.split('/')[1]
-        service=next(google_contact.ROUTE_SERVICE[k] for k in google_contact.ROUTE_SERVICE if route in catalog['routes'][k].values())
-        assert not u.netloc and not u.scheme and u.path==catalog['routes']['contact'][lang] and 'target' not in a
-        assert q=={'service':[service],'goal':[google_contact.SERVICE_GOALS[service]]}
-        assert 'hs-google-external-note' in html
     if contact_route:
         assert 'name="goal"' in html and 'name="service"' in html and 'data-hs-prepare-mail disabled' in html and 'Németh Tímea' in html
         assert '/assets/focus-team-portraits/nemeth-timea.webp' in html
@@ -80,11 +85,9 @@ for route in primary:
         for tag,attrs in bp.tags:
             if tag!='a':continue
             href=attrs.get('href','')
-            assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith(('#','mailto:','tel:')) or ('data-hs-google-contact' in attrs and urlsplit(href).path==catalog['routes']['contact'][route.split('/')[1]] and not urlsplit(href).netloc and not urlsplit(href).scheme) or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
+            assert href==catalog['routes']['references'][route.split('/')[1]] or href.startswith('#') or (urlsplit(href).scheme=='https' and urlsplit(href).netloc not in ('www.hipstudio.hu','hipstudio.hu') and attrs.get('target')=='_blank' and 'noopener' in attrs.get('rel','')), (route,href)
             if href.startswith('#'):assert href[1:] in ids,(route,href)
-        assert any('#request' in href for href in parser.values('a','href')) and 'mailto:info@hipstudio.hu' in bp.values('a','href') and 'tel:+36302215506' in bp.values('a','href')
-        dock=re.search(r'<aside class="hs-direct-contact".*?</aside>',html,re.S).group(0)
-        assert any('#request' in href for href in parse(dock).values('a','href')),route
+        assert 'request' in ids and not any(href=='#request' or href.startswith(('mailto:','tel:')) for href in bp.values('a','href')),route
     rating=[a.get('content') for k,a in tags if k=='meta' and a.get('name')=='rating']
     assert rating==(['adult'] if route in private else [])
     hs=[(a.get('hreflang'),a.get('href')) for k,a in tags if k=='link' and a.get('rel')=='alternate']
