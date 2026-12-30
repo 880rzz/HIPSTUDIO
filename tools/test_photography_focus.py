@@ -630,11 +630,13 @@ for route in F['primaryRoutes']:
             v=(by_id|partner_by_id)[a['data-portfolio-image']]['variants'][1]
             assert a['style']==f'--hs-reference-photo-ratio:{v["width"]}/{v["height"]}'
         assert not any(i in reference_ids for i in gallery_ids['private'])
-        assert C['routes']['stream'][lang]+'#stream-partner-project' in html and C['routes']['private'][lang]+'#artistic-portfolio' in html
+        gallery_section=re.search(r'<section[^>]*id="wix-photo-galleries"[^>]*>(.*?)</section>',html,re.S).group(1)
+        assert 'hs-reference-other-links' not in gallery_section
+        assert all(C['routes'][dest][lang]+'#'+fragment not in gallery_section for dest,fragment in [('production','portfolio'),('stream','stream-partner-project'),('private','artistic-portfolio')])
         for dest,fragment in [('portrait','portfolio'),('brand','portfolio'),('event','portfolio'),('production','portfolio'),('stream','stream-partner-project'),('private','artistic-portfolio')]:
             assert 'id="'+fragment+'"' in (D/C['routes'][dest][lang].strip('/')/'index.html').read_text()
         assert all(len(re.findall(r'<div class="hs-gallery" data-portfolio-gallery="'+k+r'">(.*?)</div>',html,re.S))==2 for k in reference_gallery_ids)
-        assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event','production'))
+        assert all(C['routes'][k][lang]+'#portfolio' in html for k in ('portrait','brand','event'))
         assert 'id="studio-history"' in html and 'data-archive-search' not in html and 'type="search"' not in html and 'data-reference-year-select' in html
         assert all('#'+id in html for id in ('wix-photo-galleries','public-reference-catalog','partner-references'))
         wix_nodes=[n for n in graph if n.get('@type')=='CreativeWork' and '#wix-film-' in n.get('@id','')]

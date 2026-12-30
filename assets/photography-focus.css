@@ -432,7 +432,7 @@ summary::-webkit-details-marker {display:none}
 .hs-index,.hs-scenario-grid article>span {display:block; font-size:1.38rem; font-weight:550; letter-spacing:-.04em; font-variant-numeric:tabular-nums; margin-bottom:.65em}
 .hs-service-decision-body .hs-service-evidence {list-style:none; padding:0}
 .hs-service-evidence li {padding-block:1.25rem; border-top:1px solid var(--hs-line)}
-.hs-service-evidence a,.hs-reference-other-links .hs-actions,.hs-wrap p+.hs-text-link,.hs-split p+.hs-text-link {margin-top:1rem}
+.hs-service-evidence a,.hs-wrap p+.hs-text-link,.hs-split p+.hs-text-link {margin-top:1rem}
 .hs-faq {max-width:860px}
 .hs-faq summary {font-size:1.05rem; padding-left:0}
 /* Compact service-specific FAQ rows retain generous touch targets and a clear arrow lane. */
@@ -489,7 +489,6 @@ summary::-webkit-details-marker {display:none}
 .hs-reference-photo-disclosures {margin-top:2rem}
 .hs-reference-photo-fold>summary small {margin-left:auto; font-size:.86rem; font-weight:450; color:var(--hs-muted); letter-spacing:0; flex-shrink:0}
 .hs-reference-gallery-content {padding-block:1rem 2.5rem}
-.hs-reference-other-links {margin-top:2rem}
 .hs-reference-gallery-actions {margin-top:1rem; text-align:center}
 .hs-reference-preview {max-width:530px; margin-inline:auto}
 .hs-reference-preview a span, figcaption {display:block; padding:10px 0; font-size:.88rem; line-height:1.55; color:var(--hs-muted)}
