@@ -1,0 +1,231 @@
+{
+  "version": "hipstudio-service-benefits-2026-12-30",
+  "sourceNote": {
+    "hu": "A részletek a HIPStudio szolgáltatásainak üzleti, tartalmi és technikai előnyeit magyarázzák. A konkrét feladatot, stábösszetételt, határidőt, platformot, felhasználást és díjat minden projektben írásban rögzítjük.",
+    "en": "These details explain the business, content and technical value of HIPStudio services. The exact scope, team, timing, platform, usage and fee are recorded in writing for each project.",
+    "de": "Diese Details erklären den geschäftlichen, inhaltlichen und technischen Nutzen der HIPStudio-Leistungen. Umfang, Team, Termin, Plattform, Nutzung und Honorar werden für jedes Projekt schriftlich festgehalten."
+  },
+  "officialSources": [
+    "https://www.eventbrite.com/sell-tickets/live-stream-events/",
+    "https://www.eventbrite.com/organizer/event-type/hybrid-events/",
+    "https://help.vimeo.com/hc/en-us/articles/12426941474449-How-to-create-a-live-event/",
+    "https://help.vimeo.com/hc/en-us/articles/36628906005009-How-to-change-the-settings-for-my-live-event/",
+    "https://support.google.com/youtube/answer/15270973"
+  ],
+  "portrait": {
+    "title": {
+      "hu": "Mit ad egy tudatosan tervezett portré?",
+      "en": "What does a deliberately planned portrait deliver?",
+      "de": "Was leistet ein bewusst geplantes Porträt?"
+    },
+    "lead": {
+      "hu": "A jó portré nem csak szép kép. A szerepéhez, céljához és megjelenési felületéhez illő bizalmi jelzés.",
+      "en": "A strong portrait is more than a good-looking image. It is a trust signal aligned with your role, objective and channel.",
+      "de": "Ein gutes Porträt ist mehr als ein schönes Bild. Es ist ein Vertrauenssignal, das zu Rolle, Ziel und Kanal passt."
+    },
+    "cards": [
+      [
+        {"hu": "A kép nem illeszkedik a szerepéhez", "en": "The image does not fit the role", "de": "Das Bild passt nicht zur Rolle"},
+        {"hu": "Vezetői bemutatkozáshoz, CV-hez, LinkedInhez, sajtóhoz vagy személyes profilhoz eltérő képi döntés kell. A felhasználási célt már a fotózás előtt tisztázzuk.", "en": "Executive introductions, CVs, LinkedIn, press and personal profiles need different visual decisions. We clarify the intended use before the session.", "de": "Führungskräfteprofile, Bewerbung, LinkedIn, Presse und persönliche Profile verlangen unterschiedliche Bildentscheidungen. Die Nutzung klären wir vor dem Shooting."}
+      ],
+      [
+        {"hu": "Bizonytalan a kamera előtt", "en": "You feel uncertain in front of the camera", "de": "Sie fühlen sich vor der Kamera unsicher"},
+        {"hu": "A beállítást, testtartást, fényt és arckifejezést vezetjük, hogy a kép természetes és a személyiségéhez illő legyen. Nem kell modellnek lennie.", "en": "We guide posture, light, framing and expression so the result feels natural and personal. You do not need modelling experience.", "de": "Wir führen Haltung, Licht, Bildausschnitt und Ausdruck, damit das Ergebnis natürlich und persönlich wirkt. Modelerfahrung ist nicht nötig."}
+      ],
+      [
+        {"hu": "Egy képnek több helyen kell működnie", "en": "One image library must work across channels", "de": "Ein Bildbestand muss auf mehreren Kanälen funktionieren"},
+        {"hu": "A felhasználás alapján készülhet álló és fekvő kivágás, közeli és környezetes portré, webes, sajtó- és közösségi változat. Így nem utólag kell kompromisszumot kötni.", "en": "The intended use can call for vertical and horizontal crops, close and environmental portraits, and web, press and social versions. This avoids late compromises.", "de": "Je nach Nutzung können Hoch- und Querformat, nahe und situative Porträts sowie Web-, Presse- und Social-Versionen entstehen. So werden spätere Kompromisse vermieden."}
+      ],
+      [
+        {"hu": "Egységes csapatképre van szükség", "en": "You need a consistent team portrait set", "de": "Sie brauchen ein einheitliches Teamporträt"},
+        {"hu": "A helyszínt, fényt, hátteret, képkivágást és időzítést egységesítjük, miközben az emberek személyisége megmarad. Ez erősíti a vállalati bizalmat és a munkáltatói megjelenést.", "en": "We align location, light, background, framing and timing while keeping each person recognisable. This strengthens corporate trust and employer presentation.", "de": "Location, Licht, Hintergrund, Bildausschnitt und Zeitplan werden abgestimmt, ohne die Persönlichkeit der Menschen zu verlieren. Das stärkt Unternehmensvertrauen und Arbeitgeberauftritt."}
+      ],
+      [
+        {"hu": "Bizalmas, kézi kidolgozású átadás kell", "en": "You need confidential, hand-finished delivery", "de": "Sie brauchen vertrauliche, von Hand ausgearbeitete Übergabe"},
+        {"hu": "A válogatást, a kézi retust, az átadási formátumokat és a felhasználási jogokat előre rögzítjük. AI-generált vagy AI-retusált képet nem adunk át alapértelmezésként.", "en": "Selection, manual retouching, delivery formats and usage rights are agreed in advance. AI-generated or AI-retouched images are not supplied as the default.", "de": "Auswahl, manuelle Retusche, Übergabeformate und Nutzungsrechte werden vorab vereinbart. KI-generierte oder KI-retuschierte Bilder werden standardmäßig nicht geliefert."}
+      ]
+    ]
+  },
+  "brand": {
+    "title": {
+      "hu": "Mitől lesz a brandfotózás üzleti eszköz?",
+      "en": "When does brand photography become a business asset?",
+      "de": "Wann wird Brandfotografie zum Geschäftsinstrument?"
+    },
+    "lead": {
+      "hu": "A képek akkor dolgoznak a márkáért, ha ugyanazt a pozíciót és történetet erősítik minden fontos felületen.",
+      "en": "Images work for a brand when they reinforce the same position and story across the channels that matter.",
+      "de": "Bilder arbeiten für eine Marke, wenn sie auf den wichtigen Kanälen dieselbe Position und Geschichte stärken."
+    },
+    "cards": [
+      [
+        {"hu": "A márka vizuálisan szétesik", "en": "The brand looks inconsistent", "de": "Die Marke wirkt uneinheitlich"},
+         {"hu": "A célközönség, a márkaígéret és a használati felületek alapján közös képi irányt állítunk fel, hogy a weboldal, a sajtó és a közösségi tartalom felismerhető maradjon.", "en": "We set a shared visual direction from the audience, promise and channels so the website, press and social content remain recognisable.", "de": "Aus Zielgruppe, Markenversprechen und Kanälen entwickeln wir eine gemeinsame Bildsprache, damit Website, Presse und Social Media erkennbar bleiben."}
+      ],
+      [
+        {"hu": "Egy gyártási napból több hónapnyi tartalom kell", "en": "One production day must create months of content", "de": "Ein Produktionstag soll Inhalte für Monate liefern"},
+         {"hu": "Előre tervezett álló, fekvő, videós, rövid és feliratozható változatokat készítünk, hogy ugyanabból a koncepcióból több kommunikációs felületet lehessen ellátni.", "en": "We plan vertical, horizontal, video, short-form and caption-friendly versions in advance so one concept can serve multiple communication channels.", "de": "Hoch- und Querformat, Video, Kurzformate und Platz für Untertitel werden vorab geplant, damit ein Konzept mehrere Kanäle versorgt."}
+      ],
+      [
+        {"hu": "A szakértelmet nehéz első pillantásra megmutatni", "en": "Expertise is hard to show at first glance", "de": "Kompetenz ist auf den ersten Blick schwer sichtbar"},
+         {"hu": "Embereken, munkafolyamatokon, helyszíneken és valódi használati helyzeteken keresztül tesszük érthetővé, mit képvisel a márka. Ez a bizalomépítést szolgálja, nem üres dekorációt.", "en": "We make the brand understandable through people, processes, locations and real use cases. The aim is trust, not empty decoration.", "de": "Wir machen die Marke durch Menschen, Abläufe, Orte und reale Anwendungssituationen verständlich. Das Ziel ist Vertrauen, keine leere Dekoration."}
+      ],
+      [
+        {"hu": "Kampányhoz több szakágat kell összehangolni", "en": "A campaign needs several disciplines coordinated", "de": "Für eine Kampagne müssen mehrere Fachbereiche koordiniert werden"},
+         {"hu": "A fotó, film, szereplők, helyszín, grafikai igények és átadási formátumok egy közös tervben találkoznak. A tényleges közreműködőket és felelősségeket az ajánlat nevezi meg.", "en": "Photography, film, cast, location, graphics requirements and delivery formats meet in one plan. The proposal names the actual contributors and responsibilities.", "de": "Foto, Film, Mitwirkende, Location, Grafikbedarf und Übergabeformate werden in einem Plan koordiniert. Das Angebot nennt die tatsächlichen Beteiligten und Zuständigkeiten."}
+      ],
+      [
+        {"hu": "Nem csak egyszeri képre, hanem használható rendszerre van szükség", "en": "You need a usable system, not a single image", "de": "Sie brauchen ein nutzbares System statt eines einzelnen Bildes"},
+         {"hu": "A képlistát, formátumot, negatív teret, felhasználási időt, területet és csatornát előre tervezzük. Így a kész anyag a kommunikációs naptárban is valóban használható.", "en": "We plan the shot list, formats, negative space, duration, territory and channels upfront. The finished material can then work inside a real content calendar.", "de": "Motivliste, Formate, Freiraum für Text, Laufzeit, Gebiet und Kanäle werden vorab geplant. So lässt sich das Material in einem echten Redaktionsplan einsetzen."}
+      ]
+    ]
+  },
+  "event": {
+    "title": {
+      "hu": "Mitől lesz egy rendezvény dokumentációja valóban használható?",
+      "en": "What makes event documentation genuinely useful?",
+      "de": "Was macht eine Veranstaltungsdokumentation wirklich nutzbar?"
+    },
+    "lead": {
+      "hu": "A rendezvényanyag egyszerre emlék, sajtóanyag, belső dokumentáció és következő eseményeket támogató tartalom lehet.",
+      "en": "Event material can be memory, press material, internal documentation and content that supports the next event at the same time.",
+      "de": "Veranstaltungsmaterial kann gleichzeitig Erinnerung, Presseunterlage, interne Dokumentation und Inhalt für die nächste Veranstaltung sein."
+    },
+    "cards": [
+      [
+        {"hu": "A fontos pillanat nem ismételhető meg", "en": "Important moments cannot be repeated", "de": "Wichtige Momente lassen sich nicht wiederholen"},
+         {"hu": "A programot, kiemelt személyeket, párhuzamos helyszíneket és kötelező képeket előre térképezzük, hogy a dokumentáció ne véletlenszerű képsor legyen.", "en": "We map the programme, key people, parallel rooms and must-have images in advance so the coverage is not random.", "de": "Programm, wichtige Personen, parallele Räume und Pflichtmotive werden vorab kartiert, damit die Dokumentation nicht zufällig bleibt."}
+      ],
+      [
+        {"hu": "A sajtónak gyorsan kell használható anyag", "en": "Press teams need usable material quickly", "de": "Die Presse benötigt schnell nutzbares Material"},
+         {"hu": "Az első válogatás, a sajtókép, az interjú, a rövid videó és a teljes átadás külön ütemezhető. A határidőt és a formátumot már az ajánlatban rögzítjük.", "en": "A first selection, press image, interview, short video and full delivery can follow separate schedules. Timing and formats are set in the proposal.", "de": "Erstauswahl, Pressefoto, Interview, Kurzvideo und vollständige Übergabe können getrennt getaktet werden. Termine und Formate stehen im Angebot."}
+      ],
+      [
+        {"hu": "Több terem és több feladat fut párhuzamosan", "en": "Several rooms and tasks run in parallel", "de": "Mehrere Räume und Aufgaben laufen parallel"},
+         {"hu": "A csapat létszámát és feladatait a program sűrűségéhez, a fotó- és videóigényhez, valamint a sajtó vagy social prioritásokhoz igazítjuk.", "en": "Team size and responsibilities follow programme density, photo and video needs and press or social priorities.", "de": "Teamgröße und Aufgaben richten sich nach Programmdichte, Foto- und Videobedarf sowie Presse- oder Social-Prioritäten."}
+      ],
+      [
+        {"hu": "A vendégeket nem zavarhatja a dokumentáció", "en": "Coverage must not disrupt the guests", "de": "Die Dokumentation darf die Gäste nicht stören"},
+         {"hu": "A helyszíni viselkedést, a diszkréciót, a fotózható résztvevőket és a csoportképek időpontját előre egyeztetjük. A cél a természetes, mégis szervezett jelenlét.", "en": "We agree conduct, discretion, permitted participants and group-photo timing in advance. The aim is a natural yet organised presence.", "de": "Arbeitsweise, Diskretion, fotografierbare Personen und Zeitpunkte für Gruppenbilder werden vorab abgestimmt. Das Ziel ist eine natürliche und zugleich organisierte Präsenz."}
+      ],
+      [
+        {"hu": "Az esemény után is dolgozni kell az anyagnak", "en": "The material must keep working after the event", "de": "Das Material soll nach der Veranstaltung weiterarbeiten"},
+         {"hu": "A képek és filmek felhasználhatók sajtóban, beszámolóban, közösségi médiában, következő esemény promóciójában vagy belső kommunikációban, a rögzített jogok szerint.", "en": "Photos and films can support press, recap content, social media, promotion of the next event or internal communication, within the agreed rights.", "de": "Fotos und Filme können Presse, Rückblicke, Social Media, die Bewerbung der nächsten Veranstaltung oder interne Kommunikation unterstützen, im vereinbarten Rechteumfang."}
+      ]
+    ]
+  },
+  "production": {
+    "title": {
+      "hu": "Mitől működik egy teljes tartalomprodukció?",
+      "en": "What makes an end-to-end content production work?",
+      "de": "Was macht eine vollständige Content-Produktion erfolgreich?"
+    },
+    "lead": {
+      "hu": "A fotó, film, hang, grafika és terjesztési forma akkor erősíti egymást, ha egy közös üzenetből és jóváhagyott tervből indul.",
+      "en": "Photography, film, audio, graphics and distribution formats reinforce each other when they start from one message and an approved plan.",
+      "de": "Foto, Film, Ton, Grafik und Verbreitungsformate stärken sich, wenn sie aus einer gemeinsamen Botschaft und einem freigegebenen Plan entstehen."
+    },
+    "cards": [
+      [
+        {"hu": "Az ötlet jó, de nincs belőle gyártható terv", "en": "The idea is good, but not yet producible", "de": "Die Idee ist gut, aber noch nicht produzierbar"},
+         {"hu": "A célközönségből, üzenetből, csatornából és költségkeretből készítünk jóváhagyható koncepciót, képi tervet és ütemezést.", "en": "We turn audience, message, channel and budget into an approvable concept, visual plan and schedule.", "de": "Aus Zielgruppe, Botschaft, Kanal und Budget entwickeln wir ein freigabefähiges Konzept, einen Bildplan und einen Zeitplan."}
+      ],
+      [
+        {"hu": "Több szakembert kell egy irányba állítani", "en": "Several specialists need one direction", "de": "Mehrere Fachleute brauchen eine gemeinsame Richtung"},
+         {"hu": "A fotós, filmes, hangos, szereplői, helyszíni és utómunka-feladatokat egyetlen produkciós keretben hangoljuk össze. A tényleges csapatot az ajánlat rögzíti.", "en": "Photography, film, audio, cast, location and post-production tasks are coordinated within one production framework. The actual team is named in the proposal.", "de": "Foto-, Film-, Ton-, Casting-, Location- und Postproduktionsaufgaben werden in einem Produktionsrahmen koordiniert. Das konkrete Team steht im Angebot."}
+      ],
+      [
+        {"hu": "Ugyanabból a forgatásból több formátum kell", "en": "One shoot must create several formats", "de": "Ein Dreh soll mehrere Formate liefern"},
+         {"hu": "A hosszabb film mellett rövid kivágat, álló social-változat, feliratozható verzió, fotó, sajtóanyag és webes előkép is tervezhető, ha ez szerepel a jóváhagyott feladatban.", "en": "Alongside a longer film, short excerpts, vertical social versions, caption-ready cuts, stills, press material and web previews can be planned when included in the approved scope.", "de": "Neben einem längeren Film können Kurzclips, vertikale Social-Versionen, untertitelbare Fassungen, Fotos, Presse- und Webmaterial eingeplant werden, wenn sie im freigegebenen Umfang stehen."}
+      ],
+      [
+        {"hu": "Kérdéses a szereplők és a zene felhasználása", "en": "Cast and music usage is unclear", "de": "Die Nutzung von Mitwirkenden und Musik ist unklar"},
+         {"hu": "A szereplői hozzájárulást, a zenei és képi elemek jogait, a területet, időtartamot, csatornát és módosítási köröket előre tisztázzuk.", "en": "We clarify participant releases, music and image rights, territory, duration, channels and revision rounds in advance.", "de": "Einwilligungen, Musik- und Bildrechte, Gebiet, Laufzeit, Kanäle und Korrekturschleifen werden vorab geklärt."}
+      ],
+      [
+        {"hu": "Az elkészült anyagból értelmes kommunikációt kell építeni", "en": "Finished material must become useful communication", "de": "Fertiges Material soll zu sinnvoller Kommunikation werden"},
+         {"hu": "A végső átadást a felhasználási naptárhoz, a jóváhagyási rendhez és az előre rögzített formátumokhoz igazítjuk. Eredményt nem ígérünk, használható produkciót igen.", "en": "Final delivery follows the content calendar, approval process and agreed formats. We do not promise outcomes, but we do commit to a usable production.", "de": "Die Übergabe richtet sich nach Redaktionsplan, Freigabeprozess und vereinbarten Formaten. Ergebnisse werden nicht versprochen, eine nutzbare Produktion schon."}
+      ]
+    ]
+  },
+  "podcast": {
+    "title": {
+      "hu": "Mit ad a professzionális podcastkészítés?",
+      "en": "What does professional podcast production add?",
+      "de": "Was leistet professionelle Podcastproduktion?"
+    },
+    "lead": {
+      "hu": "A jó podcast a szakértelmet beszélgetéssé, a beszélgetést pedig rendszeresen fogyasztható tartalommá alakítja.",
+      "en": "A good podcast turns expertise into a conversation and the conversation into content people can return to regularly.",
+      "de": "Ein guter Podcast macht aus Fachwissen ein Gespräch und aus dem Gespräch regelmäßig nutzbare Inhalte."
+    },
+    "cards": [
+      [
+        {"hu": "Van fontos témája, de nincs műsorformátuma", "en": "You have a strong topic but no format", "de": "Sie haben ein wichtiges Thema, aber kein Format"},
+         {"hu": "A célközönség, vendégek, hossz, hangnem és terjesztési hely alapján alakítjuk ki az egyszeri epizód vagy sorozat keretét.", "en": "We shape a one-off episode or series around the audience, guests, length, tone and distribution channels.", "de": "Wir entwickeln eine einzelne Folge oder Serie passend zu Publikum, Gästen, Länge, Tonalität und Verbreitungskanälen."}
+      ],
+      [
+        {"hu": "A szakértői tartalomnak bizalmat kell építenie", "en": "Expert content must build trust", "de": "Fachinhalte müssen Vertrauen aufbauen"},
+         {"hu": "A beszélgetés szerkezete, a kérdések és a hangminőség együtt segíti, hogy a szakértelem érthető és hiteles legyen, ne csak egy hosszú felvétel.", "en": "Structure, questions and audio quality help make expertise clear and credible instead of leaving a long unshaped recording.", "de": "Struktur, Fragen und Tonqualität machen Fachwissen verständlich und glaubwürdig, statt eine lange ungeschnittene Aufnahme zu hinterlassen."}
+      ],
+      [
+        {"hu": "Hang- és videóváltozatra is szükség van", "en": "You need both audio and video versions", "de": "Sie benötigen Audio- und Videoversionen"},
+         {"hu": "A stúdió- vagy mobil felvételt a hallgatási és nézési szokásokhoz igazítjuk. A képi változat az arcok, gesztusok és rövid social-kivágatok miatt külön értéket adhat.", "en": "Studio or mobile recording is matched to listening and viewing habits. Video can add value through faces, gestures and short social excerpts.", "de": "Studio- oder mobile Aufnahmen richten sich nach Hör- und Sehgewohnheiten. Video kann durch Gesichter, Gesten und kurze Social-Ausschnitte zusätzlichen Wert schaffen."}
+      ],
+      [
+        {"hu": "Egy epizódból több tartalom kell", "en": "One episode must create more content", "de": "Eine Folge soll mehr Inhalte liefern"},
+         {"hu": "A teljes epizód mellett rövid idézetek, social-kivágatok, feliratozott videók és állóképek is tervezhetők az egyeztetett átadás részeként.", "en": "Alongside the full episode, short quotes, social clips, captioned video and stills can be planned as part of the agreed delivery.", "de": "Neben der vollständigen Folge können kurze Zitate, Social-Clips, untertitelte Videos und Standbilder Teil der vereinbarten Übergabe sein."}
+      ],
+      [
+        {"hu": "Rendszeres, felismerhető sorozatot szeretne", "en": "You want a consistent, recognisable series", "de": "Sie möchten eine konsistente, erkennbare Serie"},
+         {"hu": "A visszatérő hang- és képi világ, a vendégkezelés, az átadási rend és a publikálási előkészítés segít, hogy ne minden epizód külön kísérlet legyen.", "en": "A recurring audio and visual language, guest handling, delivery routine and publishing preparation keep each episode from becoming a separate experiment.", "de": "Wiederkehrende Ton- und Bildsprache, Gästebetreuung, Übergaberoutine und Publikationsvorbereitung verhindern, dass jede Folge ein neues Experiment wird."}
+      ]
+    ]
+  },
+  "stream": {
+    "title": {
+      "hu": "Miért több egy prémium live streaming egy webkamerás közvetítésnél?",
+      "en": "Why is premium live streaming more than a webcam broadcast?",
+      "de": "Warum ist Premium-Livestreaming mehr als eine Webcam-Übertragung?"
+    },
+    "lead": {
+      "hu": "A prémium live streaming, vagyis a TV-jellegű élő közvetítés egyszerre közönségélmény, értékesítési csatorna, márkaélmény és később újrahasznosítható tartalom. A cél nem pusztán az, hogy legyen kép a képernyőn.",
+      "en": "Premium live streaming is at once an audience experience, sales channel, brand experience and reusable content asset. The goal is more than putting a picture on a screen.",
+      "de": "Premium-Livestreaming ist gleichzeitig Publikumserlebnis, Vertriebskanal, Markenerlebnis und wiederverwendbarer Content. Das Ziel ist mehr als ein Bild auf dem Bildschirm."
+    },
+    "cards": [
+      [
+        {"hu": "Egy eseményhez többféle belépőt szeretne értékesíteni", "en": "You want several access products for one event", "de": "Sie möchten mehrere Zugangsprodukte für eine Veranstaltung verkaufen"},
+         {"hu": "A helyszíni jegy mellett külön online nézői jegy, prémium vagy korlátozott hozzáférés, illetve későbbi visszanézési hozzáférés is kialakítható. A jegytípusok és fizetési folyamatok a választott platformtól és az integrációtól függenek.", "en": "Alongside an in-person ticket, you can plan a separate online viewing ticket, premium or restricted access, and later replay access. Ticket types and payment flows depend on the selected platform and integration.", "de": "Neben dem Ticket vor Ort können ein eigener Online-Zugang, ein Premium- oder eingeschränkter Zugang und ein späterer Replay-Zugang geplant werden. Tickettypen und Zahlungsabläufe hängen von Plattform und Integration ab."}
+      ],
+      [
+        {"hu": "A közvetítés után is értéket szeretne adni", "en": "You want value to continue after the broadcast", "de": "Der Wert soll nach der Übertragung weiterbestehen"},
+         {"hu": "A rögzített adásból visszanézhető jegy, külön hozzáférés, oktatási anyag, kiemelt részlet vagy ajándékba adható hozzáférés is készülhet, ha a jogok és a platform ezt lehetővé teszik.", "en": "The recording can become a replay ticket, separate access product, educational asset, highlight or giftable access when rights and platform features allow it.", "de": "Die Aufzeichnung kann zu einem Replay-Ticket, einem eigenen Zugang, Lernmaterial, Highlight oder verschenkbaren Zugang werden, sofern Rechte und Plattformfunktionen dies erlauben."}
+      ],
+      [
+        {"hu": "TV-minőségű, követhető képet és hangot szeretne", "en": "You need a TV-quality, easy-to-follow picture and sound", "de": "Sie benötigen ein TV-taugliches, verständliches Bild und einen klaren Ton"},
+         {"hu": "A több kamera, élő képi váltás, tiszta mikrofonhang, prezentációkezelés, fény, grafika, feliratozás, távoli vendég és moderáció egyetlen rendezett műsorélményt adhat. Ez szakmai színvonalat emel a webkamerás megoldáshoz képest.", "en": "Multiple cameras, live switching, clean microphone audio, presentation handling, lighting, graphics, captions, remote guests and moderation can create one coherent programme experience. This raises the professional standard beyond a webcam setup.", "de": "Mehrere Kameras, Live-Regie, klarer Mikrofonton, Präsentationssteuerung, Licht, Grafik, Untertitel, Remote-Gäste und Moderation können ein geschlossenes Sendungserlebnis schaffen. Das hebt den Standard über eine Webcam-Lösung hinaus."}
+      ],
+      [
+        {"hu": "A márka megjelenését is erősíteni szeretné", "en": "You also want to strengthen the brand image", "de": "Sie möchten auch das Markenbild stärken"},
+         {"hu": "A következetes arculati grafika, a megfelelő képkivágás, a jó hang, a felkészült moderáció és a zavartalan műsor azt jelzi, hogy a szervezet komolyan veszi a közönségét és a saját tartalmát.", "en": "Consistent brand graphics, considered framing, clear sound, prepared moderation and a well-run programme signal that the organisation takes its audience and content seriously.", "de": "Einheitliche Markengrafik, durchdachte Bildausschnitte, klarer Ton, vorbereitete Moderation und ein gut geführtes Programm zeigen, dass die Organisation Publikum und Inhalte ernst nimmt."}
+      ],
+      [
+        {"hu": "Az adásnak értékesítést vagy támogatói bevételt is segítenie kell", "en": "The broadcast should support sales or sponsor value", "de": "Die Übertragung soll Verkäufe oder Sponsorenwert unterstützen"},
+         {"hu": "A programhoz illeszkedő online és helyszíni jegy, VIP-hozzáférés, live commerce-kérdés, webshop- vagy foglalási link, szponzori megjelenés és mérési pont tervezhető. A technika támogatja a folyamatot, eredményt nem garantál.", "en": "Event-appropriate online and in-person tickets, VIP access, live-commerce questions, shop or booking links, sponsor visibility and measurement points can be planned. Production supports the process but cannot guarantee results.", "de": "Passende Online- und Vor-Ort-Tickets, VIP-Zugang, Live-Commerce-Fragen, Shop- oder Buchungslinks, Sponsorensichtbarkeit und Messpunkte können geplant werden. Die Produktion unterstützt den Prozess, garantiert aber kein Ergebnis."}
+      ],
+      [
+        {"hu": "Kiknek hasznos a prémium közvetítés?", "en": "Who benefits from premium live streaming?", "de": "Für wen ist Premium-Livestreaming sinnvoll?"},
+         {"hu": "Konferenciaszervezőknek, színházaknak, fesztiváloknak, kulturális intézményeknek, képzési és vállalati csapatoknak, sport- és közösségi eseményeknek, valamint olyan márkáknak, amelyek egyszerre szeretnék elérni a helyszíni és távoli közönséget.", "en": "It can serve conference organisers, theatres, festivals, cultural institutions, training and corporate teams, sports and community events, and brands that need to reach in-person and remote audiences together.", "de": "Sinnvoll ist es für Konferenzveranstalter, Theater, Festivals, Kulturinstitutionen, Schulungs- und Unternehmensteams, Sport- und Community-Events sowie Marken, die Publikum vor Ort und online gemeinsam erreichen möchten."}
+      ],
+      [
+        {"hu": "Az élő adás megbízhatósága a tét", "en": "Reliability matters when the event is live", "de": "Bei Live-Veranstaltungen zählt Zuverlässigkeit"},
+         {"hu": "A helyszíni felmérés, próba, hang- és internetellenőrzés, tartalék megoldás, adásmenet, moderáció és hozzáférés-kezelés csökkenti a kiszámíthatatlan helyzeteket. A végleges műszaki tervet a helyszín és a platform alapján készítjük.", "en": "Site checks, rehearsal, sound and internet testing, contingency options, running order, moderation and access management reduce avoidable surprises. The final technical plan follows the venue and platform.", "de": "Ortsbesichtigung, Probe, Ton- und Internetprüfung, Ausweichmöglichkeiten, Ablauf, Moderation und Zugangsverwaltung reduzieren vermeidbare Überraschungen. Der technische Plan richtet sich nach Location und Plattform."}
+      ],
+      [
+        {"hu": "A közvetítésből hosszabb távú tartalomrendszert szeretne", "en": "You want the broadcast to become a longer-term content system", "de": "Die Übertragung soll zu einem längerfristigen Content-System werden"},
+         {"hu": "A teljes felvételből fejezetek, rövid social-videók, sajtórészletek, oktatási egységek és következő eseményt támogató előzetesek készülhetnek az egyeztetett utómunkában.", "en": "The full recording can yield chapters, short social videos, press excerpts, learning units and previews for the next event as part of the agreed post-production.", "de": "Aus der vollständigen Aufzeichnung können Kapitel, kurze Social-Videos, Presseauszüge, Lerneinheiten und Teaser für die nächste Veranstaltung entstehen, wenn dies in der Nachbearbeitung vereinbart wird."}
+      ]
+    ]
+  }
+}
