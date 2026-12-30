@@ -83,7 +83,9 @@ for lang in LANGS:
             else:
                 assert C['routes']['references'][lang] in p.main_links
                 assert 'https://www.youtube.com/@wearehipstudio' not in p.main_links
-            assert 'mailto:info@hipstudio.hu' in p.main_links and 'tel:+36302215506' in p.main_links
+            # Contact is the standard navigation entry plus the single localized
+            # production dock; service copy must not duplicate it.
+            assert not any(h.startswith(('mailto:','tel:')) or h=='#request' or h.startswith(C['routes']['contact'][lang]) for h in p.main_links),(k,lang,'redundant contact CTA')
         elif k=='private':
             assert not any(n.get('@type')=='Service' for n in nodes) and not routes[k]['service']
             assert routes[k]['relatedLink'].startswith('https://www.banhalmi.art/')
