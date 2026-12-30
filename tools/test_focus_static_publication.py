@@ -82,7 +82,7 @@ for route in primary:
     if contact_route:
         assert 'name="goal"' in html and 'name="service"' in html and 'data-hs-prepare-mail disabled' in html and 'Németh Tímea' in html
         assert '/assets/focus-team-portraits/nemeth-timea.webp' in html
-    assert parser.values('script','src')==['/assets/photography-focus.js']
+    assert parser.values('script','src')==['/assets/photography-focus.js']+(['/assets/hipstudio-analytics.js'] if ANALYTICS else [])
     if route in service_routes:
         body=re.search(r'<main id="main">(.*?)</main>',html,re.S).group(1)
         assert re.findall(r'data-service-stage="([^"]+)"',body)==['attention','understanding','trust','retention','action'],route
@@ -241,4 +241,4 @@ for path in primary:
         assert 'preload="none"' in tag and ' muted playsinline' in tag and ' controls ' in tag and ' autoplay' not in tag and 'data-hs-start-muted' in tag and f'src="{home_film["video"]["path"]}"' in tag
         assert all(home_film[k]['path'] in tag for k in ('video','poster')) and all(control not in html for control in ('data-hs-home-film-play','data-hs-home-film-sound','data-hs-home-film-status'))
     else:assert 'data-hs-home-film' not in html
-print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 15 equivalent redirects, 19 related notices, 7 explicit ART handoffs, links/photos/schema/robots/privacy, no live form or tracking, complete exact-file hashes.')
+print('Static publication PASS: 45 canonical pages, 45 hreflang/image sitemap contracts, 15 equivalent redirects, 19 related notices, 7 explicit ART handoffs, links/photos/schema/robots/privacy, exact gated local analytics runtime, no inline form or ungated tracking, complete exact-file hashes.')
