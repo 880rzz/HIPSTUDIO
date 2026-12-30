@@ -242,7 +242,13 @@ def root_landing(target):
     # transient redirect explanation: the accessible link remains if navigation is blocked.
     assert target=='/hu/'
     addr=ORIGIN+target
-    return '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="'+addr+'"><meta http-equiv="refresh" content="0;url='+target+'"><title>HIPStudio</title><style>body{margin:0;background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{min-height:100vh;display:grid;place-items:center}a{font-weight:700;font-size:1.75rem;color:#1d1d1f;text-decoration:none;padding:18px;opacity:0;animation:show .001s 1.2s forwards}a:focus-visible{opacity:1;animation:none;outline:2px solid #a28652;outline-offset:3px}a span{color:#8e713f}@keyframes show{to{opacity:1}}@media(forced-colors:active){a{color:LinkText}a span{color:LinkText}}</style></head><body><main><a href="'+target+'" aria-label="HIPStudio – kezdőlap"><span>HIP</span>Studio</a></main></body></html>'
+    # The canonical Hungarian homepage already holds the reviewed localized
+    # metadata. Copy it exactly for unfollowed link previews, not a second schema.
+    head=(DST/'hu/index.html').read_text().split('</head>',1)[0]
+    social=''.join(re.findall(r'<meta (?:name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>',head))
+    title=re.search(r'<title>[^<]+</title>',head).group()
+    assert 'og:image:width' in social and 'social-20261230-hu.jpg' in social
+    return '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="'+addr+'"><meta http-equiv="refresh" content="0;url='+target+'">'+title+social+'<style>body{margin:0;background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{min-height:100vh;display:grid;place-items:center}a{font-weight:700;font-size:1.75rem;color:#1d1d1f;text-decoration:none;padding:18px;opacity:0;animation:show .001s 1.2s forwards}a:focus-visible{opacity:1;animation:none;outline:2px solid #a28652;outline-offset:3px}a span{color:#8e713f}@keyframes show{to{opacity:1}}@media(forced-colors:active){a{color:LinkText}a span{color:LinkText}}</style></head><body><main><a href="'+target+'" aria-label="HIPStudio – kezdőlap"><span>HIP</span>Studio</a></main></body></html>'
 def external_art_landing(target,lang):
     assert target==art_targets[lang]
     label={'hu':'Ébredés – BANHALMI ART','en':'Awakening – BANHALMI ART','de':'Erwachen – BANHALMI ART'}[lang]
@@ -347,6 +353,8 @@ for row in published_rows:
 for name in ('archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
 if ANALYTICS:files['/assets/hipstudio-analytics.js']='assets/hipstudio-analytics.js'
+for lang in langs:
+    name=f'assets/focus-home-illustrations/social-20261230-{lang}.jpg';files['/'+name]=name
 for image in sorted((DST/'assets/focus-reference-owner-photos').glob('*.webp'))+sorted((DST/'assets/focus-reference-illustrations').glob('*.svg'))+sorted((DST/'assets/focus-team-portraits').glob('*.webp'))+sorted((DST/'assets/focus-partner-portfolio').glob('*.webp'))+sorted((DST/'assets/focus-service-videos').glob('*.webp'))+[DST/'assets/focus-home-illustrations/production.svg',DST/'assets/focus-home-illustrations/production-social.jpg']:
     name=str(image.relative_to(DST))
     files['/'+name]=name
