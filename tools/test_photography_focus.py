@@ -1033,6 +1033,26 @@ for lang in ('hu','en','de'):
         assert C['buyerDecisions'][key]['approach'][lang]==service['intro'][lang]
 print('Editorial parity PASS: all 90 FAQ pairs match visible copy, JSON-LD and llms.txt, plus consistent search metadata and service narratives.')
 
+# Homepage FAQ and service-benefit details share the same localized source data.
+FAQ_DATA=json.loads((R/'content/focus-faq.json').read_text())
+BENEFITS=json.loads((R/'content/focus-service-benefits.json').read_text())
+llms=(D/'llms.txt').read_text()
+for lang in ('hu','en','de'):
+    home=(D/C['routes']['home'][lang].strip('/')/'index.html').read_text()
+    home_graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',home,re.S)[1])['@graph']
+    home_faq=next(n for n in home_graph if n.get('@type')=='FAQPage')
+    assert len(home_faq['mainEntity'])==len(FAQ_DATA['items']) and len(re.findall(r'<div class="hs-faq">.*?</div></section>',home,re.S))==1
+    assert [(q['name'],q['acceptedAnswer']['text']) for q in home_faq['mainEntity']]==[(item['q'][lang],item['a'][lang]) for item in FAQ_DATA['items']]
+    assert all(item['q'][lang] in home and item['a'][lang] in home for item in FAQ_DATA['items'])
+    for key in C['serviceGroups']:
+        html=(D/C['routes'][key][lang].strip('/')/'index.html').read_text()
+        benefit=BENEFITS[key]
+        assert 'id="service-benefits"' in html and len(re.findall(r'data-benefit-card="[0-9]+"',html))==len(benefit['cards'])
+        assert benefit['title'][lang] in html and benefit['lead'][lang] in html
+        assert all(problem[lang] in html and answer[lang] in html for problem,answer in benefit['cards'])
+        assert all(problem[lang]+': '+answer[lang] in llms for problem,answer in benefit['cards'])
+print('Homepage FAQ and service benefit PASS: 26 localized Q&A pairs, FAQPage JSON-LD, llms.txt and detailed benefits for all six services.')
+
 # All 45 human routes share unique locale metadata and machine route indexes. Review remains non-indexable.
 J=json.loads((R/'content/focus-journey.json').read_text())
 for lang in ('hu','en','de'):
