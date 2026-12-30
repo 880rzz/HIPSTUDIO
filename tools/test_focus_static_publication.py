@@ -31,7 +31,7 @@ def parse(html):
     p=Parser();p.feed(html);return p
 catalog=json.loads((R/'content/photography-focus.json').read_text())
 private=set(catalog['routes']['private'].values())
-service_routes={route for key in [*catalog['serviceGroups'],'references'] for route in catalog['routes'][key].values()}|private
+service_routes={route for key in catalog['serviceGroups'] for route in catalog['routes'][key].values()}|private
 trust=set(catalog['routes']['trust'].values());privacy=set(m['privacy']['routes'].values())
 review_fragments=('HIPStudio előnézet · nem publikált oldal','HIPStudio review · not published','HIPStudio-Vorschau · nicht veröffentlicht','A weboldal átállítás alatt áll','The website is being migrated','Die Website wird umgestellt','előnézet korlátai','limits of this preview','Grenzen dieser Vorschau','Ami ténylegesen történik az előnézetben','What actually happens in this preview','Was in dieser Vorschau tatsächlich passiert','Az előnézeti űrlap nem továbbít adatot','The preview form does not transmit data','Das Vorschauformular übermittelt keine Daten','A felülvizsgálati oldalt GitHub Pages szolgálja ki','GitHub Pages hosts the review site','GitHub Pages hostet die Vorschau')
 local_images={}
@@ -119,7 +119,7 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/199
 root=ET.parse(D/'sitemap.xml').getroot()
 urls=root.findall('s:url',ns);locs=[r.findtext('s:loc',namespaces=ns) for r in urls]
 assert len(locs)==45 and len(set(locs))==45 and set(locs)=={ORIGIN+r for r in primary}
-expected_faq_dates={ORIGIN+route:'2026-12-30' for key in catalog['serviceGroups'] for route in catalog['routes'][key].values()}
+expected_faq_dates={ORIGIN+route:'2026-12-30' for key in [*catalog['serviceGroups'],'references'] for route in catalog['routes'][key].values()}
 assert {u.findtext('s:loc',namespaces=ns):u.findtext('s:lastmod',namespaces=ns) for u in urls if u.findtext('s:lastmod',namespaces=ns)}==expected_faq_dates
 for u,loc in zip(urls,locs):
     links={l.attrib['hreflang']:l.attrib['href'] for l in u.findall('x:link',ns)}
