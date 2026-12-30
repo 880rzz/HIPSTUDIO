@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29-founder-confirmed-chronology-v2",
+  "version": "2026-12-30-founder-confirmed-chronology-v3",
   "headline": {
     "hu": "Hogyan lettünk HIPStudio?",
     "en": "How HIPStudio came to be",
@@ -210,11 +210,15 @@
         "de": "Heute"
       },
       "body": {
-        "hu": "Ma Budapestről, önálló szakmai partnereinkkel dolgozunk. Van, aki portréra, van, aki filmre, más egy rendezvény közvetítésére kér bennünket. A feladat ismeretében választjuk ki a résztvevőket és egyeztetjük a részleteket.",
-        "en": "Today we work from Budapest with independent professional partners. Some people need a portrait, others a film or an event broadcast. We choose the people involved and agree the details once we understand the assignment.",
-        "de": "Heute arbeiten wir von Budapest aus mit selbstständigen Fachpartnern. Manche Menschen brauchen ein Porträt, andere einen Film oder die Übertragung einer Veranstaltung. Je nach Aufgabe bestimmen wir die Beteiligten und stimmen die Details ab."
+        "hu": "Ma Budapestről, több mint húsz év alatt kialakult, kurált szakmai hálózattal dolgozunk. A HIPStudio nem egyetlen emberre vagy egyetlen műfajra épül: a feladathoz választjuk ki azokat a specialistákat, akik a fotó, film, hang, élő közvetítés vagy produkció területén a legmagasabb szakmai színvonalat tudják képviselni. Három szakmai partnerünk – Bánhalmi Norbert, Speier Vikó és Szabó-Gamos Attila – az OM SYSTEM hivatalos magyarországi nagykövete. A márkanagyköveti szerep a gyártó által elismert, kiemelkedő szakmai munkához kapcsolódó bizalmi jelzés, miközben ez a szerep az érintett szakemberekhez tartozik, nem a HIPStudio jogi státusza. Bánhalmi Norbert 2026-tól a Magyar Fotóművészek Világszövetségének tagja, az alapító BANHALMI Photography szakmai vállalkozása pedig az AmCham Austria tagja. Ezek a szakmai kapcsolódások erősítik azt a bizalmat, amelyre a magas diszkréciót és nagy felelősséget igénylő megbízásoknál szükség van. A feladat ismeretében választjuk ki a résztvevőket és egyeztetjük a részleteket.",
+        "en": "Today we work from Budapest with a curated professional network built over more than twenty years. HIPStudio is not built around one person or one discipline: we select the specialists who can represent the highest professional standard in photography, film, sound, live production or full-scale production for the assignment. Three of our professional partners – Norbert Bánhalmi, Vikó Speier and Attila Szabó-Gamos – are official OM SYSTEM ambassadors in Hungary. An ambassador role is a trust signal connected to work recognised by the manufacturer, while the role belongs to the individual specialists and does not change HIPStudio’s legal status. Norbert Bánhalmi has been a member of the World Association of Hungarian Photographic Artists since 2026, and the founder’s BANHALMI Photography business is a member of AmCham Austria. These professional affiliations strengthen the confidence required for assignments involving discretion and significant responsibility. We select the people involved and agree the details once we understand the assignment.",
+        "de": "Heute arbeiten wir von Budapest aus mit einem kuratierten Fachnetzwerk, das über mehr als zwanzig Jahre gewachsen ist. HIPStudio baut nicht auf eine einzelne Person oder ein einziges Fachgebiet: Für jede Aufgabe wählen wir die Spezialisten aus, die in Fotografie, Film, Ton, Liveproduktion oder vollständiger Produktion den höchsten fachlichen Standard vertreten können. Drei unserer Fachpartner – Norbert Bánhalmi, Vikó Speier und Attila Szabó-Gamos – sind offizielle OM SYSTEM Markenbotschafter in Ungarn. Eine Botschafterrolle ist ein Vertrauenssignal für eine vom Hersteller anerkannte fachliche Leistung; sie gehört den jeweiligen Spezialisten und verändert den rechtlichen Status von HIPStudio nicht. Norbert Bánhalmi ist seit 2026 Mitglied des Weltverbands ungarischer Fotokünstler, und das Fachunternehmen BANHALMI Photography des Gründers ist Mitglied der AmCham Austria. Diese fachlichen Verbindungen stärken das Vertrauen, das bei diskreten und verantwortungsvollen Aufträgen erforderlich ist. Je nach Aufgabe bestimmen wir die Beteiligten und stimmen die Details ab."
       },
-      "sources": [],
+      "sources": [
+        "om-system-ambassadors",
+        "mfvsz-member",
+        "amcham-member"
+      ],
       "referenceLinks": []
     }
   ],
@@ -278,6 +282,21 @@
       "id": "company-production",
       "url": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=5",
       "label": "HIPStudio · korabeli produkciós bemutató"
+    },
+    {
+      "id": "om-system-ambassadors",
+      "url": "https://www.milcclub.com/ambassadors",
+      "label": "OM SYSTEM magyarországi nagykövetek · MILC Club"
+    },
+    {
+      "id": "mfvsz-member",
+      "url": "https://mfvsz.com/hu/tagsag/uj-tagok/825",
+      "label": "Magyar Fotóművészek Világszövetsége · Bánhalmi Norbert"
+    },
+    {
+      "id": "amcham-member",
+      "url": "https://amcham.at/2026/03/23/shaping-austrias-competitive-future/",
+      "label": "AmCham Austria · member credit"
     },
     {
       "id": "founder-account-2026",
