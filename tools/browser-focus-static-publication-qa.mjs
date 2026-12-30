@@ -679,7 +679,7 @@ try{
     await ga.evaluate(()=>localStorage.removeItem('hipstudio.analytics.choice.v2'));
   }
   await ga.goto(canonical+cfg.routes.home.hu);
-  await ga.locator('[data-hs-analytics-accept]').click();await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));
+  await Promise.all([ga.waitForRequest(r=>r.url().startsWith('https://www.googletagmanager.com/gtag/js')),ga.locator('[data-hs-analytics-accept]').click()]);await ga.waitForFunction(()=>document.querySelector('[data-hs-analytics-tag]'));
   assert.equal(remote.length,1);
   let rows=await layer();
   assert.deepEqual(rows[0],['consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}]);
@@ -692,7 +692,7 @@ try{
   await ga.locator('#decision a.hs-button').first().click();
   assert.ok((await layer()).some(x=>x[1]==='quote_cta_click'&&x[2].placement==='home_action'));
   await ga.goto(canonical+cfg.routes.references.hu);
-  await ga.locator('[data-reference-gallery=portrait] summary').click();
+  await ga.locator('[data-reference-gallery=portrait]>summary').click();
   assert.ok((await layer()).some(x=>x[1]==='gallery_open'&&x[2].gallery_type==='portrait'));
   await ga.goto(canonical+cfg.routes.portrait.hu);
   await ga.locator('[data-hs-video="nyKyRWrtn7Q"] [data-hs-video-open]').click();
