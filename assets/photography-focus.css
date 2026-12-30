@@ -105,9 +105,13 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
   .hs-button, .hs-text-link {padding-inline:17px; font-size:.92rem}
 }
 
-/* Compact brand bar, common to every page and the full-screen directory. */
-.hs-header, .hs-menu-top {
+/* Compact brand bar and the full-screen directory header. The detailed brand
+   lockup belongs to the opened menu so the fixed header stays quiet. */
+.hs-header {
   background:var(--hs-bar),var(--hs-black); color:white; border-bottom:1px solid #ffffff1a;
+}
+.hs-menu-top {
+  background:linear-gradient(180deg,#fff 0%,#f5f5f7 100%); color:var(--hs-ink); border-bottom:1px solid var(--hs-line);
 }
 .hs-header {
   position:fixed;
@@ -137,6 +141,11 @@ summary {padding:.6em 0; min-height:44px; font-weight:550; line-height:1.4}
 .hs-menu-close {padding:0}
 .hs-menu-open:hover,.hs-menu-close:hover {border-color:#ffffffa8}
 .hs-menu-open svg,.hs-menu-close svg {width:22px; height:22px; stroke:currentColor; stroke-width:1.55; fill:none}
+.hs-menu-top .hs-menu-close {color:var(--hs-ink); border-color:#1d1d1f24; background:linear-gradient(180deg,#ffffff,#f1f1f3)}
+.hs-menu-brand {display:grid; align-content:center; gap:7px; min-height:54px; max-width:min(100%, 980px); text-decoration:none}
+.hs-menu-brandline {display:flex; align-items:center; gap:16px; color:#5b5d64; font-size:clamp(.68rem,1.08vw,.92rem); font-weight:650; letter-spacing:.13em; line-height:1.25; text-transform:uppercase; white-space:nowrap}
+.hs-menu-brandline-rule {display:block; width:78px; height:4px; flex:none; background:var(--hs-accent)}
+.hs-menu-brand .hs-brand-category {color:var(--hs-ink); font-size:clamp(1.3rem,2.7vw,2.2rem); font-weight:600; letter-spacing:-.045em; line-height:1.08}
 @media (max-width:850px) {
   :root {--hs-header-height:56px}
   .hs-header .hs-wrap {width:calc(100% - 2 * clamp(12px,4vw,32px)); min-height:56px; gap:4px}
@@ -185,6 +194,9 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 .hs-menu-link::after {position:absolute; right:20px; top:calc(50% - 5px)}
 .hs-menu-link:hover {background:#12131a0d}
 .hs-menu-link:hover::after {transform:translateX(3px) rotate(45deg)}
+.hs-menu-contact-group {border-top:1px solid var(--hs-line); margin-top:clamp(8px,1.5vh,20px); padding-top:clamp(8px,1.5vh,20px)}
+.hs-menu-contact-group .hs-menu-link {background:#a286520f}
+.hs-menu-contact-group .hs-menu-link strong {font-weight:620}
 .hs-menu[data-compact=true] .hs-menu-pane-switch {display:flex; gap:10px}
 .hs-menu-pane-switch button {min-height:44px; padding:0 20px; border:0; border-radius:24px; background:#ececf0; font-size:.92rem}
 .hs-menu-pane-switch [aria-pressed=true] {color:white; background:var(--hs-ink)}
@@ -204,9 +216,10 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
 }
 @media (max-width:850px) {
   .hs-menu-top {padding-inline:var(--hs-gutter); gap:14px}
-  .hs-menu-top .hs-brand {grid-template-columns:auto; min-width:0; gap:2px; font-size:1.25rem}
-  .hs-menu-top .hs-wordmark {grid-row:auto}
-  .hs-menu-top small {font-size:.68rem}
+  .hs-menu-top .hs-brand {grid-template-columns:auto; min-width:0; gap:5px; font-size:1.25rem}
+  .hs-menu-brandline {gap:9px; font-size:.62rem; letter-spacing:.075em; white-space:normal}
+  .hs-menu-brandline-rule {width:38px; height:3px}
+  .hs-menu-brand .hs-brand-category {font-size:1.15rem; line-height:1.12}
   .hs-menu-inner {height:100%}
   .hs-menu-navigation {width:min(calc(100% - 2 * var(--hs-gutter)), 560px); flex:1 1 0; min-height:0; gap:0; padding:10px 3px; overflow:auto; overscroll-behavior:contain}
   .hs-menu-grid, .hs-menu-other-nav {display:block; flex:none}
@@ -629,19 +642,33 @@ summary::-webkit-details-marker {display:none}
 .hs-contact-ambassador {font-weight:550; font-size:.88rem}
 .hs-contact-partner-copy a {display:inline-flex; align-items:center; min-height:44px}
 .hs-form, .hs-google-contact-panel {margin-top:1.5rem}
-.hs-google-contact-panel .hs-contact-manual {padding:16px var(--hs-inset); background:var(--hs-soft); border:0; border-radius:16px}
-.hs-contact-manual>summary {font-size:.96rem}
-.hs-form {display:grid; gap:1.15rem; text-align:left}
-.hs-form label {display:grid; gap:5px; font-size:.95rem; min-width:0; font-weight:550}
-.hs-form :is(input:not([type=checkbox]),textarea,select) {
-  min-height:48px; min-width:0; width:100%; padding:10px 12px; background:white;
-  border:1px solid #87878c; border-radius:11px; font:400 1rem/1.35 var(--hs-font); color:var(--hs-ink)
+.hs-google-contact-panel {
+  max-width:760px; padding:clamp(22px,3.2vw,36px); background:#f5f5f7;
+  border:1px solid var(--hs-line); border-radius:22px; box-shadow:0 12px 30px #1f433f12;
 }
+.hs-google-contact-panel>p {max-width:62ch; font-size:clamp(1.02rem,1.3vw,1.16rem); line-height:1.55; color:#3d4148}
+.hs-google-contact-panel .hs-contact-manual {padding:20px; background:white; border:1px solid #1f433f2e; border-radius:14px}
+.hs-contact-manual>summary {font-size:1rem; color:#1f433f; font-weight:600}
+.hs-form {display:grid; gap:0; max-width:660px; text-align:left}
+.hs-form > label:not(.hs-checkbox) {display:block; margin-bottom:20px; font-size:.85rem; min-width:0; font-weight:550; color:#202530; letter-spacing:-.006em}
+.hs-form > label:not(.hs-checkbox) input,
+.hs-form > label:not(.hs-checkbox) select,
+.hs-form > label:not(.hs-checkbox) textarea {margin-top:8px}
+.hs-form label {min-width:0}
+.hs-form :is(input:not([type=checkbox]),textarea,select) {
+  min-height:48px; min-width:0; width:100%; padding:13px 15px; background:white;
+  border:1px solid #1f433f2e; border-radius:10px; font:400 1rem/1.35 var(--hs-font); color:var(--hs-ink);
+  transition:border-color var(--hs-ease), box-shadow var(--hs-ease)
+}
+.hs-form :is(input:not([type=checkbox]),textarea,select):focus {outline:none; border-color:#1f433f; box-shadow:0 0 0 3px #1f433f1a}
 .hs-form textarea {min-height:145px; resize:vertical}
-.hs-form .hs-checkbox {display:flex; align-items:start; gap:12px; font-weight:400}
+.hs-form .hs-checkbox {display:flex; align-items:flex-start; gap:12px; margin:0 0 20px; font-weight:400; font-size:.92rem; color:var(--hs-muted); line-height:1.5}
 .hs-checkbox input {min-width:22px; min-height:22px; margin:3px 0; accent-color:var(--hs-ink)}
+.hs-form .hs-checkbox a {color:#1f433f; text-decoration:underline; text-underline-offset:.18em}
+.hs-form > .hs-button {justify-self:start; background:#1f433f; border-color:#1f433f; color:white}
+.hs-form > .hs-button:hover {background:#2f5853; border-color:#2f5853; color:white}
 .hs-form .hs-honeypot {position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden}
-.hs-form [data-status] {min-height:2em}
+.hs-form [data-status] {min-height:2em; margin-top:20px; padding:14px 18px; border-left:3px solid var(--hs-accent); background:#f6f1e7; color:var(--hs-muted); line-height:1.5}
 .hs-form p {overflow-wrap:anywhere}
 @media (max-width:850px) {
   .hs-split:has(.hs-contact-person), .hs-contact-partner-grid {grid-template-columns:1fr}
@@ -701,6 +728,8 @@ summary::-webkit-details-marker {display:none}
 .hs-direct-head {display:flex; gap:12px; align-items:center; justify-content:space-between; padding-bottom:12px; font-size:1.28rem; letter-spacing:-.03em}
 .hs-direct-close {padding:0; background:#ffffff0d; box-shadow:none; border:0}
 .hs-direct-link {display:flex; flex-direction:column; gap:3px; justify-content:center; min-height:64px; padding-block:12px; text-decoration:none; border-top:1px solid #ffffff30}
+.hs-direct-form-link {border-top:0; margin:0 -8px; padding:14px 8px; border-radius:12px; background:#a2865226}
+.hs-direct-form-link span {color:#dcdee1}
 .hs-direct-link strong {font-size:1rem}
 .hs-direct-link span {color:#dcdee1; font-size:.875rem}
 .hs-direct-link:hover strong {text-decoration:underline; text-underline-offset:.2em}
