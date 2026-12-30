@@ -17,6 +17,7 @@ try{
   const filmChannel='https://www.youtube.com/@wearehipstudio';
   const filmVideos=JSON.parse(await readFile('content/focus-service-videos.json','utf8')).records;
   const archiveMedia=JSON.parse(await readFile('content/focus-archive-media.json','utf8'));
+  const mapURL=JSON.parse(await readFile('content/focus-home-journey.json','utf8')).trust.reviewSnapshot.sourceUrl;let allowMapActivation=false;const approvedMapNavigations=[];
   const approvedPlayerPaths=new Set([...filmVideos,...archiveMedia.videos].map(record=>'/embed/'+record.id));
   assert.equal(approvedPlayerPaths.size,15);
   await context.route('**/*',route=>{
@@ -30,6 +31,7 @@ try{
 
 
       if(allowVideoActivation&&route.request().isNavigationRequest()&&u.origin==='https://www.youtube-nocookie.com'&&approvedPlayerPaths.has(u.pathname)&&u.search==='?rel=0'){approvedVideoNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mock of explicitly activated video player</title>'});}
+      if(allowMapActivation&&route.request().isNavigationRequest()&&u.href===new URL(mapURL).href){approvedMapNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified HIPStudio Google Maps target fixture</title>'});}
       if(allowChannelActivation&&route.request().isNavigationRequest()&&u.href===filmChannel){approvedChannelNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Official channel target fixture</title><h1>HIPStudio</h1>'});}
       if(route.request().isNavigationRequest()&&Object.values(art.targets).includes(u.href)){approvedArtNavigations.push(u.href);return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Verified target fixture</title><h1>BANHALMI ART</h1>'});}
       externalRequests.push(u.href);return route.abort();}
@@ -107,12 +109,15 @@ try{
         assert.equal(await footer.locator('.hs-footer-legal nav a').count(),3);
         assert.equal(await footer.locator('.hs-footer-contact a[href="mailto:info@hipstudio.hu"]').count(),0);
         assert.equal(await footer.locator('.hs-footer-contact a[href="tel:+36302215506"]').count(),1);
+        const map=footer.locator('.hs-studio-map');assert.equal(await map.count(),1);assert.equal(await map.getAttribute('href'),mapURL);assert.equal(await map.getAttribute('target'),'_blank');assert.equal(await map.getAttribute('rel'),'noopener noreferrer');assert.ok(await map.isVisible());
+        const mainMap=page.locator('main .hs-studio-map');assert.equal(await mainMap.count(),key==='contact'||key==='legal'?1:0);if(await mainMap.count())assert.equal(await mainMap.getAttribute('href'),mapURL);
         assert.equal(await footer.locator('.hs-footer-list[role=list]').count(),4);
         assert.equal(await footer.locator('.hs-footer-dot[aria-hidden=true]').count(),16);
         assert.equal(await page.locator('[data-hs-direct-contact]').count(),key==='contact'?0:1);
         if(key!=='contact')assert.equal(await page.locator('.hs-direct-form-link').getAttribute('href'),contactTarget(lang,key));
         if(key!=='privacy')assert.equal(await page.locator('main a[href^="mailto:"]:visible').count(),0);
-        assert.equal(await page.locator('main .hs-button[href^="'+cfg.routes.contact[lang]+'"],main .hs-text-link[href^="'+cfg.routes.contact[lang]+'"],main a[href="#request"]').count(),0);
+        assert.equal(await page.locator('main .hs-button[href^="'+cfg.routes.contact[lang]+'"],main .hs-text-link[href^="'+cfg.routes.contact[lang]+'"],main a[href="#request"]').count(),key==='home'?1:0);
+        if(key==='home'){const quote=page.locator('#decision a.hs-button');assert.equal(await quote.count(),1);assert.equal(await quote.getAttribute('href'),cfg.routes.contact[lang]+'#request');assert.equal(await quote.getAttribute('target'),null);assert.ok(await quote.isVisible());assert.equal(await page.locator('#decision .hs-studio-map').count(),0);assert.ok(!(await page.locator('#decision').innerText()).includes(cfg.operator.studio));}
         assert.equal((await footer.innerText()).match(/2006/g)?.length,1);
         if(key==='home'){
           assert.equal(await page.locator('.hs-goal-year').count(),0);
@@ -376,6 +381,14 @@ try{
 
     }
     await page.goto(origin+cfg.routes.home[lang]);
+    const quote=page.locator('#decision a.hs-button');const beforeQuoteTabs=context.pages().length;
+    await quote.click();await page.waitForURL(origin+cfg.routes.contact[lang]+'#request');
+    assert.equal(context.pages().length,beforeQuoteTabs);assert.ok(await page.locator('#request').isVisible());
+    if(googleCfg.ownerPublicationApproved)await page.waitForFunction(()=>document.querySelector('[data-google-contact-embed-panel] iframe')?.style.height==='640px');
+    allowMapActivation=true;const preMap=approvedMapNavigations.length;
+    const [mapPopup]=await Promise.all([page.waitForEvent('popup'),page.locator('main .hs-studio-map').click()]);
+    await mapPopup.waitForLoadState('domcontentloaded');assert.equal(mapPopup.url(),new URL(mapURL).href);assert.equal(await mapPopup.title(),'Verified HIPStudio Google Maps target fixture');assert.equal(approvedMapNavigations.length,preMap+1);await mapPopup.close();allowMapActivation=false;
+    await page.goto(origin+cfg.routes.home[lang]);
     await page.locator('.hs-direct-trigger').click();
     const dockLink=page.locator('.hs-direct-form-link');
     assert.equal(await dockLink.getAttribute('href'),cfg.routes.contact[lang]+'#request');
@@ -636,7 +649,7 @@ try{
     }finally{page.off('request',track);}
   }
   await mediaCDP.detach();await page.emulateMedia({reducedMotion:'no-preference'});assert.deepEqual(externalRequests,[]);
-  assert.equal(approvedChannelNavigations.length,6);
+  assert.equal(approvedChannelNavigations.length,6);assert.equal(approvedMapNavigations.length,3);
   assert.deepEqual(failures,[]);
   console.log(`Static website browser PASS: ${renders} responsive renders, language/menu/gallery, story accessibility, direct contact, actual instant HTML navigation and related notice, zero external requests.`);
 }finally{await browser.close();}
