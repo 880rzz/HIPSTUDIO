@@ -352,6 +352,8 @@ for row in published_rows:
     files[old.rstrip('/')+'/']=old.strip('/')+'/index.html'
 for name in ('archive-documents.json','robots.txt','sitemap.xml','llms.txt','ai.txt','migration-plan.json','platform-build.json','image-rights.json','entity.json','entity-hu.json','entity-en.json','entity-de.json','routes-hu.json','routes-en.json','routes-de.json','full-reference-hu.json','full-reference-en.json','full-reference-de.json','404.html','assets/photography-focus.css','assets/photography-focus.js','assets/focus-home-illustrations/hero.svg','assets/focus-home-illustrations/social.jpg','assets/focus-reference-source-captures/reference-entry-9a98231d01067d21d5d3.webp'):
     files['/'+name]=name
+for record in json.loads((R/'audit/reference-visual-supplement-2026-12-31.json').read_text())['records']:
+    path=record['currentPath'];files[path]=path.lstrip('/')
 if ANALYTICS:files['/assets/hipstudio-analytics.js']='assets/hipstudio-analytics.js'
 for lang in langs:
     name=f'assets/focus-home-illustrations/social-20261230-{lang}.jpg';files['/'+name]=name

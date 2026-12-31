@@ -5562,6 +5562,27 @@
         "visibleCreditRequired": true
       },
       "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"
+    },
+    {
+      "path": "/assets/focus-reference-archive/abe46be46473-kovacs-balazs-six-seven.webp",
+      "from": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+      "sha256": "abe46be4647390471e010a079688c01fd0bbe2e9d89db34e4f5d886005968674",
+      "width": 1179,
+      "height": 1536,
+      "scope": "Documentary reproduction of the published greeting graphic for the specifically requested reference; no additional public licence.",
+      "credit": "Foto © Bánhalmi Norbert",
+      "sourceImageMetadata": {
+        "creditText": "Foto © Bánhalmi Norbert"
+      },
+      "originalSourceImageUrl": "https://media.licdn.com/dms/image/v2/D4D22AQEaFuIGcBdaTA/feedshare-image-high-res/B4DaLLCkImIUAU-/0/1798702777129?e=2147483647&v=beta&t=G8GfUvPSrbaDLuSUFIAPnDVxZRvMnFcTqjHJBbKh0ic",
+      "sourceImageSha256": "73b39070bce19edce5260a7b823c7882f74866886b7467c3ae6380db471cb4c6",
+      "reuseDecision": {
+        "status": "publish",
+        "kind": "owner-authorized-photo-use-documentation",
+        "basis": "Exact graphic in the public LinkedIn post on 2026-12-31, individually credited by the publisher as Foto © Bánhalmi Norbert. The photographer requested this specific documentary reference. Photo attribution only: graphic design author and separate public licensing not stated; no HIPStudio commission or design-credit inference.",
+        "source": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+        "visibleCreditRequired": true
+      }
     }
   ],
   "supplementRevision": "ad848e724c62f9a347f7950e99edc854a9981525"

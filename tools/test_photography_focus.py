@@ -225,9 +225,9 @@ for lang in ('hu','en','de'):
     assert 'src="/assets/focus-partner-portfolio/'+hero_record['variants'][-1]['file']+'"' in portrait
     assert 'data-portfolio-image="'+hero_record['id']+'"' not in portrait
 FULL_REFERENCE_ASSETS={r['path']:r for r in json.loads((R/'content/full-reference-assets.json').read_text())['assets']}
-assert len(FULL_REFERENCE_ASSETS)==322
+assert len(FULL_REFERENCE_ASSETS)==323
 PUBLISHABLE={p for p,x in FULL_REFERENCE_ASSETS.items() if x['reuseDecision']['status']=='publish'}
-assert len(PUBLISHABLE)==261
+assert len(PUBLISHABLE)==262
 CAPTURES={x['path']:x for x in json.loads((R/'content/focus-reference-source-captures.json').read_text())['records']}
 assert len(CAPTURES)==59 and len({x['referenceId'] for x in CAPTURES.values()})==59
 FULL_DESKTOP=[x for x in CAPTURES.values() if x['captureKind'] in ('original-archive-full-desktop-screenshot','partner-public-full-desktop-screenshot')]
@@ -258,6 +258,10 @@ leader_update=next(x for x in supplement['records'] if x['referenceId']==leader_
 assert len(leader_update['sourceLinks'])==7 and set(reviewed[leader_id]['sourceLinks'])<set(leader_update['sourceLinks'])
 reviewed[leader_id]={**reviewed[leader_id],'sourceLinks':leader_update['sourceLinks']}
 reviewed.update(new_viko);assert len(reviewed)==328
+photo_use=json.loads((R/'audit/reference-visual-supplement-2026-12-31.json').read_text())['records']
+assert len(photo_use)==1 and photo_use[0]['referenceId']=='reference-kovacs-balazs-linkedin-20261231'
+photo_use=photo_use[0];photo_id=photo_use['referenceId'];assert photo_id not in reviewed
+reviewed[photo_id]=photo_use;assert len(reviewed)==329
 
 assert {r['referenceId'] for r in OWNER.values() if r.get('sourceVerifiedDate')=='2026-12-28'}=={rid for rid,x in reviewed.items() if x['status']=='replaced'}
 assert visual_review['counts']['replaced']==87 and visual_review['counts']['outstanding']==10
@@ -879,20 +883,20 @@ assert sum('existingHipIndex' in x for x in P['items'])==11
 for lang in ('hu','en','de'):
     path=D/C['routes']['references'][lang].strip('/')/'index.html'; text=path.read_text()
     d=json.loads(gzip.decompress((R/f'content/full-reference-{lang}.json.gz').read_bytes()))
-    assert d['count']==315 and len(d['records'])==328
-    assert len({x['id'] for x in d['records']})==328
-    assert sum(r['top'] for r in d['records'])==315
+    assert d['count']==316 and len(d['records'])==329
+    assert len({x['id'] for x in d['records']})==329
+    assert sum(r['top'] for r in d['records'])==316
     for x in P['items']:
         assert text.count('id="partner-'+x['id']+'"')==1
         assert P['source']+P['sourceRoutes'][lang]+'#'+x['id'] in text
     raw_markup=d['wiki']+''.join(y['html'] for y in d['years'])
     raw_paths=re.findall(r'<img\b[^>]*\bsrc="(/assets/focus-reference-archive/[^"]+)"',raw_markup)
-    assert len(raw_paths)==335
+    assert len(raw_paths)==336
     expected_owner=sum(p in SUPERSEDED for p in raw_paths)
     expected_active=sum(p in ACTIVE_PUBLISHABLE for p in raw_paths)
     expected_capture=sum(p in {x['withheldPath'] for x in CAPTURES.values()} for p in raw_paths)
     expected_illustrations=sum(p in ILL_RAW for p in raw_paths)
-    assert expected_illustrations==10 and expected_active+expected_capture+expected_owner+2+expected_illustrations==335
+    assert expected_illustrations==10 and expected_active+expected_capture+expected_owner+2+expected_illustrations==336
     assert text.count('data-reference-illustration="true"')==10
     for p,x in ILLS.items():
         assert text.count('src="'+p+'"')==1 and x['label'][lang] in text
@@ -903,13 +907,13 @@ for lang in ('hu','en','de'):
         assert text.count('id="'+x['id']+'"')==1 and x['image'] in FULL_REFERENCE_ASSETS
         assert (x['image'] in text)==(x['image'] in ACTIVE_PUBLISHABLE)
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
-    assert machine['recordCount']==328 and machine['count']==315
+    assert machine['recordCount']==329 and machine['count']==316
     assert {x['id'] for x in machine['references']}=={x['id'] for x in d['records']}==set(reviewed)
     assert all(x['image']==(reviewed[x['id']].get('displayFallback') or {'path':reviewed[x['id']]['currentPath']})['path'] and x['imageEvidence']['kind']==(ILLS[x['image']]['assetKind'] if x['image'] in ILLS else reviewed[x['id']]['currentKind']) for x in machine['references'])
     assert all(('image' in x)==(x['imageStatus'] in ('documented-reference-visual','illustrative-reference-visual')) and (x.get('image') in VISUAL_PATHS if 'image' in x else x['imageSource']==x['original']) for x in machine['references'])
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])['@graph']
     itemlist=next(x for x in g if x.get('@id','').endswith('#partner-evidence'))
-    assert itemlist['numberOfItems']==328
+    assert itemlist['numberOfItems']==329
     # Verified editorial circulation extends only the existing EUFÓRIA portrait.
     circulation=json.loads((R/'content/focus-reference-circulation.json').read_text())['entries']
     for entry in circulation:
@@ -926,7 +930,7 @@ for lang in ('hu','en','de'):
             assert card.count('href="'+url+'"')==1 and record['links'].count(url)==1 and item['citation'].count(url)==1
             assert not any(url in r['links'] for r in machine['references'] if r['id']!=rid)
     rights=json.loads((D/'image-rights.json').read_text())
-    assert rights['referenceImageCount']==328 and len(rights['referenceImages'])==328
+    assert rights['referenceImageCount']==329 and len(rights['referenceImages'])==329
     rr_by_id={x['referenceId']:x for x in rights['referenceImages']}
     schema_by_id={x['item']['@id'].split('#')[-1]:x['item']['image'] for x in itemlist['itemListElement']}
     for row in machine['references']:
@@ -949,6 +953,20 @@ for lang in ('hu','en','de'):
             assert image['license']==original['license'] and image.get('creator')==original.get('creator') and image.get('copyrightNotice')==original.get('copyrightNotice')
 
     assert machine['supplementRevision']==supplement['sourceRevision']
+    posted=next(r for r in machine['references'] if r['id']==photo_id)
+    posted_asset=FULL_REFERENCE_ASSETS[photo_use['currentPath']]
+    assert posted['kind']=='norbert' and posted['top'] and posted['image']==photo_use['currentPath'] and machine['references'][0]['id']==photo_id
+    assert posted['original']==photo_use['sourcePage'] and posted['links']==photo_use['sourceLinks']
+    assert posted['imageEvidence']['kind']==photo_use['currentKind'] and posted['imageEvidence']['credit']==photo_use['creditText']
+    card=re.search(r'<article\b[^>]*\bid="'+photo_id+r'"[^>]*>.*?</article>',text,re.S).group(0)
+    assert 'Foto © Bánhalmi Norbert' in card and 'datetime="2026-12-31"' in card and 'data-team-origin="norbert"' in card
+    assert all(escape(u,quote=True) in card for u in photo_use['sourceLinks']) and card.count('<img')==1
+    assert sha256((R/photo_use['currentPath'].lstrip('/')).read_bytes()).hexdigest()==sha256((D/photo_use['currentPath'].lstrip('/')).read_bytes()).hexdigest()==photo_use['sha256']==posted_asset['sha256']
+    photo_rights=rr_by_id[photo_id];photo_schema=schema_by_id[photo_id]
+    assert photo_rights['sourceSha256']==photo_use['sourceSha256'] and photo_rights['sourcePhotoUrl']==photo_use['sourcePhotoUrl'] and photo_rights['sourcePage']==photo_use['sourcePage']
+    assert photo_schema['creditText']==photo_rights['creditText']==photo_use['creditText'] and not any(k in photo_schema or k in photo_rights for k in ('creator','copyrightHolder','license','acquireLicensePage'))
+    work=next(e['item'] for e in itemlist['itemListElement'] if e['item']['@id'].endswith('#'+photo_id));assert work['about']=={'@id':'https://www.banhalmi.art/#about'} and 'provider' not in work
+
     for rid,x in new_viko.items():
         row=next(r for r in machine['references'] if r['id']==rid)
         image=schema_by_id[rid];rightsrow=rr_by_id[rid]
@@ -966,7 +984,7 @@ for lang in ('hu','en','de'):
     assert 'https://seeandsolveconsulting.com/leadership-is-art-do-it-smart/' in leader['links']
     assert any('3525/' in u for u in leader['links'])
     rr=next(x for x in machine['references'] if x['id']=='reference-entry-d5f36054a9da9c7f48a8');assert rr['image']=='/assets/focus-portfolio/portrait-20-960.webp' and rr['imageEvidence']['credit']=='Speier Vikó / HIPStudio' and rr['imageEvidence']['kind']=='exact-same-project-original'
-    assert sum(x['top'] and 'image' in x for x in machine['references'])==315 and all('image' in x for x in machine['references'])
+    assert sum(x['top'] and 'image' in x for x in machine['references'])==316 and all('image' in x for x in machine['references'])
     art=next(x for x in machine['references'] if x['id']=='reference-entry-50a52f2c176270bbe6f4');assert art['image']=='/assets/focus-portfolio/commercial-09-960.webp' and art['imageEvidence']['credit']=='Bánhalmi Norbert / HIPStudio'
     assert sum(x['image'] in CAPTURES for x in machine['references'])==len(CAPTURES)
     assert all((x['item'].get('image') or {}).get('contentUrl','').removeprefix(M['base']) in VISUAL_PATHS if x['item'].get('image') else False for x in itemlist['itemListElement'])
@@ -1077,7 +1095,7 @@ for lang in ('hu','en','de'):
     for w in team['related']:assert refs.count('id="'+w['anchor']+'"')==1 and '#'+w['anchor'] in refs
     assert all(p['name'] in (D/'llms.txt').read_text() for p in team['people'])
 print('Team and attribution PASS: 10 historical team members + 1 video partner, 9 distinct evidence records, 5 links to existing archive cards, all three languages.')
-print('Partner reference PASS: 315 primary/328 total records × 3 languages, 322 audited asset records with publication gate, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
+print('Partner reference PASS: 316 primary/329 total records × 3 languages, 323 audited asset records with publication gate, former archive 293 aliases retained, exact overlaps consolidated, separated legal entities and shared work location.')
 
 # Prevent the noindex preview from ever overwriting an attached custom domain,
 # and ensure a past legacy production generator cannot accidentally publish.
@@ -1177,7 +1195,7 @@ for r in DOCS.values():
         p=D/path.lstrip('/');assert p.is_file() and 'noindex,nofollow' in p.read_text()
 for lang in ('hu','en','de'):
     machine=json.loads((D/f'full-reference-{lang}.json').read_text())
-    assert len(machine['references'])==328
+    assert len(machine['references'])==329
     for row in machine['references']:
         assert not any(wix_url(u) for u in row['links'])
         assert not wix_url(row.get('original',''))
