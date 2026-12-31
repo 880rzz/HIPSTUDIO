@@ -256,6 +256,32 @@ body:has(.hs-menu[open]) .hs-direct-contact {visibility:hidden; pointer-events:n
   .hs-menu-top small {font-size:.625rem}
 }
 
+/* Desktop directory rhythm: preserve the unframed three-column layout but
+   separate heading, destinations, contact and secondary navigation with space.
+   Even the label-only compact mode uses the available height. Very shallow
+   landscape windows retain the preceding fit-based safety rules. */
+@media (min-width:851px) and (min-height:650px) {
+  .hs-menu-navigation,
+  .hs-menu[data-density=compact] .hs-menu-navigation {
+    padding-block:clamp(18px,3.2vh,46px);
+    gap:clamp(30px,5.2vh,64px)
+  }
+  .hs-need-menu .hs-menu-panel-links {display:grid; row-gap:8px}
+  .hs-menu-secondary .hs-menu-panel-links {row-gap:8px}
+  .hs-menu-heading,
+  .hs-menu[data-density=compact] .hs-menu-heading {
+    padding-bottom:12px; margin-bottom:12px
+  }
+  .hs-menu-link,
+  .hs-menu[data-density=compact] .hs-menu-link {
+    min-height:52px; padding-block:12px
+  }
+  .hs-menu-grid > .hs-menu-contact-group {
+    margin-top:clamp(20px,3vh,36px);
+    padding-top:clamp(14px,2vh,24px)
+  }
+}
+
 /* Opening film. The lower rail always belongs to the native media controls. */
 .hs-hero {position:relative; isolation:isolate}
 .hs-home-hero-art,.hs-thematic-backdrop {

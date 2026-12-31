@@ -338,6 +338,24 @@ try{
         const production=menu.locator('[data-menu-destination="production"]');await production.locator('xpath=ancestor::section[@data-menu-group]').locator('[data-hs-menu-disclosure]').click();
       }else{
         assert.ok(await menu.locator('[data-menu-destination]').evaluateAll(ns=>ns.every(a=>{const r=a.getBoundingClientRect();return r.height>=43.5&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;})),`Every desktop destination initially visible and touch-sized: ${lang}/${width}`);
+        // The desktop menu is a directory, not a continuous stack of text.
+        // Verify actual rendered whitespace in both full and label-only modes.
+        const rhythm=await menu.evaluate(n=>{
+          const rect=e=>e.getBoundingClientRect();
+          const panels=[...n.querySelectorAll('.hs-need-menu')];
+          const contact=rect(n.querySelector('.hs-menu-contact-group .hs-menu-link'));
+          const secondary=rect(n.querySelector('.hs-menu-secondary .hs-menu-heading'));
+          const groups=[...panels,n.querySelector('.hs-menu-secondary')];
+          return {
+            contact:contact.top-Math.max(...panels.map(p=>rect(p.querySelector('.hs-menu-panel-links')).bottom)),
+            secondary:secondary.top-contact.bottom,
+            heading:Math.min(...groups.map(p=>rect(p.querySelector('.hs-menu-link')).top-rect(p.querySelector('.hs-menu-heading')).bottom)),
+            row:Math.min(...panels.map(p=>{const links=p.querySelectorAll('.hs-menu-link');return rect(links[1]).top-rect(links[0]).bottom})),
+            minTarget:Math.min(...[...n.querySelectorAll('.hs-menu-link')].map(e=>rect(e).height))
+          };
+        });
+        assert.ok(rhythm.contact>=33&&rhythm.secondary>=29&&rhythm.heading>=11&&rhythm.row>=7&&rhythm.minTarget>=51,JSON.stringify({lang,width,rhythm}));
+
       }
       await menu.locator('[data-menu-destination="production"]').focus();assert.ok(await menu.locator('[data-menu-destination="production"]').evaluate(n=>document.activeElement===n));
       await page.keyboard.press('Escape');
@@ -420,7 +438,7 @@ try{
   // Only short narrow windows use the explicit two-pane, keyboard-operable
   // choice so 44px targets remain reachable without a scrolling overlay.
   for(const lang of ['hu','en','de']){
-    const viewports=[{width:320,height:568,compact:false},{width:667,height:375,compact:false},{width:844,height:390,compact:false},{width:1024,height:400,compact:false},{width:1440,height:430,compact:false},{width:568,height:320,compact:true},{width:320,height:320,compact:true},{width:580,height:320,compact:true},{width:579,height:401,compact:true},{width:600,height:320,compact:true},{width:580,height:400,compact:false},{width:640,height:360,compact:false}];
+    const viewports=[{width:320,height:568,compact:false},{width:667,height:375,compact:false},{width:844,height:390,compact:false},{width:1366,height:812,compact:false},{width:1024,height:400,compact:false},{width:1440,height:430,compact:false},{width:568,height:320,compact:true},{width:320,height:320,compact:true},{width:580,height:320,compact:true},{width:579,height:401,compact:true},{width:600,height:320,compact:true},{width:580,height:400,compact:false},{width:640,height:360,compact:false}];
     for(const {compact:expectedCompact,...viewport} of viewports){
       await page.setViewportSize(viewport);await page.goto(origin+cfg.routes.home[lang]);
       const toggle=page.locator('[data-hs-menu-open]');await toggle.click();const menu=page.locator('#hs-menu');
