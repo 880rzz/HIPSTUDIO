@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "reviewScope": "Owner-requested independent founder photo use in a public LinkedIn greeting, exact source graphic and localized role distinction. Historical BANHALMI snapshot revisions remain untouched.",
+  "records": [
+    {
+      "referenceId": "reference-kovacs-balazs-linkedin-20261231",
+      "primary": true,
+      "title": "Kovács Balázs · SIX SEVEN – újévi LinkedIn-fotófelhasználás",
+      "currentPath": "/assets/focus-reference-archive/abe46be46473-kovacs-balazs-six-seven.webp",
+      "currentKind": "owner-authorized-photo-use-documentation",
+      "status": "added-credited-publication-photo",
+      "reason": "Exact graphic in the public LinkedIn post on 2026-12-31, individually credited by the publisher as Foto © Bánhalmi Norbert. The photographer requested this specific documentary reference. Photo attribution only: graphic design author and separate public licensing not stated; no HIPStudio commission or design-credit inference.",
+      "sourcePage": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+      "sourceLinks": [
+        "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+        "https://at.linkedin.com/in/balazs-kovacs-68179243",
+        "https://www.good-deal.at/hu/",
+        "https://www.uni-corvinus.hu/post/hir/tourism-has-entered-a-new-era-and-you-can-already-study-it-at-corvinus/?lang=en"
+      ],
+      "sourcePhotoUrl": "https://media.licdn.com/dms/image/v2/D4D22AQEaFuIGcBdaTA/feedshare-image-high-res/B4DaLLCkImIUAU-/0/1798702777129?e=2147483647&v=beta&t=G8GfUvPSrbaDLuSUFIAPnDVxZRvMnFcTqjHJBbKh0ic",
+      "sourceSha256": "73b39070bce19edce5260a7b823c7882f74866886b7467c3ae6380db471cb4c6",
+      "sha256": "abe46be4647390471e010a079688c01fd0bbe2e9d89db34e4f5d886005968674",
+      "width": 1179,
+      "height": 1536,
+      "creditText": "Foto © Bánhalmi Norbert",
+      "publicationDate": "2026-12-31",
+      "verifiedOn": "2026-12-31"
+    }
+  ]
+}

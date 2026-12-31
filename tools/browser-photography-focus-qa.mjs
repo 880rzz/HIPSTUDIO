@@ -244,15 +244,18 @@ try{
      await year.locator(':scope > summary').click();
      const card=year.locator('.hs-partner-card').first();
      assert.equal(await card.isVisible(),true);
+     assert.equal(await card.getAttribute('id'),'reference-kovacs-balazs-linkedin-20261231');
+     assert.equal(await card.locator('img').count(),1);
+     assert.match(await card.innerText(),/Foto © Bánhalmi Norbert/);
      await card.locator('.hs-evidence-links > summary').first().click();
      assert.equal(await card.locator('.hs-source-links a').first().isVisible(),true);
-     assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),315);
+     assert.equal(await page.locator('#public-reference-catalog article.hs-partner-card').count(),316);
      const illustrated=await page.locator('#partner-references img[src*="focus-reference-archive/"]').count();
      const sourceOnly=await page.locator('#partner-references [data-reference-image-withheld]').count();
      const archived=JSON.parse(gunzipSync(await fs.readFile(`content/full-reference-${lang}.json.gz`)).toString());
      const raw=archived.wiki+archived.years.map(y=>y.html).join('');
      const originalPaths=[...raw.matchAll(/<img\b[^>]*\bsrc="(\/assets\/focus-reference-archive\/[^"]+)"/g)].map(x=>x[1]);
-     assert.equal(originalPaths.length,335);
+     assert.equal(originalPaths.length,336);
      const expectedOwners=originalPaths.filter(x=>refOwners.has(x)).length;
      const expectedCaptures=originalPaths.filter(x=>refSourceCaptures.has(x)).length;
      assert.equal(illustrated,originalPaths.filter(x=>refSourceArchives.has(x)).length);assert.equal(sourceOnly,0);assert.equal(await page.locator('#partner-references img[data-same-project-original]').count(),2);
@@ -266,7 +269,7 @@ try{
      }
      const fallbackPics=page.locator('#partner-references img[data-reference-illustration]');
      assert.equal(await fallbackPics.count(),10);
-     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners+10,335);
+     assert.equal(illustrated+sourceOnly+2+expectedCaptures+expectedOwners+10,336);
      for(const r of refIllustrations.values()){
        const img=page.locator('#'+r.referenceId+' img[data-reference-illustration]');
        assert.equal(await img.count(),1);

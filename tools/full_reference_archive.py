@@ -112,6 +112,9 @@ def reference_metadata(path,lang):
         return {**v,'kind':v['captureKind'],'alt':capture_alt(v,lang),'description':capture_label(v,lang),'originalCredit':v.get('originalCredit') or v['creditText'],'metadata':{'creator':{'@type':'Person','name':name}} if name else {}}
     v=ASSETS[path];m=dict(v.get('sourceImageMetadata',{}));kind=v['reuseDecision']['kind']
     original=v.get('credit') or m.get('creditText')
+    if kind=='owner-authorized-photo-use-documentation':
+        assert original and not any(k in m for k in ('creator','copyrightHolder','license'))
+        return {**v,'kind':kind,'sourceUrl':v['reuseDecision']['source'],'sourceImageUrl':v['originalSourceImageUrl'],'creditText':original,'originalCredit':original,'basis':v['reuseDecision']['basis'],'rightsScope':v['scope'],'metadata':m}
     creator=m.get('creator');name=CREDIT_NAMES.get(creator.get('name')) if isinstance(creator,dict) else None
     if not name:name=CREDIT_NAMES.get(original)
     if name and not creator:m['creator']={'@type':'Person','name':name}
