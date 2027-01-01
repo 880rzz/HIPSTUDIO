@@ -823,3 +823,18 @@ summary::-webkit-details-marker {display:none}
 @media (max-width:850px) {.hs-portrait-hero-media {width:min(100%,520px); margin-inline:auto}}
 
 .hs-video-grid:has(> .hs-archive-video-card:only-child) {grid-template-columns:minmax(0,760px)}
+
+/* Compact, source-backed civil brand heritage alongside the fixed wordmark. */
+.hs-header-wordmark {gap:clamp(6px,1vw,12px); flex:none}
+.hs-header-est {display:inline-block; flex:none; align-self:center; font:500 .69rem/1.1 var(--hs-font); color:#c6ab77; letter-spacing:.025em; white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (max-width:390px) {
+  .hs-header-wordmark {gap:6px}
+  .hs-header-est {font-size:.64rem; letter-spacing:0}
+}
+@media (max-width:374px) {
+  .hs-header-wordmark {font-size:clamp(1.04rem,5.15vw,1.22rem); gap:4px}
+}
+@media (max-width:344px) {
+  .hs-header-est {font-size:.61rem}
+}
+@media (forced-colors:active) {.hs-header-est {color:CanvasText}}
