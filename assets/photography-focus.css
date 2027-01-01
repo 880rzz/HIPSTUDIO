@@ -826,7 +826,7 @@ summary::-webkit-details-marker {display:none}
 
 /* Compact, source-backed civil brand heritage alongside the fixed wordmark. */
 .hs-header-wordmark {gap:clamp(6px,1vw,12px); flex:none}
-.hs-header-est {display:inline-block; flex:none; align-self:center; font:500 .69rem/1.1 var(--hs-font); color:#c6ab77; letter-spacing:.025em; white-space:nowrap; font-variant-numeric:tabular-nums}
+.hs-header-est {display:inline-block; flex:none; align-self:center; font:500 .69rem/1.1 var(--hs-font); color:var(--hs-gold-wordmark); letter-spacing:.025em; white-space:nowrap; font-variant-numeric:tabular-nums}
 @media (max-width:390px) {
   .hs-header-wordmark {gap:6px}
   .hs-header-est {font-size:.64rem; letter-spacing:0}
