@@ -18,15 +18,19 @@ ASSETS={x['path']:x for x in MANIFEST['assets']}
 CIRCULATION=json.loads((R/'content/focus-reference-circulation.json').read_text(encoding='utf-8'))
 CIRCULATION_BY_REFERENCE={}
 for row in CIRCULATION['entries']:
-    assert row['kind']=='independent-editorial-reuse-single-lineage'
-    assert row['source']!=row['relatedSource'] and all(row[k].startswith('https://') for k in ('source','relatedSource','photoSource','license'))
+    assert row['kind'] in ('independent-editorial-reuse-single-lineage','independent-editorial-reuse-single-source')
+    assert all(row[k].startswith('https://') for k in ('source','photoSource','license'))
+    if row['kind']=='independent-editorial-reuse-single-lineage':
+        assert row['source']!=row['relatedSource'] and row['relatedSource'].startswith('https://') and row['relatedSourceName']
+    else:
+        assert 'relatedSource' not in row and 'relatedSourceName' not in row
     assert set(row['heading'])==set(LANGS) and set(row['description'])==set(LANGS)
     assert row['datePublished']<=row['verifiedOn']
     assert all(len([r for r in d['records'] if r['id']==row['referenceId'] and r['kind']=='norbert' and row['photoSource'] in r['links']])==1 for d in DOCS.values())
     CIRCULATION_BY_REFERENCE.setdefault(row['referenceId'],[]).append(row)
 assert len({r['id'] for r in CIRCULATION['entries']})==len(CIRCULATION['entries'])
 def circulation_links(r):
-    return list(dict.fromkeys(r['links']+[v[k] for v in CIRCULATION_BY_REFERENCE.get(r['id'],[]) for k in ('source','relatedSource')]))
+    return list(dict.fromkeys(r['links']+[v[k] for v in CIRCULATION_BY_REFERENCE.get(r['id'],[]) for k in ('source','relatedSource') if k in v]))
 def circulation_record(r,lang):
     return [{**{k:v for k,v in entry.items() if k not in ('heading','description')},'heading':entry['heading'][lang],'description':entry['description'][lang]} for entry in CIRCULATION_BY_REFERENCE.get(r['id'],[])]
 def render_circulation(markup,lang):
@@ -38,8 +42,8 @@ def render_circulation(markup,lang):
             assert card.count(marker)==1,rid
             blocks=[]
             for row in entries:
-                assert row['source'] not in card and row['relatedSource'] not in card,row['id']
-                pubs=' · '.join(f'<a href="{e(row[url])}" target="_blank" rel="noopener noreferrer" data-reference-source-name>{e(row[name])}</a>' for url,name in (('source','sourceName'),('relatedSource','relatedSourceName')))
+                assert all(row[k] not in card for k in ('source','relatedSource') if k in row),row['id']
+                pubs=' · '.join(f'<a href="{e(row[url])}" target="_blank" rel="noopener noreferrer" data-reference-source-name>{e(row[name])}</a>' for url,name in (('source','sourceName'),('relatedSource','relatedSourceName')) if url in row)
                 blocks.append(f'<div class="event-reference-sources" data-editorial-reuse="{e(row["id"])}"><p><strong>{e(row["heading"][lang])}</strong> · <time datetime="{e(row["datePublished"])}">{e(row["datePublished"])}</time></p><p>{e(row["description"][lang])}</p><p>{pubs}</p></div>')
             return card.replace(marker,''.join(blocks)+marker,1)
         markup,n=re.subn(article,inject,markup,flags=re.S)

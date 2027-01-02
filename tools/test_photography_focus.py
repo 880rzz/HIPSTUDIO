@@ -1,5 +1,6 @@
 # coding: utf-8
 from pathlib import Path
+from html import unescape as html_unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import json,re
@@ -916,15 +917,19 @@ for lang in ('hu','en','de'):
     assert itemlist['numberOfItems']==329
     # Verified editorial circulation extends only the existing EUFÓRIA portrait.
     circulation=json.loads((R/'content/focus-reference-circulation.json').read_text())['entries']
+    justice=[entry for entry in circulation if entry['id']=='peter-magyar-justice-paix-20260428']
+    assert len(justice)==1 and justice[0]['kind']=='independent-editorial-reuse-single-source' and 'relatedSource' not in justice[0]
+    assert justice[0]['datePublished']=='2026-04-28'
+    assert 'Norbert Banhalmi' in justice[0]['creditText']
     for entry in circulation:
-        rid=entry['referenceId']; urls=[entry['source'],entry['relatedSource']]
+        rid=entry['referenceId']; urls=[entry[k] for k in ('source','relatedSource') if k in entry]
         record=next(x for x in machine['references'] if x['id']==rid)
         assert record['kind']=='norbert' and record['imageEvidence']['source']==entry['photoSource'] and record['imageEvidence']['license']==entry['license']
         assert len([r for r in record['editorialReuse'] if r['id']==entry['id'] and r['datePublished']==entry['datePublished'] and r['creditText']==entry['creditText']])==1
         card=re.search(r'<article\b[^>]*\bid="'+re.escape(rid)+r'"[^>]*>.*?</article>',text,re.S).group(0)
         assert card.count('data-editorial-reuse="'+entry['id']+'"')==1
         reuse=re.search(r'<div class="event-reference-sources" data-editorial-reuse="'+re.escape(entry['id'])+r'">.*?</div>',card,re.S).group(0)
-        assert entry['description'][lang] in reuse and '<img' not in reuse
+        assert entry['description'][lang] in html_unescape(reuse) and '<img' not in reuse
         item=next(x['item'] for x in itemlist['itemListElement'] if x['item']['@id'].endswith('#'+rid))
         for url in urls:
             assert card.count('href="'+url+'"')==1 and record['links'].count(url)==1 and item['citation'].count(url)==1

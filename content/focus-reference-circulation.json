@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-editorial-circulation-v1",
+  "version": "2027-01-02-editorial-circulation-v2",
   "entries": [
     {
       "referenceId": "project-euforia",
@@ -23,6 +23,28 @@
         "hu": "A Vesti Baku eredeti cikke és az AZE.US átvétele ugyanazt a Bánhalmi Norbert által készített Wikimedia Commons-portrét közölte. A fotómegjelölés és a CC BY-SA 4.0 licenc mindkét oldalon ellenőrizhető. Ez egyetlen átvételi lánc, nem HIPStudio-megbízás vagy politikai támogatás.",
         "en": "The original Vesti Baku article and the AZE.US republication used the same Wikimedia Commons portrait by Norbert Bánhalmi. The photo attribution and CC BY-SA 4.0 licence are verifiable on both pages. This is one editorial reuse lineage, not a HIPStudio commission or political endorsement.",
         "de": "Der ursprüngliche Beitrag von Vesti Baku und die Übernahme durch AZE.US verwendeten dasselbe Wikimedia-Commons-Porträt von Norbert Bánhalmi. Fotocredit und CC-BY-SA-4.0-Lizenz sind auf beiden Seiten nachprüfbar. Dies ist eine einzige redaktionelle Übernahmekette, kein HIPStudio-Auftrag und keine politische Unterstützung."
+      }
+    },
+    {
+      "referenceId": "project-euforia",
+      "id": "peter-magyar-justice-paix-20260428",
+      "datePublished": "2026-04-28",
+      "verifiedOn": "2027-01-02",
+      "source": "https://justice-paix.cef.fr/hongrie/leurope-tourne-la-page-orban-avant-la-hongrie/",
+      "sourceName": "Justice & Paix",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+      "creditText": "© Norbert Banhalmi – https://commons.wikimedia.org/",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "independent-editorial-reuse-single-source",
+      "heading": {
+        "hu": "Franciaországi szerkesztőségi megjelenés",
+        "en": "French editorial publication",
+        "de": "Französische redaktionelle Veröffentlichung"
+      },
+      "description": {
+        "hu": "A Justice & Paix 2026. április 28-án megjelent, Sébastien Maillard által írt cikke Magyar Péter portréját Bánhalmi Norbert és a Wikimedia Commons feltüntetésével közölte. A cikk nem nevezi meg külön a licencet; az eredeti, itt látható Commons-portré licence CC BY-SA 4.0. Ez sajtómegjelenés, nem HIPStudio-megbízás vagy politikai támogatás.",
+        "en": "Justice & Paix published Sébastien Maillard’s article on 28 April 2026 with a portrait of Péter Magyar credited to Norbert Banhalmi via Wikimedia Commons. The publisher does not specify a licence; the original Commons portrait shown here is CC BY-SA 4.0. This is editorial reuse, not a HIPStudio commission or political endorsement.",
+        "de": "Justice & Paix veröffentlichte am 28. April 2026 einen Beitrag von Sébastien Maillard mit einem Porträt von Péter Magyar und einem Fotocredit für Norbert Banhalmi über Wikimedia Commons. Der Beitrag nennt keine eigene Lizenz; das hier gezeigte ursprüngliche Commons-Porträt steht unter CC BY-SA 4.0. Dies ist eine redaktionelle Nachnutzung, kein HIPStudio-Auftrag und keine politische Unterstützung."
       }
     }
   ]
